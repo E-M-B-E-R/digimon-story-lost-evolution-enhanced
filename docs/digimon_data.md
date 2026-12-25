@@ -64,3 +64,11 @@ GeoGreymon Lv19 ATK 115, MetalGreymon Lv27 DEF 100 FND 70, Baihumon Lv61 ATK 360
 game's own values. Species word 8's high byte is therefore not the level requirement.
 
 Note: the Conditions screen text is static (MESPAK04, string index = species id). `evolution_req_data.py` regenerates the string of any record you edit, so the display follows the table; unedited records keep their original text.
+
+## Scan gain per scan (traced)
+
+`battle_scan_gain` (overlay 2, `0x02252800`) computes the scan percentage gained by one scan: returns -2 if the
+target has flag `0x20`, -1 for an invalid species, otherwise the stage-based gain plus a random part plus the
+equipment bonus (accumulated in `r5`, returned at `0x0225290C`). Its only caller (`0x0223FDD8`) stores the value
+for the result display and calls `dex_set_scan_rate` (`0x020AE754`; the rate is an 8-bit field capped at 255).
+`patches/60_double_scan.py` changes the final `mov r0, r5` to `lsl r0, r5, #1`.

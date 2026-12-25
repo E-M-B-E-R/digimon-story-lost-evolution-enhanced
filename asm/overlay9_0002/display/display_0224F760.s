@@ -4095,7 +4095,7 @@ Sub_02252798::
 	.word    0x0225FC38          ; 022527FC
 
 
-Sub_02252800::
+BattleScanGain::
 ; General logic (not yet identified)
 ; arm at 0x02252800, 0x114 bytes
 ; calls: Sub_0223CBAC
