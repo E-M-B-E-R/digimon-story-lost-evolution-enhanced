@@ -62,3 +62,10 @@ See the header of `tools/encounters.py`.  Summary:
 name as a comment.  Edit it and run `make build`; `tools/build_asm.py` applies it through
 `tools/data_text.py` (same-size or resized tables are both repacked).  Regenerate the file from a fresh
 extract with `.venv/bin/python tools/data_text.py export`.  An unedited file rebuilds the original ROM exactly.
+
+## Step value and item-menu use (traced)
+* At `0x020AA568` the check computes `counter(obj+0x210) -= step(obj+0x214)`; step is re-rolled every 100 frames
+  (`obj+0x218` countdown).  Scaling or zeroing the step is therefore the simplest way to change the rate globally.
+* Field item use: `0x020D4130` (menu state machine) calls `0x020D46A0`; effect kind 10 (Gate Disk) is used at
+  once through `0x020D4704` (consume + event flag 0x77), other kinds go to the Digimon select state.
+* Event flags are bits tested/set/cleared by `0x020AD0DC` / `0x020AD05C` / `0x020AD09C` (limit 5000; scripts use <= 2996).

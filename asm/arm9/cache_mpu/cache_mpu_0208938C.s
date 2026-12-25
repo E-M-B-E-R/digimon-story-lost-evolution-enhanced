@@ -4962,7 +4962,7 @@ Sub_0208C844::
 Display_0208C860::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
 ; arm at 0x0208C860, 0x54 bytes, class: display
-; calls: Sub_020AC7C0, Sub_020A5614, Sub_02106458, Sub_020DFE70, Sub_020AACC8, Memcpy_0209B394, Sub_0209BD1C, Sub_020ACD34 ...
+; calls: Sub_020AC7C0, Sub_020A5614, Sub_02106458, Sub_020DFE70, Sub_020AACC8, Memcpy_0209B394, Sub_0209BD1C, NewGameInit ...
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0208C860 10402de9
@@ -4976,7 +4976,7 @@ Display_0208C860::
 	bl       Sub_0209BD1C             ; 0208C880 253d00eb
 	mov      r4, #0                   ; 0208C884 0040a0e3
 	mov      r0, r4                   ; 0208C888 0400a0e1
-	bl       Sub_020ACD34             ; 0208C88C 288100eb
+	bl       NewGameInit              ; 0208C88C 288100eb
 	bl       Sub_0209CB4C             ; 0208C890 ad4000eb
 	mov      r0, r4                   ; 0208C894 0400a0e1
 	bl       ModeChange               ; 0208C898 9bdcffeb

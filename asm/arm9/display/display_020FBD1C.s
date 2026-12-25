@@ -1169,7 +1169,7 @@ Sub_020FCAD8::
 Sub_020FCB64::
 ; General logic (not yet identified)
 ; arm at 0x020FCB64, 0x11C bytes
-; calls: Sub_020ACD34, Sub_020ADA28, Sub_020ADAC0, Sub_0208AA18
+; calls: NewGameInit, Sub_020ADA28, Sub_020ADAC0, Sub_0208AA18
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020FCB64 38402de9
@@ -1179,7 +1179,7 @@ Sub_020FCB64::
 	bne      .loc_020FCC1C            ; 020FCB74 2800001a
 	mov      r5, #0                   ; 020FCB78 0050a0e3
 	mov      r0, r5                   ; 020FCB7C 0500a0e1
-	bl       Sub_020ACD34             ; 020FCB80 6bc0feeb
+	bl       NewGameInit              ; 020FCB80 6bc0feeb
 	ldr      r4, [pc, #0xc4]          ; 020FCB84 c4409fe5
 	ldr      r0, [pc, #0xc4]          ; 020FCB88 c4009fe5
 	ldr      r1, [r4, #0x130]         ; 020FCB8C 301194e5

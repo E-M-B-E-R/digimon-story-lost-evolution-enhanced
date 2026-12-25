@@ -69,3 +69,9 @@ Cat 4 words: 0 is 0/1 and 1 is 0xFFFF or a text id (0x0B30..). Cat 5 word 0 is t
 item (cat 5 item 539 + i points at item 286 + i). Cat 6 word 0 is a message id (0x09EC = 2540...).
 
 An earlier note guessed this was the skill table; the skill table is `docs/skills.md`.
+
+## Instant-use items and starting inventory (traced)
+There is no starting-inventory table; new-game init is `0x020ACD34` (inventory container init, then return at
+`0x020ACE4C`).  Item records are 8 u16: category (0x0300 | cat), sub-type, name msg, desc msg, price u32, effect
+index, 0.  Cat-0 effect 18 (Gate Disk) is kind 10 and is used straight from the field menu by `0x020D4704`.
+Names are MESPAK00 entry 0 (msg id = index); descriptions are MESPAK04, page `id // 50`, string `id % 50`.

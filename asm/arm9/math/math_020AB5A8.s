@@ -2337,8 +2337,9 @@ Sub_020ACCE8::
 	.word    0x000003B9          ; 020ACD30
 
 
-Sub_020ACD34::
-; General logic (not yet identified)
+NewGameInit::
+; New-game init: zero-fills the save block and initialises the inventory
+; container; the epilogue at 0x020ACE4C is where starting items can be added.
 ; arm at 0x020ACD34, 0x128 bytes
 ; calls: MiCpuFill8, Sub_020ACFF0, Sub_020AD01C, Sub_020AF9B8, Sub_020B2EC8, Sub_020EB354, Sub_020EA750, Sub_020EB3B8 ...
 ; called from 3 known site(s)
@@ -2461,7 +2462,7 @@ Sub_020ACE5C::
 Sub_020ACEC4::
 ; General logic (not yet identified)
 ; arm at 0x020ACEC4, 0xC0 bytes
-; calls: Sub_0208A004, Sub_020ACEC4, Sub_020AD188, Sub_0209BC58, Sub_020AD30C, Sub_020AD328, Sub_020ACFCC, Sub_020ACD34
+; calls: Sub_0208A004, Sub_020ACEC4, Sub_020AD188, Sub_0209BC58, Sub_020AD30C, Sub_020AD328, Sub_020ACFCC, NewGameInit
 ; called from 1 known site(s)
 	.arm
 	mov      r0, r6                   ; 020ACEC4 0600a0e1
@@ -2487,7 +2488,7 @@ Sub_020ACEC4::
 .loc_020ACF14:
 	bl       Sub_020ACFCC             ; 020ACF14 2c0000eb
 	mov      r0, r5                   ; 020ACF18 0500a0e1
-	bl       Sub_020ACD34             ; 020ACF1C 84ffffeb
+	bl       NewGameInit              ; 020ACF1C 84ffffeb
 	mov      r0, #1                   ; 020ACF20 0100a0e3
 	str      r0, [r4, #0xc]           ; 020ACF24 0c0084e5
 	bl       Sub_020AD188             ; 020ACF28 960000eb

@@ -1302,7 +1302,7 @@ Sub_020D3E3C::
 Sub_020D40A8::
 ; General logic (not yet identified)
 ; arm at 0x020D40A8, 0x2C bytes
-; calls: TaskGetCurrent, Sub_020D435C, Sub_020D4130
+; calls: TaskGetCurrent, Sub_020D435C, FieldItemMenuStateMachine
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020D40A8 10402de9
@@ -1314,7 +1314,7 @@ Sub_020D40A8::
 	popne    {r4, pc}                 ; 020D40C0 1080bd18
 	bl       Sub_020D435C             ; 020D40C4 a40000eb
 	mov      r0, r4                   ; 020D40C8 0400a0e1
-	bl       Sub_020D4130             ; 020D40CC 170000eb
+	bl       FieldItemMenuStateMachine ; 020D40CC 170000eb
 	pop      {r4, pc}                 ; 020D40D0 1080bde8
 
 
@@ -1349,10 +1349,11 @@ Sub_020D40D4::
 	pop      {r3, r4, r5, pc}         ; 020D412C 3880bde8
 
 
-Sub_020D4130::
-; General logic (not yet identified)
+FieldItemMenuStateMachine::
+; Field item-menu state machine; selected item id is the s16 at
+; [[ctx+0x8c]+0x218].
 ; arm at 0x020D4130, 0x1EC bytes
-; calls: Thunk_0207A3C0, Thunk_020D5D7C, Sub_020B8B0C, Sub_0209AB68, Sub_020C6660, Sub_020D46A0, Sub_020C832C, Sub_020D4704 ...
+; calls: Thunk_0207A3C0, Thunk_020D5D7C, Sub_020B8B0C, Sub_0209AB68, Sub_020C6660, ItemIsInstantUse, Sub_020C832C, ItemUseGateDisk ...
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 020D4130 f0412de9
@@ -1400,7 +1401,7 @@ Sub_020D4130::
 	bne      .loc_020D4244            ; 020D41D8 1900001a
 	add      r0, r1, #0x200           ; 020D41DC 020c81e2
 	ldrsh    r0, [r0, #0x18]          ; 020D41E0 f801d0e1
-	bl       Sub_020D46A0             ; 020D41E4 2d0100eb
+	bl       ItemIsInstantUse         ; 020D41E4 2d0100eb
 	cmp      r0, #0                   ; 020D41E8 000050e3
 	bne      .loc_020D420C            ; 020D41EC 0600001a
 	bl       Sub_020C832C             ; 020D41F0 4dd0ffeb
@@ -1408,7 +1409,7 @@ Sub_020D4130::
 	sub      r2, r4, #2               ; 020D41F8 022044e2
 	mov      r0, r8                   ; 020D41FC 0800a0e1
 	str      r2, [r1, #0x1d8]         ; 020D4200 d82181e5
-	bl       Sub_020D4704             ; 020D4204 3e0100eb
+	bl       ItemUseGateDisk          ; 020D4204 3e0100eb
 	b        Sub_020D431C             ; 020D4208 430000ea
 .loc_020D420C:
 	bl       Sub_020C8314             ; 020D420C 40d0ffeb
@@ -1777,8 +1778,10 @@ Sub_020D4640::
 	pop      {r4, pc}                 ; 020D469C 1080bde8
 
 
-Sub_020D46A0::
-; General logic (not yet identified)
+ItemIsInstantUse::
+; Returns 0 when the item's effect kind ([effect+4]) is 10 (Gate Disk: used
+; immediately, no Digimon target), else -1 (go to the Digimon select state
+; 0x3D).
 ; arm at 0x020D46A0, 0x38 bytes
 ; calls: Sub_020AC8E4
 ; called from 1 known site(s)
@@ -1818,8 +1821,9 @@ Sub_020D46D8::
 	pop      {r4, pc}                 ; 020D4700 1080bde8
 
 
-Sub_020D4704::
-; General logic (not yet identified)
+ItemUseGateDisk::
+; Gate Disk use: removes one of the selected item and sets event flag 0x77
+; (DigiBase teleport event).
 ; arm at 0x020D4704, 0x24 bytes
 ; calls: InventoryAddItem, EventFlagSet
 ; called from 1 known site(s)

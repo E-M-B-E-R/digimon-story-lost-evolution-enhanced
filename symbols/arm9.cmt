@@ -88,3 +88,8 @@
 020A48C4 msg_count_page_chars(text, max_lines, out_count): counts the characters of the next page (up to max_lines lines), skipping ^X escapes and ~xx pairs; used by msg_box_task state 0xC8.
 0208EAFC btleff_spawn_sprite: BTLEFF script op 4 handler (called from btleff_script_run); creates the effect's sprite object with ObjCreate (0x020849AC) and stores the handle in the table at 0x022326B0 indexed by effect id. 0x0208EB94 is the hook point used by patches/50_fast_battle_moves.py to set the sprite's animation speed.
 020D627C quest_give_rewards(record): pays a SUBQUEST.PAK record on turn-in: item ids/counts at +0x1C/+0x22 via the inventory add (0x020AD428), Bits u32 at +0x28 via bits_add, Tamer Points u32 at +0x2C via tamer_points_add.
+020AA568 Subtracts the per-frame step (r1 = obj+0x214) from the encounter counter (obj+0x210); the counter reaching 0 triggers the encounter.
+020D4130 Field item-menu state machine; selected item id is the s16 at [[ctx+0x8c]+0x218].
+020D46A0 Returns 0 when the item's effect kind ([effect+4]) is 10 (Gate Disk: used immediately, no Digimon target), else -1 (go to the Digimon select state 0x3D).
+020D4704 Gate Disk use: removes one of the selected item and sets event flag 0x77 (DigiBase teleport event).
+020ACD34 New-game init: zero-fills the save block and initialises the inventory container; the epilogue at 0x020ACE4C is where starting items can be added.

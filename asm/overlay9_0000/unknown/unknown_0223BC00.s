@@ -1452,7 +1452,7 @@ Ov0Sub_0223CF64::
 	bl       Sub_020ACFCC             ; 0223CF6C 16c0f9eb
 	mov      r7, #0                   ; 0223CF70 0070a0e3
 	mov      r0, r7                   ; 0223CF74 0700a0e1
-	bl       Sub_020ACD34             ; 0223CF78 6dbff9eb
+	bl       NewGameInit              ; 0223CF78 6dbff9eb
 	bl       GetPlayerNamePtr         ; 0223CF7C c5c2f9eb
 	mov      r1, r0                   ; 0223CF80 0010a0e1
 	add      r0, r8, #4               ; 0223CF84 040088e2
