@@ -4514,8 +4514,10 @@ Sub_020D624C::
 	.word    0x4EC4EC4F          ; 020D6278
 
 
-ScriptSub_020D627C::
-; General logic (not yet identified)
+QuestGiveRewards::
+; quest_give_rewards(record): pays a SUBQUEST.PAK record on turn-in: item
+; ids/counts at +0x1C/+0x22 via the inventory add (0x020AD428), Bits u32 at
+; +0x28 via bits_add, Tamer Points u32 at +0x2C via tamer_points_add.
 ; arm at 0x020D627C, 0x1C bytes
 ; calls: Sub_020D5EC8, Sub_020D5F58
 ; called from 1 known site(s)

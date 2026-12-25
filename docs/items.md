@@ -20,7 +20,7 @@ every record with its name; `make build` applies edits.
 
 ## Quest rewards
 
-`data/quests.txt` (`tools/quest_data.py`) covers `SUBQUEST.PAK` entry 0: 52 records of 0x108 bytes. Script op 172 (handler `0x020A2A18`) hands out the reward when a quest is turned in. Fields: three item ids (s16 at +0x1C/+0x1E/+0x20, -1 = empty) with counts (+0x22/+0x24/+0x26), u32 Bits at +0x28, and a u32 at +0x2C (1500-2500, probably EXP, unconfirmed). Other bytes are preserved. This is how most "Obtained ..." pickups work.
+`data/quests.txt` (`tools/quest_data.py`) covers `SUBQUEST.PAK` entry 0: 52 records of 0x108 bytes. Script op 172 (handler `0x020A2A18`) hands out the reward when a quest is turned in. Fields: three item ids (s16 at +0x1C/+0x1E/+0x20, -1 = empty) with counts (+0x22/+0x24/+0x26), u32 Bits at +0x28, and a u32 at +0x2C (1500-2500; Tamer Points, passed to `tamer_points_add` by `quest_give_rewards` at `0x020D627C`). Other bytes are preserved. This is how most "Obtained ..." pickups work.
 
 ### Item gifts and the starting inventory
 

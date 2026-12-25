@@ -4790,7 +4790,7 @@ ScriptOp174::
 ScriptOp173::
 ; General logic (not yet identified)
 ; arm at 0x020A2C24, 0x24 bytes
-; calls: Sub_020D5F70, ScriptSub_020D627C, ScriptSub_020D614C
+; calls: Sub_020D5F70, QuestGiveRewards, ScriptSub_020D614C
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020A2C24 10402de9
@@ -4798,7 +4798,7 @@ ScriptOp173::
 	mov      r4, r0                   ; 020A2C2C 0040a0e1
 	cmn      r4, #1                   ; 020A2C30 010074e3
 	popeq    {r4, pc}                 ; 020A2C34 1080bd08
-	bl       ScriptSub_020D627C       ; 020A2C38 8fcd00eb
+	bl       QuestGiveRewards         ; 020A2C38 8fcd00eb
 	mov      r0, r4                   ; 020A2C3C 0400a0e1
 	bl       ScriptSub_020D614C       ; 020A2C40 41cd00eb
 	pop      {r4, pc}                 ; 020A2C44 1080bde8

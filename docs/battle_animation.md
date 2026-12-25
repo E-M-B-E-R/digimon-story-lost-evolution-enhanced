@@ -118,3 +118,11 @@ hit all three. `patches/40_fast_hp_bars.py` sets them to `0.08` (8x faster drain
 create speeds up only effect sprites, whereas the global default at `0x02084BAC` also changes Digimon and UI.
 The FRMD effect timer (`0x0208E104`) is advanced by 2 instead of 1 to speed up the frame-table effects.
 `patches/50_fast_battle_moves.py` does both, using a 32-byte stub in arm9 free space at `0x0214691C`.
+
+## Battle rewards (traced)
+
+`battle_calc_reward` (overlay 2, `0x02240214`): param 0 returns EXP, param 1 Bits. Loop at `0x02240240`..: per-enemy
+EXP (`[enemy+0x20]`, `0x02240244`) or Bits (`[enemy+0x24]`, `0x0224024C`) is summed, percent bonuses are applied,
+then a flat bonus is added to EXP at `0x022402B0`. The result screen, EXP distribution and Bits payout (callers
+`0x02240358`, `0x02241364`, `0x022413BC`) share it. `patches/70_double_exp.py` / `80_double_bits.py` shift the
+per-enemy values (and the flat EXP bonus) left by 1.

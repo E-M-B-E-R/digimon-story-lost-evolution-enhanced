@@ -319,3 +319,4 @@
 020a48c4 msg_count_page_chars
 0209fcfc script_say_setup
 0208eafc btleff_spawn_sprite
+020d627c quest_give_rewards
