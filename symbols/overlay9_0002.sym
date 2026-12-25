@@ -7,3 +7,4 @@
 02243040 battle_draw_stat_pair
 0225065c battle_find_unit_index
 02242634 battle_hp_mp_bar_retarget
+02247b9c battle_hp_mp_bar_retarget_b

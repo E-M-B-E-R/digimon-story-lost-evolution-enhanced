@@ -5092,7 +5092,7 @@ Sub_02247B7C::
 	.word    0x0225F900          ; 02247B98
 
 
-Sub_02247B9C::
+BattleHpMpBarRetargetB::
 ; Leaf function (calls nothing)
 ; arm at 0x02247B9C, 0x14 bytes
 ; called from 11 known site(s)

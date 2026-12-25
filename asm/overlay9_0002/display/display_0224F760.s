@@ -8917,7 +8917,7 @@ Sub_0225696C::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x0225696C, 0x268 bytes
-; calls: Sub_0225696C, Sub_022420F8, Sub_02242158, Sub_022501B0, Sub_02246D34, BattleHpMpBarRetarget, Sub_02247B9C, BattleDrawHpTextA ...
+; calls: Sub_0225696C, Sub_022420F8, Sub_02242158, Sub_022501B0, Sub_02246D34, BattleHpMpBarRetarget, BattleHpMpBarRetargetB, BattleDrawHpTextA ...
 ; called from 1 known site(s)
 	.arm
 	ldr      r1, [r2, r5, lsl #2]     ; 0225696C 051192e7
@@ -9017,7 +9017,7 @@ Sub_0225696C::
 .loc_02256AC4:
 	strb     r5, [r4, r6]             ; 02256AC4 0650c4e7
 	bl       BattleHpMpBarRetarget    ; 02256AC8 d9aeffeb
-	bl       Sub_02247B9C             ; 02256ACC 32c4ffeb
+	bl       BattleHpMpBarRetargetB   ; 02256ACC 32c4ffeb
 	bl       BattleDrawHpTextA        ; 02256AD0 5d94ffeb
 	b        .loc_022569A0            ; 02256AD4 b1ffffea
 .loc_02256AD8:

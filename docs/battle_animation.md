@@ -102,3 +102,10 @@ tick per frame at `0x0208E104` (`add r0, r0, #1`) and goes to the next frame whe
 Sprite effects (op 4) are ordinary sprite objects and follow the sprite speed constant at
 `0x02084BAC`. The HP/MP bar drain is three constants (`0x0223BE0C`, `0x022427CC`, `0x02247E6C`, above). Boot test of all three
 (sprite 2x, effect timer 2x, HP bar 0.02): `build/test_effect2x.nds` (patch not committed).
+
+## HP/MP bar speed: the three updaters
+
+The three overlay 2 bar updaters are `battle_hp_mp_bar_retarget` (`0x02242634`, literal `0x022427CC`),
+`battle_hp_mp_bar_retarget_b` (`0x02247B9C`, literal `0x02247E6C`) and `battle_draw_hp_text_a`
+(`0x0223BC4C`, literal `0x0223BE0C`). Each stores `0.01` as its own float literal, so a speed change has to
+hit all three. `patches/40_fast_hp_bars.py` sets them to `0.08` (8x faster drain).
