@@ -324,3 +324,5 @@
 020d46a0 item_is_instant_use
 020d4704 item_use_gate_disk
 020acd34 new_game_init
+020d5188 key_items_list_draw
+020d5424 key_items_screen_update

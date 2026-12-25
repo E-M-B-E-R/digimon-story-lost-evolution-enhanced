@@ -75,3 +75,9 @@ There is no starting-inventory table; new-game init is `0x020ACD34` (inventory c
 `0x020ACE4C`).  Item records are 8 u16: category (0x0300 | cat), sub-type, name msg, desc msg, price u32, effect
 index, 0.  Cat-0 effect 18 (Gate Disk) is kind 10 and is used straight from the field menu by `0x020D4704`.
 Names are MESPAK00 entry 0 (msg id = index); descriptions are MESPAK04, page `id // 50`, string `id % 50`.
+
+### Key Items screen
+Category 6 items are not stored in the bag: ownership is the event flag in word 0 of their effect record
+(`0x021246C4` + 4 * index); `inventory_add_item` (`0x020AD428`) sets/clears it.  The Key Items screen has its own
+list builder (`0x020D5188`) and per-frame handler (`0x020D5424`, update entry `0x020D50F4`), which only reacts to B.
+The highlighted item id is the s16 at `[[ctx+0x8c]+0x218]`, the same slot the Items screen uses.
