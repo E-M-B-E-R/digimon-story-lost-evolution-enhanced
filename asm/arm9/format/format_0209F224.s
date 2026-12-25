@@ -885,7 +885,7 @@ Sub_0209FC40::
 ScriptOp093Say::
 ; General logic (not yet identified)
 ; arm at 0x0209FCAC, 0x50 bytes
-; calls: ScriptGetContext, ScriptReadArg, ScriptSub_0209FCFC, ScriptClearRunFlag
+; calls: ScriptGetContext, ScriptReadArg, ScriptSaySetup, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0209FCAC 70402de9
@@ -904,14 +904,16 @@ ScriptOp093Say::
 	mov      ip, #0                   ; 0209FCE0 00c0a0e3
 	str      ip, [sp]                 ; 0209FCE4 00c08de5
 	str      ip, [sp, #4]             ; 0209FCE8 04c08de5
-	bl       ScriptSub_0209FCFC       ; 0209FCEC 020000eb
+	bl       ScriptSaySetup           ; 0209FCEC 020000eb
 	bl       ScriptClearRunFlag       ; 0209FCF0 86f3ffeb
 	add      sp, sp, #8               ; 0209FCF4 08d08de2
 	pop      {r4, r5, r6, pc}         ; 0209FCF8 7080bde8
 
 
-ScriptSub_0209FCFC::
-; General logic (not yet identified)
+ScriptSaySetup::
+; script_say_setup(ctx, speaker, ?, message_id): sets up the dialogue window
+; for op 93 `say` (name plate, portrait object, message pack 3 / 5) and starts
+; the message-box task (Sub_020A4BB8 / msg_box_task).
 ; arm at 0x0209FCFC, 0x4A0 bytes
 ; calls: Sub_020A4898, Sub_02080E98, Sub_02080EAC, Thunk_02088E5C, Sub_020892E4, Sub_020892D0, SpeciesGetInfo, MsgGetStringBank7 ...
 ; called from 3 known site(s)
@@ -4622,7 +4624,7 @@ ScriptOp171FlagTest::
 ScriptOp172::
 ; General logic (not yet identified)
 ; arm at 0x020A2A18, 0x108 bytes
-; calls: ScriptGetContext, ScriptReadArg, Sub_020D5F70, Sub_020D5EC8, Sub_020D5F58, ScriptSub_020A2B20, ScriptSub_0209FCFC, ScriptClearRunFlag
+; calls: ScriptGetContext, ScriptReadArg, Sub_020D5F70, Sub_020D5EC8, Sub_020D5F58, ScriptSub_020A2B20, ScriptSaySetup, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 020A2A18 f8402de9
@@ -4690,7 +4692,7 @@ ScriptOp172::
 	mov      r2, r1                   ; 020A2B0C 0120a0e1
 	mov      r3, r7                   ; 020A2B10 0730a0e1
 	str      r1, [sp, #4]             ; 020A2B14 04108de5
-	bl       ScriptSub_0209FCFC       ; 020A2B18 77f4ffeb
+	bl       ScriptSaySetup           ; 020A2B18 77f4ffeb
 	bl       ScriptClearRunFlag       ; 020A2B1C fbe7ffeb
 
 
@@ -6716,7 +6718,7 @@ ScriptOp157::
 ScriptOp159::
 ; General logic (not yet identified)
 ; arm at 0x020A4180, 0x90 bytes
-; calls: ScriptGetContext, Sub_020A4898, ScriptReadArg, DigimonFindByUid, ScriptSub_0209FCFC, ScriptClearRunFlag
+; calls: ScriptGetContext, Sub_020A4898, ScriptReadArg, DigimonFindByUid, ScriptSaySetup, ScriptClearRunFlag
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 020A4180 f0412de9
@@ -6752,7 +6754,7 @@ ScriptOp159::
 	mov      r0, r4                   ; 020A41F0 0400a0e1
 	mov      r2, r5                   ; 020A41F4 0520a0e1
 	mov      r3, r6                   ; 020A41F8 0630a0e1
-	bl       ScriptSub_0209FCFC       ; 020A41FC beeeffeb
+	bl       ScriptSaySetup           ; 020A41FC beeeffeb
 	bl       ScriptClearRunFlag       ; 020A4200 42e2ffeb
 	add      sp, sp, #8               ; 020A4204 08d08de2
 	pop      {r4, r5, r6, r7, r8, pc} ; 020A4208 f081bde8
@@ -7376,8 +7378,10 @@ Sub_020A48C0::
 	push     {r0, r1, r2, r3}         ; 020A48C0 0f002de9
 
 
-Sub_020A48C4::
-; Contains a loop
+MsgCountPageChars::
+; msg_count_page_chars(text, max_lines, out_count): counts the characters of
+; the next page (up to max_lines lines), skipping ^X escapes and ~xx pairs;
+; used by msg_box_task state 0xC8.
 ; arm at 0x020A48C4, 0x7C bytes
 ; calls: TextNextChar
 ; called from 0 known site(s)
@@ -7617,7 +7621,7 @@ ScriptSub_020A4BB4::
 	push     {r0, r1, r2, r3}         ; 020A4BB4 0f002de9
 
 
-Sub_020A4BB8::
+MsgBoxTaskCreate::
 ; General logic (not yet identified)
 ; arm at 0x020A4BB8, 0x9C bytes
 ; calls: TaskCreate
@@ -7662,7 +7666,7 @@ Sub_020A4BB8::
 	.word    0xE8BD4038          ; 020A4C34
 	.word    0xE28DD010          ; 020A4C38
 	.word    0xE12FFF1E          ; 020A4C3C
-	; func pointer -> Sub_020A4C54
+	; func pointer -> MsgBoxTask
 	.word    0x020A4C54          ; 020A4C40
 	; func pointer -> Sub_020A5044
 	.word    0x020A5044          ; 020A4C44
@@ -7671,8 +7675,15 @@ Sub_020A4BB8::
 	.word    0x02232918          ; 020A4C50
 
 
-Sub_020A4C54::
-; General logic (not yet identified)
+MsgBoxTask::
+; msg_box_task: per-frame state machine of a dialogue message box. State 0
+; allocates a 0x800 buffer and expands the message with msg_expand_escapes;
+; 0xC8 counts the characters of the current page (msg_count_page_chars) and
+; stores the per-frame reveal count at task+0x5C; 0xC9 draws the page with
+; Sub_0208927C(window, 0, 0, first_char, count, text) every 4 frames and
+; advances task+0x38 by the count until the draw reports 0x40000000 (page
+; done); 0xCA/0x190/0x1A4 handle the "next page" arrow and waiting for a
+; button.
 ; arm at 0x020A4C54, 0x3F0 bytes
 ; calls: Thunk_0207A3C0, Thunk_0207A3B0, TaskGetCurrent, HeapAlloc, AllocCountInc, MsgExpandEscapes, Sub_020892D0, Sub_020A48C0 ...
 ; called from 0 known site(s)
@@ -7768,6 +7779,7 @@ Sub_020A4C54::
 	add      sp, sp, #8               ; 020A4D9C 08d08de2
 	ldr      r0, [r0, #0x24]          ; 020A4DA0 240090e5
 	tst      r0, #8                   ; 020A4DA4 080010e3
+	; Reveal count per frame for the page (stored at task+0x5C): -1 (draw the whole page at once) when the window flag 0x8 is set, otherwise 1 character. Patched to always -1 for instant text (patches/30_instant_text.py).
 	subne    r0, r4, #1               ; 020A4DA8 01004412
 	moveq    r0, #1                   ; 020A4DAC 0100a003
 	str      r0, [r5, #0x5c]          ; 020A4DB0 5c0085e5

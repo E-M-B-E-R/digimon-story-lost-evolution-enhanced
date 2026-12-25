@@ -82,3 +82,7 @@
 0208DD44 Starts a BTLEFFPK FRMD effect in a slot: copies the pack entry header (0x14 bytes) and its 12-byte frame table into the slot.
 0208DECC Returns 1 while any effect slot is playing (BTLEFF op 7 waits on this).
 0208ED34 BTLEFF.BIN script interpreter: 8-byte commands (s16 op,a,b,c) at [0x02232300+0x41C]; see tools/btleff.py and docs/battle_animation.md.
+0209FCFC script_say_setup(ctx, speaker, ?, message_id): sets up the dialogue window for op 93 `say` (name plate, portrait object, message pack 3 / 5) and starts the message-box task (Sub_020A4BB8 / msg_box_task).
+020A4C54 msg_box_task: per-frame state machine of a dialogue message box. State 0 allocates a 0x800 buffer and expands the message with msg_expand_escapes; 0xC8 counts the characters of the current page (msg_count_page_chars) and stores the per-frame reveal count at task+0x5C; 0xC9 draws the page with Sub_0208927C(window, 0, 0, first_char, count, text) every 4 frames and advances task+0x38 by the count until the draw reports 0x40000000 (page done); 0xCA/0x190/0x1A4 handle the "next page" arrow and waiting for a button.
+020A4DA8 Reveal count per frame for the page (stored at task+0x5C): -1 (draw the whole page at once) when the window flag 0x8 is set, otherwise 1 character. Patched to always -1 for instant text (patches/30_instant_text.py).
+020A48C4 msg_count_page_chars(text, max_lines, out_count): counts the characters of the next page (up to max_lines lines), skipping ^X escapes and ~xx pairs; used by msg_box_task state 0xC8.

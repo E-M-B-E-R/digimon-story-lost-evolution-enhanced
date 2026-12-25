@@ -49,3 +49,20 @@ Findings from Ghidra analysis of `arm9_02000000.bin` (names are Ghidra labels, a
 `msg_expand_escapes(r0=input text, r1=output buffer, r2=size, r3=?)` was hit on the name-entry confirmation.
 Input `So you're a ^1.\nIs your name ^0?` expanded to `So you're a boy.\nIs your name Shuu?`.
 The `^N/^I/^B` entries at 0x02232920.. were empty in that scene, so their purpose is still unconfirmed.
+
+## Dialogue box typewriter (traced)
+
+`script_say_setup` (`0x0209FCFC`, called by op 93 `say`) builds the dialogue window and starts the message-box
+task `msg_box_task` (`0x020A4C54`, created by `msg_box_task_create` `0x020A4BB8`). The task is a state machine
+keyed on `task+0x20/0x24`:
+
+| State | Work |
+|---|---|
+| 0 | allocate a 0x800 buffer, `msg_expand_escapes` the message into it |
+| 0xC8 | `msg_count_page_chars` (`0x020A48C4`) counts the characters of the next page into `task+0x58`; the per-frame reveal count goes to `task+0x5C` |
+| 0xC9 | every 4 frames draws the page with `Sub_0208927C(window, 0, 0, first_char, count, text)`; `task+0x38` advances by `count` until the draw returns bit `0x40000000` (page finished). A pressed button sets `count` to the remaining characters |
+| 0xCA, 0x190, 0x1A4 | "next page" arrow and wait for a button |
+
+The reveal count (`0x020A4DA8`) is `-1` (a limit of `<= 0` means "no limit" in the text renderer `Sub_02088814`)
+when the window flag `0x8` is set, otherwise `1`, so normal dialogue types one character per 4 frames. Forcing
+`-1` makes every page appear at once.
