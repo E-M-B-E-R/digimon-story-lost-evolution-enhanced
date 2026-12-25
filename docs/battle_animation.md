@@ -109,3 +109,12 @@ The three overlay 2 bar updaters are `battle_hp_mp_bar_retarget` (`0x02242634`, 
 `battle_hp_mp_bar_retarget_b` (`0x02247B9C`, literal `0x02247E6C`) and `battle_draw_hp_text_a`
 (`0x0223BC4C`, literal `0x0223BE0C`). Each stores `0.01` as its own float literal, so a speed change has to
 hit all three. `patches/40_fast_hp_bars.py` sets them to `0.08` (8x faster drain).
+
+## Speeding up only the move effects
+
+`btleff_spawn_sprite` (`0x0208EAFC`) is where BTLEFF op 4 creates an effect sprite: `ObjCreate`
+(`0x020849AC`) at `0x0208EB90`, then the handle is stored in the table at `0x022326B0`
+(`str r0, [r1, r6, lsl #2]` at `0x0208EB98`). Calling `obj_set_anim_speed(handle, 0x2000)` right after the
+create speeds up only effect sprites, whereas the global default at `0x02084BAC` also changes Digimon and UI.
+The FRMD effect timer (`0x0208E104`) is advanced by 2 instead of 1 to speed up the frame-table effects.
+`patches/50_fast_battle_moves.py` does both, using a 32-byte stub in arm9 free space at `0x0214691C`.

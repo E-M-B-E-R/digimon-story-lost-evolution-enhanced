@@ -883,12 +883,12 @@ Sub_0208DED8::
 Sub_0208DF28::
 ; General logic (not yet identified)
 ; arm at 0x0208DF28, 0x24 bytes
-; calls: Sub_0208EAFC
+; calls: BtleffSpawnSprite
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0208DF28 10402de9
 	mov      r4, r1                   ; 0208DF2C 0140a0e1
-	bl       Sub_0208EAFC             ; 0208DF30 f10200eb
+	bl       BtleffSpawnSprite        ; 0208DF30 f10200eb
 	ldr      r0, [pc, #0xc]           ; 0208DF34 0c009fe5
 	lsl      r1, r4, #1               ; 0208DF38 8410a0e1
 	mov      r2, #1                   ; 0208DF3C 0120a0e3
@@ -1906,8 +1906,12 @@ Sub_0208EAAC::
 	.word    0x02231300          ; 0208EAF8
 
 
-Sub_0208EAFC::
-; General logic (not yet identified)
+BtleffSpawnSprite::
+; btleff_spawn_sprite: BTLEFF script op 4 handler (called from
+; btleff_script_run); creates the effect's sprite object with ObjCreate
+; (0x020849AC) and stores the handle in the table at 0x022326B0 indexed by
+; effect id. 0x0208EB94 is the hook point used by
+; patches/50_fast_battle_moves.py to set the sprite's animation speed.
 ; arm at 0x0208EAFC, 0xBC bytes
 ; calls: Sub_0208EBB8, ObjCreate
 ; called from 1 known site(s)

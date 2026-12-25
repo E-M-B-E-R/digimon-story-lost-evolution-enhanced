@@ -318,3 +318,4 @@
 020a4bb8 msg_box_task_create
 020a48c4 msg_count_page_chars
 0209fcfc script_say_setup
+0208eafc btleff_spawn_sprite
