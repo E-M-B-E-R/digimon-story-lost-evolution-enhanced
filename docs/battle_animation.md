@@ -124,5 +124,5 @@ The FRMD effect timer (`0x0208E104`) is advanced by 2 instead of 1 to speed up t
 `battle_calc_reward` (overlay 2, `0x02240214`): param 0 returns EXP, param 1 Bits. Loop at `0x02240240`..: per-enemy
 EXP (`[enemy+0x20]`, `0x02240244`) or Bits (`[enemy+0x24]`, `0x0224024C`) is summed, percent bonuses are applied,
 then a flat bonus is added to EXP at `0x022402B0`. The result screen, EXP distribution and Bits payout (callers
-`0x02240358`, `0x02241364`, `0x022413BC`) share it. `patches/70_double_exp.py` / `80_double_bits.py` shift the
-per-enemy values (and the flat EXP bonus) left by 1.
+`0x02240358`, `0x02241364`, `0x022413BC`) share it. `patches/70_double_exp.py` multiplies the EXP total by 10 (a helper at the `b` at `0x022402B4`) and `80_double_bits.py` shifts the
+per-enemy Bits left by 1.
