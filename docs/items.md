@@ -79,5 +79,5 @@ Names are MESPAK00 entry 0 (msg id = index); descriptions are MESPAK04, page `id
 ### Key Items screen
 Category 6 items are not stored in the bag: ownership is the event flag in word 0 of their effect record
 (`0x021246C4` + 4 * index); `inventory_add_item` (`0x020AD428`) sets/clears it.  The Key Items screen has its own
-list builder (`0x020D5188`) and per-frame handler (`0x020D5424`, update entry `0x020D50F4`), which only reacts to B.
+list draw (`0x020D175C`) and per-frame handler (`0x020D1688`, update entry `0x020D161C`; `0x020D5424` is a near-identical sibling screen that is not the Key Items list), which only reacts to B.
 The highlighted item id is the s16 at `[[ctx+0x8c]+0x218]`, the same slot the Items screen uses.

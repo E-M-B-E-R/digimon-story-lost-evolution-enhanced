@@ -93,4 +93,4 @@
 020D46A0 Returns 0 when the item's effect kind ([effect+4]) is 10 (Gate Disk: used immediately, no Digimon target), else -1 (go to the Digimon select state 0x3D).
 020D4704 Gate Disk use: removes one of the selected item and sets event flag 0x77 (DigiBase teleport event).
 020ACD34 New-game init: zero-fills the save block and initialises the inventory container; the epilogue at 0x020ACE4C is where starting items can be added.
-020D5424 Key Items screen per-frame handler: r6 = ctx, r7 = pressed keys; only B (bit 1, or touching Back) leaves the screen. The highlighted id is at [[ctx+0x8c]+0x218].
+020D1688 Key Items screen per-frame handler: r6 = ctx, r7 = pressed keys; only B (bit 1, or touching Back) leaves the screen. The highlighted id is at [[ctx+0x8c]+0x218].

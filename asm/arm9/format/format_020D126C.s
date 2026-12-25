@@ -270,15 +270,15 @@ Sub_020D1420::
 Sub_020D161C::
 ; General logic (not yet identified)
 ; arm at 0x020D161C, 0x1C bytes
-; calls: TaskGetCurrent, Sub_020D175C, Sub_020D1688
+; calls: TaskGetCurrent, KeyItemsListDraw, KeyItemsScreenUpdate
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020D161C 10402de9
 	bl       TaskGetCurrent           ; 020D1620 c69efeeb
 	mov      r4, r0                   ; 020D1624 0040a0e1
-	bl       Sub_020D175C             ; 020D1628 4b0000eb
+	bl       KeyItemsListDraw         ; 020D1628 4b0000eb
 	mov      r0, r4                   ; 020D162C 0400a0e1
-	bl       Sub_020D1688             ; 020D1630 140000eb
+	bl       KeyItemsScreenUpdate     ; 020D1630 140000eb
 	pop      {r4, pc}                 ; 020D1634 1080bde8
 
 
@@ -310,8 +310,10 @@ Sub_020D1638::
 	pop      {r3, r4, r5, pc}         ; 020D1684 3880bde8
 
 
-Sub_020D1688::
-; General logic (not yet identified)
+KeyItemsScreenUpdate::
+; Key Items screen per-frame handler: r6 = ctx, r7 = pressed keys; only B (bit
+; 1, or touching Back) leaves the screen. The highlighted id is at
+; [[ctx+0x8c]+0x218].
 ; arm at 0x020D1688, 0xD4 bytes
 ; calls: Thunk_0207A3C0, Thunk_020D5C10, Sub_020B8B0C, Sub_020C8314, Sub_0208C1D4
 ; called from 1 known site(s)
@@ -374,7 +376,7 @@ Sub_020D1688::
 	pop      {r3, r4, r5, r6, r7, pc} ; 020D1758 f880bde8
 
 
-Sub_020D175C::
+KeyItemsListDraw::
 ; Uses multiply instructions
 ; Contains a loop
 ; arm at 0x020D175C, 0x120 bytes
