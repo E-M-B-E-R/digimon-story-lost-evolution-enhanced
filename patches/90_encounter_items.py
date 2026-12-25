@@ -8,7 +8,7 @@
 * State = two save-backed event flags: 4990 = increased, 4991 = disabled (mutually exclusive; both clear =
   default). increase/disable are no-ops if already in that state; reset clears both (default rate, enabled).
 * `field_encounter_step_check` (0x020AA4CC) subtracts the per-frame step from the counter at 0x020AA568;
-  the stub there multiplies the step by 4 (increased) or zeroes it (disabled).
+  the stub there multiplies the step by 8 (increased) or zeroes it (disabled).
 * New game: the epilogue of the new-game init (0x020ACE4C) grants one of each item (sets the ownership flags).
 """
 import struct
@@ -17,7 +17,7 @@ import tables
 
 ITEMS = (948, 949, 950)
 NAMES = ("increase", "disable", "reset")
-DESCS = ("Press A: wild encounter\nrate x4.",
+DESCS = ("Press A: wild encounter\nrate x8.",
          "Press A: turn off wild\nencounters.",
          "Press A: default rate,\nencounters on.")
 FLAG_INC, FLAG_DIS = 4990, 4991
@@ -55,7 +55,7 @@ def apply(rom):
         bx lr
     fast:
         pop {{r0-r2, lr}}
-        sub r1, r2, r1, lsl #2
+        sub r1, r2, r1, lsl #3
         bx lr
     off:
         pop {{r0-r2, lr}}
