@@ -71,4 +71,4 @@ Note: the Conditions screen text is static (MESPAK04, string index = species id)
 target has flag `0x20`, -1 for an invalid species, otherwise the stage-based gain plus a random part plus the
 equipment bonus (accumulated in `r5`, returned at `0x0225290C`). Its only caller (`0x0223FDD8`) stores the value
 for the result display and calls `dex_set_scan_rate` (`0x020AE754`; the rate is an 8-bit field capped at 255).
-`patches/60_double_scan.py` changes the final `mov r0, r5` to `lsl r0, r5, #1`.
+`patches/60_double_scan.py` replaces the final `mov r0, r5` with a `bl` to an arm9 free-space helper that returns `r5 * 6`.
