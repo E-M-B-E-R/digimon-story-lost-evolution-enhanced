@@ -1,4 +1,56 @@
-# Digimon Story: Lost Evolution (English patched) – disassembly
+# Digimon Story: Lost Evolution (English patched) – enhanced
+
+A quality-of-life ROM hack of `Digimon Story - Lost Evolution Patched.nds` (game code `BLEJ`), plus the
+disassembly/tooling it is built with. The ROM itself is **never committed** (`*.nds` is git-ignored);
+you build the hacked ROM from your own copy.
+
+## Features
+| Feature | Patch |
+|---|---|
+| Dialogue/speech-bubble text appears instantly instead of one letter at a time | `patches/30_instant_text.py` |
+| HP/MP bars drain 8x faster | `patches/40_fast_hp_bars.py` |
+| Battle move/effect animations play 2x faster (Digimon sprites keep their normal speed) | `patches/50_fast_battle_moves.py` |
+| Scan data gained is doubled | `patches/60_double_scan.py` |
+| EXP from defeating enemies is multiplied by 10 | `patches/70_double_exp.py` |
+| Bits (money) from battles and quests is doubled (also positive script rewards) | `patches/80_double_bits.py` |
+| Three encounter-control key items (below) | `patches/90_encounter_items.py` |
+
+### Encounter items
+A new game starts with three items in the **Key Items** list (Menu -> Items -> Key Items):
+
+1. Highlight the item with the D-pad and press **A** (it is not consumed; stylus taps do nothing).
+2. Each item does the following. Using an item that is already in effect does nothing.
+
+| Item | Effect |
+|---|---|
+| `increase` | Wild encounters happen 8x as often. |
+| `disable` | No random encounters at all. |
+| `reset` | Back to the normal rate (this also re-enables encounters after `disable`). |
+
+The state is saved with the game. The items are only granted when a **new game** is started; an old save
+made before this patch will not contain them.
+
+## Building the ROM yourself
+You need Linux/macOS with `python3` (with `venv`), `make` and `git`, plus your own copy of the English-patched
+ROM (game code `BLEJ`, SHA-1 `085f670ee12c7c20c06ba7930958f96d4b590690`, also in `rom.sha1`).
+
+1. Clone the repository and enter it:
+   `git clone https://github.com/E-M-B-E-R/digimon-story-lost-evolution-enhanced.git && cd digimon-story-lost-evolution-enhanced`
+2. Verify your ROM: `sha1sum "/path/to/your.nds"` must print the SHA-1 above.
+3. Copy it into the repo root under this exact name:
+   `cp "/path/to/your.nds" "Digimon Story - Lost Evolution Patched.nds"`
+   (or pass `ROM=/path/to/your.nds` to `make`).
+4. Create the Python environment (installs capstone and keystone): `make setup`
+5. Build the hacked ROM: `make patched`
+6. The result is `build/patched.nds`. Load it in an emulator (e.g. melonDS or DeSmuME) or flash it to a cart.
+   Start a **new game** to get the encounter items.
+
+`make patched` applies every `patches/*.py` that does not set `ENABLED = False`. To build with only some
+features, run a single patch:
+`.venv/bin/python tools/rompatch.py "Digimon Story - Lost Evolution Patched.nds" out.nds patches/70_double_exp.py`
+(patches are independent, except that the stacked git branches build on each other). Details: `docs/patching.md`.
+
+# Disassembly and tooling
 
 Tooling and disassembly for `Digimon Story - Lost Evolution Patched.nds`
 (game code `BLEJ`). The ROM itself is **never committed** (`*.nds` is git-ignored);
