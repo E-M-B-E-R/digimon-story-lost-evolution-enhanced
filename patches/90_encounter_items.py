@@ -3,7 +3,7 @@
 * Items 948-950 (placeholder key items "QTTU".."QTTW") are renamed increase / disable / reset. They stay category 6
   (key items: owned while the event flag in their effect record is set), so they show up in the Key Items screen.
   Their ownership flags are moved to 4980-4982 (the original ones are not guaranteed unused).
-* The Key Items screen only lets you look; its per-frame handler (`0x020D5424`) is hooked at 0x020D547C so that
+* The Key Items screen only lets you look; its per-frame handler (`0x020D1688`) is hooked at 0x020D16E0 so that
   pressing A on a highlighted increase / disable / reset applies the action (the item is never consumed).
 * State = two save-backed event flags: 4990 = increased, 4991 = disabled (mutually exclusive; both clear =
   default). increase/disable are no-ops if already in that state; reset clears both (default rate, enabled).
@@ -24,8 +24,7 @@ FLAG_INC, FLAG_DIS = 4990, 4991
 FLAG_SET, FLAG_CLEAR, FLAG_TEST = 0x020AD05C, 0x020AD09C, 0x020AD0DC
 ADD_ITEM = 0x020AD428
 TABLE, REC = 0x021559B0, 0x10
-STEP_SITE, KEY_SITE, INIT_RET = 0x020AA568, 0x020D547C, 0x020ACE4C
-SOUND = 0x020930A8
+STEP_SITE, KEY_SITE, INIT_RET = 0x020AA568, 0x020D16E0, 0x020ACE4C
 KEY_EFFECTS, OWN_FLAGS = 0x021246C4, (4980, 4981, 4982)
 FREE = 0x02146980
 
@@ -72,8 +71,6 @@ def apply(rom):
         add r0, r0, #0x200
         ldrsh r0, [r0, #0x18]
         bl apply
-        mov r0, #1
-        bl {SOUND:#x}
     done:
         pop {{r0-r3, lr}}
         tst r7, #2
