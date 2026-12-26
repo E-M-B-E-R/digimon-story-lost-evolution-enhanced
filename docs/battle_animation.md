@@ -126,3 +126,9 @@ EXP (`[enemy+0x20]`, `0x02240244`) or Bits (`[enemy+0x24]`, `0x0224024C`) is sum
 then a flat bonus is added to EXP at `0x022402B0`. The result screen, EXP distribution and Bits payout (callers
 `0x02240358`, `0x02241364`, `0x022413BC`) share it. `patches/70_double_exp.py` multiplies the EXP total by 8 (a helper at the `b` at `0x022402B4`) and `80_double_bits.py` shifts the
 per-enemy Bits left by 1.
+
+## Battle waits (patch 55)
+
+`patches/55_fast_battle_waits.py` halves the fixed frame waits: the two 50-frame compares (`0x0223C8C4`,
+`0x0223C97C`) become 25, and the four result-screen 6-frame compares (`0x022417DC`, `0x02241824`,
+`0x02241B18`, `0x02241B60`) become 3. Digimon idle sprites are never touched, so they keep speed 0x1000.
