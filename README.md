@@ -10,7 +10,7 @@ you build the hacked ROM from your own copy.
 | Dialogue/speech-bubble text appears instantly instead of one letter at a time | `patches/30_instant_text.py` |
 | HP/MP bars drain 8x faster | `patches/40_fast_hp_bars.py` |
 | Battle move/effect animations play 2x faster (Digimon sprites keep their normal speed) | `patches/50_fast_battle_moves.py` |
-| Battle flow is 2x faster: fixed battle waits and result-screen counters are halved, enemy faint fade-out is 5x (Digimon idle animation unchanged) | `patches/55_fast_battle_waits.py` |
+| Battle flow is 2x faster: fixed battle waits and result-screen counters are halved (Digimon idle animation unchanged) | `patches/55_fast_battle_waits.py` |
 | Scan data gained per scan is 6x | `patches/60_double_scan.py` |
 | EXP from defeating enemies is multiplied by 8 | `patches/70_double_exp.py` |
 | Bits (money) from battles and quests is doubled (also positive script rewards) | `patches/80_double_bits.py` |
