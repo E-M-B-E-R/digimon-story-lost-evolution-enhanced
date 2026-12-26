@@ -132,3 +132,10 @@ per-enemy Bits left by 1.
 `patches/55_fast_battle_waits.py` halves the fixed frame waits: the two 50-frame compares (`0x0223C8C4`,
 `0x0223C97C`) become 25, and the four result-screen 6-frame compares (`0x022417DC`, `0x02241824`,
 `0x02241B18`, `0x02241B60`) become 3. Digimon idle sprites are never touched, so they keep speed 0x1000.
+
+## Enemy fade-out (faint)
+
+Enemy battle sprites fade with a blend alpha kept in bytes `+0x23C` (current) and `+0x23D` (target), 0..100, of the
+battle display state. `Sub_02245600` (`0x02245600`, per frame) steps it +2 (`0x02245658`) toward the target for a
+fade-in and -2 (`0x022456D0`) for a fade-out, then `Sub_022455D0` applies it. `Sub_02245230` starts a fade-out
+(`23C=100, 23D=0`), `Sub_022451FC` a fade-in. Patch 55 changes the fade-out step to 4 (2x faster).
