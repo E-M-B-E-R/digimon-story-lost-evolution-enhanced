@@ -2717,9 +2717,9 @@ Sub_02150F08::
 	.word    0x0209DC74          ; 02153118
 	; func pointer -> ScriptOp042
 	.word    0x0209DCE0          ; 0215311C
-	; func pointer -> ScriptOp043
+	; func pointer -> ScriptOp043SoundPlay
 	.word    0x0209DD0C          ; 02153120
-	; func pointer -> ScriptOp044
+	; func pointer -> ScriptOp044SoundWait
 	.word    0x0209DD50          ; 02153124
 	; func pointer -> ScriptOp045FlagSet
 	.word    0x0209DD80          ; 02153128
@@ -2737,7 +2737,7 @@ Sub_02150F08::
 	.word    0x0209E018          ; 02153140
 	; func pointer -> ScriptOp052
 	.word    0x0209E0C4          ; 02153144
-	; func pointer -> ScriptOp053
+	; func pointer -> ScriptOp053ActorSpawn
 	.word    0x0209E1E4          ; 02153148
 	; func pointer -> ScriptOp054
 	.word    0x0209E3A8          ; 0215314C
@@ -2880,10 +2880,10 @@ Sub_02150F08::
 	.word    0x020A1E74          ; 02153260
 	; func pointer -> ScriptOp124
 	.word    0x020A1E94          ; 02153264
-	; func pointer -> ScriptOp125
+	; func pointer -> ScriptOp125PartyActorsPlace
 	.word    0x020A1F88          ; 02153268
 	.word    0x020A1F78          ; 0215326C
-	; func pointer -> ScriptOp127
+	; func pointer -> ScriptOp127ActorMoveToPart
 	.word    0x0209F03C          ; 02153270
 	; func pointer -> ScriptOp128ObjCreate
 	.word    0x0209E71C          ; 02153274

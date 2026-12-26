@@ -3743,7 +3743,7 @@ Sub_020A1F2C::
 	.word    0x020A1EE0          ; 020A1F84
 
 
-ScriptOp125::
+ScriptOp125PartyActorsPlace::
 ; General logic (not yet identified)
 ; arm at 0x020A1F88, 0x5C bytes
 ; calls: ActorGetPos, Sub_020AB0CC, Sub_020A1F0C

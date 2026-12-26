@@ -47,6 +47,7 @@ EXPORTS := data_text:encounters gifts:gifts item_gifts:item_gifts battles:battle
            evolution_data:evolution evolution_req_data:evolution_requirements species_data:species
 export:
 	@mkdir -p build/export
+	@$(PY) tools/script_asm.py export extracted build/export/scripts
 	@for e in $(EXPORTS); do $(PY) tools/$${e%%:*}.py export extracted build/export/$${e##*:}.txt || exit 1; done
 
 # Build a ROM from the (possibly edited) asm/ sources -> build/asm_rom.nds

@@ -117,6 +117,7 @@ Labels may be used as operands. Edited modules are written back uncompressed. Se
   tables of `STAGE_DATA.PAK`. Changing an enemy id changes which Digimon appear (`docs/encounters.md`).
 - `docs/battle_animation.md`: how fast HP/MP bars drain (editable float constant) and other battle timers.
 - `data/item_gifts.txt` (`tools/item_gifts.py export`): every constant `give_item` (op 121) site in the event scripts.
+- `data/scripts/*.s` (`tools/script_asm.py export`): every event script as editable assembly; `make build` re-assembles them (code can be appended, see `docs/script_vm.md`).
 - `data/gifts.txt` (`tools/gifts.py export`): every `give_digimon`/`scan_rate_set` in the event
   scripts (starters, partners, farm friends) with its species and level operands.
 - `data/items.txt` (`tools/item_data.py export`): the 953 item records (name, price, ...; `docs/items.md`).

@@ -56,6 +56,42 @@ Actor ops: `actor_place` (77: actor, ?, position-table id, ...) puts an actor at
 Most actor/sprite/camera ops are only known by number; their operand
 counts are right but their meaning is not yet identified.
 
+Tentative names from the handlers' behaviour and how scripts use them (operand meanings are partly guessed):
+`sound_play` (43: id; ids >= 10000 stop id-10000 instead) and `sound_wait` (44: id; rewinds the pc until the
+sound manager at `0x0208C3C0` reports it finished), `actor_spawn` (53: creates an actor at a position-table
+entry with x/y offsets and flag bits; `0x020AB25C`), `party_actors_place` (125: creates an actor for each of the
+five party slots that is occupied; `0x020A1F0C`) and `actor_move_to_part` (127: moves actor part a0 to where
+part a2 of group a4 is, at speed a3; `0x020AB5A8`, followed by `wait_actor_idle`).
+
+## Editable script source (`data/scripts/NNNN.s`)
+
+Every script is also committed as assembler-style source, one file per `SCRIPT_DATA_ROM.PAK`
+entry, and `make build` assembles them back into the ROM (`tools/script_asm.py`). It runs before the
+`gifts`/`item_gifts`/`battles` tables, which patch operands in the same files and therefore win on
+conflict. Unedited sources rebuild the original bytes exactly (`script_asm.py verify` checks all
+343 scripts).
+
+```
+L0044:
+    op149                  1
+    if_var_goto_21         L0064, 1, 3
+    goto_10                L0044
+```
+
+- The number after the last `_` of a mnemonic is the opcode; `opNN` is used for opcodes without a
+  name. Operands are numbers, variables (`v0`-`v7`) or labels.
+- `.word` / `.byte` lines hold the header, data tables and code not reachable from any entry point.
+- Original code cannot move: the engine starts some blocks by address without any reference in the
+  script, so a label named after an original offset (`L0044`) must stay at that offset (the assembler
+  checks this). Operands and same-size instruction swaps can be edited anywhere.
+- To add code, put it after the last original instruction and before the `.data` line under a label
+  of your own, and jump to it from an existing instruction (for example replace a 12-byte
+  `give_item_121` with `jump_1 my_hook` + `.word 0`, and end the hook with `jump_1` back to the next
+  original instruction, which needs an `Lxxxx:` label). The assembler moves the data tables behind
+  the new code and updates the two header words (`code_end` at +8 and the table end at +12) that locate
+  them. Nothing else was found that points into the tables; a script must stay within 0xFA74 (64116) bytes, the engine's load buffer (literal in the loader `0x0209CBFC`; the assembler enforces it), which leaves script 9 (64114 bytes) no room. Boot-tested: scripts 2 and 6 grown by 16 bytes load fine. Growing script 9 past it made the save fail to load (black screens).
+- `make export` writes a fresh copy to `build/export/scripts` for comparison with your edits.
+
 ## Handler table
 | Op | Handler | Notable calls |
 |---:|---------|---------------|

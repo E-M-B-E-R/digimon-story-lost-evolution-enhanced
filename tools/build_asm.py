@@ -28,6 +28,7 @@ from rompatch import Rom  # noqa: E402
 import data_text  # noqa: E402
 import gifts  # noqa: E402
 import item_gifts  # noqa: E402
+import script_asm  # noqa: E402
 import species_data  # noqa: E402
 import enemy_data  # noqa: E402
 import item_data  # noqa: E402
@@ -139,6 +140,9 @@ def main(rom_path, out_path, asm_dir="asm"):
         changed.append("src/*.s hooks")
     if data_text.apply(rom):
         changed.append("data/encounters.txt")
+    # scripts first: gifts/item_gifts/battles patch operands inside the same script files
+    if script_asm.apply(rom):
+        changed.append("data/scripts")
     if gifts.apply(rom):
         changed.append("data/gifts.txt")
     if item_gifts.apply(rom):

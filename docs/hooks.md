@@ -27,3 +27,5 @@ the ARM9 autoload/BSS layout reworked (not done).  Always boot-test a build that
 - `@hook <addr>` (ARM only) replaces the instruction at `<addr>` with a branch to a stub in free space. The stub saves r0-r3, r12, lr and flags, runs your code, restores them, runs the displaced instruction and returns to `addr+4`. Branches, calls, returns and PC-relative instructions cannot be displaced.
 - `@replace <Name> <addr> <size> [arm|thumb] [pinned]` replaces a whole function. If the new code fits it is nop-padded. If an ARM function grows it moves to free space and the old entry jumps to it. Thumb and `pinned` functions must fit.
 - `python tools/extract_func.py <module> <Name|0xADDR>` writes a verified, editable `src/funcs/<Name>.s`. Edit it, then `make build`. Functions that do not disassemble cleanly are refused.
+
+The ARM9 is ARMv5TE: it has no `movw`/`movt`. An immediate that is not an encodable rotated byte (for example `mov r0, #286`) is silently assembled as `movw`, which freezes the DS when run. Build such constants with two instructions (`mov r0, #0x100` / `add r0, r0, #0x1E`) or load them from a literal.

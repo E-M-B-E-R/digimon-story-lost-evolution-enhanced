@@ -94,8 +94,8 @@
 0209dc3c script_op_037
 0209dc74 script_op_041
 0209dce0 script_op_042
-0209dd0c script_op_043
-0209dd50 script_op_044
+0209dd0c script_op_043_sound_play
+0209dd50 script_op_044_sound_wait
 0209dd80 script_op_045_flag_set
 0209dd90 script_op_046_flag_clear
 0209dda0 script_op_192_flag_test
@@ -105,7 +105,7 @@
 0209dee4 script_op_050
 0209e018 script_op_051_obj_destroy
 0209e0c4 script_op_052
-0209e1e4 script_op_053
+0209e1e4 script_op_053_actor_spawn
 0209e3a8 script_op_054
 0209e5c0 script_op_057
 0209e624 script_op_056_run_handler
@@ -133,7 +133,7 @@
 0209ef4c script_op_167
 0209efbc script_op_073_wait_camera
 0209efe8 script_op_075
-0209f03c script_op_127
+0209f03c script_op_127_actor_move_to_part
 0209f10c script_op_076_actor_move_rel
 0209f1b4 script_op_077_actor_place
 0209f224 script_op_078_wait_actor_idle
@@ -180,7 +180,7 @@
 020a1e54 script_op_122
 020a1e74 script_op_123
 020a1e94 script_op_124
-020a1f88 script_op_125
+020a1f88 script_op_125_party_actors_place
 020a1fe4 script_op_151
 020a205c script_op_152
 020a20e4 script_op_185

@@ -10300,7 +10300,7 @@ ScriptOp042::
 	pop      {r4, pc}                 ; 0209DD08 1080bde8
 
 
-ScriptOp043::
+ScriptOp043SoundPlay::
 ; General logic (not yet identified)
 ; arm at 0x0209DD0C, 0x2C bytes
 ; calls: ScriptGetContext, ScriptReadArg, ScriptSub_0209DD38, Sub_0208C2DC
@@ -10333,7 +10333,7 @@ ScriptSub_0209DD38::
 	.word    0x00002710          ; 0209DD4C
 
 
-ScriptOp044::
+ScriptOp044SoundWait::
 ; General logic (not yet identified)
 ; arm at 0x0209DD50, 0x30 bytes
 ; calls: ScriptGetContext, ScriptReadArg, Sub_0208C3C0, ScriptClearRunFlag
@@ -10775,7 +10775,7 @@ ScriptOp052::
 	.word    0x000007C7          ; 0209E1E0
 
 
-ScriptOp053::
+ScriptOp053ActorSpawn::
 ; General logic (not yet identified)
 ; arm at 0x0209E1E4, 0x1A8 bytes
 ; calls: ScriptGetContext, ScriptReadArg, Sub_0208AA18, EventFlagTest, ScriptSub_020ABDE0, DigimonFindByUid, Sub_0209E4BC, Sub_020AB25C
@@ -12036,7 +12036,7 @@ ScriptOp075::
 	pop      {r4, r5, r6, r7, r8, pc} ; 0209F038 f081bde8
 
 
-ScriptOp127::
+ScriptOp127ActorMoveToPart::
 ; General logic (not yet identified)
 ; arm at 0x0209F03C, 0x70 bytes, class: math
 ; calls: ScriptReadArg, ActorGetPos, ScriptSub_0209F0AC
