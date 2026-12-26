@@ -65,4 +65,7 @@ keyed on `task+0x20/0x24`:
 
 The reveal count (`0x020A4DA8`) is `-1` (a limit of `<= 0` means "no limit" in the text renderer `Sub_02088814`)
 when the window flag `0x8` is set, otherwise `1`, so normal dialogue types one character per 4 frames. Forcing
-`-1` makes every page appear at once.
+`-1` does **not** work for multi-page messages: the task adds the reveal count to its position (`task+0x38`) and only
+leaves state 0xC9 once the position reaches the page count (`task+0x58`), so a count of `-1` redraws forever and the
+later boxes of a speaker get skipped. `patches/30_instant_text.py` therefore uses `task+0x58` itself (`ldreq r0, [r5, #0x58]`),
+which draws the whole page in one step and advances normally.
