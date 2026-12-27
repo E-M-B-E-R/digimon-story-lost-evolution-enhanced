@@ -140,3 +140,21 @@ Enemy battle sprites fade with a blend alpha kept in bytes `+0x23C` (current) an
 battle display state. `Sub_02245600` (`0x02245600`, per frame) steps it +2 (`0x02245658`) toward the target for a
 fade-in and -2 (`0x022456D0`) for a fade-out, then `Sub_022455D0` applies it. `Sub_02245230` starts a fade-out
 (`23C=100, 23D=0`), `Sub_022451FC` a fade-in. This fade was patched to step faster, but in-game testing showed the enemy faint animation does not use it, so patch 55 no longer changes it; the real faint code is still unidentified.
+
+## Battle UI animations (patch 57)
+
+`0x0223F32C` (overlay 2) is the per-frame battle UI update; it calls one updater per widget. The UI state is at
+`[0x0225F900]`.
+
+| Widget | Updater | Timing | "Still running" check used by the sequencer |
+|---|---|---|---|
+| Turn-order plates, current-turn panel | `0x022435B8` | plates 4 px/frame, panel 8 px/frame, target marker 25-frame wait | `0x02242158` (count of moving plates, `+0x6FA`) |
+| Pop-up signs (sprite `0x697 + kind`, 44 kinds; 1693 = "ATTACK DOWN!") | `0x022442BC`, spawned by `0x02243F54` | rises 1 px every 2nd frame, 40 frames | `0x02244198` |
+| Damage / heal numbers | task `0x02111994`, spawned by `0x021117BC` | 34-frame bounce, then 30-frame hold | `0x02111918` |
+| HP panels (state `+0x4FC`) and battle menus (state `+0x500`) | `0x022489AC` | 8 px/frame in states `0x65, 0xC8, 0x12D, 0x190, 0x3E9, 0x44C` | `0x02247B2C` |
+
+`patches/57_fast_battle_ui.py` runs the first, second and fourth updater twice per frame (plates only while moving,
+panels only in the slide states with no menu active) and doubles the number counter. After a hit the sequencer
+waits for both the numbers and the signs (`0x0225C940`), so they have to be changed together.
+
+Unchanged: text banners at the top of the screen (`0x02246D34`, last argument = 60 frames).
