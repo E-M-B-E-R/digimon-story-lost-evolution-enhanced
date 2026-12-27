@@ -5,8 +5,8 @@ disassembly/tooling it is built with. The ROM itself is **never committed** (`*.
 you build the hacked ROM from your own copy.
 
 ## Features
-**Battle animations run 2x faster:** move effects, turn-order plates, status signs, damage numbers, HP panel slides
-and the fixed waits between them. Digimon sprites and text banners keep their normal speed.
+**Battle animations run 2x faster:** move effects, turn-order plates, status signs, damage numbers, HP panel slides,
+enemy deaths and the fixed waits between them. Other Digimon sprite animations and text banners keep their normal speed.
 
 | Feature | Patch |
 |---|---|
@@ -15,6 +15,7 @@ and the fixed waits between them. Digimon sprites and text banners keep their no
 | Battle move/effect animations play 2x faster (Digimon sprites keep their normal speed) | `patches/50_fast_battle_moves.py` |
 | Battle flow is 2x faster: fixed battle waits and result-screen counters are halved (Digimon idle animation unchanged) | `patches/55_fast_battle_waits.py` |
 | Turn-order plates, status signs ("ATTACK DOWN!", MISS, CRITICAL!...), damage numbers and HP panel slides play 2x faster | `patches/57_fast_battle_ui.py` |
+| Enemy Digimon death animation plays 2x faster | `patches/58_fast_death.py` |
 | Player and the partner Digimon following it walk 2x faster on the field (NPCs and cutscene movement unchanged) | `patches/56_fast_walk.py` |
 | Scan data gained per scan is 6x | `patches/60_double_scan.py` |
 | EXP from defeating enemies is multiplied by 8 | `patches/70_double_exp.py` |

@@ -134,12 +134,19 @@ per-enemy Bits left by 1.
 `0x0223C97C`) become 25, and the four result-screen 6-frame compares (`0x022417DC`, `0x02241824`,
 `0x02241B18`, `0x02241B60`) become 3. Digimon idle sprites are never touched, so they keep speed 0x1000.
 
-## Enemy fade-out (faint)
+## Enemy death fade (patch 58)
 
-Enemy battle sprites fade with a blend alpha kept in bytes `+0x23C` (current) and `+0x23D` (target), 0..100, of the
-battle display state. `Sub_02245600` (`0x02245600`, per frame) steps it +2 (`0x02245658`) toward the target for a
-fade-in and -2 (`0x022456D0`) for a fade-out, then `Sub_022455D0` applies it. `Sub_02245230` starts a fade-out
-(`23C=100, 23D=0`), `Sub_022451FC` a fade-in. This fade was patched to step faster, but in-game testing showed the enemy faint animation does not use it, so patch 55 no longer changes it; the real faint code is still unidentified.
+Enemy battle sprites use a blend value kept in bytes `+0x23C` (current) and `+0x23D` (target), 0..100, of the battle
+display state. `0x02245600` (per frame) steps it toward the target and `0x022455D0` applies it.
+
+* **Dying / leaving:** `0x022451FC` sets 0 -> 100. The step is +2 at `0x02245658` (50 frames); at 100 the sprite's
+  hidden bit (`+0x23F`) is set. Used by sequencer ops `0x0C` (`0x0225D1E8`, every unit at 0 HP), `0x0D` (`0x0225D394`,
+  one unit) and `0x0F` (`0x0225D5F0`, fade out, change position, fade in).
+* **Appearing:** `0x02245230` clears the hidden bit and sets 100 -> 0. The step is -2 at `0x022456D0`.
+
+Ops `0x0C` and `0x0D` also wait 60 frames (`0x0225D20C`, `0x0225D3B8`) before removing the turn plate, so the wait has to
+be shortened along with the fade. `patches/58_fast_death.py` halves both. An earlier attempt changed `0x022456D0`, the
+appearing direction, which is why it had no effect on deaths.
 
 ## Battle UI animations (patch 57)
 
