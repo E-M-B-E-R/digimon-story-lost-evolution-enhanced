@@ -47,7 +47,8 @@ with the standard NNS cell-animation player (`SPR_NANR.PAK` data):
 `obj+0xBC` is the per-object tick, 0x1000 = 1.0 frame per game frame. `obj_create` initialises it
 with `mov r0, #0x1000` at **`0x02084BAC`** (`01 0A A0 E3`). `obj_set_anim_speed`
 (`0x02085648`, `handle, speed`) overwrites it; only the field actor update calls it (every
-frame: 0x1000, or 0x1800 while running), so field actors are unaffected by the default.
+frame: 0x1000; the 0x1800 case is never reached), so field actors are unaffected by the default.
+`patches/56_fast_walk.py` uses 0x2000 for the player and followers while they walk.
 
 ### 2x speed
 Change the word at `0x02084BAC` to `02 0A A0 E3` (`mov r0, #0x2000`). Every sprite animation that
