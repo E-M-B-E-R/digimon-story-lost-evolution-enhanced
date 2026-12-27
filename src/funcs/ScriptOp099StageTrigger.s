@@ -1,5 +1,5 @@
 @module arm9
-@replace ScriptOp099StageTrigger 0x020A0D2C 0x100 arm
+@replace ScriptOp099StageTrigger 0x020A0D2C 0x100 arm ; unedited DF3C77A9
 	push {r4, r5, r6, r7, r8, lr}
 	bl ScriptGetContext
 	mov r6, r0
@@ -9,7 +9,7 @@
 	bl ScriptReadArg
 	mov r4, r0
 	mov r0, #5
-	bl Sub_0208AA18
+	bl OverlayLoad
 	bl #0x2264100
 	cmp r0, #0
 	moveq r4, #0
@@ -56,7 +56,7 @@
 	addeq r7, r7, #1
 .loc_020A0DFC:
 	cmp r7, r8
-	blt ScriptSub_020A0E20
+	blt .loc_020A0E20
 	mov r5, #0
 	mov r0, r5
 	bl ScriptSub_020ABD14
@@ -64,7 +64,7 @@
 	mov r1, r4
 	ldm r6, {r2, r3}
 	bl ScriptEncounterZoneSet
-ScriptSub_020A0E20:
+.loc_020A0E20:
 	bl StageEncountersFree
 	bl StageDataClose
 	pop {r4, r5, r6, r7, r8, pc}

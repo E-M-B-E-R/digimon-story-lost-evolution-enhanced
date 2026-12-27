@@ -50,7 +50,7 @@ def msg_text(pack, mid):
     if mid % PAGE >= struct.unpack_from("<I", b, 4)[0]:
         return None
     o = struct.unpack_from("<I", b, 8 + (mid % PAGE) * 4)[0]
-    return b[o:b.index(0, o)].decode("latin1", "replace")
+    return b[o:b.index(0, o)].decode("cp932", "replace")
 
 
 def fmt_arg(v, is_addr):

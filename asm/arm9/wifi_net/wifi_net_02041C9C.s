@@ -212,7 +212,7 @@ WifiNet_02041E90::
 WifiNet_02041F3C::
 ; General logic (not yet identified)
 ; arm at 0x02041F3C, 0x90 bytes, class: wifi_net
-; calls: Sub_0203FC40, Gamespy_02041C9C, Sub_02038DD8
+; calls: Sub_0203FC40, Gamespy_02041C9C, Filesys_02038DD8
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 02041F3C 38402de9
@@ -244,7 +244,7 @@ WifiNet_02041F3C::
 	beq      .loc_02041FC0            ; 02041FA4 0500000a
 	ldr      r1, [r1, #0x18]          ; 02041FA8 181091e5
 	mov      r0, r5                   ; 02041FAC 0500a0e1
-	bl       Sub_02038DD8             ; 02041FB0 88dbffeb
+	bl       Filesys_02038DD8         ; 02041FB0 88dbffeb
 	cmp      r0, #0                   ; 02041FB4 000050e3
 	addne    sp, sp, #0x10            ; 02041FB8 10d08d12
 	popne    {r3, r4, r5, pc}         ; 02041FBC 3880bd18
@@ -257,7 +257,7 @@ WifiNet_02041F3C::
 WifiNet_02041FCC::
 ; References strings: "No search criteria."
 ; arm at 0x02041FCC, 0x1D0 bytes, class: wifi_net
-; calls: Sub_02044AEC, WifiNet_02041E90, Sub_020446D4, Sub_0203586C, WifiNet_02041F3C
+; calls: Sub_02044AEC, WifiNet_02041E90, Sub_020446D4, Memcpy_0203586C, WifiNet_02041F3C
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 02041FCC f0472de9
@@ -346,7 +346,7 @@ WifiNet_02041FCC::
 .loc_020420F8:
 	ldr      r0, [sp, #4]             ; 020420F8 04009de5
 	add      r0, r0, #0x5c            ; 020420FC 5c0080e2
-	bl       Sub_0203586C             ; 02042100 d9cdffeb
+	bl       Memcpy_0203586C          ; 02042100 d9cdffeb
 	cmp      r6, #0                   ; 02042104 000056e3
 	ldreq    r0, [sp, #4]             ; 02042108 04009d05
 	strbeq   r4, [r0, #0x8f]          ; 0204210C 8f40c005

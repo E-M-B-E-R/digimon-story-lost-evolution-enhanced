@@ -1,5 +1,5 @@
 @module arm9
-@replace DropTableClose 0x020B37E0 0x58 arm
+@replace DropTableClose 0x020B37E0 0x58 arm ; unedited 01E4B627
 	push {r4, lr}
 	ldr r0, Pool_020B3830
 	ldr r4, [r0, #4]

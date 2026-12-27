@@ -94,3 +94,17 @@
 020D4704 Gate Disk use: removes one of the selected item and sets event flag 0x77 (DigiBase teleport event).
 020ACD34 New-game init: zero-fills the save block and initialises the inventory container; the epilogue at 0x020ACE4C is where starting items can be added.
 020D1688 Key Items screen per-frame handler: r6 = ctx, r7 = pressed keys; only B (bit 1, or touching Back) leaves the screen. The highlighted id is at [[ctx+0x8c]+0x218].
+
+# ---- saving, menus, Digimon ----
+020ACE5C save_data_store(buffer, mode, setup): modes 0 and 1 copy the game's data into the buffer, mode 2 creates a new game there; then time, save counter and checksum.
+020AD328 save_checksum_calc(buffer, size): exclusive or of all 32-bit words.
+020AD130 Adds one frame to the play time and stops at 999:59:59.
+0209B608 One step of reading or writing the save; call it every frame until save_is_done.
+0209C820 Starts looking for the newer of the copies on the save chip.
+020BB58C ui_screen_open(display, ...): starts the task of a menu screen.  Tables of the screens: docs/menus.md.
+020C8314 Fades both displays out; the caller then sets the next screen (work area +0x1D8).
+020AD508 inventory_get_count(item): how many of an item are in the bag; for Key Items 1 or 0 from the event flag.
+020B0510 digimon_add_exp_impl(record, exp): level ups included; returns the number of levels gained.
+020B0750 digimon_add_friendship_impl(record, amount): result limited to 1..100.
+0208C1D4 sound_effect_play(id): returns the slot used or -1.
+0208BFE0 music_play(id): does nothing when it is already playing.

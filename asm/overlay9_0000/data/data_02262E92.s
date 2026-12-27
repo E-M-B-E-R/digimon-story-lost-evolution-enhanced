@@ -48,6 +48,7 @@
 	; func pointer -> Sub_02255A1C
 	.word    0x02255A1C          ; 02262F30
 	.word    0x00000010          ; 02262F34
+	; func pointer -> Sub_02255B34
 	.word    0x02255B34          ; 02262F38
 	.word    0x00000001          ; 02262F3C
 	.word    0x0000000F          ; 02262F40
@@ -83,6 +84,7 @@
 	; func pointer -> Sub_02253FF4
 	.word    0x02253FF4          ; 02262FB4
 	.word    0x00000010          ; 02262FB8
+	; func pointer -> Sub_0225AF7C
 	.word    0x0225AF7C          ; 02262FBC
 	.word    0x00000001          ; 02262FC0
 	.word    0x00000000          ; 02262FC4
@@ -535,6 +537,7 @@
 	.word    0x0000001A          ; 022636AC
 	.word    0x00000001          ; 022636B0
 	.word    0x0000000F          ; 022636B4
+	; func pointer -> Display_0225E854
 	.word    0x0225E854          ; 022636B8
 	.word    0x00000018          ; 022636BC
 	.word    0x00000001          ; 022636C0

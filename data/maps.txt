@@ -1,0 +1,3088 @@
+# Maps: what each map is made of.  Edit, then `make`.  `make maps` draws the result.  See docs/maps.md.
+#
+# map <row>
+#     objects, walls   numbers of an `objects` record below and of a picture in graphics/walls/
+#     ground, upper    screen, tiles and palette of the two pictures (upper: or none)
+# objects <number>
+#     characters       over or under the upper picture
+#     object           sprite, x, y, animation, depth (front, normal, back), over/under the upper picture (or map: like characters)
+#     cycle            moving colours: loop or swing, colour group, first and last colour, frames per step, places per step
+#     unused           values the game does not read
+#
+# picture <number>, walls <number>
+#     copy             new pictures, to be drawn over in graphics/maps/ and graphics/walls/: the one they start from
+#
+# New maps, objects, pictures and walls take the next free numbers.  A new map or `objects` record can start with
+# `copy <number>`.  A new picture has a screen, tiles and a palette of its own: write only its number after ground or upper.
+#
+# Records you delete keep the original values, and so do settings, except that an `objects` record lists all of its
+# objects and cycles: delete a line to remove one.
+
+map 0  # Heritage Cape, map 0, script 0004
+    objects  0
+    walls    0
+    ground   0 0 0
+    upper    none
+
+map 1  # map 1020
+    objects  1
+    walls    1
+    ground   1 1 1
+    upper    2 2 1
+
+map 2  # map 1021
+    objects  2
+    walls    2
+    ground   3 3 2
+    upper    4 4 2
+
+map 3  # map 1022
+    objects  3
+    walls    3
+    ground   5 5 3
+    upper    6 6 3
+
+map 4  # map 1023
+    objects  4
+    walls    4
+    ground   7 7 4
+    upper    8 8 4
+
+map 5  # map 1024
+    objects  5
+    walls    5
+    ground   9 9 5
+    upper    10 10 5
+
+map 6  # map 1025
+    objects  6
+    walls    6
+    ground   11 11 6
+    upper    12 12 6
+
+map 7  # map 1026
+    objects  7
+    walls    7
+    ground   13 13 7
+    upper    none
+
+map 8  # map 1027
+    objects  8
+    walls    8
+    ground   14 14 8
+    upper    15 15 8
+
+map 9  # map 1028
+    objects  9
+    walls    9
+    ground   16 16 9
+    upper    17 17 9
+
+map 10  # Entrance Room, map 1000, script 0006
+    objects  10
+    walls    10
+    ground   18 18 10
+    upper    19 19 10
+
+map 11  # Private Room, map 1001, script 0007
+    objects  11
+    walls    11
+    ground   20 20 11
+    upper    21 21 11
+
+map 12  # Yggdrasil Room, map 1002, script 0008
+    objects  12
+    walls    12
+    ground   22 22 12
+    upper    23 23 12
+
+map 13  # Entrance Room, map 1006, script 0009
+    objects  13
+    walls    13
+    ground   24 24 13
+    upper    25 25 13
+
+map 14  # Private Room, map 1007, script 0010
+    objects  14
+    walls    14
+    ground   26 26 14
+    upper    27 27 14
+
+map 15  # Yggdrasil Room, map 1008, script 0011
+    objects  15
+    walls    15
+    ground   28 28 15
+    upper    29 29 15
+
+map 16  # Digibase Port, map 1012, script 0012
+    objects  16
+    walls    16
+    ground   30 30 16
+    upper    31 31 16
+
+map 17  # Digibase Port, map 1013, script 0013
+    objects  17
+    walls    17
+    ground   32 32 17
+    upper    33 33 17
+
+map 18  # map 1040, script 0014
+    objects  18
+    walls    18
+    ground   34 34 18
+    upper    35 35 18
+
+map 19  # map 1041, script 0015
+    objects  19
+    walls    19
+    ground   36 36 19
+    upper    37 37 19
+
+map 20  # map 1042, script 0016
+    objects  20
+    walls    20
+    ground   38 38 20
+    upper    39 39 20
+
+map 21  # map 1043, script 0017
+    objects  21
+    walls    21
+    ground   40 40 21
+    upper    41 41 21
+
+map 22  # map 1044, script 0018
+    objects  22
+    walls    22
+    ground   42 42 22
+    upper    43 43 22
+
+map 23  # map 1045, script 0019
+    objects  23
+    walls    23
+    ground   44 44 23
+    upper    45 45 23
+
+map 24  # Digibase Front, map 1100, script 0020
+    objects  24
+    walls    24
+    ground   46 46 24
+    upper    47 47 24
+
+map 25  # Heritage Cape, map 1101, script 0021
+    objects  25
+    walls    25
+    ground   48 48 25
+    upper    49 48 25
+
+map 26  # Heritage Cape, map 1102, script 0022
+    objects  26
+    walls    26
+    ground   50 49 26
+    upper    51 50 26
+
+map 27  # Digibase Front, map 1103, script 0023
+    objects  27
+    walls    24
+    ground   46 46 24
+    upper    47 47 24
+
+map 28  # Tamer Town Port, map 1200, script 0024
+    objects  28
+    walls    27
+    ground   52 51 27
+    upper    53 52 27
+
+map 29  # Tamer Town, map 1201, script 0025
+    objects  29
+    walls    28
+    ground   54 53 28
+    upper    55 54 28
+
+map 30  # Tamer Town, map 1202, script 0026
+    objects  30
+    walls    29
+    ground   56 55 29
+    upper    57 56 29
+
+map 31  # Patch Prairie, map 2000, script 0027
+    objects  31
+    walls    30
+    ground   58 57 30
+    upper    59 57 30
+
+map 32  # Patch Prairie, map 2001, script 0028
+    objects  32
+    walls    31
+    ground   60 57 30
+    upper    61 57 30
+
+map 33  # Patch Prairie, map 2002, script 0029
+    objects  33
+    walls    32
+    ground   62 58 31
+    upper    63 59 31
+
+map 34  # Patch Prairie, map 2003, script 0030
+    objects  33
+    walls    32
+    ground   64 58 31
+    upper    63 59 31
+
+map 35  # Packet Coast, map 2020, script 0031
+    objects  34
+    walls    33
+    ground   65 60 32
+    upper    66 61 32
+
+map 36  # Packet Coast, map 2021, script 0032
+    objects  35
+    walls    34
+    ground   67 60 32
+    upper    68 61 32
+
+map 37  # Packet Coast, map 2022, script 0033
+    objects  36
+    walls    35
+    ground   69 60 32
+    upper    70 61 32
+
+map 38  # Packet Coast, map 2023, script 0034
+    objects  37
+    walls    36
+    ground   71 60 32
+    upper    72 61 32
+
+map 39  # Login Mountain Port, map 2024, script 0035
+    objects  38
+    walls    37
+    ground   52 51 27
+    upper    73 62 27
+
+map 40  # Login Mountain, map 2040, script 0036
+    objects  39
+    walls    38
+    ground   74 63 33
+    upper    none
+
+map 41  # Login Mountain, map 2041, script 0037
+    objects  40
+    walls    39
+    ground   75 64 34
+    upper    none
+
+map 42  # Login Mountain, map 2042, script 0038
+    objects  41
+    walls    40
+    ground   76 65 35
+    upper    77 66 35
+
+map 43  # Login Mountain, map 2043, script 0039
+    objects  42
+    walls    41
+    ground   78 67 36
+    upper    none
+
+map 44  # Login Mountain, map 2044, script 0040
+    objects  43
+    walls    42
+    ground   79 65 35
+    upper    none
+
+map 45  # Chip Forest Port, map 2060, script 0041
+    objects  28
+    walls    27
+    ground   52 51 27
+    upper    53 52 27
+
+map 46  # Chip Forest, map 2061, script 0042
+    objects  44
+    walls    43
+    ground   80 68 37
+    upper    none
+
+map 47  # Chip Forest, map 2062, script 0043
+    objects  45
+    walls    44
+    ground   81 69 38
+    upper    82 70 38
+
+map 48  # Chip Forest, map 2063, script 0044
+    objects  46
+    walls    45
+    ground   83 71 39
+    upper    84 72 39
+
+map 49  # Chip Forest, map 2064, script 0045
+    objects  47
+    walls    46
+    ground   85 73 40
+    upper    86 74 40
+
+map 50  # Label Forest Port, map 2080, script 0046
+    objects  28
+    walls    27
+    ground   52 51 27
+    upper    53 52 27
+
+map 51  # Label Forest, map 2081, script 0047
+    objects  48
+    walls    47
+    ground   87 75 41
+    upper    none
+
+map 52  # Label Forest, map 2082, script 0048
+    objects  49
+    walls    48
+    ground   88 76 42
+    upper    none
+
+map 53  # Label Forest, map 2083, script 0049
+    objects  50
+    walls    49
+    ground   89 77 43
+    upper    90 78 43
+
+map 54  # Label Forest, map 2084, script 0050
+    objects  51
+    walls    50
+    ground   91 79 44
+    upper    92 80 44
+
+map 55  # Label Forest, map 2085, script 0051
+    objects  52
+    walls    51
+    ground   93 81 45
+    upper    94 82 45
+
+map 56  # Loop Swamp Port, map 2120, script 0052
+    objects  53
+    walls    52
+    ground   52 51 27
+    upper    95 83 27
+
+map 57  # Loop Swamp, map 2121, script 0053
+    objects  54
+    walls    53
+    ground   96 84 46
+    upper    97 85 46
+
+map 58  # Loop Swamp, map 2122, script 0054
+    objects  55
+    walls    54
+    ground   98 86 47
+    upper    none
+
+map 59  # Loop Swamp, map 2123, script 0055
+    objects  56
+    walls    55
+    ground   99 87 48
+    upper    none
+
+map 60  # Loop Swamp, map 2124, script 0056
+    objects  57
+    walls    56
+    ground   100 88 49
+    upper    none
+
+map 61  # Loop Swamp, map 2125, script 0057
+    objects  58
+    walls    57
+    ground   101 89 50
+    upper    none
+
+map 62  # North Marine, map 2140, script 0058
+    objects  59
+    walls    58
+    ground   102 90 51
+    upper    103 91 51
+
+map 63  # North Marine, map 2141, script 0059
+    objects  60
+    walls    59
+    ground   104 90 51
+    upper    103 91 51
+
+map 64  # North Cave, map 2150, script 0060
+    objects  61
+    walls    60
+    ground   105 92 52
+    upper    106 93 52
+
+map 65  # North Cave, map 2151, script 0061
+    objects  62
+    walls    61
+    ground   107 94 53
+    upper    108 95 53
+
+map 66  # North Cave, map 2152, script 0062
+    objects  61
+    walls    60
+    ground   105 92 52
+    upper    106 93 52
+
+map 67  # North Cave, map 2153, script 0063
+    objects  63
+    walls    62
+    ground   109 96 54
+    upper    110 97 54
+
+map 68  # North Cave, map 2154, script 0064
+    objects  64
+    walls    63
+    ground   111 98 55
+    upper    112 99 55
+
+map 69  # Magnet Mine Port, map 2160, script 0065
+    objects  28
+    walls    27
+    ground   52 51 27
+    upper    53 52 27
+
+map 70  # Magnet Mine, map 2161, script 0066
+    objects  65
+    walls    64
+    ground   113 100 56
+    upper    none
+
+map 71  # Magnet Mine, map 2162, script 0067
+    objects  66
+    walls    65
+    ground   114 101 57
+    upper    none
+
+map 72  # Magnet Mine, map 2163, script 0068
+    objects  67
+    walls    66
+    ground   115 102 58
+    upper    none
+
+map 73  # Magnet Mine, map 2164, script 0069
+    objects  68
+    walls    67
+    ground   116 103 59
+    upper    117 104 59
+
+map 74  # Magnet Mine, map 2165, script 0070
+    objects  69
+    walls    68
+    ground   118 105 60
+    upper    none
+
+map 75  # Pallet Amazon Port, map 2180, script 0071
+    objects  53
+    walls    52
+    ground   52 51 27
+    upper    95 83 27
+
+map 76  # Pallet Amazon, map 2181, script 0072
+    objects  70
+    walls    69
+    ground   119 106 61
+    upper    120 107 61
+
+map 77  # Pallet Amazon, map 2182, script 0073
+    objects  71
+    walls    70
+    ground   121 108 62
+    upper    122 109 62
+
+map 78  # Pallet Amazon, map 2183, script 0074
+    objects  72
+    walls    71
+    ground   123 110 63
+    upper    124 111 63
+
+map 79  # Pallet Amazon, map 2184, script 0075
+    objects  73
+    walls    72
+    ground   125 112 64
+    upper    126 109 64
+
+map 80  # Pallet Amazon, map 2185, script 0076
+    objects  74
+    walls    73
+    ground   127 113 65
+    upper    128 107 65
+
+map 81  # Pallet Amazon, map 2186, script 0077
+    objects  75
+    walls    74
+    ground   129 114 66
+    upper    130 109 66
+
+map 82  # Pallet Amazon, map 2187, script 0078
+    objects  76
+    walls    75
+    ground   131 115 67
+    upper    132 107 67
+
+map 83  # Register Jungle, map 2200, script 0079
+    objects  77
+    walls    76
+    ground   133 116 68
+    upper    134 117 68
+
+map 84  # Register Jungle, map 2201, script 0080
+    objects  78
+    walls    77
+    ground   135 118 69
+    upper    136 119 69
+
+map 85  # Register Jungle, map 2202, script 0081
+    objects  79
+    walls    78
+    ground   137 120 70
+    upper    138 121 70
+
+map 86  # Register Jungle, map 2203, script 0082
+    objects  80
+    walls    79
+    ground   139 122 71
+    upper    140 123 71
+
+map 87  # Register Jungle, map 2204, script 0083
+    objects  81
+    walls    80
+    ground   141 124 72
+    upper    142 125 72
+
+map 88  # Register Jungle, map 2205, script 0084
+    objects  82
+    walls    81
+    ground   143 126 73
+    upper    144 127 73
+
+map 89  # Register Jungle Port, map 2206, script 0085
+    objects  83
+    walls    82
+    ground   52 51 27
+    upper    145 128 27
+
+map 90  # Limit Valley, map 2220, script 0086
+    objects  84
+    walls    83
+    ground   146 129 74
+    upper    none
+
+map 91  # Limit Valley, map 2221, script 0087
+    objects  85
+    walls    84
+    ground   147 130 75
+    upper    none
+
+map 92  # Limit Valley, map 2222, script 0088
+    objects  86
+    walls    85
+    ground   148 131 76
+    upper    none
+
+map 93  # Limit Valley, map 2223, script 0089
+    objects  87
+    walls    86
+    ground   149 132 77
+    upper    none
+
+map 94  # Limit Valley, map 2224, script 0090
+    objects  88
+    walls    87
+    ground   150 133 78
+    upper    none
+
+map 95  # Limit Valley, map 2225, script 0091
+    objects  89
+    walls    88
+    ground   151 134 79
+    upper    none
+
+map 96  # Limit Valley Port, map 2226, script 0092
+    objects  53
+    walls    52
+    ground   52 51 27
+    upper    95 83 27
+
+map 97  # Palace Laboratory, map 2240, script 0093
+    objects  90
+    walls    89
+    ground   152 135 80
+    upper    153 136 80
+
+map 98  # Palace Laboratory, map 2241, script 0094
+    objects  91
+    walls    90
+    ground   154 137 81
+    upper    155 138 81
+
+map 99  # Palace Laboratory, map 2242, script 0095
+    objects  92
+    walls    91
+    ground   156 139 82
+    upper    157 140 82
+
+map 100  # Palace Laboratory, map 2243, script 0096
+    objects  93
+    walls    92
+    ground   158 141 83
+    upper    159 142 83
+
+map 101  # Palace Laboratory, map 2244, script 0097
+    objects  94
+    walls    93
+    ground   160 143 84
+    upper    161 144 84
+
+map 102  # Palace Laboratory, map 2245, script 0098
+    objects  95
+    walls    94
+    ground   162 145 85
+    upper    163 146 85
+
+map 103  # Palace Laboratory, map 2246, script 0099
+    objects  96
+    walls    95
+    ground   164 147 86
+    upper    165 148 86
+
+map 104  # Palace Laboratory, map 2247, script 0100
+    objects  97
+    walls    96
+    ground   166 149 87
+    upper    167 150 87
+
+map 105  # Union Room, map 2248, script 0101
+    objects  98
+    walls    97
+    ground   168 151 88
+    upper    169 152 88
+
+map 106  # South Cave, map 2250, script 0102
+    objects  61
+    walls    60
+    ground   105 92 52
+    upper    106 93 52
+
+map 107  # South Cave, map 2251, script 0103
+    objects  64
+    walls    63
+    ground   111 98 55
+    upper    112 99 55
+
+map 108  # South Cave, map 2252, script 0104
+    objects  62
+    walls    61
+    ground   107 94 53
+    upper    108 95 53
+
+map 109  # South Cave, map 2253, script 0105
+    objects  63
+    walls    62
+    ground   109 96 54
+    upper    110 97 54
+
+map 110  # Pixel Desert Port, map 2280, script 0106
+    objects  83
+    walls    82
+    ground   52 51 27
+    upper    145 128 27
+
+map 111  # Pixel Desert, map 2281, script 0107
+    objects  99
+    walls    98
+    ground   170 153 89
+    upper    171 154 89
+
+map 112  # Pixel Desert, map 2282, script 0108
+    objects  100
+    walls    99
+    ground   172 153 89
+    upper    173 154 89
+
+map 113  # Pixel Desert, map 2283, script 0109
+    objects  101
+    walls    100
+    ground   174 153 89
+    upper    175 154 89
+
+map 114  # Pixel Desert, map 2284, script 0110
+    objects  102
+    walls    101
+    ground   176 153 89
+    upper    177 154 89
+
+map 115  # Pixel Desert, map 2285, script 0111
+    objects  103
+    walls    102
+    ground   178 155 90
+    upper    179 156 90
+
+map 116  # Shadow Hell Port, map 2320, script 0112
+    objects  53
+    walls    52
+    ground   52 51 27
+    upper    95 83 27
+
+map 117  # Shadow Hell, map 2321, script 0113
+    objects  104
+    walls    103
+    ground   180 157 91
+    upper    181 158 91
+
+map 118  # Shadow Hell, map 2322, script 0114
+    objects  105
+    walls    104
+    ground   182 159 91
+    upper    183 158 91
+
+map 119  # Shadow Hell, map 2323, script 0115
+    objects  106
+    walls    105
+    ground   184 160 92
+    upper    185 161 92
+
+map 120  # Shadow Hell, map 2324, script 0116
+    objects  107
+    walls    106
+    ground   186 162 93
+    upper    none
+
+map 121  # Shadow Hell, map 2325, script 0117
+    objects  108
+    walls    107
+    ground   187 163 94
+    upper    188 164 94
+
+map 122  # Task Canyon North Port, map 2340, script 0118
+    objects  28
+    walls    27
+    ground   52 51 27
+    upper    53 52 27
+
+map 123  # Task Canyon, map 2341, script 0119
+    objects  109
+    walls    108
+    ground   189 165 95
+    upper    none
+
+map 124  # Task Canyon, map 2342, script 0120
+    objects  110
+    walls    109
+    ground   190 166 96
+    upper    none
+
+map 125  # Task Canyon, map 2343, script 0121
+    objects  111
+    walls    110
+    ground   191 167 97
+    upper    none
+
+map 126  # Task Canyon, map 2344, script 0122
+    objects  112
+    walls    111
+    ground   192 168 98
+    upper    none
+
+map 127  # Task Canyon, map 2345, script 0123
+    objects  113
+    walls    112
+    ground   193 169 99
+    upper    194 170 99
+
+map 128  # Task Canyon, map 2346, script 0124
+    objects  114
+    walls    113
+    ground   195 171 100
+    upper    none
+
+map 129  # Task Canyon, map 2347, script 0125
+    objects  115
+    walls    114
+    ground   196 172 101
+    upper    none
+
+map 130  # Task Canyon, map 2348, script 0126
+    objects  116
+    walls    115
+    ground   197 173 102
+    upper    none
+
+map 131  # Task Canyon, map 2349, script 0127
+    objects  117
+    walls    116
+    ground   198 174 103
+    upper    none
+
+map 132  # Task Canyon, map 2350, script 0128
+    objects  118
+    walls    117
+    ground   199 175 104
+    upper    none
+
+map 133  # Task Canyon, map 2351, script 0129
+    objects  119
+    walls    118
+    ground   200 176 105
+    upper    none
+
+map 134  # Task Canyon, map 2352, script 0130
+    objects  120
+    walls    119
+    ground   201 177 106
+    upper    202 178 106
+
+map 135  # East City, map 2353, script 0131
+    objects  121
+    walls    120
+    ground   203 179 107
+    upper    204 180 107
+
+map 136  # East City, map 2354, script 0132
+    objects  122
+    walls    121
+    ground   205 181 108
+    upper    206 182 108
+
+map 137  # East Leader Room, map 2355, script 0133
+    objects  123
+    walls    122
+    ground   207 183 109
+    upper    208 184 109
+
+map 138  # Task Canyon South Port, map 2356, script 0134
+    objects  83
+    walls    82
+    ground   52 51 27
+    upper    145 128 27
+
+map 139  # East City, map 2357, script 0135
+    objects  124
+    walls    123
+    ground   209 185 110
+    upper    210 186 110
+
+map 140  # East Shop, map 2358, script 0136
+    objects  125
+    walls    124
+    ground   211 187 111
+    upper    212 187 111
+
+map 141  # Thriller Ruins East Port, map 2360, script 0137
+    objects  83
+    walls    82
+    ground   52 51 27
+    upper    145 128 27
+
+map 142  # Thriller Ruins, map 2361, script 0138
+    objects  126
+    walls    125
+    ground   213 188 112
+    upper    none
+
+map 143  # Thriller Ruins, map 2362, script 0139
+    objects  127
+    walls    126
+    ground   214 189 113
+    upper    none
+
+map 144  # Thriller Ruins, map 2363, script 0140
+    objects  128
+    walls    127
+    ground   215 190 114
+    upper    none
+
+map 145  # Thriller Ruins, map 2364, script 0141
+    objects  129
+    walls    128
+    ground   216 191 115
+    upper    none
+
+map 146  # Thriller Ruins, map 2365, script 0142
+    objects  130
+    walls    129
+    ground   217 192 116
+    upper    none
+
+map 147  # Thriller Ruins, map 2366, script 0143
+    objects  131
+    walls    130
+    ground   218 193 117
+    upper    none
+
+map 148  # Thriller Ruins, map 2367, script 0144
+    objects  132
+    walls    131
+    ground   219 194 118
+    upper    none
+
+map 149  # Thriller Ruins, map 2368, script 0145
+    objects  133
+    walls    132
+    ground   220 195 119
+    upper    221 196 119
+
+map 150  # Thriller Ruins, map 2369, script 0146
+    objects  134
+    walls    133
+    ground   222 197 120
+    upper    none
+
+map 151  # Thriller Ruins, map 2370, script 0147
+    objects  135
+    walls    134
+    ground   223 198 121
+    upper    none
+
+map 152  # Thriller Ruins, map 2371, script 0148
+    objects  136
+    walls    135
+    ground   224 199 122
+    upper    none
+
+map 153  # Thriller Ruins, map 2372, script 0149
+    objects  137
+    walls    136
+    ground   225 200 123
+    upper    none
+
+map 154  # South City, map 2373, script 0150
+    objects  138
+    walls    137
+    ground   226 201 124
+    upper    227 202 124
+
+map 155  # South City, map 2374, script 0151
+    objects  139
+    walls    138
+    ground   228 203 125
+    upper    229 204 125
+
+map 156  # South Leader Room, map 2375, script 0152
+    objects  140
+    walls    139
+    ground   230 205 126
+    upper    231 206 126
+
+map 157  # Thriller Ruins West Port, map 2376, script 0153
+    objects  28
+    walls    27
+    ground   52 51 27
+    upper    53 52 27
+
+map 158  # South City, map 2377, script 0154
+    objects  124
+    walls    123
+    ground   209 185 110
+    upper    210 186 110
+
+map 159  # Access Glacier South Port, map 2380, script 0155
+    objects  53
+    walls    52
+    ground   52 51 27
+    upper    95 83 27
+
+map 160  # Access Glacier, map 2381, script 0156
+    objects  141
+    walls    140
+    ground   232 207 127
+    upper    233 207 127
+
+map 161  # Access Glacier, map 2382, script 0157
+    objects  142
+    walls    141
+    ground   234 208 128
+    upper    235 208 128
+
+map 162  # Access Glacier, map 2383, script 0158
+    objects  143
+    walls    142
+    ground   236 209 129
+    upper    237 209 129
+
+map 163  # Access Glacier, map 2384, script 0159
+    objects  144
+    walls    143
+    ground   238 210 130
+    upper    239 210 130
+
+map 164  # Access Glacier, map 2385, script 0160
+    objects  145
+    walls    144
+    ground   240 211 131
+    upper    241 211 131
+
+map 165  # Access Glacier, map 2386, script 0161
+    objects  146
+    walls    145
+    ground   242 212 132
+    upper    none
+
+map 166  # Access Glacier, map 2387, script 0162
+    objects  147
+    walls    146
+    ground   243 212 132
+    upper    none
+
+map 167  # Access Glacier, map 2388, script 0163
+    objects  148
+    walls    147
+    ground   244 213 133
+    upper    none
+
+map 168  # Access Glacier, map 2389, script 0164
+    objects  149
+    walls    148
+    ground   245 214 134
+    upper    none
+
+map 169  # Access Glacier, map 2390, script 0165
+    objects  150
+    walls    149
+    ground   246 215 135
+    upper    none
+
+map 170  # Access Glacier, map 2391, script 0166
+    objects  151
+    walls    150
+    ground   247 216 136
+    upper    248 216 136
+
+map 171  # Access Glacier, map 2392, script 0167
+    objects  152
+    walls    151
+    ground   249 217 137
+    upper    250 217 137
+
+map 172  # West City, map 2393, script 0168
+    objects  153
+    walls    152
+    ground   251 218 138
+    upper    252 219 138
+
+map 173  # West City, map 2394, script 0169
+    objects  154
+    walls    153
+    ground   253 220 139
+    upper    254 221 139
+
+map 174  # West Leader Room, map 2395, script 0170
+    objects  155
+    walls    154
+    ground   255 222 140
+    upper    256 223 140
+
+map 175  # Access Glacier North Port, map 2396, script 0171
+    objects  53
+    walls    52
+    ground   52 51 27
+    upper    95 83 27
+
+map 176  # West City, map 2397, script 0172
+    objects  124
+    walls    123
+    ground   209 185 110
+    upper    210 186 110
+
+map 177  # West Shop, map 2398, script 0173
+    objects  125
+    walls    124
+    ground   211 187 111
+    upper    212 187 111
+
+map 178  # Proxy Island East Port, map 2400, script 0174
+    objects  28
+    walls    27
+    ground   52 51 27
+    upper    53 52 27
+
+map 179  # Proxy Island, map 2401, script 0175
+    objects  156
+    walls    155
+    ground   257 224 141
+    upper    none
+
+map 180  # Proxy Island, map 2402, script 0176
+    objects  157
+    walls    156
+    ground   258 225 142
+    upper    259 226 142
+
+map 181  # Proxy Island, map 2403, script 0177
+    objects  158
+    walls    157
+    ground   260 227 143
+    upper    none
+
+map 182  # Proxy Island, map 2404, script 0178
+    objects  159
+    walls    158
+    ground   261 228 144
+    upper    none
+
+map 183  # Proxy Island, map 2405, script 0179
+    objects  160
+    walls    159
+    ground   262 229 145
+    upper    none
+
+map 184  # Proxy Island, map 2406, script 0180
+    objects  161
+    walls    160
+    ground   263 230 146
+    upper    none
+
+map 185  # Proxy Island, map 2407, script 0181
+    objects  162
+    walls    161
+    ground   264 231 147
+    upper    none
+
+map 186  # Proxy Island, map 2408, script 0182
+    objects  163
+    walls    162
+    ground   265 232 148
+    upper    none
+
+map 187  # Proxy Island, map 2409, script 0183
+    objects  164
+    walls    163
+    ground   266 233 149
+    upper    none
+
+map 188  # Proxy Island, map 2410, script 0184
+    objects  165
+    walls    164
+    ground   267 234 150
+    upper    none
+
+map 189  # Proxy Island, map 2411, script 0185
+    objects  166
+    walls    165
+    ground   268 235 151
+    upper    269 236 151
+
+map 190  # Proxy Island, map 2412, script 0186
+    objects  167
+    walls    166
+    ground   270 237 152
+    upper    none
+
+map 191  # North City, map 2413, script 0187
+    objects  168
+    walls    167
+    ground   271 238 153
+    upper    272 239 153
+
+map 192  # North City, map 2414, script 0188
+    objects  169
+    walls    168
+    ground   273 240 154
+    upper    274 241 154
+
+map 193  # North Leader Room, map 2415, script 0189
+    objects  170
+    walls    169
+    ground   275 242 155
+    upper    276 243 155
+
+map 194  # Proxy Island West Port, map 2416, script 0190
+    objects  53
+    walls    52
+    ground   52 51 27
+    upper    95 83 27
+
+map 195  # North City, map 2417, script 0191
+    objects  124
+    walls    123
+    ground   209 185 156
+    upper    210 186 156
+
+map 196  # Graphics Board Central Port, map 2420, script 0192
+    objects  28
+    walls    27
+    ground   52 51 27
+    upper    53 52 27
+
+map 197  # Graphics Board Central, map 2421, script 0193
+    objects  171
+    walls    170
+    ground   277 244 157
+    upper    278 245 157
+
+map 198  # Graphics Board Central, map 2422, script 0194
+    objects  172
+    walls    171
+    ground   279 246 158
+    upper    280 247 158
+
+map 199  # Graphics Board Central, map 2423, script 0195
+    objects  173
+    walls    172
+    ground   281 248 159
+    upper    282 249 159
+
+map 200  # Graphics Board Central, map 2424, script 0196
+    objects  174
+    walls    173
+    ground   283 250 160
+    upper    284 251 160
+
+map 201  # Central Shop, map 2426, script 0197
+    objects  125
+    walls    124
+    ground   211 187 111
+    upper    212 187 111
+
+map 202  # Colosseum Lobby, map 2427, script 0198
+    objects  175
+    walls    174
+    ground   285 252 161
+    upper    286 253 161
+
+map 203  # Audience Gallery, map 2428, script 0199
+    objects  176
+    walls    175
+    ground   287 254 162
+    upper    288 255 162
+
+map 204  # Battle Stage, map 2429, script 0200
+    objects  177
+    walls    176
+    ground   289 256 163
+    upper    290 257 163
+
+map 205  # Wizard Temple, map 2440, script 0201
+    objects  178
+    walls    177
+    ground   291 258 164
+    upper    292 259 164
+
+map 206  # Wizard Temple, map 2441, script 0202
+    objects  179
+    walls    178
+    ground   293 260 165
+    upper    294 261 165
+
+map 207  # Wizard Temple, map 2442, script 0203
+    objects  180
+    walls    179
+    ground   295 262 164
+    upper    296 259 164
+
+map 208  # Wizard Temple, map 2443, script 0204
+    objects  181
+    walls    180
+    ground   297 263 166
+    upper    298 264 166
+
+map 209  # Wizard Temple, map 2444, script 0205
+    objects  182
+    walls    181
+    ground   299 265 164
+    upper    300 259 164
+
+map 210  # Wizard Temple, map 2445, script 0206
+    objects  183
+    walls    182
+    ground   301 266 164
+    upper    302 267 164
+
+map 211  # Wizard Temple Port, map 2446, script 0207
+    objects  28
+    walls    27
+    ground   52 51 27
+    upper    53 52 27
+
+map 212  # Angler Tunnel, map 2460, script 0208
+    objects  184
+    walls    183
+    ground   303 268 167
+    upper    304 269 167
+
+map 213  # Angler Tunnel, map 2461, script 0209
+    objects  185
+    walls    184
+    ground   305 270 168
+    upper    306 271 168
+
+map 214  # Angler Tunnel, map 2462, script 0210
+    objects  186
+    walls    185
+    ground   307 272 169
+    upper    308 273 169
+
+map 215  # Angler Tunnel, map 2463, script 0211
+    objects  187
+    walls    186
+    ground   309 274 170
+    upper    310 275 170
+
+map 216  # Angler Tunnel, map 2464, script 0212
+    objects  188
+    walls    187
+    ground   311 276 171
+    upper    312 277 171
+
+map 217  # Angler Tunnel, map 2465, script 0213
+    objects  189
+    walls    188
+    ground   313 278 172
+    upper    314 279 172
+
+map 218  # Angler Tunnel, map 2466, script 0214
+    objects  190
+    walls    189
+    ground   315 280 173
+    upper    316 281 173
+
+map 219  # Angler Tunnel Port, map 2467, script 0215
+    objects  53
+    walls    52
+    ground   52 51 27
+    upper    95 83 27
+
+map 220  # Graphics Board Cave, map 2480, script 0216
+    objects  191
+    walls    190
+    ground   317 282 174
+    upper    318 283 174
+
+map 221  # Graphics Board Cave, map 2481, script 0217
+    objects  61
+    walls    60
+    ground   105 92 52
+    upper    106 93 52
+
+map 222  # Graphics Board Cave, map 2482, script 0218
+    objects  64
+    walls    63
+    ground   111 98 55
+    upper    112 99 55
+
+map 223  # Graphics Board Cave, map 2483, script 0219
+    objects  62
+    walls    61
+    ground   107 94 53
+    upper    108 95 53
+
+map 224  # Graphics Board Cave, map 2484, script 0220
+    objects  63
+    walls    62
+    ground   109 96 54
+    upper    110 97 54
+
+map 225  # Graphics Board Marine, map 2500, script 0221
+    objects  192
+    walls    191
+    ground   319 90 51
+    upper    103 91 51
+
+map 226  # Graphics Board Marine, map 2501, script 0222
+    objects  59
+    walls    58
+    ground   102 90 51
+    upper    103 91 51
+
+map 227  # Graphics Board Marine, map 2502, script 0223
+    objects  193
+    walls    192
+    ground   320 90 51
+    upper    103 91 51
+
+map 228  # Graphics Board Marine, map 2503, script 0224
+    objects  60
+    walls    59
+    ground   104 90 51
+    upper    103 91 51
+
+map 229  # Graphics Board Marine, map 2504, script 0225
+    objects  194
+    walls    193
+    ground   321 90 51
+    upper    103 91 51
+
+map 230  # Risk Factory Port, map 2520, script 0226
+    objects  28
+    walls    27
+    ground   52 51 27
+    upper    53 52 27
+
+map 231  # Risk Factory, map 2521, script 0227
+    objects  195
+    walls    194
+    ground   322 284 175
+    upper    none
+
+map 232  # Risk Factory, map 2522, script 0228
+    objects  196
+    walls    195
+    ground   323 285 176
+    upper    none
+
+map 233  # Risk Factory, map 2523, script 0229
+    objects  197
+    walls    196
+    ground   324 286 177
+    upper    none
+
+map 234  # Risk Factory, map 2524, script 0230
+    objects  198
+    walls    197
+    ground   325 287 178
+    upper    none
+
+map 235  # Risk Factory, map 2525, script 0231
+    objects  199
+    walls    198
+    ground   326 288 179
+    upper    none
+
+map 236  # Risk Factory, map 2526, script 0232
+    objects  200
+    walls    199
+    ground   327 289 180
+    upper    none
+
+map 237  # Risk Factory, map 2527, script 0233
+    objects  201
+    walls    200
+    ground   328 290 181
+    upper    329 291 181
+
+map 238  # Risk Factory, map 2528, script 0234
+    objects  202
+    walls    201
+    ground   330 292 182
+    upper    331 293 182
+
+map 239  # Chrome Mine Port, map 2560, script 0235
+    objects  28
+    walls    27
+    ground   52 51 27
+    upper    53 52 27
+
+map 240  # Chrome Mine, map 2561, script 0236
+    objects  203
+    walls    202
+    ground   332 294 183
+    upper    none
+
+map 241  # Chrome Mine, map 2562, script 0237
+    objects  204
+    walls    203
+    ground   333 295 184
+    upper    none
+
+map 242  # Chrome Mine, map 2563, script 0238
+    objects  205
+    walls    204
+    ground   334 296 185
+    upper    none
+
+map 243  # Chrome Mine, map 2564, script 0239
+    objects  206
+    walls    205
+    ground   335 297 186
+    upper    none
+
+map 244  # Chrome Mine, map 2565, script 0240
+    objects  207
+    walls    206
+    ground   336 298 187
+    upper    337 299 187
+
+map 245  # Class Desert Port, map 2580, script 0241
+    objects  83
+    walls    82
+    ground   52 51 27
+    upper    145 128 27
+
+map 246  # Class Desert, map 2581, script 0242
+    objects  208
+    walls    207
+    ground   338 300 188
+    upper    339 301 188
+
+map 247  # Class Desert, map 2582, script 0243
+    objects  209
+    walls    208
+    ground   340 302 189
+    upper    341 303 189
+
+map 248  # Class Desert, map 2583, script 0244
+    objects  210
+    walls    209
+    ground   342 304 190
+    upper    343 305 190
+
+map 249  # Class Desert, map 2584, script 0245
+    objects  211
+    walls    210
+    ground   344 306 191
+    upper    345 307 191
+
+map 250  # Class Desert, map 2585, script 0246
+    objects  212
+    walls    211
+    ground   346 308 192
+    upper    347 309 192
+
+map 251  # Risk Cave, map 2600, script 0247
+    objects  191
+    walls    190
+    ground   317 282 174
+    upper    318 283 174
+
+map 252  # Risk Cave, map 2601, script 0248
+    objects  61
+    walls    60
+    ground   105 92 52
+    upper    106 93 52
+
+map 253  # Risk Cave, map 2602, script 0249
+    objects  62
+    walls    61
+    ground   107 94 53
+    upper    108 95 53
+
+map 254  # Risk Cave, map 2603, script 0250
+    objects  63
+    walls    62
+    ground   109 96 54
+    upper    110 97 54
+
+map 255  # Pallet Amazon Port, map 6180, script 0345
+    objects  53
+    walls    52
+    ground   52 51 27
+    upper    95 83 27
+
+map 256  # Pallet Amazon, map 6181, script 0346
+    objects  70
+    walls    69
+    ground   119 106 61
+    upper    120 107 61
+
+map 257  # Pallet Amazon, map 6182, script 0347
+    objects  71
+    walls    70
+    ground   121 108 62
+    upper    122 109 62
+
+map 258  # Pallet Amazon, map 6183, script 0348
+    objects  72
+    walls    71
+    ground   123 110 63
+    upper    124 111 63
+
+map 259  # Pallet Amazon, map 6184, script 0349
+    objects  73
+    walls    72
+    ground   125 112 64
+    upper    126 109 64
+
+map 260  # Heritage Cape, map 1, script 0005
+    objects  0
+    walls    0
+    ground   0 0 0
+    upper    none
+
+map 261  # Heritage Cape, map 6500, script 0350
+    objects  0
+    walls    0
+    ground   348 0 0
+    upper    none
+
+objects 0  # map 0, 260, 261
+    characters  under
+    unused      0 100 128 80
+
+objects 1  # map 1
+    characters  over
+    cycle       loop 7  13 15  8 -1
+    cycle       loop 0  4 6  12 1
+    cycle       loop 1  4 6  12 1
+    unused      0 100 264 308
+
+objects 2  # map 2
+    characters  over
+    cycle       loop 0  4 6  12 1
+    cycle       loop 1  10 12  12 1
+    cycle       loop 4  6 8  12 1
+    cycle       loop 3  13 15  12 1
+    cycle       loop 5  8 10  12 1
+    unused      0 100 264 308
+
+objects 3  # map 3
+    characters  over
+    cycle       loop 1  4 6  12 1
+    unused      0 100 264 308
+
+objects 4  # map 4
+    characters  over
+    object      851  88 288  0  normal map
+    object      851  208 24  0  normal map
+    object      851  288 56  0  normal map
+    object      851  352 168  0  normal map
+    object      851  432 8  0  normal map
+    object      851  448 280  0  normal map
+    cycle       loop 0  4 6  12 1
+    unused      0 100 264 308
+
+objects 5  # map 5
+    characters  over
+    cycle       loop 0  4 5  12 1
+    cycle       loop 1  4 5  12 1
+    cycle       loop 3  4 5  12 1
+    cycle       loop 5  4 5  12 1
+    unused      0 100 264 308
+
+objects 6  # map 6
+    characters  over
+    cycle       loop 0  5 7  12 1
+    unused      0 100 264 308
+
+objects 7  # map 7
+    characters  over
+    cycle       loop 3  4 6  12 1
+    unused      0 100 264 308
+
+objects 8  # map 8
+    characters  over
+    object      850  16 296  0  normal map
+    object      850  48 184  0  normal map
+    object      850  56 32  0  normal map
+    object      850  256 24  0  normal map
+    object      850  496 168  0  normal map
+    cycle       loop 0  4 6  12 1
+    unused      0 100 264 308
+
+objects 9  # map 9
+    characters  over
+    cycle       loop 4  9 11  12 1
+    unused      0 100 264 308
+
+objects 10  # map 10
+    characters  over
+    object      854  336 200  0  front map
+    object      855  432 248  0  front map
+    unused      0 100 80 214
+
+objects 11  # map 11
+    characters  over
+    object      875  224 368  0  front map
+    unused      0 100 560 360
+
+objects 12  # map 12
+    characters  over
+    object      853  352 64  0  normal map
+    cycle       loop 5  1 9  20 -3
+    unused      0 100 336 200
+
+objects 13  # map 13
+    characters  over
+    object      854  336 200  0  front map
+    object      855  432 248  0  front map
+    object      847  64 336  0  normal map
+    object      847  416 256  0  normal map
+    cycle       loop 6  9 11  8 1
+    unused      0 100 80 214
+
+objects 14  # map 14
+    characters  over
+    object      870  224 368  0  front map
+    object      847  560 264  0  normal map
+    unused      0 100 432 248
+
+objects 15  # map 15
+    characters  over
+    object      852  344 104  0  normal under
+    cycle       loop 4  1 9  60 3
+    unused      0 100 336 200
+
+objects 16  # map 16
+    characters  over
+    object      904  240 256  0  back map
+    object      814  176 288  1  back map
+    object      871  272 280  0  normal map
+    object      872  272 280  0  normal map
+    object      873  288 144  0  normal map
+    object      875  400 200  0  normal map
+    object      874  112 160  3  normal map
+    object      874  56 232  2  normal map
+    object      874  368 280  0  normal map
+    unused      0 100 368 200
+
+objects 17  # map 17
+    characters  over
+    object      904  240 256  0  back map
+    object      814  176 288  1  back map
+    object      866  272 280  0  normal map
+    object      867  272 280  0  normal map
+    object      868  288 144  0  normal map
+    object      870  400 200  0  normal map
+    object      874  112 160  3  normal map
+    object      869  56 232  1  normal map
+    object      869  368 280  0  normal map
+    object      874  240 184  1  normal map
+    unused      0 100 368 200
+
+objects 18  # map 18
+    characters  under
+    cycle       swing 4  4 15  24 3
+    unused      0 100 128 112
+
+objects 19  # map 19
+    characters  under
+    object      828  111 65  0  front map
+    object      829  158 79  0  front map
+    object      830  197 90  0  front map
+    object      831  253 125  0  front over
+    object      832  99 147  0  front over
+    object      833  79 174  0  front over
+    object      834  116 167  0  front over
+    object      835  106 168  0  front over
+    object      836  141 174  0  front over
+    object      837  192 177  0  front over
+    unused      0 100 208 168
+
+objects 20  # map 20
+    characters  under
+    object      838  184 45  0  front over
+    object      839  193 10  0  front over
+    object      840  206 19  0  front over
+    object      841  225 57  0  front over
+    object      842  236 115  0  front over
+    object      843  241 95  0  front over
+    object      844  140 172  0  front over
+    object      845  26 150  0  front over
+    object      846  63 131  0  front over
+    unused      0 100 192 162
+
+objects 21  # map 21
+    characters  over
+    unused      0 100 208 162
+
+objects 22  # map 22
+    characters  over
+    unused      0 100 192 144
+
+objects 23  # map 23
+    characters  over
+    unused      0 100 224 184
+
+objects 24  # map 24
+    characters  over
+    unused      0 100 224 178
+
+objects 25  # map 25
+    characters  over
+    cycle       loop 3  13 15  12 1
+    unused      0 100 176 424
+
+objects 26  # map 26
+    characters  over
+    cycle       loop 3  13 15  12 1
+    unused      0 100 128 416
+
+objects 27  # map 27
+    characters  over
+    object      848  112 208  0  normal map
+    object      849  296 104  0  normal map
+    object      847  376 176  0  normal map
+    object      847  528 136  0  normal map
+    object      847  144 280  0  normal map
+    object      847  448 464  0  normal map
+    object      847  576 304  0  normal map
+    unused      0 100 224 178
+
+objects 28  # map 28, 45, 50, 69, 122, 157, 178, 196, 211, 230, 239
+    characters  over
+    object      904  320 120  0  back map
+    object      814  368 96  1  back map
+    object      816  168 128  1  normal map
+    cycle       loop 5  2 10  16 -1
+    cycle       loop 6  3 5  16 1
+    cycle       loop 6  6 8  16 1
+    unused      0 100 208 184
+
+objects 29  # map 29
+    characters  over
+    object      857  96 300  0  front map
+    object      858  96 300  0  front map
+    object      858  96 332  0  front map
+    object      857  336 196  0  front map
+    object      858  336 196  0  front map
+    object      858  336 212  0  front map
+    object      858  336 244  0  front map
+    object      858  336 276  0  front map
+    object      865  240 152  0  normal map
+    object      863  256 512  0  normal map
+    object      864  352 560  0  normal map
+    cycle       loop 0  8 10  12 1
+    unused      0 100 416 144
+
+objects 30  # map 30
+    characters  over
+    object      857  272 164  0  front map
+    object      858  272 164  0  front map
+    object      858  272 196  0  front map
+    object      857  624 204  0  front map
+    object      858  624 204  0  front map
+    object      860  624 204  0  front map
+    object      852  344 472  0  normal map
+    object      863  96 752  0  normal map
+    object      864  384 320  0  normal map
+    cycle       loop 0  8 10  12 1
+    unused      0 100 96 176
+
+objects 31  # map 31
+    characters  over
+    object      847  400 248  0  normal map
+    object      847  512 448  0  normal map
+    unused      0 100 112 72
+
+objects 32  # map 32
+    characters  over
+    object      847  112 152  0  normal map
+    object      847  640 336  0  normal map
+    unused      0 100 112 88
+
+objects 33  # map 33, 34
+    characters  over
+    object      847  304 136  0  normal map
+    unused      1 100 96 400
+
+objects 34  # map 35
+    characters  over
+    object      847  224 272  0  normal map
+    object      847  592 424  0  normal map
+    cycle       loop 3  13 15  12 1
+    unused      0 100 640 80
+
+objects 35  # map 36
+    characters  over
+    object      847  560 192  0  normal map
+    object      847  640 392  0  normal map
+    cycle       loop 3  13 15  12 1
+    unused      0 100 240 72
+
+objects 36  # map 37
+    characters  over
+    object      847  464 488  0  normal map
+    object      847  720 392  0  normal map
+    object      917  176 664  0  back map
+    cycle       loop 3  13 15  12 1
+    unused      0 100 112 72
+
+objects 37  # map 38
+    characters  over
+    object      847  336 328  0  normal map
+    cycle       loop 3  13 15  12 1
+    unused      0 100 96 368
+
+objects 38  # map 39
+    characters  over
+    object      904  288 120  0  back map
+    object      814  336 96  1  back map
+    object      815  200 88  1  normal map
+    cycle       loop 5  2 10  16 -1
+    cycle       loop 6  3 5  16 1
+    cycle       loop 6  6 8  16 1
+    unused      0 100 96 112
+
+objects 39  # map 40
+    characters  under
+    object      909  566 122  0  normal map
+    unused      0 100 672 168
+
+objects 40  # map 41
+    characters  under
+    object      847  32 224  0  normal map
+    object      847  112 360  0  normal map
+    unused      0 100 416 80
+
+objects 41  # map 42
+    characters  over
+    object      847  560 312  0  normal map
+    object      916  112 360  0  back map
+    unused      0 100 672 112
+
+objects 42  # map 43
+    characters  under
+    object      847  256 144  0  normal map
+    object      847  640 288  0  normal map
+    object      847  336 392  0  normal map
+    unused      0 100 624 72
+
+objects 43  # map 44
+    characters  under
+    object      847  624 360  0  normal map
+    object      847  256 448  0  normal map
+    unused      0 100 672 160
+
+objects 44  # map 46
+    characters  under
+    unused      0 100 592 72
+
+objects 45  # map 47
+    characters  over
+    unused      0 100 160 64
+
+objects 46  # map 48
+    characters  over
+    object      909  304 84  0  normal map
+    object      916  512 96  0  back map
+    unused      0 100 672 304
+
+objects 47  # map 49
+    characters  over
+    object      847  400 152  0  normal map
+    unused      0 100 672 304
+
+objects 48  # map 51
+    characters  under
+    object      909  304 132  0  normal map
+    object      909  208 212  0  normal map
+    unused      0 100 96 496
+
+objects 49  # map 52
+    characters  under
+    object      909  208 208  0  normal map
+    object      909  416 120  0  normal map
+    cycle       loop 1  9 11  12 1
+    unused      0 100 400 80
+
+objects 50  # map 53
+    characters  over
+    unused      0 100 528 72
+
+objects 51  # map 54
+    characters  over
+    object      909  432 212  0  normal map
+    unused      0 100 672 80
+
+objects 52  # map 55
+    characters  over
+    object      847  160 160  0  normal map
+    unused      0 100 96 400
+
+objects 53  # map 56, 75, 96, 116, 159, 175, 194, 219, 255
+    characters  over
+    object      904  192 120  1  back map
+    object      814  144 96  1  back map
+    object      815  344 128  1  normal map
+    cycle       loop 5  2 10  16 -1
+    cycle       loop 6  3 5  16 1
+    cycle       loop 6  6 8  16 1
+    unused      0 100 304 184
+
+objects 54  # map 57
+    characters  over
+    object      917  416 144  0  back map
+    cycle       loop 7  2 5  4 1
+    cycle       loop 7  13 15  16 1
+    cycle       swing 0  13 15  16 1
+    cycle       swing 1  13 15  16 1
+    unused      0 100 112 72
+
+objects 55  # map 58
+    characters  under
+    object      909  224 356  0  normal map
+    object      909  464 332  0  normal map
+    object      909  528 60  0  normal map
+    cycle       loop 7  2 5  4 1
+    cycle       loop 7  13 15  16 1
+    cycle       swing 0  13 15  16 1
+    cycle       swing 1  13 15  16 1
+    unused      0 100 672 96
+
+objects 56  # map 59
+    characters  under
+    object      909  88 320  0  normal map
+    object      909  712 336  0  normal map
+    object      909  552 64  0  normal map
+    cycle       loop 7  2 5  4 1
+    cycle       loop 7  13 15  16 1
+    cycle       swing 0  13 15  16 1
+    cycle       swing 1  13 15  16 1
+    unused      0 100 672 80
+
+objects 57  # map 60
+    characters  under
+    object      909  56 184  0  normal map
+    object      909  464 332  0  normal map
+    cycle       loop 7  2 5  4 1
+    cycle       loop 7  13 15  16 1
+    cycle       swing 0  13 15  16 1
+    cycle       swing 1  13 15  16 1
+    unused      0 100 672 272
+
+objects 58  # map 61
+    characters  under
+    object      909  192 212  0  normal map
+    object      909  320 148  0  normal map
+    object      909  32 132  0  normal map
+    object      909  160 68  0  normal map
+    cycle       loop 7  2 5  4 1
+    cycle       loop 7  13 15  16 1
+    cycle       swing 0  13 15  16 1
+    cycle       swing 1  13 15  16 1
+    unused      0 100 672 304
+
+objects 59  # map 62, 226
+    characters  under
+    cycle       loop 4  2 15  16 1
+    unused      0 40 624 168
+
+objects 60  # map 63, 228
+    characters  under
+    cycle       loop 4  2 15  16 1
+    unused      0 40 144 168
+
+objects 61  # map 64, 66, 106, 221, 252
+    characters  over
+    unused      0 100 640 160
+
+objects 62  # map 65, 108, 223, 253
+    characters  over
+    unused      0 100 672 160
+
+objects 63  # map 67, 109, 224, 254
+    characters  over
+    unused      0 100 656 136
+
+objects 64  # map 68, 107, 222
+    characters  over
+    unused      0 100 624 168
+
+objects 65  # map 70
+    characters  under
+    object      913  544 84  0  normal map
+    unused      0 100 560 120
+
+objects 66  # map 71
+    characters  under
+    object      913  304 316  0  normal map
+    object      913  432 142  0  normal map
+    unused      0 100 480 144
+
+objects 67  # map 72
+    characters  under
+    object      913  128 164  0  normal map
+    unused      0 100 400 136
+
+objects 68  # map 73
+    characters  over
+    object      916  352 416  1  back map
+    unused      0 100 640 176
+
+objects 69  # map 74
+    characters  under
+    object      847  128 288  0  normal map
+    object      847  448 212  0  normal map
+    unused      0 100 144 328
+
+objects 70  # map 76, 256
+    characters  over
+    object      916  64 96  0  back map
+    cycle       loop 5  2 15  12 1
+    cycle       loop 0  4 6  12 1
+    cycle       loop 1  4 6  12 1
+    cycle       loop 2  4 6  12 1
+    cycle       loop 4  4 6  12 1
+    cycle       loop 7  4 6  12 1
+    unused      1 100 674 256
+
+objects 71  # map 77, 257
+    characters  over
+    cycle       loop 7  2 15  12 1
+    unused      1 100 352 64
+
+objects 72  # map 78, 258
+    characters  over
+    cycle       loop 7  2 15  12 1
+    unused      1 100 256 64
+
+objects 73  # map 79, 259
+    characters  over
+    cycle       loop 7  2 15  12 1
+    unused      1 100 496 72
+
+objects 74  # map 80
+    characters  over
+    cycle       loop 5  2 15  12 1
+    unused      1 100 80 248
+
+objects 75  # map 81
+    characters  over
+    cycle       loop 7  2 15  12 1
+    unused      1 100 176 72
+
+objects 76  # map 82
+    characters  over
+    cycle       loop 5  2 15  12 1
+    unused      1 100 80 168
+
+objects 77  # map 83
+    characters  over
+    object      912  688 232  0  normal map
+    object      912  224 224  0  normal map
+    unused      0 100 672 96
+
+objects 78  # map 84
+    characters  over
+    object      912  432 212  0  normal map
+    unused      0 100 416 80
+
+objects 79  # map 85
+    characters  over
+    object      912  336 216  0  normal map
+    object      912  224 80  0  normal map
+    unused      0 100 304 72
+
+objects 80  # map 86
+    characters  over
+    object      912  464 120  0  normal map
+    object      912  400 216  0  normal map
+    unused      0 100 688 136
+
+objects 81  # map 87
+    characters  over
+    object      912  256 256  0  normal map
+    object      912  96 196  0  normal map
+    unused      0 100 416 80
+
+objects 82  # map 88
+    characters  over
+    object      916  176 536  1  back map
+    unused      0 100 96 160
+
+objects 83  # map 89, 110, 138, 141, 245
+    characters  over
+    object      904  288 120  0  back map
+    object      814  336 96  1  back map
+    object      815  200 88  1  normal map
+    cycle       loop 5  2 10  16 -1
+    cycle       loop 6  3 5  16 1
+    cycle       loop 6  6 8  16 1
+    unused      0 100 80 104
+
+objects 84  # map 90
+    characters  under
+    object      910  448 162  0  normal map
+    unused      0 100 112 72
+
+objects 85  # map 91
+    characters  under
+    unused      0 100 416 176
+
+objects 86  # map 92
+    characters  under
+    object      910  400 238  0  normal map
+    unused      0 100 96 112
+
+objects 87  # map 93
+    characters  under
+    object      910  576 248  0  normal map
+    object      910  320 120  0  normal map
+    unused      0 100 672 128
+
+objects 88  # map 94
+    characters  under
+    object      847  432 312  0  normal map
+    unused      0 100 464 424
+
+objects 89  # map 95
+    characters  under
+    unused      0 100 176 72
+
+objects 90  # map 97
+    characters  over
+    cycle       loop 6  12 15  8 1
+    cycle       loop 2  10 12  8 1
+    cycle       loop 5  12 15  8 1
+    cycle       loop 7  12 15  8 1
+    unused      0 100 672 240
+
+objects 91  # map 98
+    characters  over
+    cycle       loop 6  12 15  8 1
+    cycle       loop 2  10 12  8 1
+    cycle       loop 5  12 15  8 1
+    cycle       loop 7  12 15  8 1
+    unused      0 100 672 160
+
+objects 92  # map 99
+    characters  over
+    cycle       loop 6  12 15  8 1
+    unused      0 100 592 72
+
+objects 93  # map 100
+    characters  over
+    object      907  416 64  0  back map
+    cycle       loop 6  12 15  8 1
+    cycle       loop 2  10 12  8 1
+    cycle       loop 5  12 15  8 1
+    cycle       loop 7  12 15  8 1
+    unused      0 100 176 312
+
+objects 94  # map 101
+    characters  over
+    object      907  320 120  0  back map
+    cycle       loop 6  12 15  8 1
+    cycle       loop 2  10 12  8 1
+    cycle       loop 5  12 15  8 1
+    cycle       loop 7  12 15  8 1
+    unused      0 100 672 208
+
+objects 95  # map 102
+    characters  over
+    object      907  144 240  0  back map
+    cycle       loop 6  12 15  8 1
+    unused      0 100 672 128
+
+objects 96  # map 103
+    characters  over
+    object      907  672 72  0  back map
+    object      907  400 288  0  back map
+    cycle       loop 6  12 15  8 1
+    cycle       loop 2  10 12  8 1
+    cycle       loop 5  12 15  8 1
+    cycle       loop 7  12 15  8 1
+    unused      0 100 80 168
+
+objects 97  # map 104
+    characters  over
+    object      907  144 208  0  back map
+    object      905  320 72  0  back map
+    cycle       loop 6  12 15  8 1
+    cycle       loop 2  10 12  8 1
+    cycle       loop 6  4 7  8 1
+    cycle       loop 5  11 15  24 -1
+    unused      0 100 192 256
+
+objects 98  # map 105
+    characters  under
+    object      905  624 96  0  back map
+    cycle       loop 0  8 13  16 2
+    cycle       loop 5  8 13  8 2
+    cycle       loop 6  6 11  8 1
+    cycle       loop 6  13 15  8 1
+    unused      0 100 624 112
+
+objects 99  # map 111
+    characters  over
+    unused      0 100 672 176
+
+objects 100  # map 112
+    characters  over
+    object      909  436 324  0  normal map
+    object      916  560 424  0  back map
+    unused      0 100 656 72
+
+objects 101  # map 113
+    characters  over
+    unused      0 100 672 240
+
+objects 102  # map 114
+    characters  over
+    object      909  368 136  0  normal map
+    unused      0 100 672 128
+
+objects 103  # map 115
+    characters  over
+    object      909  272 296  0  normal map
+    object      909  416 336  0  normal map
+    unused      1 100 672 128
+
+objects 104  # map 117
+    characters  over
+    object      847  256 452  0  normal map
+    cycle       loop 0  13 15  12 1
+    cycle       loop 1  13 15  12 1
+    cycle       loop 3  11 15  8 1
+    unused      0 60 672 112
+
+objects 105  # map 118
+    characters  over
+    object      847  144 616  0  normal map
+    object      916  336 328  0  back map
+    cycle       loop 0  13 15  12 1
+    cycle       loop 1  13 15  12 1
+    cycle       loop 3  11 15  8 1
+    unused      0 60 672 144
+
+objects 106  # map 119
+    characters  over
+    object      911  528 144  0  normal map
+    cycle       loop 0  13 15  12 1
+    cycle       loop 1  13 15  12 1
+    cycle       loop 2  9 11  12 1
+    cycle       loop 5  11 15  8 1
+    unused      0 60 688 104
+
+objects 107  # map 120
+    characters  under
+    object      911  704 360  0  normal map
+    unused      0 100 112 72
+
+objects 108  # map 121
+    characters  over
+    object      911  576 56  0  normal map
+    cycle       loop 0  13 15  12 1
+    cycle       loop 1  13 15  12 1
+    cycle       loop 2  9 11  12 1
+    cycle       loop 5  11 15  8 1
+    unused      0 60 672 80
+
+objects 109  # map 123
+    characters  under
+    unused      0 100 688 392
+
+objects 110  # map 124
+    characters  under
+    object      913  368 468  0  normal map
+    object      913  208 372  0  normal map
+    unused      0 100 416 128
+
+objects 111  # map 125
+    characters  under
+    object      913  400 192  0  normal map
+    unused      0 100 176 72
+
+objects 112  # map 126
+    characters  under
+    unused      0 100 96 80
+
+objects 113  # map 127
+    characters  over
+    object      913  544 64  0  normal map
+    object      913  496 296  0  normal map
+    object      916  416 96  1  back map
+    unused      0 100 656 312
+
+objects 114  # map 128
+    characters  under
+    object      905  80 296  0  back map
+    object      847  256 240  0  normal map
+    object      847  528 224  0  normal map
+    unused      0 100 656 72
+
+objects 115  # map 129
+    characters  under
+    object      913  336 200  0  normal map
+    unused      0 100 656 88
+
+objects 116  # map 130
+    characters  under
+    unused      0 100 96 128
+
+objects 117  # map 131
+    characters  under
+    object      913  128 304  0  normal map
+    object      913  640 224  0  normal map
+    object      913  288 624  0  normal map
+    unused      0 100 496 72
+
+objects 118  # map 132
+    characters  under
+    object      907  672 112  0  back map
+    object      913  232 176  0  normal map
+    unused      0 100 96 208
+
+objects 119  # map 133
+    characters  under
+    object      907  448 288  0  back map
+    object      913  224 70  0  normal map
+    unused      0 100 656 104
+
+objects 120  # map 134
+    characters  over
+    object      913  288 208  0  normal map
+    object      916  416 128  0  back map
+    unused      0 100 176 312
+
+objects 121  # map 135
+    characters  over
+    object      889  672 152  0  normal map
+    object      887  672 152  0  normal map
+    object      889  592 112  1  normal map
+    object      888  592 112  0  normal map
+    object      886  224 376  0  normal map
+    object      886  336 320  0  normal map
+    object      886  496 144  0  normal map
+    object      886  592 192  0  normal map
+    cycle       loop 5  10 11  12 1
+    cycle       loop 6  13 15  12 -1
+    unused      0 100 624 136
+
+objects 122  # map 136
+    characters  over
+    object      880  624 592  0  normal map
+    object      878  624 592  0  normal map
+    object      877  704 552  1  normal map
+    object      879  704 552  0  normal map
+    object      886  432 112  0  normal map
+    object      886  352 328  0  normal map
+    object      886  544 328  0  normal map
+    object      886  448 504  0  normal map
+    object      886  656 224  0  normal map
+    object      886  160 296  0  normal map
+    object      886  448 376  0  normal map
+    object      886  336 560  0  normal map
+    object      884  272 200  0  front map
+    object      885  272 200  0  front map
+    cycle       loop 7  10 11  12 1
+    cycle       loop 8  13 15  24 1
+    cycle       loop 5  9 10  12 1
+    cycle       loop 5  11 12  12 1
+    unused      0 100 224 80
+
+objects 123  # map 137
+    characters  over
+    object      900  128 160  0  normal map
+    object      900  288 80  0  normal under
+    object      900  320 288  0  normal map
+    object      900  480 208  0  normal under
+    cycle       loop 4  7 10  12 1
+    unused      0 100 432 696
+
+objects 124  # map 139, 158, 176, 195
+    characters  over
+    unused      0 100 96 400
+
+objects 125  # map 140, 177, 201
+    characters  under
+    cycle       loop 5  9 10  12 1
+    cycle       loop 5  13 14  12 1
+    cycle       loop 6  9 10  12 1
+    cycle       loop 6  13 14  12 1
+    unused      0 100 192 176
+
+objects 126  # map 142
+    characters  under
+    unused      0 100 672 176
+
+objects 127  # map 143
+    characters  under
+    unused      0 100 672 224
+
+objects 128  # map 144
+    characters  under
+    unused      0 100 176 72
+
+objects 129  # map 145
+    characters  under
+    object      847  368 472  0  normal map
+    object      847  336 664  0  normal map
+    object      905  80 264  0  back map
+    unused      0 100 672 160
+
+objects 130  # map 146
+    characters  under
+    object      847  576 64  0  normal map
+    unused      0 100 368 74
+
+objects 131  # map 147
+    characters  under
+    object      847  208 344  0  normal map
+    unused      0 100 336 72
+
+objects 132  # map 148
+    characters  under
+    object      847  320 384  0  normal map
+    unused      0 100 562 72
+
+objects 133  # map 149
+    characters  over
+    object      916  144 120  1  back map
+    unused      0 100 672 96
+
+objects 134  # map 150
+    characters  under
+    object      911  624 256  0  normal map
+    object      912  480 280  0  normal map
+    unused      0 100 240 72
+
+objects 135  # map 151
+    characters  under
+    object      911  240 184  0  normal map
+    object      911  272 360  0  normal map
+    unused      0 100 304 496
+
+objects 136  # map 152
+    characters  under
+    object      911  336 160  0  normal map
+    unused      0 100 112 72
+
+objects 137  # map 153
+    characters  under
+    unused      0 100 96 144
+
+objects 138  # map 154
+    characters  over
+    object      880  544 456  0  normal map
+    object      878  544 456  0  normal map
+    object      877  624 416  1  normal map
+    object      879  624 416  0  normal map
+    object      891  352 240  0  normal map
+    object      892  352 240  0  normal map
+    object      890  352 240  0  normal map
+    cycle       loop 4  10 11  12 1
+    cycle       loop 6  9 11  16 1
+    unused      0 100 592 440
+
+objects 139  # map 155
+    characters  over
+    object      880  112 240  0  normal map
+    object      878  112 240  0  normal map
+    object      877  192 200  1  normal map
+    object      879  192 200  0  normal map
+    object      894  256 424  0  normal map
+    object      893  512 232  0  normal map
+    object      884  64 320  0  front map
+    object      885  64 320  0  front map
+    cycle       loop 4  10 11  12 1
+    cycle       loop 6  13 15  24 1
+    unused      0 100 576 80
+
+objects 140  # map 156
+    characters  over
+    object      901  512 144  0  normal under
+    object      901  672 224  0  normal map
+    object      901  320 272  0  normal map
+    object      901  480 354  0  normal map
+    cycle       loop 4  7 10  12 1
+    unused      0 100 400 696
+
+objects 141  # map 160
+    characters  over
+    object      913  144 232  0  normal map
+    object      913  96 592  0  normal map
+    cycle       loop 0  13 15  12 1
+    unused      0 100 144 72
+
+objects 142  # map 161
+    characters  over
+    object      913  128 680  0  normal map
+    cycle       loop 0  13 15  12 1
+    unused      0 100 368 72
+
+objects 143  # map 162
+    characters  over
+    object      913  256 64  0  normal map
+    object      913  640 544  0  normal map
+    object      913  304 680  0  normal map
+    object      905  688 200  0  back map
+    object      917  624 104  0  back map
+    cycle       loop 0  13 15  12 1
+    unused      0 100 640 192
+
+objects 144  # map 163
+    characters  over
+    object      913  256 96  0  normal map
+    object      913  448 352  0  normal map
+    object      913  336 648  0  normal map
+    cycle       loop 0  13 15  12 1
+    unused      0 100 496 72
+
+objects 145  # map 164
+    characters  over
+    object      913  80 280  0  normal map
+    object      913  448 480  0  normal map
+    cycle       loop 0  13 15  12 1
+    unused      0 100 368 72
+
+objects 146  # map 165
+    characters  under
+    cycle       loop 0  13 15  12 1
+    unused      0 100 272 88
+
+objects 147  # map 166
+    characters  under
+    object      913  464 24  0  normal map
+    object      913  704 304  0  normal map
+    cycle       loop 0  13 15  12 1
+    unused      0 100 512 80
+
+objects 148  # map 167
+    characters  under
+    object      913  656 120  0  normal map
+    cycle       loop 0  13 15  12 1
+    unused      0 100 192 80
+
+objects 149  # map 168
+    characters  under
+    object      913  616 24  0  normal map
+    cycle       loop 0  13 15  12 1
+    unused      0 100 240 72
+
+objects 150  # map 169
+    characters  under
+    object      913  560 48  0  normal map
+    object      913  64 200  0  normal map
+    cycle       loop 0  13 15  12 1
+    unused      0 100 336 72
+
+objects 151  # map 170
+    characters  over
+    object      917  448 296  0  back map
+    cycle       loop 0  13 15  12 1
+    unused      0 100 560 312
+
+objects 152  # map 171
+    characters  over
+    object      913  928 420  0  normal map
+    cycle       loop 0  13 15  12 1
+    unused      0 100 528 72
+
+objects 153  # map 172
+    characters  over
+    object      881  400 704  0  normal map
+    object      882  400 704  0  normal map
+    object      881  480 664  1  normal map
+    object      883  480 664  0  normal map
+    object      895  272 256  0  normal map
+    object      896  288 488  0  normal map
+    object      897  400 392  0  normal map
+    object      897  416 576  0  normal map
+    cycle       loop 7  10 11  12 1
+    cycle       loop 8  13 15  12 -1
+    cycle       loop 5  9 10  12 1
+    cycle       loop 5  11 12  12 1
+    unused      0 100 656 136
+
+objects 154  # map 173
+    characters  over
+    object      881  544 696  0  normal map
+    object      882  544 696  0  normal map
+    object      881  624 656  1  normal map
+    object      883  624 656  0  normal map
+    object      895  384 520  0  normal map
+    object      896  352 312  0  normal map
+    object      897  288 224  0  normal map
+    object      897  512 304  0  normal map
+    object      897  496 584  0  normal map
+    object      884  208 328  0  front map
+    object      885  208 328  0  front map
+    cycle       loop 7  10 11  12 1
+    cycle       loop 4  13 15  12 -1
+    cycle       loop 5  13 15  24 1
+    unused      0 100 640 96
+
+objects 155  # map 174
+    characters  over
+    object      903  496 152  0  normal under
+    object      903  656 232  0  normal map
+    object      903  304 280  0  normal map
+    object      903  464 360  0  normal map
+    cycle       loop 4  7 10  12 1
+    unused      0 100 112 696
+
+objects 156  # map 179
+    characters  under
+    cycle       loop 1  13 15  12 1
+    cycle       loop 6  13 15  12 1
+    unused      0 100 624 72
+
+objects 157  # map 180
+    characters  over
+    object      917  560 312  0  back map
+    cycle       loop 1  13 15  12 1
+    cycle       loop 6  13 15  12 1
+    unused      0 100 368 72
+
+objects 158  # map 181
+    characters  under
+    object      905  672 672  0  back map
+    cycle       loop 1  13 15  12 1
+    cycle       loop 6  13 15  12 1
+    unused      0 100 528 72
+
+objects 159  # map 182
+    characters  under
+    cycle       loop 1  13 15  12 1
+    cycle       loop 6  13 15  12 1
+    unused      0 100 672 112
+
+objects 160  # map 183
+    characters  under
+    object      911  464 240  0  normal map
+    cycle       loop 1  13 15  12 1
+    cycle       loop 6  13 15  12 1
+    unused      0 100 656 72
+
+objects 161  # map 184
+    characters  under
+    object      911  144 136  0  normal map
+    cycle       loop 1  13 15  12 1
+    cycle       loop 6  13 15  12 1
+    unused      0 100 304 72
+
+objects 162  # map 185
+    characters  under
+    object      911  288 208  0  normal map
+    cycle       loop 1  13 15  12 1
+    cycle       loop 6  13 15  12 1
+    unused      0 100 208 72
+
+objects 163  # map 186
+    characters  under
+    object      911  608 76  0  normal map
+    cycle       loop 1  13 15  12 1
+    cycle       loop 6  13 15  12 1
+    unused      0 100 672 144
+
+objects 164  # map 187
+    characters  under
+    object      911  256 256  0  normal map
+    cycle       loop 1  13 15  12 1
+    cycle       loop 6  13 15  12 1
+    unused      0 100 96 160
+
+objects 165  # map 188
+    characters  under
+    object      911  384 192  0  normal map
+    cycle       loop 1  13 15  12 1
+    cycle       loop 6  13 15  12 1
+    unused      0 100 368 72
+
+objects 166  # map 189
+    characters  over
+    object      907  176 456  0  back map
+    cycle       loop 1  13 15  12 1
+    cycle       loop 6  13 15  12 1
+    unused      0 100 560 72
+
+objects 167  # map 190
+    characters  under
+    object      907  128 288  0  back map
+    cycle       loop 1  13 15  12 1
+    cycle       loop 6  13 15  12 1
+    unused      0 100 160 288
+
+objects 168  # map 191
+    characters  over
+    object      889  192 680  0  normal map
+    object      887  192 680  0  normal map
+    object      889  112 640  1  normal map
+    object      888  112 640  0  normal map
+    object      898  192 144  0  normal map
+    object      898  576 192  0  normal map
+    object      898  400 584  0  normal map
+    object      899  480 144  0  normal map
+    object      899  512 336  0  normal map
+    object      899  320 544  0  normal map
+    object      884  160 432  0  front map
+    object      885  160 432  0  front map
+    cycle       loop 5  10 11  12 1
+    cycle       loop 6  13 15  24 1
+    unused      0 100 224 80
+
+objects 169  # map 192
+    characters  over
+    object      889  160 616  0  normal map
+    object      887  160 616  0  normal map
+    object      889  80 576  1  normal map
+    object      888  80 576  0  normal map
+    object      898  272 486  0  normal map
+    object      898  592 584  0  normal map
+    object      899  160 352  0  normal map
+    object      899  640 336  0  normal map
+    object      899  272 696  0  normal map
+    cycle       loop 5  10 11  12 1
+    unused      0 100 656 152
+
+objects 170  # map 193
+    characters  over
+    object      902  128 176  0  normal map
+    object      902  288 96  0  normal under
+    object      902  320 304  0  normal map
+    object      902  480 224  0  normal map
+    cycle       loop 4  7 10  12 1
+    unused      0 100 96 688
+
+objects 171  # map 197
+    characters  over
+    object      905  576 656  0  back map
+    object      914  704 336  0  normal map
+    object      914  704 560  0  normal map
+    object      914  96 496  0  normal map
+    object      915  704 208  0  normal map
+    object      915  480 96  0  normal map
+    object      915  576 496  0  normal map
+    object      915  112 328  0  normal map
+    cycle       loop 2  10 12  12 1
+    cycle       loop 0  9 14  48 3
+    cycle       loop 5  3 5  12 1
+    cycle       loop 6  9 11  12 1
+    cycle       loop 3  4 5  12 1
+    cycle       loop 4  3 4  12 1
+    cycle       loop 4  14 15  12 1
+    unused      0 100 272 72
+
+objects 172  # map 198
+    characters  over
+    object      905  688 600  0  back map
+    cycle       loop 2  10 12  12 1
+    cycle       loop 0  9 14  48 3
+    unused      0 100 640 592
+
+objects 173  # map 199
+    characters  over
+    object      905  80 392  0  back map
+    cycle       loop 2  10 12  12 1
+    cycle       loop 0  9 14  48 3
+    unused      0 100 576 80
+
+objects 174  # map 200
+    characters  over
+    object      905  96 560  0  back map
+    object      906  608 80  0  back map
+    cycle       loop 2  10 12  12 1
+    cycle       loop 0  9 14  48 3
+    unused      0 100 544 688
+
+objects 175  # map 202
+    characters  over
+    object      905  136 352  0  back map
+    object      906  104 80  0  back map
+    object      906  664 360  0  back map
+    cycle       loop 3  11 12  8 1
+    cycle       loop 4  11 12  8 1
+    cycle       loop 5  11 12  8 1
+    cycle       loop 6  11 12  8 1
+    cycle       loop 6  9 10  8 1
+    cycle       loop 2  13 15  8 1
+    unused      0 100 168 352
+
+objects 176  # map 203
+    characters  over
+    cycle       loop 4  11 12  8 1
+    cycle       loop 5  11 12  8 1
+    cycle       loop 6  11 12  8 1
+    cycle       loop 2  13 15  8 1
+    cycle       loop 3  12 15  8 1
+    unused      0 100 384 344
+
+objects 177  # map 204
+    characters  under
+    object      906  136 80  0  back map
+    object      906  584 304  0  back map
+    object      905  600 56  0  back map
+    cycle       loop 3  11 15  8 1
+    cycle       loop 3  7 10  8 1
+    cycle       swing 3  4 6  8 1
+    unused      0 100 360 208
+
+objects 178  # map 205
+    characters  over
+    object      910  314 230  0  normal map
+    object      912  208 124  0  normal map
+    object      912  544 242  0  normal map
+    unused      0 100 480 112
+
+objects 179  # map 206
+    characters  over
+    object      916  736 224  0  back map
+    unused      0 100 464 88
+
+objects 180  # map 207
+    characters  over
+    unused      0 100 448 128
+
+objects 181  # map 208
+    characters  over
+    object      847  272 400  0  normal map
+    unused      0 100 576 128
+
+objects 182  # map 209
+    characters  over
+    object      912  256 292  0  normal map
+    unused      0 100 432 120
+
+objects 183  # map 210
+    characters  over
+    object      912  432 336  0  normal map
+    unused      0 100 256 304
+
+objects 184  # map 212
+    characters  over
+    object      913  32 192  0  normal map
+    cycle       loop 0  13 15  12 1
+    cycle       loop 3  13 15  12 1
+    cycle       loop 6  13 15  12 1
+    unused      0 100 672 96
+
+objects 185  # map 213
+    characters  over
+    object      917  112 552  0  back map
+    cycle       loop 0  13 15  12 1
+    cycle       loop 3  13 15  12 1
+    cycle       loop 6  13 15  12 1
+    unused      0 100 208 72
+
+objects 186  # map 214
+    characters  over
+    object      913  536 96  0  normal map
+    cycle       loop 0  13 15  12 1
+    cycle       loop 3  13 15  12 1
+    cycle       loop 6  13 15  12 1
+    unused      0 100 368 72
+
+objects 187  # map 215
+    characters  over
+    object      913  720 144  0  normal map
+    object      876  552 152  0  front map
+    cycle       loop 0  13 15  12 1
+    cycle       loop 3  13 15  12 1
+    cycle       loop 6  13 15  12 1
+    unused      0 100 656 88
+
+objects 188  # map 216
+    characters  over
+    object      913  208 88  0  normal map
+    object      876  256 128  1  front map
+    cycle       loop 0  13 15  12 1
+    cycle       loop 3  13 15  12 1
+    cycle       loop 6  13 15  12 1
+    unused      0 100 672 112
+
+objects 189  # map 217
+    characters  over
+    object      913  96 192  0  normal map
+    cycle       loop 0  13 15  12 1
+    cycle       loop 3  13 15  12 1
+    cycle       loop 6  13 15  12 1
+    unused      0 100 576 80
+
+objects 190  # map 218
+    characters  over
+    object      913  176 84  0  normal map
+    object      876  424 160  0  front map
+    cycle       loop 0  13 15  12 1
+    cycle       loop 3  13 15  12 1
+    cycle       loop 6  13 15  12 1
+    unused      0 100 512 320
+
+objects 191  # map 220, 251
+    characters  over
+    unused      0 100 144 168
+
+objects 192  # map 225
+    characters  under
+    cycle       loop 4  2 15  16 1
+    unused      0 40 144 168
+
+objects 193  # map 227
+    characters  under
+    cycle       loop 4  2 15  16 1
+    unused      0 40 624 168
+
+objects 194  # map 229
+    characters  under
+    cycle       loop 4  2 15  16 1
+    unused      0 40 656 72
+
+objects 195  # map 231
+    characters  under
+    object      913  328 224  0  normal map
+    object      913  592 188  0  normal map
+    unused      0 100 528 200
+
+objects 196  # map 232
+    characters  under
+    object      913  400 200  0  normal map
+    unused      0 100 320 96
+
+objects 197  # map 233
+    characters  under
+    object      913  384 184  0  normal map
+    object      907  336 80  0  back map
+    unused      0 100 192 176
+
+objects 198  # map 234
+    characters  under
+    object      905  352 80  0  back map
+    object      913  512 132  0  normal map
+    unused      0 100 176 184
+
+objects 199  # map 235
+    characters  under
+    object      913  400 348  0  normal map
+    unused      0 100 304 168
+
+objects 200  # map 236
+    characters  under
+    object      913  128 182  0  normal map
+    object      913  360 226  0  normal map
+    object      907  352 96  0  back map
+    unused      0 100 544 256
+
+objects 201  # map 237
+    characters  over
+    object      913  488 138  0  normal map
+    object      913  496 260  0  normal map
+    object      916  128 168  0  back map
+    unused      0 100 336 88
+
+objects 202  # map 238
+    characters  over
+    object      908  120 208  0  back map
+    cycle       loop 6  10 12  16 -1
+    cycle       loop 6  13 15  16 -1
+    cycle       loop 5  5 9  24 1
+    unused      0 100 120 224
+
+objects 203  # map 240
+    characters  under
+    object      847  560 408  0  normal map
+    unused      0 100 784 184
+
+objects 204  # map 241
+    characters  under
+    object      913  328 72  0  normal map
+    object      913  448 168  0  normal map
+    unused      0 100 336 88
+
+objects 205  # map 242
+    characters  under
+    object      913  424 240  0  normal map
+    unused      0 100 544 112
+
+objects 206  # map 243
+    characters  under
+    object      913  608 128  0  normal map
+    object      913  144 296  0  normal map
+    unused      0 100 640 176
+
+objects 207  # map 244
+    characters  over
+    object      847  208 308  0  normal map
+    object      916  816 296  1  back map
+    unused      0 100 306 232
+
+objects 208  # map 246
+    characters  over
+    object      913  48 284  0  normal map
+    object      913  656 624  0  normal map
+    unused      0 100 368 72
+
+objects 209  # map 247
+    characters  over
+    object      913  458 320  0  normal map
+    object      847  696 504  0  normal map
+    unused      0 100 528 72
+
+objects 210  # map 248
+    characters  over
+    object      916  112 344  0  back map
+    unused      0 100 304 72
+
+objects 211  # map 249
+    characters  over
+    object      847  672 448  0  normal map
+    unused      0 100 672 208
+
+objects 212  # map 250
+    characters  over
+    object      847  432 520  0  normal map
+    unused      0 100 672 416

@@ -241,7 +241,7 @@ Math_020011E8::
 ; General logic (not yet identified)
 ; arm at 0x020011E8, 0x10 bytes, class: math
 ; calls: Math_02001290, Math_0200122C
-; called from 3 known site(s)
+; called from 4 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020011E8 08402de9
 	bl       Math_02001290            ; 020011EC 270000eb
@@ -343,7 +343,7 @@ Math_02001260::
 Math_02001290::
 ; Accesses hardware: Hardware divider/sqrt
 ; Leaf function (calls nothing)
-; arm at 0x02001290, 0xA0 bytes, class: math
+; arm at 0x02001290, 0x28 bytes, class: math
 ; called from 1 known site(s)
 	.arm
 	; HW: Hardware divider/sqrt
@@ -363,36 +363,70 @@ Math_02001290::
 	bx       lr                       ; 020012B0 1eff2fe1
 	; HW: Hardware divider/sqrt
 	.word    0x04000280          ; 020012B4
-	.word    0xE59F202C          ; 020012B8
-	.word    0xE3A03000          ; 020012BC
-	.word    0xE1C230B0          ; 020012C0
-	.word    0xE5820010          ; 020012C4
-	.word    0xE5821018          ; 020012C8
-	.word    0xE1A00003          ; 020012CC
-	.word    0xE582001C          ; 020012D0
-	.word    0xE1D200B0          ; 020012D4
-	.word    0xE3100902          ; 020012D8
-	.word    0x1AFFFFFC          ; 020012DC
-	.word    0xE59F0008          ; 020012E0
-	.word    0xE5900000          ; 020012E4
-	.word    0xE12FFF1E          ; 020012E8
+
+
+Math_020012B8::
+; Accesses hardware: Hardware divider/sqrt
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x020012B8, 0x3C bytes, class: math
+; called from 0 known site(s)
+	.arm
+	; HW: Hardware divider/sqrt
+	ldr      r2, [pc, #0x2c]          ; 020012B8 2c209fe5
+	mov      r3, #0                   ; 020012BC 0030a0e3
+	; HW: Hardware divider/sqrt
+	strh     r3, [r2]                 ; 020012C0 b030c2e1
+	; HW: Hardware divider/sqrt
+	str      r0, [r2, #0x10]          ; 020012C4 100082e5
+	; HW: Hardware divider/sqrt
+	str      r1, [r2, #0x18]          ; 020012C8 181082e5
+	mov      r0, r3                   ; 020012CC 0300a0e1
+	; HW: Hardware divider/sqrt
+	str      r0, [r2, #0x1c]          ; 020012D0 1c0082e5
+.loc_020012D4:
+	; HW: Hardware divider/sqrt
+	ldrh     r0, [r2]                 ; 020012D4 b000d2e1
+	tst      r0, #0x8000              ; 020012D8 020910e3
+	bne      .loc_020012D4            ; 020012DC fcffff1a
+	; HW: Hardware divider/sqrt
+	ldr      r0, [pc, #8]             ; 020012E0 08009fe5
+	ldr      r0, [r0]                 ; 020012E4 000090e5
+	bx       lr                       ; 020012E8 1eff2fe1
 	; HW: Hardware divider/sqrt
 	.word    0x04000280          ; 020012EC
 	; HW: Hardware divider/sqrt
 	.word    0x040002A0          ; 020012F0
-	.word    0xE59F202C          ; 020012F4
-	.word    0xE3A03000          ; 020012F8
-	.word    0xE1C230B0          ; 020012FC
-	.word    0xE5820010          ; 02001300
-	.word    0xE5821018          ; 02001304
-	.word    0xE1A00003          ; 02001308
-	.word    0xE582001C          ; 0200130C
-	.word    0xE1D200B0          ; 02001310
-	.word    0xE3100902          ; 02001314
-	.word    0x1AFFFFFC          ; 02001318
-	.word    0xE59F0008          ; 0200131C
-	.word    0xE5900000          ; 02001320
-	.word    0xE12FFF1E          ; 02001324
+
+
+Math_020012F4::
+; Accesses hardware: Hardware divider/sqrt
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x020012F4, 0x3C bytes, class: math
+; called from 0 known site(s)
+	.arm
+	; HW: Hardware divider/sqrt
+	ldr      r2, [pc, #0x2c]          ; 020012F4 2c209fe5
+	mov      r3, #0                   ; 020012F8 0030a0e3
+	; HW: Hardware divider/sqrt
+	strh     r3, [r2]                 ; 020012FC b030c2e1
+	; HW: Hardware divider/sqrt
+	str      r0, [r2, #0x10]          ; 02001300 100082e5
+	; HW: Hardware divider/sqrt
+	str      r1, [r2, #0x18]          ; 02001304 181082e5
+	mov      r0, r3                   ; 02001308 0300a0e1
+	; HW: Hardware divider/sqrt
+	str      r0, [r2, #0x1c]          ; 0200130C 1c0082e5
+.loc_02001310:
+	; HW: Hardware divider/sqrt
+	ldrh     r0, [r2]                 ; 02001310 b000d2e1
+	tst      r0, #0x8000              ; 02001314 020910e3
+	bne      .loc_02001310            ; 02001318 fcffff1a
+	; HW: Hardware divider/sqrt
+	ldr      r0, [pc, #8]             ; 0200131C 08009fe5
+	ldr      r0, [r0]                 ; 02001320 000090e5
+	bx       lr                       ; 02001324 1eff2fe1
 	; HW: Hardware divider/sqrt
 	.word    0x04000280          ; 02001328
 	; HW: Hardware divider/sqrt
@@ -403,7 +437,7 @@ Sub_02001330::
 ; Uses multiply instructions
 ; Leaf function (calls nothing)
 ; arm at 0x02001330, 0x3C bytes
-; called from 1 known site(s)
+; called from 2 known site(s)
 	.arm
 	push     {r4, lr}                 ; 02001330 10402de9
 	ldr      r3, [r0, #4]             ; 02001334 043090e5
@@ -511,7 +545,7 @@ Math_0200144C::
 ; Leaf function (calls nothing)
 ; Contains a loop
 ; arm at 0x0200144C, 0x114 bytes, class: math
-; called from 5 known site(s)
+; called from 7 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0200144C f84f2de9
 	ldr      r2, [r0, #4]             ; 02001450 042090e5
@@ -606,35 +640,28 @@ Math_0200144C::
 
 Math_02001560::
 ; General logic (not yet identified)
-; arm at 0x02001560, 0x44 bytes, class: math
-; calls: Math_020015E4, Math_020015A4, Math_02001678
+; arm at 0x02001560, 0x198 bytes, class: math
+; calls: Math_020011E8
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 02001560 10402de9
 	cmp      r0, #0                   ; 02001564 000050e3
-	ble      Math_020015E4            ; 02001568 1d0000da
+	ble      .loc_020015E4            ; 02001568 1d0000da
 	cmp      r1, #0                   ; 0200156C 000051e3
-	ble      Math_020015A4            ; 02001570 0b0000da
+	ble      .loc_020015A4            ; 02001570 0b0000da
 	cmp      r1, r0                   ; 02001574 000051e1
 	movgt    r2, r0                   ; 02001578 0020a0c1
 	movgt    r4, #0                   ; 0200157C 0040a0c3
 	movgt    r0, #1                   ; 02001580 0100a0c3
-	bgt      Math_02001678            ; 02001584 3b0000ca
+	bgt      .loc_02001678            ; 02001584 3b0000ca
 	movlt    r2, r1                   ; 02001588 0120a0b1
 	movlt    r1, r0                   ; 0200158C 0010a0b1
 	ldrlt    r4, [pc, #0x140]         ; 02001590 40419fb5
 	movlt    r0, #0                   ; 02001594 0000a0b3
-	blt      Math_02001678            ; 02001598 360000ba
+	blt      .loc_02001678            ; 02001598 360000ba
 	ldr      r0, [pc, #0x138]         ; 0200159C 38019fe5
 	pop      {r4, pc}                 ; 020015A0 1080bde8
-
-
-Math_020015A4::
-; General logic (not yet identified)
-; arm at 0x020015A4, 0x40 bytes, class: math
-; calls: Math_02001678
-; called from 1 known site(s)
-	.arm
+.loc_020015A4:
 	bge      .loc_020015DC            ; 020015A4 0c0000aa
 	rsb      r1, r1, #0               ; 020015A8 001061e2
 	cmp      r1, r0                   ; 020015AC 000051e1
@@ -642,24 +669,17 @@ Math_020015A4::
 	movlt    r1, r0                   ; 020015B4 0010a0b1
 	ldrlt    r4, [pc, #0x118]         ; 020015B8 18419fb5
 	movlt    r0, #1                   ; 020015BC 0100a0b3
-	blt      Math_02001678            ; 020015C0 2c0000ba
+	blt      .loc_02001678            ; 020015C0 2c0000ba
 	movgt    r2, r0                   ; 020015C4 0020a0c1
 	ldrgt    r4, [pc, #0x110]         ; 020015C8 10419fc5
 	movgt    r0, #0                   ; 020015CC 0000a0c3
-	bgt      Math_02001678            ; 020015D0 280000ca
+	bgt      .loc_02001678            ; 020015D0 280000ca
 	ldr      r0, [pc, #0x108]         ; 020015D4 08019fe5
 	pop      {r4, pc}                 ; 020015D8 1080bde8
 .loc_020015DC:
 	ldr      r0, [pc, #0xf4]          ; 020015DC f4009fe5
 	pop      {r4, pc}                 ; 020015E0 1080bde8
-
-
-Math_020015E4::
-; General logic (not yet identified)
-; arm at 0x020015E4, 0x7C bytes, class: math
-; calls: Math_02001678, Math_02001660
-; called from 1 known site(s)
-	.arm
+.loc_020015E4:
 	bge      .loc_02001668            ; 020015E4 1f0000aa
 	cmp      r1, #0                   ; 020015E8 000051e3
 	rsb      r0, r0, #0               ; 020015EC 000060e2
@@ -669,36 +689,30 @@ Math_020015E4::
 	movgt    r2, r0                   ; 020015FC 0020a0c1
 	ldrgt    r4, [pc, #0xe0]          ; 02001600 e0409fc5
 	movgt    r0, #1                   ; 02001604 0100a0c3
-	bgt      Math_02001678            ; 02001608 1a0000ca
+	bgt      .loc_02001678            ; 02001608 1a0000ca
 	movlt    r2, r1                   ; 0200160C 0120a0b1
 	movlt    r1, r0                   ; 02001610 0010a0b1
 	ldrlt    r4, [pc, #0xd0]          ; 02001614 d0409fb5
 	movlt    r0, #0                   ; 02001618 0000a0b3
-	blt      Math_02001678            ; 0200161C 150000ba
+	blt      .loc_02001678            ; 0200161C 150000ba
 	ldr      r0, [pc, #0xc8]          ; 02001620 c8009fe5
 	pop      {r4, pc}                 ; 02001624 1080bde8
 .loc_02001628:
 	cmp      r1, #0                   ; 02001628 000051e3
-	ble      Math_02001660            ; 0200162C 0b0000da
+	ble      .loc_02001660            ; 0200162C 0b0000da
 	cmp      r1, r0                   ; 02001630 000051e1
 	movlt    r2, r1                   ; 02001634 0120a0b1
 	movlt    r1, r0                   ; 02001638 0010a0b1
 	ldrlt    r4, [pc, #0xa8]          ; 0200163C a8409fb5
 	movlt    r0, #1                   ; 02001640 0100a0b3
-	blt      Math_02001678            ; 02001644 0b0000ba
+	blt      .loc_02001678            ; 02001644 0b0000ba
 	movgt    r4, #0                   ; 02001648 0040a0c3
 	movgt    r2, r0                   ; 0200164C 0020a0c1
 	movgt    r0, r4                   ; 02001650 0400a0c1
-	bgt      Math_02001678            ; 02001654 070000ca
+	bgt      .loc_02001678            ; 02001654 070000ca
 	mvn      r0, #0xc90               ; 02001658 c90ee0e3
 	pop      {r4, pc}                 ; 0200165C 1080bde8
-
-
-Math_02001660::
-; Leaf function (calls nothing)
-; arm at 0x02001660, 0x18 bytes, class: math
-; called from 1 known site(s)
-	.arm
+.loc_02001660:
 	ldr      r0, [pc, #0x84]          ; 02001660 84009fe5
 	pop      {r4, pc}                 ; 02001664 1080bde8
 .loc_02001668:
@@ -706,14 +720,7 @@ Math_02001660::
 	cmp      r1, #0                   ; 0200166C 000051e3
 	ldrlt    r0, [pc, #0x68]          ; 02001670 68009fb5
 	pop      {r4, pc}                 ; 02001674 1080bde8
-
-
-Math_02001678::
-; General logic (not yet identified)
-; arm at 0x02001678, 0x7C bytes, class: math
-; calls: Math_020011E8
-; called from 3 known site(s)
-	.arm
+.loc_02001678:
 	cmp      r1, #0                   ; 02001678 000051e3
 	moveq    r0, #0                   ; 0200167C 0000a003
 	popeq    {r4, pc}                 ; 02001680 1080bd08
@@ -748,15 +755,7 @@ Math_02001678::
 	.word    0xFFFFCDBC          ; 020016E8
 	.word    0xFFFFE6DE          ; 020016EC
 	.word    0xFFFFDA4D          ; 020016F0
-
-
-Sub_020016F4::
-; General logic (not yet identified)
-; thumb at 0x020016F4, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r2, r3, r6, r7, lr}     ; 020016F4 ccb5
-	lsls     r1, r2, #8               ; 020016F6 1102
+	.word    0x0211B5CC          ; 020016F4
 
 
 Thunk_020016F8::
@@ -767,10 +766,12 @@ Thunk_020016F8::
 	bx       lr                       ; 020016F8 1eff2fe1
 
 
-Sub_020016FC::
+Memcpy_020016FC::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Leaf function (calls nothing)
-; arm at 0x020016FC, 0x2C bytes
-; called from 0 known site(s)
+; Contains a loop
+; arm at 0x020016FC, 0x80 bytes, class: memcpy
+; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020016FC 08402de9
 	cmp      r0, #0                   ; 02001700 000050e3
@@ -784,14 +785,7 @@ Sub_020016FC::
 	bgt      .loc_02001758            ; 02001720 0c0000ca
 	; ptr 0x021175CC
 	ldr      r1, [pc, #0x4c]          ; 02001724 4c109fe5
-
-
-Sub_02001728::
-; General logic (not yet identified)
-; arm at 0x02001728, 0x54 bytes
-; calls: Sub_02001728
-; called from 1 known site(s)
-	.arm
+.loc_02001728:
 	add      r0, r2, r3               ; 02001728 030082e0
 	add      r0, r0, r0, lsr #31      ; 0200172C a00f80e0
 	asr      ip, r0, #1               ; 02001730 c0c0a0e1
@@ -803,7 +797,7 @@ Sub_02001728::
 	sublt    r3, ip, #1               ; 02001748 01304cb2
 	addge    r2, ip, #1               ; 0200174C 01208ca2
 	cmp      r2, r3                   ; 02001750 030052e1
-	ble      Sub_02001728             ; 02001754 f3ffffda
+	ble      .loc_02001728            ; 02001754 f3ffffda
 .loc_02001758:
 	lsl      r0, ip, #1               ; 02001758 8c00a0e1
 	add      r0, r0, #1               ; 0200175C 010080e2
@@ -820,7 +814,7 @@ Display_0200177C::
 ; Accesses hardware: 3D render regs (DISP3DCNT/capture/master bright); Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); Engine B display regs; POSTFLG/POWCNT
 ; Contains a loop
 ; arm at 0x0200177C, 0x148 bytes, class: display
-; calls: Vram_020046BC, Sub_02004EC4, CacheMpu_020076A4, Memcpy_020077F8, Sub_02007EC4
+; calls: Vram_020046BC, Sub_02004EC4, CacheMpu_020076A4, Memcpy_020077F8, Memset_02007EC4
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0200177C f8402de9
@@ -900,14 +894,14 @@ Display_0200177C::
 	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
 	add      r1, r6, #8               ; 02001854 081086e2
 	mov      r2, #0x60                ; 02001858 6020a0e3
-	bl       Sub_02007EC4             ; 0200185C 981900eb
+	bl       Memset_02007EC4          ; 0200185C 981900eb
 	mov      r0, r7                   ; 02001860 0700a0e1
 	; HW: Engine B display regs
 	add      r1, r6, #0x1000          ; 02001864 011a86e2
 	mov      r2, #0x70                ; 02001868 7020a0e3
 	; HW: 3D render regs (DISP3DCNT/capture/master bright)
 	strh     r7, [r6, #0x6c]          ; 0200186C bc76c6e1
-	bl       Sub_02007EC4             ; 02001870 931900eb
+	bl       Memset_02007EC4          ; 02001870 931900eb
 .loc_02001874:
 	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
 	ldr      r0, [pc, #0x40]          ; 02001874 40009fe5
@@ -1314,13 +1308,14 @@ Gx3d_02001C38::
 	; HW: 3D geometry engine (GXFIFO/commands/GXSTAT)
 	ldr      r1, [pc, #0xc]           ; 02001C38 0c109fe5
 	mov      r2, #0x16                ; 02001C3C 1620a0e3
-	; ptr 0x020046A0
+	; func pointer
 	ldr      ip, [pc, #8]             ; 02001C40 08c09fe5
 	; HW: 3D geometry engine (GXFIFO/commands/GXSTAT)
 	str      r2, [r1]                 ; 02001C44 002081e5
 	bx       ip                       ; 02001C48 1cff2fe1
 	; HW: 3D geometry engine (GXFIFO/commands/GXSTAT)
 	.word    0x04000400          ; 02001C4C
+	; func pointer -> Sub_020046A0
 	.word    0x020046A0          ; 02001C50
 
 
@@ -1333,13 +1328,14 @@ Gx3d_02001C54::
 	; HW: 3D geometry engine (GXFIFO/commands/GXSTAT)
 	ldr      r1, [pc, #0xc]           ; 02001C54 0c109fe5
 	mov      r2, #0x17                ; 02001C58 1720a0e3
-	; ptr 0x0200467C
+	; func pointer
 	ldr      ip, [pc, #8]             ; 02001C5C 08c09fe5
 	; HW: 3D geometry engine (GXFIFO/commands/GXSTAT)
 	str      r2, [r1]                 ; 02001C60 002081e5
 	bx       ip                       ; 02001C64 1cff2fe1
 	; HW: 3D geometry engine (GXFIFO/commands/GXSTAT)
 	.word    0x04000400          ; 02001C68
+	; func pointer -> Sub_0200467C
 	.word    0x0200467C          ; 02001C6C
 
 
@@ -1544,8 +1540,9 @@ Gx3d_02001D98::
 
 Gx3d_02001E30::
 ; Accesses hardware: 3D geometry engine (GXFIFO/commands/GXSTAT)
-; arm at 0x02001E30, 0x90 bytes, class: gx3d
-; calls: Irq_02007A4C, Memcpy_020077F8, Sub_02007EC4
+; Contains a loop
+; arm at 0x02001E30, 0xB4 bytes, class: gx3d
+; calls: Irq_02007A4C, Memcpy_020077F8, Memset_02007EC4
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, lr}     ; 02001E30 f0402de9
@@ -1583,29 +1580,23 @@ Gx3d_02001E30::
 	; HW: 3D geometry engine (GXFIFO/commands/GXSTAT)
 	mov      r1, r4                   ; 02001E98 0410a0e1
 	mov      r2, #0x10                ; 02001E9C 1020a0e3
-	bl       Sub_02007EC4             ; 02001EA0 071800eb
+	bl       Memset_02007EC4          ; 02001EA0 071800eb
 	mov      r0, r5                   ; 02001EA4 0500a0e1
 	; HW: 3D geometry engine (GXFIFO/commands/GXSTAT)
 	add      r1, r4, #0x30            ; 02001EA8 301084e2
 	mov      r2, #0x60                ; 02001EAC 6020a0e3
-	bl       Sub_02007EC4             ; 02001EB0 031800eb
+	bl       Memset_02007EC4          ; 02001EB0 031800eb
 .loc_02001EB4:
 	mov      r2, #0                   ; 02001EB4 0020a0e3
 	; HW: 3D geometry engine (GXFIFO/commands/GXSTAT)
 	ldr      r0, [pc, #0x20]          ; 02001EB8 20009fe5
 	mov      r1, r2                   ; 02001EBC 0210a0e1
-
-
-Gx3d_02001EC0::
-; General logic (not yet identified)
-; arm at 0x02001EC0, 0x24 bytes, class: gx3d
-; calls: Gx3d_02001EC0
-; called from 1 known site(s)
-	.arm
+.loc_02001EC0:
 	add      r2, r2, #1               ; 02001EC0 012082e2
+	; HW: 3D geometry engine (GXFIFO/commands/GXSTAT)
 	str      r1, [r0]                 ; 02001EC4 001080e5
 	cmp      r2, #0x20                ; 02001EC8 200052e3
-	blt      Gx3d_02001EC0            ; 02001ECC fbffffba
+	blt      .loc_02001EC0            ; 02001ECC fbffffba
 	add      sp, sp, #0xc             ; 02001ED0 0cd08de2
 	pop      {r4, r5, r6, r7, pc}     ; 02001ED4 f080bde8
 	.word    0x021460E4          ; 02001ED8

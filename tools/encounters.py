@@ -5,6 +5,7 @@ STAGE_DATA.PAK entries
   0     265 map records of 0x40 bytes (16 u32):
           [0] map id (matched by stage_find_map_record, 0x020B35BC)
           [3] default stage id, used when flags bit 0x10 is set (0x020B3420)
+          [6] music (docs/sound_list.md), -1 = none
           [8] flags: bit0/1/2 select how the two condition flags [12]/[13] are tested, 0x10 = has default stage
           [12],[13] event-flag conditions (-1 = none)
           [14] group size  [15] percent: with rand(100) >= [15] the battle has [14] enemies, else 1

@@ -19,6 +19,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import checks  # noqa: E402
+import script_asm  # noqa: E402
 import script_dis  # noqa: E402
 import species_table  # noqa: E402
 
@@ -52,18 +54,19 @@ def apply(rom, txt=DEFAULT_TXT):
     if not os.path.exists(txt):
         return False
     p = rom.pak(PAK_NAME)
-    for n, line in enumerate(open(txt), 1):
-        s = line.split("#")[0].split()
-        if not s:
-            continue
-        try:
-            idx, pc, op, a, b = int(s[0]), int(s[1], 0), BYNAME[s[2]], int(s[3], 0), int(s[4], 0)
-            ent = p.entries[idx]
-            assert struct.unpack_from("<I", ent, pc)[0] == op
-            struct.pack_into("<ii", ent, pc + 4, a, b)
-        except (KeyError, ValueError, IndexError, AssertionError, struct.error):
-            sys.exit("%s:%d: bad or stale line: %s" % (txt, n, line.strip()))
-    return p.dirty()
+    changed = False
+    rows = checks.Rows(txt)
+    for n, w in rows:
+        with rows.line(n):
+            checks.columns(w, ("script", "offset", "operation", "species", "level or percent"))
+            if w[2] not in BYNAME:
+                raise ValueError("unknown operation '%s' (%s)" % (w[2], " or ".join(BYNAME)))
+            species = checks.number(w[3], "species", 0, checks.SPECIES - 1)
+            v = checks.number(w[4], "level", 1, checks.MAX_LEVEL) if w[2] == "give_digimon" else \
+                checks.number(w[4], "percent", 0, 255)
+            changed |= script_asm.apply_row(p, rows, n, w, BYNAME[w[2]], (species, v))
+    rows.done()
+    return changed
 
 
 def main(argv):

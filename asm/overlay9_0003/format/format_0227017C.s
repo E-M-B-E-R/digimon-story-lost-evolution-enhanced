@@ -82,7 +82,7 @@ NetStepMatch::
 	ldrne    r0, [pc, #0x30]          ; 02270270 30009f15
 	strne    r0, [r5, #0x20]          ; 02270274 20008515
 	popne    {r3, r4, r5, pc}         ; 02270278 3880bd18
-	bl       #0x20af174               ; 0227027C bcfbf8eb
+	bl       Sub_020AF174             ; 0227027C bcfbf8eb
 	ldr      r0, [pc, #0x20]          ; 02270280 20009fe5
 	str      r0, [r5, #0x20]          ; 02270284 200085e5
 	pop      {r3, r4, r5, pc}         ; 02270288 3880bde8
@@ -91,7 +91,7 @@ NetStepMatch::
 	mov      r2, #1                   ; 02270290 0120a0e3
 	mov      r0, r5                   ; 02270294 0500a0e1
 	str      r2, [r1]                 ; 02270298 002081e5
-	bl       Sub_02079118             ; 0227029C 9d23f8eb
+	bl       TaskDelete               ; 0227029C 9d23f8eb
 	pop      {r3, r4, r5, pc}         ; 022702A0 3880bde8
 	; ptr to string "mat step=%d"
 	.word    0x02275960          ; 022702A4
@@ -186,7 +186,7 @@ NetStepExchange::
 	str      r0, [r4, #0x24]          ; 022703A8 240084e5
 	pop      {r3, r4, r5, pc}         ; 022703AC 3880bde8
 .loc_022703B0:
-	bl       #0x21008d0               ; 022703B0 4641faeb
+	bl       Sub_021008D0             ; 022703B0 4641faeb
 	cmp      r0, #0                   ; 022703B4 000050e3
 	ldrne    r0, [pc, #0x20]          ; 022703B8 20009f15
 	strne    r0, [r4, #0x24]          ; 022703BC 24008415
@@ -196,7 +196,7 @@ NetStepExchange::
 	mov      r2, #1                   ; 022703C8 0120a0e3
 	mov      r0, r4                   ; 022703CC 0400a0e1
 	str      r2, [r1]                 ; 022703D0 002081e5
-	bl       Sub_02079118             ; 022703D4 4f23f8eb
+	bl       TaskDelete               ; 022703D4 4f23f8eb
 	pop      {r3, r4, r5, pc}         ; 022703D8 3880bde8
 	; ptr to string "exc step=%d"
 	.word    0x0227596C          ; 022703DC
@@ -304,20 +304,15 @@ NetStepTng::
 	ldrne    r0, [pc, #0x7c]          ; 02270514 7c009f15
 	strne    r0, [r4, #0x24]          ; 02270518 24008415
 	moveq    r0, #0x7d0               ; 0227051C 7d0ea003
-	.thumb
-.loc_02270520:
-	movs     r4, r4                   ; 02270520 2400
-	lsls     r4, r0, #0x16            ; 02270522 8405
-	strh     r0, [r7]                 ; 02270524 3880
-	pop.w    {r1, r5, r7, fp, lr}     ; 02270526 bde8a248
-	.byte    0xFA                ; 0227052A
-	.byte    0xEB                ; 0227052B
-	.arm
+	streq    r0, [r4, #0x24]          ; 02270520 24008405
+	pop      {r3, r4, r5, pc}         ; 02270524 3880bde8
+.loc_02270528:
+	bl       Sub_021027B8             ; 02270528 a248faeb
 	add      r0, r5, #0x820           ; 0227052C 820e85e2
 	str      r0, [r4, #0x24]          ; 02270530 240084e5
 	pop      {r3, r4, r5, pc}         ; 02270534 3880bde8
 .loc_02270538:
-	bl       #0x2102800               ; 02270538 b048faeb
+	bl       Sub_02102800             ; 02270538 b048faeb
 	cmp      r0, #0                   ; 0227053C 000050e3
 	movne    r0, #0xfa0               ; 02270540 fa0ea013
 	strne    r0, [r4, #0x24]          ; 02270544 24008415
@@ -331,7 +326,7 @@ NetStepTng::
 	str      r0, [r4, #0x24]          ; 02270560 240084e5
 	pop      {r3, r4, r5, pc}         ; 02270564 3880bde8
 .loc_02270568:
-	bl       #0x210188c               ; 02270568 c744faeb
+	bl       Sub_0210188C             ; 02270568 c744faeb
 	cmp      r0, #0                   ; 0227056C 000050e3
 	movne    r0, #0xfa0               ; 02270570 fa0ea013
 	strne    r0, [r4, #0x24]          ; 02270574 24008415
@@ -341,7 +336,7 @@ NetStepTng::
 	mov      r2, #1                   ; 02270580 0120a0e3
 	mov      r0, r4                   ; 02270584 0400a0e1
 	str      r2, [r1]                 ; 02270588 002081e5
-	bl       Sub_02079118             ; 0227058C e122f8eb
+	bl       TaskDelete               ; 0227058C e122f8eb
 	pop      {r3, r4, r5, pc}         ; 02270590 3880bde8
 	; ptr to string "tng step=%d"
 	.word    0x02275978          ; 02270594

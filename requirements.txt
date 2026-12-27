@@ -1,0 +1,2 @@
+# Always needed (installed by `make setup`)
+capstone==5.0.9

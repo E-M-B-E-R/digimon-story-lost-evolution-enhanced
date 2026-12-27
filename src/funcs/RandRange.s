@@ -1,5 +1,5 @@
 @module arm9
-@replace RandRange 0x020791F4 0x38 arm
+@replace RandRange 0x020791F4 0x38 arm ; unedited 6F3B781C
 	push {r3, lr}
 	ldr r2, Pool_02079228
 	movs r1, r0

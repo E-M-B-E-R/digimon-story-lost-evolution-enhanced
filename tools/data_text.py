@@ -19,6 +19,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import checks  # noqa: E402
 import encounters  # noqa: E402
 import species_table  # noqa: E402
 
@@ -34,7 +35,7 @@ def export(ex, out):
     names = {r["id"]: r["name"] for r in species_table.load(ex)}
     maps, drops, stages = encounters.load(ex)
     L = ["# Wild encounter data (STAGE_DATA.PAK).  Edit, then `make build`.  See docs/encounters.md.",
-         "# map: id, ?, ?, default_stage, ?, ?, ?, ?, flags, ?, ?, ?, cond1, cond2, group_size, group_percent"]
+         "# map: id, ?, ?, default_stage, ?, ?, music, ?, flags, ?, ?, ?, cond1, cond2, group_size, group_percent"]
     for m in maps:
         L.append("map  " + fmt(m))
     L += ["", "# drop: 6 x (chance in 1/1000, item id)"]
@@ -54,31 +55,78 @@ def export(ex, out):
     print("wrote %s (%d maps, %d drop rows, %d stages)" % (out, len(maps), len(drops), len(stages)))
 
 
+MAP_FIELDS = 16
+MAP_ROWS, STAGES = checks.MAP_ROWS, checks.STAGES
+# The game compares with the number of records in one instruction each; not every number fits into it, so empty
+# records fill the table up.  (address, instruction without the number, records that the number leaves out, original count)
+MAP_COUNT = 0x020B35D0, 0xE26C1000, 1, 265      # rsb r1, ip, #count - 1
+DROP_COUNT = 0x020B384C, 0xE3500000, 0, 247     # cmp r0, #count
+MAX_STAGE = 0x4240                              # the game's buffer for one stage
+
+
 def parse(path):
     maps, drops, stages, cur = [], [], {}, None
-    for n, line in enumerate(open(path), 1):
-        s = line.split("#")[0].split()
-        if not s:
-            continue
-        try:
-            if s[0] == "map":
-                v = [int(x, 0) & 0xFFFFFFFF for x in s[1:]]
-                assert len(v) == 16
-                maps.append(v)
-            elif s[0] == "drop":
-                v = [int(x, 0) & 0xFFFFFFFF for x in s[1:]]
-                assert len(v) == 12
-                drops.append(v)
-            elif s[0] == "stage":
-                sid, h0, h1 = (int(x, 0) for x in s[1:4])
-                cur = stages[sid + 2] = {"kind": "records", "header": (h0, h1), "records": []}
+    rows, used = checks.Rows(path), []
+    word = lambda x, what: checks.number(x, what, -0x80000000, 0xFFFFFFFF) & 0xFFFFFFFF
+    for n, w in rows:
+        with rows.line(n):
+            if w[0] == "map":
+                checks.columns(w[1:], ["value %d" % (i + 1) for i in range(MAP_FIELDS)])
+                rows.once(n, ("map", checks.integer(w[1], "map id")), "map %s" % w[1])
+                checks.number(w[2], "map picture row (data/maps.txt)", 0, MAP_ROWS - 1)
+                checks.number(w[4], "stage", 0, STAGES - 1, none=-1)
+                maps.append([word(x, "value") for x in w[1:]])
+            elif w[0] == "drop":
+                checks.columns(w[1:], [t % i for i in range(1, 7) for t in ("chance %d", "item %d")])
+                drops.append(None)      # keeps the numbering when the row is bad
+                v = []
+                for chance, item in zip(w[1::2], w[2::2]):
+                    v += [checks.number(chance, "chance", 0, 1000),
+                          checks.number(item, "item", 0, checks.ITEMS - 1, none=-1) & 0xFFFFFFFF]
+                drops[-1] = v
+            elif w[0] == "stage":
+                cur = None
+                checks.columns(w[1:], ("stage", "h0", "h1"))
+                sid = checks.number(w[1], "stage", 0, STAGES - 1)
+                cur = {"kind": "records", "header": (0, 0), "records": []}
+                rows.once(n, ("stage", sid), "stage %d" % sid)
+                h = checks.number(w[2], "h0", 0, 0x7FFFFFFF), checks.number(w[3], "h1", 0, 0x7FFFFFFF)
+                if h[0] > h[1]:
+                    raise ValueError("h0 (%d) is the lower limit and must not be above h1 (%d)" % h)
+                cur["header"] = h
+                stages[sid + 2] = cur
             else:
-                v = [int(x, 0) & 0xFFFFFFFF for x in s]
-                assert len(v) == 7 and cur is not None
+                checks.integer(w[0], "expected `map`, `drop`, `stage` or an enemy id")
+                if cur is None:
+                    if not stages and not rows.bad:
+                        raise ValueError("this enemy comes before any `stage` line")
+                    continue            # the stage line itself was bad
+                checks.columns(w, ("enemy", "cond1", "cond2", "cond3", "cond4", "weight", "drop_row"))
+                v = [checks.number(w[0], "enemy", 0, checks.ENEMIES - 1)]
+                v += [checks.number(x, "event flag", 1 - checks.FLAGS, checks.FLAGS - 1) & 0xFFFFFFFF for x in w[1:5]]
+                v += [checks.number(w[5], "weight", 0, 0x7FFFFFFF), checks.number(w[6], "drop row", 0, 0x7FFFFFFF)]
+                used.append((n, v[6]))
                 cur["records"].append(tuple(v))
-        except (ValueError, AssertionError):
-            sys.exit("%s:%d: bad line: %s" % (path, n, line.strip()))
+    if drops:
+        for n, row in used:
+            if row >= len(drops):
+                rows.error(n, "drop row %d does not exist (0 to %d)" % (row, len(drops) - 1))
+    rows.done()
     return maps, drops, stages
+
+
+def fill(rom, records, empty, count):
+    """Join the records, with empty ones up to a number the game can compare with."""
+    addr, code, less, least = count
+    n = max(len(records), least)
+    while (n - less) > 255 and (n - less) % 4:
+        n += 1
+    if n - less >= 1024:
+        raise ValueError("data/encounters.txt: %d records of one kind; the game can have %d" % (len(records), 1020 + less))
+    if n > least:
+        v = n - less
+        rom.patch_word(addr, code | (v if v < 256 else 0xF00 | v >> 2))
+    return b"".join(records) + empty * (n - len(records))
 
 
 def apply(rom, txt=DEFAULT_TXT):
@@ -89,11 +137,18 @@ def apply(rom, txt=DEFAULT_TXT):
     maps, drops, stages = parse(txt)
     p = rom.pak(PAK_NAME)
     if maps:
-        p.entries[0][:] = b"".join(struct.pack("<16I", *m) for m in maps)
+        p.entries[0][:] = fill(rom, [struct.pack("<16I", *m) for m in maps], struct.pack("<16i", 0x7FFFFFFF, *[-1] * 15), MAP_COUNT)
     if drops:
-        p.entries[1][:] = b"".join(struct.pack("<12I", *d) for d in drops)
-    for i, st in stages.items():
+        p.entries[1][:] = fill(rom, [struct.pack("<12I", *d) for d in drops], struct.pack("<12i", *[0, -1] * 6), DROP_COUNT)
+    for i, st in sorted(stages.items()):
+        if i > len(p.orig):
+            sys.exit("%s: stage %d is missing: new stages have no gaps" % (checks.shown(txt), len(p.orig) - 2))
+        if i == len(p.orig):
+            p.add(like=2)
         p.entries[i][:] = tables.encode_stage(st)
+        if len(p.entries[i]) > MAX_STAGE:
+            sys.exit("%s: stage %d has %d enemies, the game has room for %d" % (
+                checks.shown(txt), i - 2, len(st["records"]), (MAX_STAGE - 16) // 28))
     return p.dirty()
 
 

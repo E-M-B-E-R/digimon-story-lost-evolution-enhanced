@@ -1,5 +1,5 @@
 @module arm9
-@replace EncounterBuildWildParty 0x020A0410 0x11C arm
+@replace EncounterBuildWildParty 0x020A0410 0x11C arm ; unedited B81C5CDE
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x14
 	mov sb, r0
@@ -20,15 +20,15 @@
 	ldrge r8, [r4, #0x38]
 	mov r1, #0
 	add r0, sp, #0
-Sub_020A0460:
+.loc_020A0460:
 	str r1, [r0, r1, lsl #2]
 	add r1, r1, #1
 	cmp r1, #5
-	blt Sub_020A0460
+	blt .loc_020A0460
 	mov r7, #0
 	add r4, sp, #0
 	mov r5, #5
-Sub_020A047C:
+.loc_020A047C:
 	mov r0, r5
 	bl RandRange
 	cmp r0, r7
@@ -46,12 +46,12 @@ Sub_020A047C:
 .loc_020A04B4:
 	add r7, r7, #1
 	cmp r7, #5
-	blt Sub_020A047C
+	blt .loc_020A047C
 	cmp r8, #0
 	mov r4, #0
-	ble Sub_020A0518
+	ble .loc_020A0518
 	add r5, sp, #0
-Sub_020A04D0:
+.loc_020A04D0:
 	mov r0, r6
 	bl StageEncounterPick
 	mov r1, r0
@@ -69,8 +69,8 @@ Sub_020A04D0:
 	add r4, r4, #1
 	strb r2, [r1, #0x1c]
 	cmp r4, r8
-	blt Sub_020A04D0
-Sub_020A0518:
+	blt .loc_020A04D0
+.loc_020A0518:
 	bl StageEncountersFree
 	bl DropTableClose
 	bl StageDataClose

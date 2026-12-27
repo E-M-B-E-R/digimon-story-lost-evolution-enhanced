@@ -6,7 +6,7 @@
 
 Sub_0224CCA8::
 ; Leaf function (calls nothing)
-; arm at 0x0224CCA8, 0x64 bytes
+; arm at 0x0224CCA8, 0x18 bytes
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [pc, #0xc]           ; 0224CCA8 0c009fe5
@@ -15,31 +15,41 @@ Sub_0224CCA8::
 	ldrsh    r0, [r0, #0x3c]          ; 0224CCB4 fc03d0e1
 	bx       lr                       ; 0224CCB8 1eff2fe1
 	.word    0x02263D90          ; 0224CCBC
-	.word    0xE59F1040          ; 0224CCC0
-	.word    0xE3A0C000          ; 0224CCC4
-	.word    0xE5910000          ; 0224CCC8
-	.word    0xE3E03000          ; 0224CCCC
-	.word    0xE2800B01          ; 0224CCD0
-	.word    0xE1C0CCB0          ; 0224CCD4
-	.word    0xE5910000          ; 0224CCD8
-	.word    0xE2800B01          ; 0224CCDC
-	.word    0xE1C0CCB2          ; 0224CCE0
-	.word    0xE28C0001          ; 0224CCE4
-	.word    0xE5912000          ; 0224CCE8
-	.word    0xE1A00800          ; 0224CCEC
-	.word    0xE082210C          ; 0224CCF0
-	.word    0xE1A0C840          ; 0224CCF4
-	.word    0xE5823464          ; 0224CCF8
-	.word    0xE35C0003          ; 0224CCFC
-	.word    0xBAFFFFF7          ; 0224CD00
-	.word    0xE12FFF1E          ; 0224CD04
+
+
+Memcpy_0224CCC0::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x0224CCC0, 0x4C bytes, class: memcpy
+; called from 1 known site(s)
+	.arm
+	ldr      r1, [pc, #0x40]          ; 0224CCC0 40109fe5
+	mov      ip, #0                   ; 0224CCC4 00c0a0e3
+	ldr      r0, [r1]                 ; 0224CCC8 000091e5
+	mvn      r3, #0                   ; 0224CCCC 0030e0e3
+	add      r0, r0, #0x400           ; 0224CCD0 010b80e2
+	strh     ip, [r0, #0xc0]          ; 0224CCD4 b0ccc0e1
+	ldr      r0, [r1]                 ; 0224CCD8 000091e5
+	add      r0, r0, #0x400           ; 0224CCDC 010b80e2
+	strh     ip, [r0, #0xc2]          ; 0224CCE0 b2ccc0e1
+.loc_0224CCE4:
+	add      r0, ip, #1               ; 0224CCE4 01008ce2
+	ldr      r2, [r1]                 ; 0224CCE8 002091e5
+	lsl      r0, r0, #0x10            ; 0224CCEC 0008a0e1
+	add      r2, r2, ip, lsl #2       ; 0224CCF0 0c2182e0
+	asr      ip, r0, #0x10            ; 0224CCF4 40c8a0e1
+	str      r3, [r2, #0x464]         ; 0224CCF8 643482e5
+	cmp      ip, #3                   ; 0224CCFC 03005ce3
+	blt      .loc_0224CCE4            ; 0224CD00 f7ffffba
+	bx       lr                       ; 0224CD04 1eff2fe1
 	.word    0x02263D90          ; 0224CD08
 
 
 Sub_0224CD0C::
 ; General logic (not yet identified)
 ; arm at 0x0224CD0C, 0xA4 bytes
-; calls: Sub_0224D8D8
+; calls: Memcpy_0224D8D8
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, lr}             ; 0224CD0C 30402de9
@@ -61,14 +71,14 @@ Sub_0224CD0C::
 	mov      r1, #2                   ; 0224CD4C 0210a0e3
 	add      r2, r2, #0x64            ; 0224CD50 642082e2
 	add      r2, r2, #0x400           ; 0224CD54 012b82e2
-	bl       Sub_0224D8D8             ; 0224CD58 de0200eb
+	bl       Memcpy_0224D8D8          ; 0224CD58 de0200eb
 	ldr      r1, [r5]                 ; 0224CD5C 001095e5
 	add      r0, r1, #0x400           ; 0224CD60 010b81e2
 	ldrsh    r0, [r0, #0xc2]          ; 0224CD64 f20cd0e1
 	cmp      r0, #0                   ; 0224CD68 000050e3
 	beq      .loc_0224CD90            ; 0224CD6C 0700000a
 	add      r0, r1, #0x470           ; 0224CD70 470e81e2
-	bl       Sub_020892D0             ; 0224CD74 55f1f8eb
+	bl       CanvasClear              ; 0224CD74 55f1f8eb
 	ldr      r0, [r5]                 ; 0224CD78 000095e5
 	add      r0, r0, #0x470           ; 0224CD7C 470e80e2
 	bl       GfxResourceFree          ; 0224CD80 24f1f8eb
@@ -87,9 +97,11 @@ Sub_0224CD0C::
 
 
 Sub_0224CDB0::
+; References strings: "Total"
+; Uses multiply instructions
 ; Contains a loop
-; arm at 0x0224CDB0, 0x1E0 bytes
-; calls: Sub_0224CF90
+; arm at 0x0224CDB0, 0x6B4 bytes
+; calls: Sub_0224CD0C
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0224CDB0 f04f2de9
@@ -126,7 +138,7 @@ Sub_0224CDB0::
 	strh     r2, [sp, #0x16]          ; 0224CE24 b621cde1
 	strh     sl, [sp, #0xc]           ; 0224CE28 bca0cde1
 	strh     r1, [sp, #0xe]           ; 0224CE2C be10cde1
-	bl       Thunk_02088128           ; 0224CE30 bcecf8eb
+	bl       ImageLoad                ; 0224CE30 bcecf8eb
 	mov      r6, #1                   ; 0224CE34 0160a0e3
 	add      r0, sp, #0x10            ; 0224CE38 10008de2
 	str      r6, [sp]                 ; 0224CE3C 00608de5
@@ -179,12 +191,12 @@ Sub_0224CDB0::
 	rsb      r1, r2, #0x27c           ; 0224CEF8 9f1f62e2
 	add      r5, sl, #1               ; 0224CEFC 01508ae2
 	cmp      r0, r1                   ; 0224CF00 010050e1
-	blt      Sub_0224CF90             ; 0224CF04 210000ba
+	blt      .loc_0224CF90            ; 0224CF04 210000ba
 	rsb      r1, r2, #0x378           ; 0224CF08 de1f62e2
 	cmp      r0, r1                   ; 0224CF0C 010050e1
 	mov      r1, #0x10                ; 0224CF10 1010a0e3
 	add      r2, sp, #0x70            ; 0224CF14 70208de2
-	bgt      Sub_0224CF90             ; 0224CF18 1c0000ca
+	bgt      .loc_0224CF90            ; 0224CF18 1c0000ca
 	mov      r0, #0x70                ; 0224CF1C 7000a0e3
 	str      r1, [sp, #0x74]          ; 0224CF20 74108de5
 	str      r0, [sp, #0x78]          ; 0224CF24 78008de5
@@ -216,22 +228,15 @@ Sub_0224CDB0::
 .loc_0224CF88:
 	mov      r1, #0x24                ; 0224CF88 2410a0e3
 	b        .loc_0224D03C            ; 0224CF8C 2a0000ea
-
-
-Sub_0224CF90::
-; General logic (not yet identified)
-; arm at 0x0224CF90, 0x58 bytes
-; calls: Sub_0224CFE8
-; called from 1 known site(s)
-	.arm
+.loc_0224CF90:
 	cmp      r0, #0xe2                ; 0224CF90 e20050e3
 	mov      r2, #0x10                ; 0224CF94 1020a0e3
 	add      r8, sp, #0x70            ; 0224CF98 70808de2
 	mov      r6, #0                   ; 0224CF9C 0060a0e3
-	blt      Sub_0224CFE8             ; 0224CFA0 100000ba
+	blt      .loc_0224CFE8            ; 0224CFA0 100000ba
 	ldr      r1, [pc, #0x4a4]         ; 0224CFA4 a4149fe5
 	cmp      r0, r1                   ; 0224CFA8 010050e1
-	bgt      Sub_0224CFE8             ; 0224CFAC 0d0000ca
+	bgt      .loc_0224CFE8            ; 0224CFAC 0d0000ca
 	mov      sb, #0x60                ; 0224CFB0 6090a0e3
 	str      r2, [sp, #0x74]          ; 0224CFB4 74208de5
 	str      sb, [sp, #0x78]          ; 0224CFB8 78908de5
@@ -246,18 +251,11 @@ Sub_0224CF90::
 	str      r0, [r2, #0x464]         ; 0224CFDC 640482e5
 	ldr      r0, [r4]                 ; 0224CFE0 000094e5
 	b        .loc_0224D03C            ; 0224CFE4 140000ea
-
-
-Sub_0224CFE8::
-; General logic (not yet identified)
-; arm at 0x0224CFE8, 0x5C bytes
-; calls: Sub_0224D044
-; called from 1 known site(s)
-	.arm
+.loc_0224CFE8:
 	cmp      r0, #0                   ; 0224CFE8 000050e3
-	blt      Sub_0224D044             ; 0224CFEC 140000ba
+	blt      .loc_0224D044            ; 0224CFEC 140000ba
 	cmp      r0, #0x17                ; 0224CFF0 170050e3
-	bgt      Sub_0224D044             ; 0224CFF4 120000ca
+	bgt      .loc_0224D044            ; 0224CFF4 120000ca
 	mov      r6, #0x60                ; 0224CFF8 6060a0e3
 	mov      r1, #0                   ; 0224CFFC 0010a0e3
 	str      r2, [sp, #0x74]          ; 0224D000 74208de5
@@ -272,22 +270,13 @@ Sub_0224CFE8::
 	ldr      r0, [r4]                 ; 0224D024 000094e5
 	add      r0, r0, #0x500           ; 0224D028 050c80e2
 	ldrsh    r0, [r0, #0x38]          ; 0224D02C f803d0e1
-	bl       Sub_020AC8E4             ; 0224D030 2b7ef9eb
+	bl       ItemGetRecord            ; 0224D030 2b7ef9eb
 	ldr      r0, [r4]                 ; 0224D034 000094e5
 	mov      r1, #0xb                 ; 0224D038 0b10a0e3
 .loc_0224D03C:
 	ldr      r0, [r0, #0x464]         ; 0224D03C 640490e5
 	b        .loc_0224D090            ; 0224D040 120000ea
-
-
-Sub_0224D044::
-; References strings: "Total"
-; Uses multiply instructions
-; Contains a loop
-; arm at 0x0224D044, 0x420 bytes
-; calls: Sub_0224CD0C
-; called from 1 known site(s)
-	.arm
+.loc_0224D044:
 	mov      r6, #0x60                ; 0224D044 6060a0e3
 	mov      r1, #0                   ; 0224D048 0010a0e3
 	str      r2, [sp, #0x74]          ; 0224D04C 74208de5
@@ -302,13 +291,13 @@ Sub_0224D044::
 	ldr      r0, [r4]                 ; 0224D070 000094e5
 	add      r0, r0, #0x500           ; 0224D074 050c80e2
 	ldrsh    r0, [r0, #0x38]          ; 0224D078 f803d0e1
-	bl       Sub_020AC8E4             ; 0224D07C 187ef9eb
+	bl       ItemGetRecord            ; 0224D07C 187ef9eb
 	ldr      r0, [r0, #0xc]           ; 0224D080 0c0090e5
 	ldr      r2, [r4]                 ; 0224D084 002094e5
 	ldrh     r1, [r0]                 ; 0224D088 b010d0e1
 	ldr      r0, [r2, #0x464]         ; 0224D08C 640492e5
 .loc_0224D090:
-	bl       Sub_02084F00             ; 0224D090 9adff8eb
+	bl       ObjSetAnim               ; 0224D090 9adff8eb
 	ldr      r8, [pc, #0x3c0]         ; 0224D094 c0839fe5
 	mov      fp, #0x38                ; 0224D098 38b0a0e3
 	mov      sl, #0x78                ; 0224D09C 78a0a0e3
@@ -338,11 +327,11 @@ Sub_0224D044::
 	str      r0, [r2, #0x46c]         ; 0224D0FC 6c0482e5
 	ldr      r0, [r4]                 ; 0224D100 000094e5
 	ldr      r0, [r0, #0x468]         ; 0224D104 680490e5
-	bl       Sub_02084F00             ; 0224D108 7cdff8eb
+	bl       ObjSetAnim               ; 0224D108 7cdff8eb
 	ldr      r0, [r4]                 ; 0224D10C 000094e5
 	mov      r1, #3                   ; 0224D110 0310a0e3
 	ldr      r0, [r0, #0x46c]         ; 0224D114 6c0490e5
-	bl       Sub_02084F00             ; 0224D118 78dff8eb
+	bl       ObjSetAnim               ; 0224D118 78dff8eb
 	ldr      r0, [r4]                 ; 0224D11C 000094e5
 	add      r0, r0, #0x400           ; 0224D120 010b80e2
 	ldrsh    r1, [r0, #0xc0]          ; 0224D124 f01cd0e1
@@ -401,13 +390,13 @@ Sub_0224D044::
 	lslne    r0, r0, #0x10            ; 0224D1F0 0008a011
 	asrne    sl, r0, #0x10            ; 0224D1F4 40a8a011
 	bne      .loc_0224D228            ; 0224D1F8 0a00001a
-	bl       Thunk_0207A3C0           ; 0224D1FC 6fb4f8eb
+	bl       PadGetPressed            ; 0224D1FC 6fb4f8eb
 	tst      r0, #1                   ; 0224D200 010010e3
 	addne    r0, r8, #1               ; 0224D204 01008812
 	lslne    r0, r0, #0x10            ; 0224D208 0008a011
 	asrne    r8, r0, #0x10            ; 0224D20C 4088a011
 	bne      .loc_0224D228            ; 0224D210 0400001a
-	bl       Thunk_0207A3C0           ; 0224D214 69b4f8eb
+	bl       PadGetPressed            ; 0224D214 69b4f8eb
 	tst      r0, #2                   ; 0224D218 020010e3
 	addne    r0, r7, #1               ; 0224D21C 01008712
 	lslne    r0, r0, #0x10            ; 0224D220 0008a011
@@ -426,7 +415,7 @@ Sub_0224D044::
 	ldrsh    r2, [r1, #0xc0]          ; 0224D24C f02cd1e1
 	add      r2, r2, #1               ; 0224D250 012082e2
 	strh     r2, [r1, #0xc0]          ; 0224D254 b02cc1e1
-	bl       Sub_0208C1D4             ; 0224D258 ddfbf8eb
+	bl       SoundEffectPlay          ; 0224D258 ddfbf8eb
 	b        .loc_0224D304            ; 0224D25C 280000ea
 .loc_0224D260:
 	cmp      r8, #0                   ; 0224D260 000058e3
@@ -483,7 +472,7 @@ Sub_0224D044::
 	popeq    {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0224D318 f08fbd08
 	ldr      r0, [r4]                 ; 0224D31C 000094e5
 	add      r0, r0, #0x470           ; 0224D320 470e80e2
-	bl       Sub_020892D0             ; 0224D324 e9eff8eb
+	bl       CanvasClear              ; 0224D324 e9eff8eb
 	ldr      sb, [r4]                 ; 0224D328 009094e5
 	mvn      r8, #0                   ; 0224D32C 0080e0e3
 	add      r0, sb, #0xc4            ; 0224D330 c40089e2
@@ -494,9 +483,9 @@ Sub_0224D044::
 	mov      r3, r6                   ; 0224D344 0630a0e1
 	add      r0, sb, #0x470           ; 0224D348 470e89e2
 	str      r5, [sp, #4]             ; 0224D34C 04508de5
-	bl       Sub_0208927C             ; 0224D350 c9eff8eb
+	bl       CanvasDrawText           ; 0224D350 c9eff8eb
 	add      r0, sb, #0x470           ; 0224D354 470e89e2
-	bl       Sub_020892A4             ; 0224D358 d1eff8eb
+	bl       CanvasUpload             ; 0224D358 d1eff8eb
 	ldr      r5, [r4]                 ; 0224D35C 005094e5
 	; string "Total"
 	ldr      r0, [pc, #0xf8]          ; 0224D360 f8009fe5
@@ -506,13 +495,13 @@ Sub_0224D044::
 	add      r0, r5, #0x470           ; 0224D370 470e85e2
 	mov      r2, r7                   ; 0224D374 0720a0e1
 	mov      r3, r6                   ; 0224D378 0630a0e1
-	bl       Sub_0208927C             ; 0224D37C beeff8eb
+	bl       CanvasDrawText           ; 0224D37C beeff8eb
 	add      r0, r5, #0x470           ; 0224D380 470e85e2
-	bl       Sub_020892A4             ; 0224D384 c6eff8eb
+	bl       CanvasUpload             ; 0224D384 c6eff8eb
 	ldr      sb, [r4]                 ; 0224D388 009094e5
 	add      r0, sb, #0x500           ; 0224D38C 050c89e2
 	ldrsh    r0, [r0, #0x38]          ; 0224D390 f803d0e1
-	bl       Sub_020AC8E4             ; 0224D394 527df9eb
+	bl       ItemGetRecord            ; 0224D394 527df9eb
 	add      r1, sb, #0x500           ; 0224D398 051c89e2
 	ldrsh    r1, [r1, #0x3e]          ; 0224D39C fe13d1e1
 	ldr      r0, [r0, #8]             ; 0224D3A0 080090e5
@@ -530,7 +519,7 @@ Sub_0224D044::
 	add      r0, r1, #0x10c           ; 0224D3D0 430f81e2
 	add      r1, r0, #0x400           ; 0224D3D4 011b80e2
 	mul      r0, r2, r5               ; 0224D3D8 920500e0
-	bl       Memcpy_02093420          ; 0224D3DC 0f18f9eb
+	bl       Sub_02093420             ; 0224D3DC 0f18f9eb
 	ldr      r5, [r4]                 ; 0224D3E0 005094e5
 	mov      r1, #0x30                ; 0224D3E4 3010a0e3
 	add      r0, r5, #0xfc            ; 0224D3E8 fc0085e2
@@ -540,9 +529,9 @@ Sub_0224D044::
 	add      r0, r5, #0x470           ; 0224D3F8 470e85e2
 	mov      r2, r7                   ; 0224D3FC 0720a0e1
 	mov      r3, r6                   ; 0224D400 0630a0e1
-	bl       Sub_0208927C             ; 0224D404 9ceff8eb
+	bl       CanvasDrawText           ; 0224D404 9ceff8eb
 	add      r0, r5, #0x470           ; 0224D408 470e85e2
-	bl       Sub_020892A4             ; 0224D40C a4eff8eb
+	bl       CanvasUpload             ; 0224D40C a4eff8eb
 	ldr      r4, [r4]                 ; 0224D410 004094e5
 	mov      r2, r7                   ; 0224D414 0720a0e1
 	add      r0, r4, #0x10c           ; 0224D418 430f84e2
@@ -552,9 +541,9 @@ Sub_0224D044::
 	mov      r3, r6                   ; 0224D428 0630a0e1
 	add      r0, r4, #0x470           ; 0224D42C 470e84e2
 	mov      r1, #0x90                ; 0224D430 9010a0e3
-	bl       Sub_0208927C             ; 0224D434 90eff8eb
+	bl       CanvasDrawText           ; 0224D434 90eff8eb
 	add      r0, r4, #0x470           ; 0224D438 470e84e2
-	bl       Sub_020892A4             ; 0224D43C 98eff8eb
+	bl       CanvasUpload             ; 0224D43C 98eff8eb
 	add      sp, sp, #0x94            ; 0224D440 94d08de2
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0224D444 f08fbde8
 	.word    0x02263D90          ; 0224D448
@@ -590,7 +579,7 @@ Sub_0224D484::
 	ldr      r2, [pc, #0x34]          ; 0224D484 34209fe5
 	mov      r0, #0                   ; 0224D488 0000a0e3
 	ldr      r3, [r2]                 ; 0224D48C 003092e5
-	; ptr 0x0224D858
+	; func pointer
 	ldr      ip, [pc, #0x2c]          ; 0224D490 2cc09fe5
 	strh     r0, [r3, #4]             ; 0224D494 b400c3e1
 	ldr      r3, [r2]                 ; 0224D498 003092e5
@@ -604,12 +593,13 @@ Sub_0224D484::
 	add      r2, r2, #0x10            ; 0224D4B8 102082e2
 	bx       ip                       ; 0224D4BC 1cff2fe1
 	.word    0x02263D90          ; 0224D4C0
+	; func pointer -> Memset_0224D858
 	.word    0x0224D858          ; 0224D4C4
 
 
 Sub_0224D4C8::
-; General logic (not yet identified)
-; arm at 0x0224D4C8, 0x18 bytes
+; Contains a loop
+; arm at 0x0224D4C8, 0x4C bytes
 ; calls: Sub_0224D918
 ; called from 1 known site(s)
 	.arm
@@ -619,26 +609,19 @@ Sub_0224D4C8::
 	add      r0, r0, #0x10            ; 0224D4D4 100080e2
 	bl       Sub_0224D918             ; 0224D4D8 0e0100eb
 	mov      r5, #0                   ; 0224D4DC 0050a0e3
-
-
-Sub_0224D4E0::
-; General logic (not yet identified)
-; arm at 0x0224D4E0, 0x34 bytes
-; calls: Sub_0224D4E0
-; called from 1 known site(s)
-	.arm
+.loc_0224D4E0:
 	ldr      r0, [r4]                 ; 0224D4E0 000094e5
 	add      r0, r0, r5, lsl #2       ; 0224D4E4 050180e0
 	ldr      r0, [r0, #8]             ; 0224D4E8 080090e5
 	cmp      r0, #0                   ; 0224D4EC 000050e3
 	beq      .loc_0224D4F8            ; 0224D4F0 0000000a
-	bl       Sub_0208AFC0             ; 0224D4F4 b1f6f8eb
+	bl       PaletteAnimStop          ; 0224D4F4 b1f6f8eb
 .loc_0224D4F8:
 	add      r0, r5, #1               ; 0224D4F8 010085e2
 	lsl      r0, r0, #0x10            ; 0224D4FC 0008a0e1
 	asr      r5, r0, #0x10            ; 0224D500 4058a0e1
 	cmp      r5, #2                   ; 0224D504 020055e3
-	blt      Sub_0224D4E0             ; 0224D508 f4ffffba
+	blt      .loc_0224D4E0            ; 0224D508 f4ffffba
 	pop      {r3, r4, r5, pc}         ; 0224D50C 3880bde8
 	.word    0x02263D90          ; 0224D510
 
@@ -663,7 +646,7 @@ Sub_0224D514::
 	bne      .loc_0224D600            ; 0224D53C 2f00001a
 	mov      r5, #0x36                ; 0224D540 3650a0e3
 	mov      r0, r5                   ; 0224D544 0500a0e1
-	bl       Thunk_02088128           ; 0224D548 f6eaf8eb
+	bl       ImageLoad                ; 0224D548 f6eaf8eb
 	mov      r4, #0                   ; 0224D54C 0040a0e3
 	mov      r0, #9                   ; 0224D550 0900a0e3
 	stm      sp, {r0, r4}             ; 0224D554 11008de8
@@ -745,7 +728,7 @@ Sub_0224D514::
 Sub_0224D678::
 ; General logic (not yet identified)
 ; arm at 0x0224D678, 0x15C bytes
-; calls: Sub_0224D484, Sub_02252D78
+; calls: Sub_0224D484, Sub_02252D78, Sub_0224E998, Sub_0224E58C, Memcpy_0224DC60, Memcpy_0224CCC0
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, lr} ; 0224D678 f8472de9
@@ -825,17 +808,14 @@ Sub_0224D678::
 	bl       Sub_0207B55C             ; 0224D79C 6eb7f8eb
 	bl       Sub_0224D484             ; 0224D7A0 37ffffeb
 	bl       Sub_02252D78             ; 0224D7A4 731500eb
-	.thumb
-.loc_0224D7A8:
-	lsls     r2, r7, #0x11            ; 0224D7A8 7a04
-	add.w    r3, r0, r6, ror #1       ; 0224D7AA 00eb7603
-	add.w    r1, r0, sl, asr #32      ; 0224D7AE 00eb2a01
-	add.w    sp, r0, r1, lsl #29      ; 0224D7B2 00eb41fd
-	.hword   0xEBFF              ; 0224D7B6
-	.word    0xE5950000          ; 0224D7B8
-	.word    0xE1C040B0          ; 0224D7BC
-	.word    0xE28DD004          ; 0224D7C0
-	.word    0xE8BD87F8          ; 0224D7C4
+	bl       Sub_0224E998             ; 0224D7A8 7a0400eb
+	bl       Sub_0224E58C             ; 0224D7AC 760300eb
+	bl       Memcpy_0224DC60          ; 0224D7B0 2a0100eb
+	bl       Memcpy_0224CCC0          ; 0224D7B4 41fdffeb
+	ldr      r0, [r5]                 ; 0224D7B8 000095e5
+	strh     r4, [r0]                 ; 0224D7BC b040c0e1
+	add      sp, sp, #4               ; 0224D7C0 04d08de2
+	pop      {r3, r4, r5, r6, r7, r8, sb, sl, pc} ; 0224D7C4 f887bde8
 	.word    0x02173614          ; 0224D7C8
 	.word    0x02263D90          ; 0224D7CC
 	.word    0x02263D94          ; 0224D7D0
@@ -871,7 +851,7 @@ Sub_0224D7D4::
 
 Sub_0224D820::
 ; General logic (not yet identified)
-; arm at 0x0224D820, 0x60 bytes
+; arm at 0x0224D820, 0x38 bytes
 ; calls: Sub_0224D514, Sub_02252E50, Sub_0224E9F0, Sub_0224E5F8, Sub_0224DF2C, Sub_0224CDB0
 ; called from 1 known site(s)
 	.arm
@@ -889,16 +869,26 @@ Sub_0224D820::
 	strh     r0, [r1]                 ; 0224D84C b000c1e1
 	pop      {r3, pc}                 ; 0224D850 0880bde8
 	.word    0x02263D90          ; 0224D854
-	.word    0xE3520000          ; 0224D858
-	.word    0x12813001          ; 0224D85C
-	.word    0x11500003          ; 0224D860
-	.word    0xA12FFF1E          ; 0224D864
-	.word    0xE3E01000          ; 0224D868
-	.word    0xE7821100          ; 0224D86C
-	.word    0xE2800001          ; 0224D870
-	.word    0xE1500003          ; 0224D874
-	.word    0xBAFFFFFB          ; 0224D878
-	.word    0xE12FFF1E          ; 0224D87C
+
+
+Memset_0224D858::
+; Small leaf loop that only stores memory (memset/fill-style)
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x0224D858, 0x28 bytes, class: memset
+; called from 0 known site(s)
+	.arm
+	cmp      r2, #0                   ; 0224D858 000052e3
+	addne    r3, r1, #1               ; 0224D85C 01308112
+	cmpne    r0, r3                   ; 0224D860 03005011
+	bxge     lr                       ; 0224D864 1eff2fa1
+	mvn      r1, #0                   ; 0224D868 0010e0e3
+.loc_0224D86C:
+	str      r1, [r2, r0, lsl #2]     ; 0224D86C 001182e7
+	add      r0, r0, #1               ; 0224D870 010080e2
+	cmp      r0, r3                   ; 0224D874 030050e1
+	blt      .loc_0224D86C            ; 0224D878 fbffffba
+	bx       lr                       ; 0224D87C 1eff2fe1
 
 
 Sub_0224D880::
@@ -930,9 +920,11 @@ Sub_0224D880::
 	pop      {r3, r4, pc}             ; 0224D8D4 1880bde8
 
 
-Sub_0224D8D8::
+Memcpy_0224D8D8::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Leaf function (calls nothing)
-; arm at 0x0224D8D8, 0x1C bytes
+; Contains a loop
+; arm at 0x0224D8D8, 0x40 bytes, class: memcpy
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0224D8D8 f8402de9
@@ -942,14 +934,7 @@ Sub_0224D8D8::
 	cmpne    r7, r5                   ; 0224D8E8 05005711
 	popge    {r3, r4, r5, r6, r7, pc} ; 0224D8EC f880bda8
 	mvn      r4, #0                   ; 0224D8F0 0040e0e3
-
-
-Sub_0224D8F4::
-; General logic (not yet identified)
-; arm at 0x0224D8F4, 0x24 bytes
-; calls: Sub_0224D8F4
-; called from 1 known site(s)
-	.arm
+.loc_0224D8F4:
 	ldr      r0, [r6, r7, lsl #2]     ; 0224D8F4 070196e7
 	cmp      r0, r4                   ; 0224D8F8 040050e1
 	beq      .loc_0224D908            ; 0224D8FC 0100000a
@@ -958,7 +943,7 @@ Sub_0224D8F4::
 .loc_0224D908:
 	add      r7, r7, #1               ; 0224D908 017087e2
 	cmp      r7, r5                   ; 0224D90C 050057e1
-	blt      Sub_0224D8F4             ; 0224D910 f7ffffba
+	blt      .loc_0224D8F4            ; 0224D910 f7ffffba
 	pop      {r3, r4, r5, r6, r7, pc} ; 0224D914 f880bde8
 
 
@@ -980,9 +965,9 @@ Sub_0224D918::
 
 Sub_0224D93C::
 ; Uses multiply instructions
+; Leaf function (calls nothing)
 ; Contains a loop
-; arm at 0x0224D93C, 0x1DC bytes
-; calls: Sub_0224DB18
+; arm at 0x0224D93C, 0x28C bytes
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 0224D93C f8432de9
@@ -1013,7 +998,7 @@ Sub_0224D93C::
 	ldr      r0, [r4]                 ; 0224D998 000094e5
 	add      r0, r0, #0x300           ; 0224D99C 030c80e2
 	strh     r5, [r0, #0x9c]          ; 0224D9A0 bc59c0e1
-	b        Sub_0224DB94             ; 0224D9A4 7a0000ea
+	b        .loc_0224DB94            ; 0224D9A4 7a0000ea
 .loc_0224D9A8:
 	cmp      r0, #1                   ; 0224D9A8 010050e3
 	bne      .loc_0224DA4C            ; 0224D9AC 2600001a
@@ -1079,11 +1064,11 @@ Sub_0224D93C::
 	b        .loc_0224D990            ; 0224DA98 bcffffea
 .loc_0224DA9C:
 	cmp      r0, #3                   ; 0224DA9C 030050e3
-	bne      Sub_0224DB94             ; 0224DAA0 3b00001a
+	bne      .loc_0224DB94            ; 0224DAA0 3b00001a
 	mov      r7, r6                   ; 0224DAA4 0670a0e1
-	bl       Sub_020AE81C             ; 0224DAA8 5b83f9eb
+	bl       FarmGetCount             ; 0224DAA8 5b83f9eb
 	cmp      r0, #0                   ; 0224DAAC 000050e3
-	ble      Sub_0224DB18             ; 0224DAB0 180000da
+	ble      .loc_0224DB18            ; 0224DAB0 180000da
 	mov      r5, #0x1c                ; 0224DAB4 1c50a0e3
 	mov      sb, r5                   ; 0224DAB8 0590a0e1
 .loc_0224DABC:
@@ -1095,7 +1080,7 @@ Sub_0224D93C::
 	add      r0, r0, r8               ; 0224DAD0 080080e0
 	bl       MiCpuFill8               ; 0224DAD4 2be9f6eb
 	mov      r0, r7                   ; 0224DAD8 0700a0e1
-	bl       Sub_020AE894             ; 0224DADC 6c83f9eb
+	bl       FarmGetName              ; 0224DADC 6c83f9eb
 	mov      r1, r0                   ; 0224DAE0 0010a0e1
 	ldrsb    r0, [r1]                 ; 0224DAE4 d000d1e1
 	cmp      r0, #0                   ; 0224DAE8 000050e3
@@ -1108,25 +1093,17 @@ Sub_0224D93C::
 	add      r0, r7, #1               ; 0224DB00 010087e2
 	lsl      r8, r0, #0x10            ; 0224DB04 0088a0e1
 	asr      r7, r8, #0x10            ; 0224DB08 4878a0e1
-	bl       Sub_020AE81C             ; 0224DB0C 4283f9eb
+	bl       FarmGetCount             ; 0224DB0C 4283f9eb
 	cmp      r0, r8, asr #16          ; 0224DB10 480850e1
 	bgt      .loc_0224DABC            ; 0224DB14 e8ffffca
-
-
-Sub_0224DB18::
-; Uses multiply instructions
-; Contains a loop
-; arm at 0x0224DB18, 0x7C bytes
-; calls: Sub_0224DB94
-; called from 1 known site(s)
-	.arm
+.loc_0224DB18:
 	ldr      r0, [r4]                 ; 0224DB18 000094e5
 	mov      r5, #0                   ; 0224DB1C 0050a0e3
 	add      r0, r0, #0x300           ; 0224DB20 030c80e2
 	strh     r5, [r0, #0x9c]          ; 0224DB24 bc59c0e1
-	bl       Sub_020AE81C             ; 0224DB28 3b83f9eb
+	bl       FarmGetCount             ; 0224DB28 3b83f9eb
 	cmp      r0, #0                   ; 0224DB2C 000050e3
-	ble      Sub_0224DB94             ; 0224DB30 170000da
+	ble      .loc_0224DB94            ; 0224DB30 170000da
 	mov      r7, #0x1c                ; 0224DB34 1c70a0e3
 .loc_0224DB38:
 	ldr      r0, [r4]                 ; 0224DB38 000094e5
@@ -1150,16 +1127,10 @@ Sub_0224DB18::
 	add      r0, r5, #1               ; 0224DB7C 010085e2
 	lsl      r6, r0, #0x10            ; 0224DB80 0068a0e1
 	asr      r5, r6, #0x10            ; 0224DB84 4658a0e1
-	bl       Sub_020AE81C             ; 0224DB88 2383f9eb
+	bl       FarmGetCount             ; 0224DB88 2383f9eb
 	cmp      r0, r6, asr #16          ; 0224DB8C 460850e1
 	bgt      .loc_0224DB38            ; 0224DB90 e8ffffca
-
-
-Sub_0224DB94::
-; Leaf function (calls nothing)
-; arm at 0x0224DB94, 0x34 bytes
-; called from 1 known site(s)
-	.arm
+.loc_0224DB94:
 	ldr      r1, [pc, #0x28]          ; 0224DB94 28109fe5
 	mov      r2, #0                   ; 0224DB98 0020a0e3
 	ldr      r0, [r1]                 ; 0224DB9C 000091e5
@@ -1192,7 +1163,7 @@ Sub_0224DBC8::
 Sub_0224DBE4::
 ; Leaf function (calls nothing)
 ; arm at 0x0224DBE4, 0x18 bytes
-; called from 2 known site(s)
+; called from 1 known site(s)
 	.arm
 	ldr      r1, [pc, #0xc]           ; 0224DBE4 0c109fe5
 	ldr      r1, [r1]                 ; 0224DBE8 001091e5
@@ -1232,91 +1203,78 @@ Sub_0224DC1C::
 
 Sub_0224DC34::
 ; Leaf function (calls nothing)
-; arm at 0x0224DC34, 0xE bytes
+; arm at 0x0224DC34, 0x2C bytes
 ; called from 1 known site(s)
 	.arm
 	cmp      r0, #0                   ; 0224DC34 000050e3
 	ldrlt    r0, [pc, #0x1c]          ; 0224DC38 1c009fb5
-	.thumb
-	asrs     r0, r3, #0x20            ; 0224DC3C 1810
-	adr      r5, #0x27c               ; 0224DC3E 9fa5
-	movs     r0, r0                   ; 0224DC40 0000
+	ldrge    r1, [pc, #0x18]          ; 0224DC3C 18109fa5
+	ldrlt    r0, [r0]                 ; 0224DC40 000090b5
+	ldrge    r1, [r1]                 ; 0224DC44 001091a5
+	addlt    r0, r0, #0x300           ; 0224DC48 030c80b2
+	ldrshlt  r0, [r0, #0x9a]          ; 0224DC4C fa09d0b1
+	addge    r1, r1, #0x300           ; 0224DC50 031c81a2
+	strhge   r0, [r1, #0x9a]          ; 0224DC54 ba09c1a1
+	bx       lr                       ; 0224DC58 1eff2fe1
+	.word    0x02263D90          ; 0224DC5C
 
 
-Sub_0224DC42::
+Memcpy_0224DC60::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
+; Uses multiply instructions
 ; Leaf function (calls nothing)
-; thumb at 0x0224DC42, 0x1E bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r4, r7, lr}             ; 0224DC42 90b5
-	asrs     r0, r0, #0x20            ; 0224DC44 0010
-	adr      r5, #0x244               ; 0224DC46 91a5
-	lsrs     r3, r0, #0x10            ; 0224DC48 030c
-	uxth     r0, r0                   ; 0224DC4A 80b2
-	lsrs     r2, r7, #7               ; 0224DC4C fa09
-	cbz      r0, #0x224dc86           ; 0224DC4E d0b1
-	adds     r3, r0, #0               ; 0224DC50 031c
-	adr      r2, #0x204               ; 0224DC52 81a2
-	lsrs     r2, r7, #6               ; 0224DC54 ba09
-	adr      r1, #0x304               ; 0224DC56 c1a1
-	vrhadd.u16 d14, d14, d31            ; 0224DC58 1eff2fe1
-	subs     r5, #0x90                ; 0224DC5C 903d
-	lsls     r6, r4, #8               ; 0224DC5E 2602
-
-
-Thunk_0224DC60::
-; Thunk/veneer: forwards control to another routine
-; thumb at 0x0224DC60, 0xA0 bytes
-; called from 0 known site(s)
-	.thumb
-	rors     r0, r6                   ; 0224DC60 f041
-	push.w   {r4, r7, lr}             ; 0224DC62 2de99040
-	b        .loc_0224D7A8            ; 0224DC66 9fe5
-	.word    0xE3A05000          ; 0224DC68
-	.word    0xE5940000          ; 0224DC6C
-	.word    0xE3A0701C          ; 0224DC70
-	.word    0xE2800C03          ; 0224DC74
-	.word    0xE1C059B8          ; 0224DC78
-	.word    0xE5940000          ; 0224DC7C
-	.word    0xE2451003          ; 0224DC80
-	.word    0xE2800C03          ; 0224DC84
-	.word    0xE1C059BA          ; 0224DC88
-	.word    0xE5940000          ; 0224DC8C
-	.word    0xE1A08005          ; 0224DC90
-	.word    0xE5805394          ; 0224DC94
-	.word    0xE5940000          ; 0224DC98
-	.word    0xE1A06007          ; 0224DC9C
-	.word    0xE2800C03          ; 0224DCA0
-	.word    0xE1C05AB0          ; 0224DCA4
-	.word    0xE5940000          ; 0224DCA8
-	.word    0xE2800C03          ; 0224DCAC
-	.word    0xE1C05AB2          ; 0224DCB0
-	.word    0xE5940000          ; 0224DCB4
-	.word    0xE2800C03          ; 0224DCB8
-	.word    0xE1C05AB4          ; 0224DCBC
-	.word    0xE5940000          ; 0224DCC0
-	.word    0xE2800C03          ; 0224DCC4
-	.word    0xE1C019BE          ; 0224DCC8
-	.word    0xE5940000          ; 0224DCCC
-	.word    0xE1A01008          ; 0224DCD0
-	.word    0xE2800FC9          ; 0224DCD4
-	.word    0xE1000685          ; 0224DCD8
-	.word    0xE1A02007          ; 0224DCDC
-	.word    0xEBF6E8A8          ; 0224DCE0
-	.word    0xE2850001          ; 0224DCE4
-	.word    0xE1A00800          ; 0224DCE8
-	.word    0xE1A05840          ; 0224DCEC
-	.word    0xE3550004          ; 0224DCF0
-	.word    0xBAFFFFF4          ; 0224DCF4
-	.word    0xE8BD81F0          ; 0224DCF8
+; Contains a loop
+; arm at 0x0224DC60, 0xA0 bytes, class: memcpy
+; called from 1 known site(s)
+	.arm
+	push     {r4, r5, r6, r7, r8, lr} ; 0224DC60 f0412de9
+	ldr      r4, [pc, #0x90]          ; 0224DC64 90409fe5
+	mov      r5, #0                   ; 0224DC68 0050a0e3
+	ldr      r0, [r4]                 ; 0224DC6C 000094e5
+	mov      r7, #0x1c                ; 0224DC70 1c70a0e3
+	add      r0, r0, #0x300           ; 0224DC74 030c80e2
+	strh     r5, [r0, #0x98]          ; 0224DC78 b859c0e1
+	ldr      r0, [r4]                 ; 0224DC7C 000094e5
+	sub      r1, r5, #3               ; 0224DC80 031045e2
+	add      r0, r0, #0x300           ; 0224DC84 030c80e2
+	strh     r5, [r0, #0x9a]          ; 0224DC88 ba59c0e1
+	ldr      r0, [r4]                 ; 0224DC8C 000094e5
+	mov      r8, r5                   ; 0224DC90 0580a0e1
+	str      r5, [r0, #0x394]         ; 0224DC94 945380e5
+	ldr      r0, [r4]                 ; 0224DC98 000094e5
+	mov      r6, r7                   ; 0224DC9C 0760a0e1
+	add      r0, r0, #0x300           ; 0224DCA0 030c80e2
+	strh     r5, [r0, #0xa0]          ; 0224DCA4 b05ac0e1
+	ldr      r0, [r4]                 ; 0224DCA8 000094e5
+	add      r0, r0, #0x300           ; 0224DCAC 030c80e2
+	strh     r5, [r0, #0xa2]          ; 0224DCB0 b25ac0e1
+	ldr      r0, [r4]                 ; 0224DCB4 000094e5
+	add      r0, r0, #0x300           ; 0224DCB8 030c80e2
+	strh     r5, [r0, #0xa4]          ; 0224DCBC b45ac0e1
+	ldr      r0, [r4]                 ; 0224DCC0 000094e5
+	add      r0, r0, #0x300           ; 0224DCC4 030c80e2
+	strh     r1, [r0, #0x9e]          ; 0224DCC8 be19c0e1
+.loc_0224DCCC:
+	ldr      r0, [r4]                 ; 0224DCCC 000094e5
+	mov      r1, r8                   ; 0224DCD0 0810a0e1
+	add      r0, r0, #0x324           ; 0224DCD4 c90f80e2
+	smlabb   r0, r5, r6, r0           ; 0224DCD8 850600e1
+	mov      r2, r7                   ; 0224DCDC 0720a0e1
+	bl       MiCpuFill8               ; 0224DCE0 a8e8f6eb
+	add      r0, r5, #1               ; 0224DCE4 010085e2
+	lsl      r0, r0, #0x10            ; 0224DCE8 0008a0e1
+	asr      r5, r0, #0x10            ; 0224DCEC 4058a0e1
+	cmp      r5, #4                   ; 0224DCF0 040055e3
+	blt      .loc_0224DCCC            ; 0224DCF4 f4ffffba
+	pop      {r4, r5, r6, r7, r8, pc} ; 0224DCF8 f081bde8
 	.word    0x02263D90          ; 0224DCFC
 
 
 Sub_0224DD00::
 ; Uses multiply instructions
+; Leaf function (calls nothing)
 ; Contains a loop
-; arm at 0x0224DD00, 0x88 bytes
-; calls: Sub_0224DD88
+; arm at 0x0224DD00, 0xC8 bytes
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0224DD00 f8402de9
@@ -1325,7 +1283,7 @@ Sub_0224DD00::
 	ldr      r0, [r0, #0x394]         ; 0224DD0C 940390e5
 	cmp      r0, #0                   ; 0224DD10 000050e3
 	beq      .loc_0224DD1C            ; 0224DD14 0000000a
-	bl       Sub_0208AFC0             ; 0224DD18 a8f4f8eb
+	bl       PaletteAnimStop          ; 0224DD18 a8f4f8eb
 .loc_0224DD1C:
 	ldr      r7, [pc, #0xa0]          ; 0224DD1C a0709fe5
 	ldr      r2, [r7]                 ; 0224DD20 002097e5
@@ -1336,13 +1294,13 @@ Sub_0224DD00::
 	ldrsh    r0, [r0, #0x9c]          ; 0224DD34 fc09d0e1
 	mov      r4, #0                   ; 0224DD38 0040a0e3
 	cmp      r0, #0                   ; 0224DD3C 000050e3
-	ble      Sub_0224DD88             ; 0224DD40 100000da
+	ble      .loc_0224DD88            ; 0224DD40 100000da
 	mov      r6, #0x50                ; 0224DD44 5060a0e3
 .loc_0224DD48:
 	smulbb   r5, r4, r6               ; 0224DD48 840665e1
 	add      r0, r2, #0x1dc           ; 0224DD4C 770f82e2
 	add      r0, r0, r5               ; 0224DD50 050080e0
-	bl       Sub_020892D0             ; 0224DD54 5dedf8eb
+	bl       CanvasClear              ; 0224DD54 5dedf8eb
 	ldr      r0, [r7]                 ; 0224DD58 000097e5
 	add      r0, r0, #0x1dc           ; 0224DD5C 770f80e2
 	add      r0, r0, r5               ; 0224DD60 050080e0
@@ -1355,13 +1313,7 @@ Sub_0224DD00::
 	asr      r4, r0, #0x10            ; 0224DD7C 4048a0e1
 	cmp      r1, r0, asr #16          ; 0224DD80 400851e1
 	bgt      .loc_0224DD48            ; 0224DD84 efffffca
-
-
-Sub_0224DD88::
-; Leaf function (calls nothing)
-; arm at 0x0224DD88, 0x40 bytes
-; called from 1 known site(s)
-	.arm
+.loc_0224DD88:
 	add      r0, r2, #0x300           ; 0224DD88 030c82e2
 	mov      r1, #0                   ; 0224DD8C 0010a0e3
 	strh     r1, [r0, #0xa0]          ; 0224DD90 b01ac0e1
@@ -1430,7 +1382,8 @@ Sub_0224DDC8::
 
 Sub_0224DE58::
 ; Leaf function (calls nothing)
-; arm at 0x0224DE58, 0x3C bytes
+; Contains a loop
+; arm at 0x0224DE58, 0xD4 bytes
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 0224DE58 f0412de9
@@ -1448,14 +1401,7 @@ Sub_0224DE58::
 	add      r7, r0, r2, lsl #1       ; 0224DE88 827080e0
 	add      lr, r3, r4, lsl #6       ; 0224DE8C 04e383e0
 	add      r6, r3, r6, lsl #1       ; 0224DE90 866083e0
-
-
-Sub_0224DE94::
-; General logic (not yet identified)
-; arm at 0x0224DE94, 0x50 bytes
-; calls: Sub_0224DE94
-; called from 1 known site(s)
-	.arm
+.loc_0224DE94:
 	lsl      r8, r1, #1               ; 0224DE94 8180a0e1
 	ldrsh    ip, [r8, r7]             ; 0224DE98 f7c098e1
 	add      r3, r1, #1               ; 0224DE9C 013081e2
@@ -1466,7 +1412,7 @@ Sub_0224DE94::
 	asr      r1, r1, #0x10            ; 0224DEB0 4118a0e1
 	strh     ip, [r8, r6]             ; 0224DEB4 b6c088e1
 	cmp      r1, #0x16                ; 0224DEB8 160051e3
-	blt      Sub_0224DE94             ; 0224DEBC f4ffffba
+	blt      .loc_0224DE94            ; 0224DEBC f4ffffba
 	add      r3, r4, #1               ; 0224DEC0 013084e2
 	add      r1, r4, #2               ; 0224DEC4 021084e2
 	lsl      r6, r3, #5               ; 0224DEC8 8362a0e1
@@ -1476,14 +1422,7 @@ Sub_0224DE94::
 	mov      r1, #0                   ; 0224DED8 0010a0e3
 	add      lr, r0, r2, lsl #1       ; 0224DEDC 82e080e0
 	add      r3, r3, r4, lsl #1       ; 0224DEE0 843083e0
-
-
-Sub_0224DEE4::
-; General logic (not yet identified)
-; arm at 0x0224DEE4, 0x48 bytes
-; calls: Sub_0224DEE4
-; called from 1 known site(s)
-	.arm
+.loc_0224DEE4:
 	add      ip, lr, r1, lsl #1       ; 0224DEE4 81c08ee0
 	ldrsh    r2, [ip, #0x40]          ; 0224DEE8 f024dce1
 	lsl      r6, r1, #1               ; 0224DEEC 8160a0e1
@@ -1500,14 +1439,15 @@ Sub_0224DEE4::
 	ldrsh    r0, [ip, #0xa8]          ; 0224DF18 f80adce1
 	cmp      r1, #2                   ; 0224DF1C 020051e3
 	strh     r0, [r2, #0x28]          ; 0224DF20 b802c2e1
-	blt      Sub_0224DEE4             ; 0224DF24 eeffffba
+	blt      .loc_0224DEE4            ; 0224DF24 eeffffba
 	pop      {r4, r5, r6, r7, r8, pc} ; 0224DF28 f081bde8
 
 
 Sub_0224DF2C::
+; Uses multiply instructions
+; Leaf function (calls nothing)
 ; Contains a loop
-; arm at 0x0224DF2C, 0x110 bytes
-; calls: Sub_0224E03C
+; arm at 0x0224DF2C, 0x598 bytes
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0224DF2C f04f2de9
@@ -1538,12 +1478,12 @@ Sub_0224DF2C::
 	cmp      r1, #1                   ; 0224DF88 010051e3
 	bne      .loc_0224E1E0            ; 0224DF8C 9300001a
 	mov      r0, #0x38                ; 0224DF90 3800a0e3
-	bl       Thunk_02088128           ; 0224DF94 63e8f8eb
+	bl       ImageLoad                ; 0224DF94 63e8f8eb
 	ldr      r0, [r4]                 ; 0224DF98 000094e5
 	add      r1, r0, #0x300           ; 0224DF9C 031c80e2
 	ldrsh    r1, [r1, #0x9c]          ; 0224DFA0 fc19d1e1
 	cmp      r1, #0                   ; 0224DFA4 000051e3
-	ble      Sub_0224E03C             ; 0224DFA8 230000da
+	ble      .loc_0224E03C            ; 0224DFA8 230000da
 	mov      r8, #4                   ; 0224DFAC 0480a0e3
 	mov      r7, #0x16                ; 0224DFB0 1670a0e3
 	mov      r6, r8                   ; 0224DFB4 0860a0e1
@@ -1581,15 +1521,7 @@ Sub_0224DF2C::
 	ldrsh    r2, [r2, #0x9c]          ; 0224E030 fc29d2e1
 	cmp      r2, r1, asr #16          ; 0224E034 410852e1
 	bgt      .loc_0224DFC0            ; 0224E038 e0ffffca
-
-
-Sub_0224E03C::
-; Uses multiply instructions
-; Contains a loop
-; arm at 0x0224E03C, 0x16C bytes
-; calls: Sub_0224E1A8
-; called from 1 known site(s)
-	.arm
+.loc_0224E03C:
 	mov      sl, #0                   ; 0224E03C 00a0a0e3
 	mov      r3, #0x16                ; 0224E040 1630a0e3
 	mov      r2, #8                   ; 0224E044 0820a0e3
@@ -1625,7 +1557,7 @@ Sub_0224E03C::
 	bne      .loc_0224E1B4            ; 0224E0BC 3c00001a
 	ldrsh    r1, [r1, #0x9c]          ; 0224E0C0 fc19d1e1
 	cmp      r1, #0                   ; 0224E0C4 000051e3
-	ble      Sub_0224E1A8             ; 0224E0C8 360000da
+	ble      .loc_0224E1A8            ; 0224E0C8 360000da
 	mov      fp, #6                   ; 0224E0CC 06b0a0e3
 	mvn      r6, #0                   ; 0224E0D0 0060e0e3
 .loc_0224E0D4:
@@ -1671,9 +1603,9 @@ Sub_0224E03C::
 	mov      r2, r8                   ; 0224E170 0820a0e1
 	add      r0, r5, sb               ; 0224E174 090085e0
 	mov      r3, r8                   ; 0224E178 0830a0e1
-	bl       Sub_0208927C             ; 0224E17C 3eecf8eb
+	bl       CanvasDrawText           ; 0224E17C 3eecf8eb
 	add      r0, r5, sb               ; 0224E180 090085e0
-	bl       Sub_020892A4             ; 0224E184 46ecf8eb
+	bl       CanvasUpload             ; 0224E184 46ecf8eb
 	add      r0, sl, #1               ; 0224E188 01008ae2
 	lsl      r1, r0, #0x10            ; 0224E18C 0018a0e1
 	ldr      r0, [r4]                 ; 0224E190 000094e5
@@ -1682,14 +1614,7 @@ Sub_0224E03C::
 	ldrsh    r2, [r2, #0x9c]          ; 0224E19C fc29d2e1
 	cmp      r2, r1, asr #16          ; 0224E1A0 410852e1
 	bgt      .loc_0224E0D4            ; 0224E1A4 caffffca
-
-
-Sub_0224E1A8::
-; General logic (not yet identified)
-; arm at 0x0224E1A8, 0x124 bytes
-; calls: Sub_0224E2CC
-; called from 1 known site(s)
-	.arm
+.loc_0224E1A8:
 	add      r0, r0, #0x300           ; 0224E1A8 030c80e2
 	mov      r1, #1                   ; 0224E1AC 0110a0e3
 	strh     r1, [r0, #0xa0]          ; 0224E1B0 b01ac0e1
@@ -1711,7 +1636,7 @@ Sub_0224E1A8::
 	ldr      r0, [r2, #0x394]         ; 0224E1E8 940392e5
 	cmp      r0, #0                   ; 0224E1EC 000050e3
 	beq      .loc_0224E1F8            ; 0224E1F0 0000000a
-	bl       Sub_0208AFC0             ; 0224E1F4 71f3f8eb
+	bl       PaletteAnimStop          ; 0224E1F4 71f3f8eb
 .loc_0224E1F8:
 	mov      r5, #0x2000              ; 0224E1F8 025aa0e3
 	mov      r0, #4                   ; 0224E1FC 0400a0e3
@@ -1736,7 +1661,7 @@ Sub_0224E1A8::
 	mov      sb, sl                   ; 0224E244 0a90a0e1
 	mov      r8, sl                   ; 0224E248 0a80a0e1
 	cmp      r0, #0                   ; 0224E24C 000050e3
-	bne      Sub_0224E2CC             ; 0224E250 1d00001a
+	bne      .loc_0224E2CC            ; 0224E250 1d00001a
 	add      fp, sp, #0x1c            ; 0224E254 1cb08de2
 	mov      r1, sl                   ; 0224E258 0a10a0e1
 	mov      r0, fp                   ; 0224E25C 0b00a0e1
@@ -1748,14 +1673,14 @@ Sub_0224E1A8::
 	addeq    r0, sl, #1               ; 0224E274 01008a02
 	lsleq    r0, r0, #0x10            ; 0224E278 0008a001
 	asreq    sl, r0, #0x10            ; 0224E27C 40a8a001
-	beq      Sub_0224E2CC             ; 0224E280 1100000a
+	beq      .loc_0224E2CC            ; 0224E280 1100000a
 	cmp      r0, #0                   ; 0224E284 000050e3
-	blt      Sub_0224E2CC             ; 0224E288 0f0000ba
+	blt      .loc_0224E2CC            ; 0224E288 0f0000ba
 	ldr      r1, [r4]                 ; 0224E28C 001094e5
 	add      r2, r1, #0x300           ; 0224E290 032c81e2
 	ldrsh    r1, [r2, #0x9c]          ; 0224E294 fc19d2e1
 	cmp      r0, r1                   ; 0224E298 010050e1
-	bge      Sub_0224E2CC             ; 0224E29C 0a0000aa
+	bge      .loc_0224E2CC            ; 0224E29C 0a0000aa
 	add      r1, sl, #1               ; 0224E2A0 01108ae2
 	ldrsh    r3, [r2, #0x9a]          ; 0224E2A4 fa39d2e1
 	lsl      r1, r1, #0x10            ; 0224E2A8 0118a0e1
@@ -1763,19 +1688,11 @@ Sub_0224E1A8::
 	cmp      r0, r3                   ; 0224E2B0 030050e1
 	mov      r7, sb                   ; 0224E2B4 0970a0e1
 	moveq    r8, sb                   ; 0224E2B8 0980a001
-	beq      Sub_0224E2CC             ; 0224E2BC 0200000a
+	beq      .loc_0224E2CC            ; 0224E2BC 0200000a
 	strh     r0, [r2, #0x9a]          ; 0224E2C0 ba09c2e1
 	mov      r0, sl                   ; 0224E2C4 0a00a0e1
-	bl       Sub_0208C1D4             ; 0224E2C8 c1f7f8eb
-
-
-Sub_0224E2CC::
-; Uses multiply instructions
-; Contains a loop
-; arm at 0x0224E2CC, 0x1A8 bytes
-; calls: Sub_0224E474
-; called from 1 known site(s)
-	.arm
+	bl       SoundEffectPlay          ; 0224E2C8 c1f7f8eb
+.loc_0224E2CC:
 	cmp      sb, #0                   ; 0224E2CC 000059e3
 	ldreq    r0, [r4]                 ; 0224E2D0 00009405
 	addeq    r0, r0, #0x300           ; 0224E2D4 030c8002
@@ -1797,7 +1714,7 @@ Sub_0224E2CC::
 	mov      r0, #0                   ; 0224E310 0000a0e3
 	strh     r3, [r2, #0x9a]          ; 0224E314 ba39c2e1
 	asr      r7, r1, #0x10            ; 0224E318 4178a0e1
-	bl       Sub_0208C1D4             ; 0224E31C acf7f8eb
+	bl       SoundEffectPlay          ; 0224E31C acf7f8eb
 	b        .loc_0224E384            ; 0224E320 170000ea
 .loc_0224E324:
 	bl       Thunk_0207A3E0           ; 0224E324 2db0f8eb
@@ -1814,13 +1731,13 @@ Sub_0224E2CC::
 	add      r3, r1, #1               ; 0224E350 013081e2
 	b        .loc_0224E30C            ; 0224E354 ecffffea
 .loc_0224E358:
-	bl       Thunk_0207A3C0           ; 0224E358 18b0f8eb
+	bl       PadGetPressed            ; 0224E358 18b0f8eb
 	tst      r0, #1                   ; 0224E35C 010010e3
 	addne    r0, r8, #1               ; 0224E360 01008812
 	lslne    r0, r0, #0x10            ; 0224E364 0008a011
 	asrne    r8, r0, #0x10            ; 0224E368 4088a011
 	bne      .loc_0224E384            ; 0224E36C 0400001a
-	bl       Thunk_0207A3C0           ; 0224E370 12b0f8eb
+	bl       PadGetPressed            ; 0224E370 12b0f8eb
 	tst      r0, #2                   ; 0224E374 020010e3
 	addne    r0, sl, #1               ; 0224E378 01008a12
 	lslne    r0, r0, #0x10            ; 0224E37C 0008a011
@@ -1829,7 +1746,7 @@ Sub_0224E2CC::
 	cmp      r8, #0                   ; 0224E384 000058e3
 	beq      .loc_0224E3A4            ; 0224E388 0500000a
 	mov      r0, #1                   ; 0224E38C 0100a0e3
-	bl       Sub_0208C1D4             ; 0224E390 8ff7f8eb
+	bl       SoundEffectPlay          ; 0224E390 8ff7f8eb
 	ldr      r0, [r4]                 ; 0224E394 000094e5
 	add      r0, r0, #0x300           ; 0224E398 030c80e2
 	ldrsh    r1, [r0, #0x9a]          ; 0224E39C fa19d0e1
@@ -1838,7 +1755,7 @@ Sub_0224E2CC::
 	cmp      sl, #0                   ; 0224E3A4 00005ae3
 	beq      .loc_0224E3C4            ; 0224E3A8 0500000a
 	mov      r0, r6                   ; 0224E3AC 0600a0e1
-	bl       Sub_0208C1D4             ; 0224E3B0 87f7f8eb
+	bl       SoundEffectPlay          ; 0224E3B0 87f7f8eb
 	ldr      r0, [r4]                 ; 0224E3B4 000094e5
 	sub      r1, r6, #4               ; 0224E3B8 041046e2
 	add      r0, r0, #0x300           ; 0224E3BC 030c80e2
@@ -1864,7 +1781,7 @@ Sub_0224E2CC::
 	ldr      r0, [r2, #0x394]         ; 0224E3FC 940392e5
 	cmp      r0, #0                   ; 0224E400 000050e3
 	beq      .loc_0224E40C            ; 0224E404 0000000a
-	bl       Sub_0208AFC0             ; 0224E408 ecf2f8eb
+	bl       PaletteAnimStop          ; 0224E408 ecf2f8eb
 .loc_0224E40C:
 	ldr      r2, [r4]                 ; 0224E40C 002094e5
 	add      r0, r2, #0x300           ; 0224E410 030c82e2
@@ -1874,13 +1791,13 @@ Sub_0224E2CC::
 	ldrsh    r0, [r0, #0x9c]          ; 0224E420 fc09d0e1
 	mov      r6, #0                   ; 0224E424 0060a0e3
 	cmp      r0, #0                   ; 0224E428 000050e3
-	ble      Sub_0224E474             ; 0224E42C 100000da
+	ble      .loc_0224E474            ; 0224E42C 100000da
 	mov      r7, #0x50                ; 0224E430 5070a0e3
 .loc_0224E434:
 	smulbb   r5, r6, r7               ; 0224E434 860765e1
 	add      r0, r2, #0x1dc           ; 0224E438 770f82e2
 	add      r0, r0, r5               ; 0224E43C 050080e0
-	bl       Sub_020892D0             ; 0224E440 a2ebf8eb
+	bl       CanvasClear              ; 0224E440 a2ebf8eb
 	ldr      r0, [r4]                 ; 0224E444 000094e5
 	add      r0, r0, #0x1dc           ; 0224E448 770f80e2
 	add      r0, r0, r5               ; 0224E44C 050080e0
@@ -1893,13 +1810,7 @@ Sub_0224E2CC::
 	asr      r6, r0, #0x10            ; 0224E468 4068a0e1
 	cmp      r1, r0, asr #16          ; 0224E46C 400851e1
 	bgt      .loc_0224E434            ; 0224E470 efffffca
-
-
-Sub_0224E474::
-; Leaf function (calls nothing)
-; arm at 0x0224E474, 0x50 bytes
-; called from 1 known site(s)
-	.arm
+.loc_0224E474:
 	add      r0, r2, #0x300           ; 0224E474 030c82e2
 	strh     sb, [r0, #0xa0]          ; 0224E478 b09ac0e1
 .loc_0224E47C:
@@ -1982,8 +1893,8 @@ Sub_0224E4E4::
 
 Sub_0224E56C::
 ; Leaf function (calls nothing)
-; arm at 0x0224E56C, 0x44 bytes
-; called from 2 known site(s)
+; arm at 0x0224E56C, 0x20 bytes
+; called from 1 known site(s)
 	.arm
 	ldr      r0, [pc, #0x14]          ; 0224E56C 14009fe5
 	ldr      r1, [r0]                 ; 0224E570 001090e5
@@ -1993,14 +1904,21 @@ Sub_0224E56C::
 	strheq   r0, [r1, #0xbc]          ; 0224E580 bc0bc101
 	bx       lr                       ; 0224E584 1eff2fe1
 	.word    0x02263D90          ; 0224E588
-	.word    0xE59F1018          ; 0224E58C
-	.word    0xE3A02000          ; 0224E590
-	.word    0xE5910000          ; 0224E594
-	.word    0xE2800C01          ; 0224E598
-	.word    0xE1C021B0          ; 0224E59C
-	.word    0xE5910000          ; 0224E5A0
-	.word    0xE1C02BBC          ; 0224E5A4
-	.word    0xE12FFF1E          ; 0224E5A8
+
+
+Sub_0224E58C::
+; Leaf function (calls nothing)
+; arm at 0x0224E58C, 0x24 bytes
+; called from 1 known site(s)
+	.arm
+	ldr      r1, [pc, #0x18]          ; 0224E58C 18109fe5
+	mov      r2, #0                   ; 0224E590 0020a0e3
+	ldr      r0, [r1]                 ; 0224E594 000091e5
+	add      r0, r0, #0x100           ; 0224E598 010c80e2
+	strh     r2, [r0, #0x10]          ; 0224E59C b021c0e1
+	ldr      r0, [r1]                 ; 0224E5A0 000091e5
+	strh     r2, [r0, #0xbc]          ; 0224E5A4 bc2bc0e1
+	bx       lr                       ; 0224E5A8 1eff2fe1
 	.word    0x02263D90          ; 0224E5AC
 
 
@@ -2017,7 +1935,7 @@ Sub_0224E5B0::
 	cmp      r0, #0                   ; 0224E5C4 000050e3
 	popeq    {r4, pc}                 ; 0224E5C8 1080bd08
 	add      r0, r1, #0xc0            ; 0224E5CC c00081e2
-	bl       Sub_020892D0             ; 0224E5D0 3eebf8eb
+	bl       CanvasClear              ; 0224E5D0 3eebf8eb
 	ldr      r0, [r4]                 ; 0224E5D4 000094e5
 	add      r0, r0, #0xc0            ; 0224E5D8 c00080e2
 	bl       GfxResourceFree          ; 0224E5DC 0debf8eb
@@ -2055,7 +1973,7 @@ Sub_0224E5F8::
 	strh     r2, [sp, #0x18]          ; 0224E63C b821cde1
 	strh     r1, [sp, #0xe]           ; 0224E640 be10cde1
 	strh     r5, [sp, #0x10]          ; 0224E644 b051cde1
-	bl       Thunk_02088128           ; 0224E648 b6e6f8eb
+	bl       ImageLoad                ; 0224E648 b6e6f8eb
 	mov      r7, #2                   ; 0224E64C 0270a0e3
 	mov      r4, #1                   ; 0224E650 0140a0e3
 	add      r0, sp, #0x12            ; 0224E654 12008de2
@@ -2105,9 +2023,9 @@ Sub_0224E5F8::
 	add      r0, r4, #0xc0            ; 0224E700 c00084e2
 	mov      r2, r5                   ; 0224E704 0520a0e1
 	mov      r3, r5                   ; 0224E708 0530a0e1
-	bl       Sub_0208927C             ; 0224E70C daeaf8eb
+	bl       CanvasDrawText           ; 0224E70C daeaf8eb
 	add      r0, r4, #0xc0            ; 0224E710 c00084e2
-	bl       Sub_020892A4             ; 0224E714 e2eaf8eb
+	bl       CanvasUpload             ; 0224E714 e2eaf8eb
 	ldr      r7, [pc, #0x194]         ; 0224E718 94719fe5
 	mov      r1, r5                   ; 0224E71C 0510a0e1
 	mov      r0, r7                   ; 0224E720 0700a0e1
@@ -2115,7 +2033,7 @@ Sub_0224E5F8::
 	bl       MiCpuFill8               ; 0224E728 16e6f6eb
 	bl       BitsGet                  ; 0224E72C 3d7cf9eb
 	mov      r1, r7                   ; 0224E730 0710a0e1
-	bl       Memcpy_02093420          ; 0224E734 3913f9eb
+	bl       Sub_02093420             ; 0224E734 3913f9eb
 	ldr      r4, [r6]                 ; 0224E738 004096e5
 	mov      r1, #0x48                ; 0224E73C 4810a0e3
 	str      r8, [sp]                 ; 0224E740 00808de5
@@ -2123,9 +2041,9 @@ Sub_0224E5F8::
 	mov      r2, r5                   ; 0224E748 0520a0e1
 	mov      r3, r5                   ; 0224E74C 0530a0e1
 	str      r7, [sp, #4]             ; 0224E750 04708de5
-	bl       Sub_0208927C             ; 0224E754 c8eaf8eb
+	bl       CanvasDrawText           ; 0224E754 c8eaf8eb
 	add      r0, r4, #0xc0            ; 0224E758 c00084e2
-	bl       Sub_020892A4             ; 0224E75C d0eaf8eb
+	bl       CanvasUpload             ; 0224E75C d0eaf8eb
 	ldr      r1, [r6]                 ; 0224E760 001096e5
 	add      sp, sp, #0x4c            ; 0224E764 4cd08de2
 	ldrsh    r0, [r1, #0xbc]          ; 0224E768 fc0bd1e1
@@ -2156,7 +2074,7 @@ Sub_0224E5F8::
 	cmp      r0, #0                   ; 0224E7C0 000050e3
 	beq      .loc_0224E7E8            ; 0224E7C4 0700000a
 	add      r0, r1, #0xc0            ; 0224E7C8 c00081e2
-	bl       Sub_020892D0             ; 0224E7CC bfeaf8eb
+	bl       CanvasClear              ; 0224E7CC bfeaf8eb
 	ldr      r0, [r6]                 ; 0224E7D0 000096e5
 	add      r0, r0, #0xc0            ; 0224E7D4 c00080e2
 	bl       GfxResourceFree          ; 0224E7D8 8eeaf8eb
@@ -2174,7 +2092,7 @@ Sub_0224E5F8::
 	addne    sp, sp, #0x4c            ; 0224E800 4cd08d12
 	popne    {r4, r5, r6, r7, r8, sb, pc} ; 0224E804 f083bd18
 	add      r0, r1, #0xc0            ; 0224E808 c00081e2
-	bl       Sub_020892D0             ; 0224E80C afeaf8eb
+	bl       CanvasClear              ; 0224E80C afeaf8eb
 	ldr      r4, [r6]                 ; 0224E810 004096e5
 	mvn      r8, #0                   ; 0224E814 0080e0e3
 	; string "Money"
@@ -2185,9 +2103,9 @@ Sub_0224E5F8::
 	add      r0, r4, #0xc0            ; 0224E828 c00084e2
 	mov      r1, #0x10                ; 0224E82C 1010a0e3
 	str      r7, [sp, #4]             ; 0224E830 04708de5
-	bl       Sub_0208927C             ; 0224E834 90eaf8eb
+	bl       CanvasDrawText           ; 0224E834 90eaf8eb
 	add      r0, r4, #0xc0            ; 0224E838 c00084e2
-	bl       Sub_020892A4             ; 0224E83C 98eaf8eb
+	bl       CanvasUpload             ; 0224E83C 98eaf8eb
 	ldr      r7, [pc, #0x6c]          ; 0224E840 6c709fe5
 	mov      r1, r5                   ; 0224E844 0510a0e1
 	mov      r0, r7                   ; 0224E848 0700a0e1
@@ -2195,7 +2113,7 @@ Sub_0224E5F8::
 	bl       MiCpuFill8               ; 0224E850 cce5f6eb
 	bl       BitsGet                  ; 0224E854 f37bf9eb
 	mov      r1, r7                   ; 0224E858 0710a0e1
-	bl       Memcpy_02093420          ; 0224E85C ef12f9eb
+	bl       Sub_02093420             ; 0224E85C ef12f9eb
 	ldr      r4, [r6]                 ; 0224E860 004096e5
 	mov      r1, #0x48                ; 0224E864 4810a0e3
 	str      r8, [sp]                 ; 0224E868 00808de5
@@ -2203,9 +2121,9 @@ Sub_0224E5F8::
 	mov      r2, r5                   ; 0224E870 0520a0e1
 	mov      r3, r5                   ; 0224E874 0530a0e1
 	str      r7, [sp, #4]             ; 0224E878 04708de5
-	bl       Sub_0208927C             ; 0224E87C 7eeaf8eb
+	bl       CanvasDrawText           ; 0224E87C 7eeaf8eb
 	add      r0, r4, #0xc0            ; 0224E880 c00084e2
-	bl       Sub_020892A4             ; 0224E884 86eaf8eb
+	bl       CanvasUpload             ; 0224E884 86eaf8eb
 	; func pointer
 	ldr      r0, [pc, #0x28]          ; 0224E888 28009fe5
 	add      r1, sp, #0xc             ; 0224E88C 0c108de2
@@ -2220,38 +2138,27 @@ Sub_0224E5F8::
 	; ptr to string "Money"
 	.word    0x022611B4          ; 0224E8B0
 	.word    0x02263DD4          ; 0224E8B4
-	; func pointer -> Sub_0224E8C0
+	; func pointer -> Memcpy_0224E8C0
 	.word    0x0224E8C0          ; 0224E8B8
 	; ptr to string "Money"
 	.word    0x022611C0          ; 0224E8BC
 
 
-Sub_0224E8C0::
+Memcpy_0224E8C0::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Leaf function (calls nothing)
-; arm at 0x0224E8C0, 0x10 bytes
+; Contains a loop
+; arm at 0x0224E8C0, 0x58 bytes, class: memcpy
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0224E8C0 38402de9
 	bl       Display_02002024         ; 0224E8C4 d6cdf6eb
 	mov      r5, #0x15                ; 0224E8C8 1550a0e3
 	mov      lr, #0                   ; 0224E8CC 00e0a0e3
-
-
-Sub_0224E8D0::
-; General logic (not yet identified)
-; arm at 0x0224E8D0, 0x8 bytes
-; called from 1 known site(s)
-	.arm
+.loc_0224E8D0:
 	mov      r4, lr                   ; 0224E8D0 0e40a0e1
 	add      ip, r0, r5, lsl #6       ; 0224E8D4 05c380e0
-
-
-Sub_0224E8D8::
-; General logic (not yet identified)
-; arm at 0x0224E8D8, 0x40 bytes
-; calls: Sub_0224E8D8, Sub_0224E8D0
-; called from 1 known site(s)
-	.arm
+.loc_0224E8D8:
 	lsl      r3, r4, #1               ; 0224E8D8 8430a0e1
 	add      r1, r4, #1               ; 0224E8DC 011084e2
 	add      r2, ip, r4, lsl #1       ; 0224E8E0 84208ce0
@@ -2261,19 +2168,19 @@ Sub_0224E8D8::
 	add      r1, r2, #0x800           ; 0224E8F0 021b82e2
 	cmp      r4, #0x20                ; 0224E8F4 200054e3
 	strh     r3, [r1]                 ; 0224E8F8 b030c1e1
-	blt      Sub_0224E8D8             ; 0224E8FC f5ffffba
+	blt      .loc_0224E8D8            ; 0224E8FC f5ffffba
 	add      r1, r5, #1               ; 0224E900 011085e2
 	lsl      r1, r1, #0x10            ; 0224E904 0118a0e1
 	asr      r5, r1, #0x10            ; 0224E908 4158a0e1
 	cmp      r5, #0x17                ; 0224E90C 170055e3
-	blt      Sub_0224E8D0             ; 0224E910 eeffffba
+	blt      .loc_0224E8D0            ; 0224E910 eeffffba
 	pop      {r3, r4, r5, pc}         ; 0224E914 3880bde8
 
 
 Sub_0224E918::
 ; Leaf function (calls nothing)
 ; arm at 0x0224E918, 0x20 bytes
-; called from 2 known site(s)
+; called from 1 known site(s)
 	.arm
 	ldr      r0, [pc, #0x14]          ; 0224E918 14009fe5
 	ldr      r1, [r0]                 ; 0224E91C 001090e5
@@ -2288,7 +2195,7 @@ Sub_0224E918::
 Sub_0224E938::
 ; Leaf function (calls nothing)
 ; arm at 0x0224E938, 0x20 bytes
-; called from 2 known site(s)
+; called from 1 known site(s)
 	.arm
 	ldr      r0, [pc, #0x14]          ; 0224E938 14009fe5
 	ldr      r1, [r0]                 ; 0224E93C 001090e5
@@ -2317,7 +2224,7 @@ Sub_0224E958::
 
 Sub_0224E978::
 ; Leaf function (calls nothing)
-; arm at 0x0224E978, 0x54 bytes
+; arm at 0x0224E978, 0x20 bytes
 ; called from 1 known site(s)
 	.arm
 	ldr      r0, [pc, #0x14]          ; 0224E978 14009fe5
@@ -2328,18 +2235,27 @@ Sub_0224E978::
 	strheq   r0, [r1, #0xaa]          ; 0224E98C ba0ac101
 	bx       lr                       ; 0224E990 1eff2fe1
 	.word    0x02263D90          ; 0224E994
-	.word    0xE59F2024          ; 0224E998
-	.word    0xE3A00000          ; 0224E99C
-	.word    0xE5923000          ; 0224E9A0
-	.word    0xE59FC01C          ; 0224E9A4
-	.word    0xE1C30AB8          ; 0224E9A8
-	.word    0xE5923000          ; 0224E9AC
-	.word    0xE3A01001          ; 0224E9B0
-	.word    0xE1C30ABA          ; 0224E9B4
-	.word    0xE5922000          ; 0224E9B8
-	.word    0xE28220AC          ; 0224E9BC
-	.word    0xE12FFF1C          ; 0224E9C0
+
+
+Sub_0224E998::
+; Leaf function (calls nothing)
+; arm at 0x0224E998, 0x34 bytes
+; called from 1 known site(s)
+	.arm
+	ldr      r2, [pc, #0x24]          ; 0224E998 24209fe5
+	mov      r0, #0                   ; 0224E99C 0000a0e3
+	ldr      r3, [r2]                 ; 0224E9A0 003092e5
+	; func pointer
+	ldr      ip, [pc, #0x1c]          ; 0224E9A4 1cc09fe5
+	strh     r0, [r3, #0xa8]          ; 0224E9A8 b80ac3e1
+	ldr      r3, [r2]                 ; 0224E9AC 003092e5
+	mov      r1, #1                   ; 0224E9B0 0110a0e3
+	strh     r0, [r3, #0xaa]          ; 0224E9B4 ba0ac3e1
+	ldr      r2, [r2]                 ; 0224E9B8 002092e5
+	add      r2, r2, #0xac            ; 0224E9BC ac2082e2
+	bx       ip                       ; 0224E9C0 1cff2fe1
 	.word    0x02263D90          ; 0224E9C4
+	; func pointer -> Memset_0224D858
 	.word    0x0224D858          ; 0224E9C8
 
 
@@ -2357,7 +2273,7 @@ Sub_0224E9CC::
 	add      r2, r2, #0xac            ; 0224E9E0 ac2082e2
 	bx       ip                       ; 0224E9E4 1cff2fe1
 	.word    0x02263D90          ; 0224E9E8
-	; func pointer -> Sub_0224D8D8
+	; func pointer -> Memcpy_0224D8D8
 	.word    0x0224D8D8          ; 0224E9EC
 
 
@@ -2476,7 +2392,7 @@ Sub_0224E9F0::
 
 Sub_0224EB78::
 ; General logic (not yet identified)
-; arm at 0x0224EB78, 0x64 bytes
+; arm at 0x0224EB78, 0x54 bytes
 ; calls: Sub_0224EBDC
 ; called from 0 known site(s)
 	.arm
@@ -2505,9 +2421,16 @@ Sub_0224EB78::
 	.word    0x02263DE8          ; 0224EBC4
 	; func pointer -> Sub_0224EC90
 	.word    0x0224EC90          ; 0224EBC8
-	.word    0xE59F0004          ; 0224EBCC
-	.word    0xE5900004          ; 0224EBD0
-	.word    0xE12FFF1E          ; 0224EBD4
+
+
+Thunk_0224EBCC::
+; Thunk/veneer: forwards control to another routine
+; arm at 0x0224EBCC, 0x10 bytes
+; called from 0 known site(s)
+	.arm
+	ldr      r0, [pc, #4]             ; 0224EBCC 04009fe5
+	ldr      r0, [r0, #4]             ; 0224EBD0 040090e5
+	bx       lr                       ; 0224EBD4 1eff2fe1
 	.word    0x02263DE8          ; 0224EBD8
 
 
@@ -2553,7 +2476,7 @@ Sub_0224EBDC::
 	bl       ResourceRefAcquire       ; 0224EC5C 32e8f8eb
 	bl       Sub_0224D678             ; 0224EC60 84faffeb
 	mov      r0, r5                   ; 0224EC64 0500a0e1
-	bl       Sub_0208BFE0             ; 0224EC68 dcf4f8eb
+	bl       MusicPlay                ; 0224EC68 dcf4f8eb
 	mov      r0, #1                   ; 0224EC6C 0100a0e3
 	str      r0, [r4, #4]             ; 0224EC70 040084e5
 	bl       Sub_022529D8             ; 0224EC74 570f00eb
@@ -2615,15 +2538,15 @@ Sub_0224ECF4::
 	cmp      r0, #0                   ; 0224ED10 000050e3
 	popne    {r4, pc}                 ; 0224ED14 1080bd18
 	bl       TaskGetCurrent           ; 0224ED18 08a9f8eb
-	bl       Sub_02079118             ; 0224ED1C fda8f8eb
+	bl       TaskDelete               ; 0224ED1C fda8f8eb
 	pop      {r4, pc}                 ; 0224ED20 1080bde8
 	.word    0x02263DE8          ; 0224ED24
 
 
 Sub_0224ED28::
+; Leaf function (calls nothing)
 ; Contains a loop
-; arm at 0x0224ED28, 0x450 bytes
-; calls: Sub_0224F178
+; arm at 0x0224ED28, 0x19C bytes
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0224ED28 f04f2de9
@@ -2640,7 +2563,7 @@ Sub_0224ED28::
 	strh     r0, [r3, #2]             ; 0224ED4C b200c3e1
 	strh     r1, [r3], #4             ; 0224ED50 b410c3e0
 	bne      .loc_0224ED40            ; 0224ED54 f9ffff1a
-	bl       Thunk_0207A3B0           ; 0224ED58 94adf8eb
+	bl       PadGetHeld               ; 0224ED58 94adf8eb
 	mov      r8, #0                   ; 0224ED5C 0080a0e3
 	ldr      r1, [r4, #0x1c]          ; 0224ED60 1c1094e5
 	ldr      r5, [pc, #0xb28]         ; 0224ED64 285b9fe5
@@ -2664,16 +2587,26 @@ Sub_0224ED28::
 	mov      fp, sl                   ; 0224EDAC 0ab0a0e1
 	addpl    pc, pc, r0, lsl #2       ; 0224EDB0 00f18f50
 	b        .loc_0224EDE0            ; 0224EDB4 090000ea
-	.word    0xEA000218          ; 0224EDB8
-	.word    0xEA00023A          ; 0224EDBC
-	.word    0xEA00026B          ; 0224EDC0
-	.word    0xEA000290          ; 0224EDC4
-	.word    0xEA000E27          ; 0224EDC8
-	.word    0xEA000E26          ; 0224EDCC
-	.word    0xEA000E25          ; 0224EDD0
-	.word    0xEA000E24          ; 0224EDD4
-	.word    0xEA000E23          ; 0224EDD8
-	.word    0xEA000299          ; 0224EDDC
+.loc_0224EDB8:
+	b        .loc_0224F620            ; 0224EDB8 180200ea
+.loc_0224EDBC:
+	b        .loc_0224F6AC            ; 0224EDBC 3a0200ea
+.loc_0224EDC0:
+	b        .loc_0224F774            ; 0224EDC0 6b0200ea
+.loc_0224EDC4:
+	b        .loc_0224F80C            ; 0224EDC4 900200ea
+.loc_0224EDC8:
+	b        .loc_0225266C            ; 0224EDC8 270e00ea
+.loc_0224EDCC:
+	b        .loc_0225266C            ; 0224EDCC 260e00ea
+.loc_0224EDD0:
+	b        .loc_0225266C            ; 0224EDD0 250e00ea
+.loc_0224EDD4:
+	b        .loc_0225266C            ; 0224EDD4 240e00ea
+.loc_0224EDD8:
+	b        .loc_0225266C            ; 0224EDD8 230e00ea
+.loc_0224EDDC:
+	b        .loc_0224F848            ; 0224EDDC 990200ea
 .loc_0224EDE0:
 	cmp      r1, #0xc8                ; 0224EDE0 c80051e3
 	mov      sl, #8                   ; 0224EDE4 08a0a0e3
@@ -2738,25 +2671,52 @@ Sub_0224ED28::
 	bmi      .loc_0224EF10            ; 0224EEB8 1400004a
 	mov      r7, #0x190               ; 0224EEBC 197ea0e3
 	add      pc, pc, r0, lsl #2       ; 0224EEC0 00f18fe0
-	.word    0xE1A00000          ; 0224EEC4
-	.word    0xEA000733          ; 0224EEC8
-	.word    0xEA000DE6          ; 0224EECC
-	.word    0xEA000741          ; 0224EED0
-	.word    0xEA00075C          ; 0224EED4
-	.word    0xEA0007A7          ; 0224EED8
-	.word    0xEA0007E1          ; 0224EEDC
-	.word    0xEA00081B          ; 0224EEE0
-	.word    0xEA000842          ; 0224EEE4
-	.word    0xEA000DDF          ; 0224EEE8
-	.word    0xEA000DDE          ; 0224EEEC
-	.word    0xEA000DDD          ; 0224EEF0
-	.word    0xEA000DDC          ; 0224EEF4
-	.word    0xEA000848          ; 0224EEF8
-	.word    0xEA00085B          ; 0224EEFC
-	.word    0xEA00087D          ; 0224EF00
-	.word    0xEA000DD8          ; 0224EF04
-	.word    0xEA000DD7          ; 0224EF08
-	.word    0xEA000892          ; 0224EF0C
+
+
+Sub_0224EEC4::
+; Uses multiply instructions
+; Contains a loop
+; arm at 0x0224EEC4, 0x37CC bytes
+; calls: Sub_0224D464, Sub_0224E4C4, Sub_0224E918, Sub_0224D93C, Sub_02252A04, Sub_02252C38, Sub_0224CAC4, Sub_02252C68 ...
+; called from 0 known site(s)
+	.arm
+	mov      r0, r0                   ; 0224EEC4 0000a0e1
+.loc_0224EEC8:
+	b        .loc_02250B9C            ; 0224EEC8 330700ea
+.loc_0224EECC:
+	b        .loc_0225266C            ; 0224EECC e60d00ea
+.loc_0224EED0:
+	b        .loc_02250BDC            ; 0224EED0 410700ea
+.loc_0224EED4:
+	b        .loc_02250C4C            ; 0224EED4 5c0700ea
+.loc_0224EED8:
+	b        .loc_02250D7C            ; 0224EED8 a70700ea
+.loc_0224EEDC:
+	b        .loc_02250E68            ; 0224EEDC e10700ea
+.loc_0224EEE0:
+	b        .loc_02250F54            ; 0224EEE0 1b0800ea
+.loc_0224EEE4:
+	b        .loc_02250FF4            ; 0224EEE4 420800ea
+.loc_0224EEE8:
+	b        .loc_0225266C            ; 0224EEE8 df0d00ea
+.loc_0224EEEC:
+	b        .loc_0225266C            ; 0224EEEC de0d00ea
+.loc_0224EEF0:
+	b        .loc_0225266C            ; 0224EEF0 dd0d00ea
+.loc_0224EEF4:
+	b        .loc_0225266C            ; 0224EEF4 dc0d00ea
+.loc_0224EEF8:
+	b        .loc_02251020            ; 0224EEF8 480800ea
+.loc_0224EEFC:
+	b        .loc_02251070            ; 0224EEFC 5b0800ea
+.loc_0224EF00:
+	b        .loc_022510FC            ; 0224EF00 7d0800ea
+.loc_0224EF04:
+	b        .loc_0225266C            ; 0224EF04 d80d00ea
+.loc_0224EF08:
+	b        .loc_0225266C            ; 0224EF08 d70d00ea
+.loc_0224EF0C:
+	b        .loc_0225115C            ; 0224EF0C 920800ea
 .loc_0224EF10:
 	ldr      r2, [pc, #0x984]         ; 0224EF10 84299fe5
 	mov      r7, #0x190               ; 0224EF14 197ea0e3
@@ -2919,7 +2879,7 @@ Sub_0224ED28::
 	cmp      r1, r0                   ; 0224F144 000051e1
 	bgt      .loc_0224F1A4            ; 0224F148 150000ca
 	cmp      r1, #0x26c               ; 0224F14C 9b0f51e3
-	blt      Sub_0224F178             ; 0224F150 080000ba
+	blt      .loc_0224F178            ; 0224F150 080000ba
 	beq      .loc_0225252C            ; 0224F154 f40c000a
 	add      r0, r5, #0x6c            ; 0224F158 6c0085e2
 	cmp      r1, r0                   ; 0224F15C 000051e1
@@ -2929,14 +2889,7 @@ Sub_0224ED28::
 	beq      .loc_02252598            ; 0224F16C 090d000a
 	add      sp, sp, #0x7c            ; 0224F170 7cd08de2
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0224F174 f08fbde8
-
-
-Sub_0224F178::
-; Uses multiply instructions
-; arm at 0x0224F178, 0x2BAC bytes
-; calls: Sub_0224D464, Sub_0224E4C4, Sub_0224E918, Sub_0224D93C, Sub_02252A04, Sub_02252C38, Sub_0224CAC4, Sub_02252C68 ...
-; called from 1 known site(s)
-	.arm
+.loc_0224F178:
 	add      r0, r5, #0x64            ; 0224F178 640085e2
 	cmp      r1, r0                   ; 0224F17C 000051e1
 	bgt      .loc_0224F190            ; 0224F180 020000ca
@@ -3047,7 +3000,7 @@ Sub_0224F178::
 	mov      r2, #0                   ; 0224F2F8 0020a0e3
 	bl       ScreenEffectStart        ; 0224F2FC 3aa9f8eb
 	sub      r0, r5, #0x15            ; 0224F300 150045e2
-	bl       Sub_0208C0D0             ; 0224F304 71f3f8eb
+	bl       MusicStop                ; 0224F304 71f3f8eb
 	ldr      r0, [r4, #0x1c]          ; 0224F308 1c0094e5
 	add      sp, sp, #0x7c            ; 0224F30C 7cd08de2
 	add      r0, r0, #1               ; 0224F310 010080e2
@@ -3255,162 +3208,212 @@ Sub_0224F178::
 	bl       Sub_0224E938             ; 0224F614 c7fcffeb
 	add      sp, sp, #0x7c            ; 0224F618 7cd08de2
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0224F61C f08fbde8
-	.word    0xE3A0A002          ; 0224F620
-	.word    0xE3A0BF4B          ; 0224F624
-	.word    0xEBFFFCC2          ; 0224F628
-	.word    0xEB000D17          ; 0224F62C
-	.word    0xE1A09000          ; 0224F630
-	.word    0xE2890001          ; 0224F634
-	.word    0xE3500003          ; 0224F638
-	.word    0x908FF100          ; 0224F63C
-	.word    0xEA000013          ; 0224F640
-	.word    0xEA000012          ; 0224F644
-	.word    0xEA000001          ; 0224F648
-	.word    0xEA000007          ; 0224F64C
-	.word    0xEA00000C          ; 0224F650
-	.word    0xE5960000          ; 0224F654
-	.word    0xE24510CB          ; 0224F658
-	.word    0xE5900020          ; 0224F65C
-	.word    0xE2800B01          ; 0224F660
-	.word    0xE1C074B0          ; 0224F664
-	.word    0xE584101C          ; 0224F668
-	.word    0xEA000008          ; 0224F66C
-	.word    0xE5960000          ; 0224F670
-	.word    0xE28A1F4D          ; 0224F674
-	.word    0xE5900020          ; 0224F678
-	.word    0xE2800B01          ; 0224F67C
-	.word    0xE1C0A4B0          ; 0224F680
-	.word    0xEAFFFFF7          ; 0224F684
-	.word    0xE1A00008          ; 0224F688
-	.word    0xE584B01C          ; 0224F68C
-	.word    0xEBFFF953          ; 0224F690
-	.word    0xE5960000          ; 0224F694
-	.word    0xE28DD07C          ; 0224F698
-	.word    0xE5900020          ; 0224F69C
-	.word    0xE2800B01          ; 0224F6A0
-	.word    0xE1C094B2          ; 0224F6A4
-	.word    0xE8BD8FF0          ; 0224F6A8
-	.word    0xE3A09004          ; 0224F6AC
-	.word    0xE3A0BF4B          ; 0224F6B0
-	.word    0xEBFFFC9F          ; 0224F6B4
-	.word    0xEB000CF4          ; 0224F6B8
-	.word    0xE1A07000          ; 0224F6BC
-	.word    0xE2870001          ; 0224F6C0
-	.word    0xE3500005          ; 0224F6C4
-	.word    0x908FF100          ; 0224F6C8
-	.word    0xEA000022          ; 0224F6CC
-	.word    0xEA000021          ; 0224F6D0
-	.word    0xEA000003          ; 0224F6D4
-	.word    0xEA000008          ; 0224F6D8
-	.word    0xEA00000D          ; 0224F6DC
-	.word    0xEA000014          ; 0224F6E0
-	.word    0xEA000018          ; 0224F6E4
-	.word    0xE5960000          ; 0224F6E8
-	.word    0xE24510CB          ; 0224F6EC
-	.word    0xE5900020          ; 0224F6F0
-	.word    0xE2800B01          ; 0224F6F4
-	.word    0xE1C0A4B0          ; 0224F6F8
-	.word    0xEA00000B          ; 0224F6FC
-	.word    0xE5960000          ; 0224F700
-	.word    0xE24510CB          ; 0224F704
-	.word    0xE5900020          ; 0224F708
-	.word    0xE2800B01          ; 0224F70C
-	.word    0xE1C094B0          ; 0224F710
-	.word    0xEAFFFFF8          ; 0224F714
-	.word    0xE5960000          ; 0224F718
-	.word    0xE3A02005          ; 0224F71C
-	.word    0xE5900020          ; 0224F720
-	.word    0xE24510CB          ; 0224F724
-	.word    0xE2800B01          ; 0224F728
-	.word    0xE1C024B0          ; 0224F72C
-	.word    0xE584101C          ; 0224F730
-	.word    0xEA000008          ; 0224F734
-	.word    0xE5960000          ; 0224F738
-	.word    0xE3A02006          ; 0224F73C
-	.word    0xE5900020          ; 0224F740
-	.word    0xE2821E13          ; 0224F744
-	.word    0xEAFFFFF6          ; 0224F748
-	.word    0xE1A00008          ; 0224F74C
-	.word    0xE584B01C          ; 0224F750
-	.word    0xEBFFF922          ; 0224F754
-	.word    0xEBFFFC6E          ; 0224F758
-	.word    0xE5960000          ; 0224F75C
-	.word    0xE28DD07C          ; 0224F760
-	.word    0xE5900020          ; 0224F764
-	.word    0xE2800B01          ; 0224F768
-	.word    0xE1C074B2          ; 0224F76C
-	.word    0xE8BD8FF0          ; 0224F770
-	.word    0xE3A0700A          ; 0224F774
-	.word    0xE3A08009          ; 0224F778
-	.word    0xEBFFFC6D          ; 0224F77C
-	.word    0xEB000CC2          ; 0224F780
-	.word    0xE1A09000          ; 0224F784
-	.word    0xE2890001          ; 0224F788
-	.word    0xE3500003          ; 0224F78C
-	.word    0x908FF100          ; 0224F790
-	.word    0xEA000016          ; 0224F794
-	.word    0xEA000015          ; 0224F798
-	.word    0xEA000001          ; 0224F79C
-	.word    0xEA000007          ; 0224F7A0
-	.word    0xEA00000E          ; 0224F7A4
-	.word    0xEBF8FED2          ; 0224F7A8
-	.word    0xE5960000          ; 0224F7AC
-	.word    0xE24510CB          ; 0224F7B0
-	.word    0xE5900020          ; 0224F7B4
-	.word    0xE2800B01          ; 0224F7B8
-	.word    0xE1C084B0          ; 0224F7BC
-	.word    0xEA000005          ; 0224F7C0
-	.word    0xEBF8FECB          ; 0224F7C4
-	.word    0xE5960000          ; 0224F7C8
-	.word    0xE2871F4B          ; 0224F7CC
-	.word    0xE5900020          ; 0224F7D0
-	.word    0xE2800B01          ; 0224F7D4
-	.word    0xE1C074B0          ; 0224F7D8
-	.word    0xE584101C          ; 0224F7DC
-	.word    0xEA000002          ; 0224F7E0
-	.word    0xEBF8FEC3          ; 0224F7E4
-	.word    0xE3A00E13          ; 0224F7E8
-	.word    0xE584001C          ; 0224F7EC
-	.word    0xEBFFFC48          ; 0224F7F0
-	.word    0xE5960000          ; 0224F7F4
-	.word    0xE28DD07C          ; 0224F7F8
-	.word    0xE5900020          ; 0224F7FC
-	.word    0xE2800B01          ; 0224F800
-	.word    0xE1C094B2          ; 0224F804
-	.word    0xE8BD8FF0          ; 0224F808
-	.word    0xE1A01008          ; 0224F80C
-	.word    0xE2850002          ; 0224F810
-	.word    0xEBF8FE46          ; 0224F814
-	.word    0xE5960000          ; 0224F818
-	.word    0xE5900020          ; 0224F81C
-	.word    0xE2800B01          ; 0224F820
-	.word    0xE1D004F4          ; 0224F824
-	.word    0xEBF90B3A          ; 0224F828
-	.word    0xE24510BF          ; 0224F82C
-	.word    0xE1A00008          ; 0224F830
-	.word    0xE584101C          ; 0224F834
-	.word    0xEBFFF8E9          ; 0224F838
-	.word    0xEBFFFC35          ; 0224F83C
-	.word    0xE28DD07C          ; 0224F840
-	.word    0xE8BD8FF0          ; 0224F844
-	.word    0xE5960000          ; 0224F848
-	.word    0xE5900020          ; 0224F84C
-	.word    0xE2800B01          ; 0224F850
-	.word    0xE1D004F0          ; 0224F854
-	.word    0xE350000A          ; 0224F858
-	.word    0x908FF100          ; 0224F85C
-	.word    0xEA000B81          ; 0224F860
-	.word    0xEA000B80          ; 0224F864
-	.word    0xEA000014          ; 0224F868
-	.word    0xEA00003A          ; 0224F86C
-	.word    0xEA000108          ; 0224F870
-	.word    0xEA00012E          ; 0224F874
-	.word    0xEA000155          ; 0224F878
-	.word    0xEA00017C          ; 0224F87C
-	.word    0xEA00005E          ; 0224F880
-	.word    0xEA000085          ; 0224F884
-	.word    0xEA0000AC          ; 0224F888
-	.word    0xEA0000D5          ; 0224F88C
+.loc_0224F620:
+	mov      sl, #2                   ; 0224F620 02a0a0e3
+	mov      fp, #0x12c               ; 0224F624 4bbfa0e3
+	bl       Sub_0224E938             ; 0224F628 c2fcffeb
+	bl       Sub_02252A90             ; 0224F62C 170d00eb
+	mov      sb, r0                   ; 0224F630 0090a0e1
+	add      r0, sb, #1               ; 0224F634 010089e2
+	cmp      r0, #3                   ; 0224F638 030050e3
+	addls    pc, pc, r0, lsl #2       ; 0224F63C 00f18f90
+	b        .loc_0224F694            ; 0224F640 130000ea
+.loc_0224F644:
+	b        .loc_0224F694            ; 0224F644 120000ea
+.loc_0224F648:
+	b        .loc_0224F654            ; 0224F648 010000ea
+.loc_0224F64C:
+	b        .loc_0224F670            ; 0224F64C 070000ea
+.loc_0224F650:
+	b        .loc_0224F688            ; 0224F650 0c0000ea
+.loc_0224F654:
+	ldr      r0, [r6]                 ; 0224F654 000096e5
+	sub      r1, r5, #0xcb            ; 0224F658 cb1045e2
+	ldr      r0, [r0, #0x20]          ; 0224F65C 200090e5
+	add      r0, r0, #0x400           ; 0224F660 010b80e2
+	strh     r7, [r0, #0x40]          ; 0224F664 b074c0e1
+.loc_0224F668:
+	str      r1, [r4, #0x1c]          ; 0224F668 1c1084e5
+	b        .loc_0224F694            ; 0224F66C 080000ea
+.loc_0224F670:
+	ldr      r0, [r6]                 ; 0224F670 000096e5
+	add      r1, sl, #0x134           ; 0224F674 4d1f8ae2
+	ldr      r0, [r0, #0x20]          ; 0224F678 200090e5
+	add      r0, r0, #0x400           ; 0224F67C 010b80e2
+	strh     sl, [r0, #0x40]          ; 0224F680 b0a4c0e1
+	b        .loc_0224F668            ; 0224F684 f7ffffea
+.loc_0224F688:
+	mov      r0, r8                   ; 0224F688 0800a0e1
+	str      fp, [r4, #0x1c]          ; 0224F68C 1cb084e5
+	bl       Sub_0224DBE4             ; 0224F690 53f9ffeb
+.loc_0224F694:
+	ldr      r0, [r6]                 ; 0224F694 000096e5
+	add      sp, sp, #0x7c            ; 0224F698 7cd08de2
+	ldr      r0, [r0, #0x20]          ; 0224F69C 200090e5
+	add      r0, r0, #0x400           ; 0224F6A0 010b80e2
+	strh     sb, [r0, #0x42]          ; 0224F6A4 b294c0e1
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0224F6A8 f08fbde8
+.loc_0224F6AC:
+	mov      sb, #4                   ; 0224F6AC 0490a0e3
+	mov      fp, #0x12c               ; 0224F6B0 4bbfa0e3
+	bl       Sub_0224E938             ; 0224F6B4 9ffcffeb
+	bl       Sub_02252A90             ; 0224F6B8 f40c00eb
+	mov      r7, r0                   ; 0224F6BC 0070a0e1
+	add      r0, r7, #1               ; 0224F6C0 010087e2
+	cmp      r0, #5                   ; 0224F6C4 050050e3
+	addls    pc, pc, r0, lsl #2       ; 0224F6C8 00f18f90
+	b        .loc_0224F75C            ; 0224F6CC 220000ea
+.loc_0224F6D0:
+	b        .loc_0224F75C            ; 0224F6D0 210000ea
+.loc_0224F6D4:
+	b        .loc_0224F6E8            ; 0224F6D4 030000ea
+.loc_0224F6D8:
+	b        .loc_0224F700            ; 0224F6D8 080000ea
+.loc_0224F6DC:
+	b        .loc_0224F718            ; 0224F6DC 0d0000ea
+.loc_0224F6E0:
+	b        .loc_0224F738            ; 0224F6E0 140000ea
+.loc_0224F6E4:
+	b        .loc_0224F74C            ; 0224F6E4 180000ea
+.loc_0224F6E8:
+	ldr      r0, [r6]                 ; 0224F6E8 000096e5
+	sub      r1, r5, #0xcb            ; 0224F6EC cb1045e2
+	ldr      r0, [r0, #0x20]          ; 0224F6F0 200090e5
+	add      r0, r0, #0x400           ; 0224F6F4 010b80e2
+	strh     sl, [r0, #0x40]          ; 0224F6F8 b0a4c0e1
+.loc_0224F6FC:
+	b        .loc_0224F730            ; 0224F6FC 0b0000ea
+.loc_0224F700:
+	ldr      r0, [r6]                 ; 0224F700 000096e5
+	sub      r1, r5, #0xcb            ; 0224F704 cb1045e2
+	ldr      r0, [r0, #0x20]          ; 0224F708 200090e5
+	add      r0, r0, #0x400           ; 0224F70C 010b80e2
+	strh     sb, [r0, #0x40]          ; 0224F710 b094c0e1
+	b        .loc_0224F6FC            ; 0224F714 f8ffffea
+.loc_0224F718:
+	ldr      r0, [r6]                 ; 0224F718 000096e5
+	mov      r2, #5                   ; 0224F71C 0520a0e3
+	ldr      r0, [r0, #0x20]          ; 0224F720 200090e5
+	sub      r1, r5, #0xcb            ; 0224F724 cb1045e2
+.loc_0224F728:
+	add      r0, r0, #0x400           ; 0224F728 010b80e2
+	strh     r2, [r0, #0x40]          ; 0224F72C b024c0e1
+.loc_0224F730:
+	str      r1, [r4, #0x1c]          ; 0224F730 1c1084e5
+	b        .loc_0224F75C            ; 0224F734 080000ea
+.loc_0224F738:
+	ldr      r0, [r6]                 ; 0224F738 000096e5
+	mov      r2, #6                   ; 0224F73C 0620a0e3
+	ldr      r0, [r0, #0x20]          ; 0224F740 200090e5
+	add      r1, r2, #0x130           ; 0224F744 131e82e2
+	b        .loc_0224F728            ; 0224F748 f6ffffea
+.loc_0224F74C:
+	mov      r0, r8                   ; 0224F74C 0800a0e1
+	str      fp, [r4, #0x1c]          ; 0224F750 1cb084e5
+	bl       Sub_0224DBE4             ; 0224F754 22f9ffeb
+	bl       Sub_0224E918             ; 0224F758 6efcffeb
+.loc_0224F75C:
+	ldr      r0, [r6]                 ; 0224F75C 000096e5
+	add      sp, sp, #0x7c            ; 0224F760 7cd08de2
+	ldr      r0, [r0, #0x20]          ; 0224F764 200090e5
+	add      r0, r0, #0x400           ; 0224F768 010b80e2
+	strh     r7, [r0, #0x42]          ; 0224F76C b274c0e1
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0224F770 f08fbde8
+.loc_0224F774:
+	mov      r7, #0xa                 ; 0224F774 0a70a0e3
+	mov      r8, #9                   ; 0224F778 0980a0e3
+	bl       Sub_0224E938             ; 0224F77C 6dfcffeb
+	bl       Sub_02252A90             ; 0224F780 c20c00eb
+	mov      sb, r0                   ; 0224F784 0090a0e1
+	add      r0, sb, #1               ; 0224F788 010089e2
+	cmp      r0, #3                   ; 0224F78C 030050e3
+	addls    pc, pc, r0, lsl #2       ; 0224F790 00f18f90
+	b        .loc_0224F7F4            ; 0224F794 160000ea
+.loc_0224F798:
+	b        .loc_0224F7F4            ; 0224F798 150000ea
+.loc_0224F79C:
+	b        .loc_0224F7A8            ; 0224F79C 010000ea
+.loc_0224F7A0:
+	b        .loc_0224F7C4            ; 0224F7A0 070000ea
+.loc_0224F7A4:
+	b        .loc_0224F7E4            ; 0224F7A4 0e0000ea
+.loc_0224F7A8:
+	bl       Sub_0208F2F8             ; 0224F7A8 d2fef8eb
+	ldr      r0, [r6]                 ; 0224F7AC 000096e5
+	sub      r1, r5, #0xcb            ; 0224F7B0 cb1045e2
+	ldr      r0, [r0, #0x20]          ; 0224F7B4 200090e5
+	add      r0, r0, #0x400           ; 0224F7B8 010b80e2
+	strh     r8, [r0, #0x40]          ; 0224F7BC b084c0e1
+	b        .loc_0224F7DC            ; 0224F7C0 050000ea
+.loc_0224F7C4:
+	bl       Sub_0208F2F8             ; 0224F7C4 cbfef8eb
+	ldr      r0, [r6]                 ; 0224F7C8 000096e5
+	add      r1, r7, #0x12c           ; 0224F7CC 4b1f87e2
+	ldr      r0, [r0, #0x20]          ; 0224F7D0 200090e5
+	add      r0, r0, #0x400           ; 0224F7D4 010b80e2
+	strh     r7, [r0, #0x40]          ; 0224F7D8 b074c0e1
+.loc_0224F7DC:
+	str      r1, [r4, #0x1c]          ; 0224F7DC 1c1084e5
+	b        .loc_0224F7F0            ; 0224F7E0 020000ea
+.loc_0224F7E4:
+	bl       Sub_0208F2F8             ; 0224F7E4 c3fef8eb
+	mov      r0, #0x130               ; 0224F7E8 130ea0e3
+	str      r0, [r4, #0x1c]          ; 0224F7EC 1c0084e5
+.loc_0224F7F0:
+	bl       Sub_0224E918             ; 0224F7F0 48fcffeb
+.loc_0224F7F4:
+	ldr      r0, [r6]                 ; 0224F7F4 000096e5
+	add      sp, sp, #0x7c            ; 0224F7F8 7cd08de2
+	ldr      r0, [r0, #0x20]          ; 0224F7FC 200090e5
+	add      r0, r0, #0x400           ; 0224F800 010b80e2
+	strh     sb, [r0, #0x42]          ; 0224F804 b294c0e1
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0224F808 f08fbde8
+.loc_0224F80C:
+	mov      r1, r8                   ; 0224F80C 0810a0e1
+	add      r0, r5, #2               ; 0224F810 020085e2
+	bl       Sub_0208F134             ; 0224F814 46fef8eb
+	ldr      r0, [r6]                 ; 0224F818 000096e5
+	ldr      r0, [r0, #0x20]          ; 0224F81C 200090e5
+	add      r0, r0, #0x400           ; 0224F820 010b80e2
+	ldrsh    r0, [r0, #0x44]          ; 0224F824 f404d0e1
+	bl       Sub_02092518             ; 0224F828 3a0bf9eb
+	sub      r1, r5, #0xbf            ; 0224F82C bf1045e2
+	mov      r0, r8                   ; 0224F830 0800a0e1
+	str      r1, [r4, #0x1c]          ; 0224F834 1c1084e5
+	bl       Sub_0224DBE4             ; 0224F838 e9f8ffeb
+	bl       Sub_0224E918             ; 0224F83C 35fcffeb
+	add      sp, sp, #0x7c            ; 0224F840 7cd08de2
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0224F844 f08fbde8
+.loc_0224F848:
+	ldr      r0, [r6]                 ; 0224F848 000096e5
+	ldr      r0, [r0, #0x20]          ; 0224F84C 200090e5
+	add      r0, r0, #0x400           ; 0224F850 010b80e2
+	ldrsh    r0, [r0, #0x40]          ; 0224F854 f004d0e1
+	cmp      r0, #0xa                 ; 0224F858 0a0050e3
+	addls    pc, pc, r0, lsl #2       ; 0224F85C 00f18f90
+	b        .loc_0225266C            ; 0224F860 810b00ea
+.loc_0224F864:
+	b        .loc_0225266C            ; 0224F864 800b00ea
+.loc_0224F868:
+	b        .loc_0224F8C0            ; 0224F868 140000ea
+.loc_0224F86C:
+	b        .loc_0224F95C            ; 0224F86C 3a0000ea
+.loc_0224F870:
+	b        .loc_0224FC98            ; 0224F870 080100ea
+.loc_0224F874:
+	b        .loc_0224FD34            ; 0224F874 2e0100ea
+.loc_0224F878:
+	b        .loc_0224FDD4            ; 0224F878 550100ea
+.loc_0224F87C:
+	b        .loc_0224FE74            ; 0224F87C 7c0100ea
+.loc_0224F880:
+	b        .loc_0224FA00            ; 0224F880 5e0000ea
+.loc_0224F884:
+	b        .loc_0224FAA0            ; 0224F884 850000ea
+.loc_0224F888:
+	b        .loc_0224FB40            ; 0224F888 ac0000ea
+.loc_0224F88C:
+	b        .loc_0224FBE8            ; 0224F88C d50000ea
 	.word    0x02260A38          ; 0224F890
 	.word    0x00000201          ; 0224F894
 	.word    0x02263DE8          ; 0224F898
@@ -3423,411 +3426,435 @@ Sub_0224F178::
 	.word    0x02261380          ; 0224F8B4
 	.word    0x02261381          ; 0224F8B8
 	.word    0x02261208          ; 0224F8BC
-	.word    0xE3A0001A          ; 0224F8C0
-	.word    0xEB000C4E          ; 0224F8C4
-	.word    0xEB000CF0          ; 0224F8C8
-	.word    0xEBFFFC11          ; 0224F8CC
-	.word    0xE5960000          ; 0224F8D0
-	.word    0xE51F9034          ; 0224F8D4
-	.word    0xE5900020          ; 0224F8D8
-	.word    0xE51FB038          ; 0224F8DC
-	.word    0xE2800C02          ; 0224F8E0
-	.word    0xE1D002FE          ; 0224F8E4
-	.word    0xE0800100          ; 0224F8E8
-	.word    0xE19900D0          ; 0224F8EC
-	.word    0xE79BA100          ; 0224F8F0
-	.word    0xE1A0000A          ; 0224F8F4
-	.word    0xEB000B64          ; 0224F8F8
-	.word    0xE1A0100A          ; 0224F8FC
-	.word    0xE1A02008          ; 0224F900
-	.word    0xEBFFEFA4          ; 0224F904
-	.word    0xE2850002          ; 0224F908
-	.word    0xE1A01008          ; 0224F90C
-	.word    0xEBF8FE07          ; 0224F910
-	.word    0xE5960000          ; 0224F914
-	.word    0xE1A01008          ; 0224F918
-	.word    0xE5900020          ; 0224F91C
-	.word    0xE2800C02          ; 0224F920
-	.word    0xE1D002FE          ; 0224F924
-	.word    0xE0800100          ; 0224F928
-	.word    0xE19900D0          ; 0224F92C
-	.word    0xE79B0100          ; 0224F930
-	.word    0xE1D000F0          ; 0224F934
-	.word    0xEBF903BC          ; 0224F938
-	.word    0xE3A00E19          ; 0224F93C
-	.word    0xE584001C          ; 0224F940
-	.word    0xE5960000          ; 0224F944
-	.word    0xE28DD07C          ; 0224F948
-	.word    0xE5900020          ; 0224F94C
-	.word    0xE2800C02          ; 0224F950
-	.word    0xE1C073B0          ; 0224F954
-	.word    0xE8BD8FF0          ; 0224F958
-	.word    0xE3A0901B          ; 0224F95C
-	.word    0xE1A00009          ; 0224F960
-	.word    0xEB000C26          ; 0224F964
-	.word    0xEB000CC8          ; 0224F968
-	.word    0xEBFFFBE9          ; 0224F96C
-	.word    0xE5960000          ; 0224F970
-	.word    0xE51F70CC          ; 0224F974
-	.word    0xE5900020          ; 0224F978
-	.word    0xE51F50D8          ; 0224F97C
-	.word    0xE2800C02          ; 0224F980
-	.word    0xE1D002FE          ; 0224F984
-	.word    0xE0800100          ; 0224F988
-	.word    0xE19700D0          ; 0224F98C
-	.word    0xE795A100          ; 0224F990
-	.word    0xE1A0000A          ; 0224F994
-	.word    0xEB000B3C          ; 0224F998
-	.word    0xE1A0100A          ; 0224F99C
-	.word    0xE1A02008          ; 0224F9A0
-	.word    0xEBFFEEBD          ; 0224F9A4
-	.word    0xE2890F7A          ; 0224F9A8
-	.word    0xE1A01008          ; 0224F9AC
-	.word    0xEBF8FDDF          ; 0224F9B0
-	.word    0xE5960000          ; 0224F9B4
-	.word    0xE1A01008          ; 0224F9B8
-	.word    0xE5900020          ; 0224F9BC
-	.word    0xE2800C02          ; 0224F9C0
-	.word    0xE1D002FE          ; 0224F9C4
-	.word    0xE0800100          ; 0224F9C8
-	.word    0xE19700D0          ; 0224F9CC
-	.word    0xE7950100          ; 0224F9D0
-	.word    0xE1D000F0          ; 0224F9D4
-	.word    0xEBF9053E          ; 0224F9D8
-	.word    0xE3A00E19          ; 0224F9DC
-	.word    0xE584001C          ; 0224F9E0
-	.word    0xE5960000          ; 0224F9E4
-	.word    0xE3A01002          ; 0224F9E8
-	.word    0xE5900020          ; 0224F9EC
-	.word    0xE28DD07C          ; 0224F9F0
-	.word    0xE2800C02          ; 0224F9F4
-	.word    0xE1C013B0          ; 0224F9F8
-	.word    0xE8BD8FF0          ; 0224F9FC
-	.word    0xE3A0001C          ; 0224FA00
-	.word    0xEB000BFE          ; 0224FA04
-	.word    0xEB000CA0          ; 0224FA08
-	.word    0xEBFFFBC1          ; 0224FA0C
-	.word    0xE5960000          ; 0224FA10
-	.word    0xE51F9168          ; 0224FA14
-	.word    0xE5900020          ; 0224FA18
-	.word    0xE51F7178          ; 0224FA1C
-	.word    0xE2800C02          ; 0224FA20
-	.word    0xE1D002FE          ; 0224FA24
-	.word    0xE0800100          ; 0224FA28
-	.word    0xE19900D0          ; 0224FA2C
-	.word    0xE797A100          ; 0224FA30
-	.word    0xE1A0000A          ; 0224FA34
-	.word    0xEB000B14          ; 0224FA38
-	.word    0xE1A0100A          ; 0224FA3C
-	.word    0xE1A02008          ; 0224FA40
-	.word    0xEBFFF034          ; 0224FA44
-	.word    0xE2850002          ; 0224FA48
-	.word    0xE1A01008          ; 0224FA4C
-	.word    0xEBF8FDB7          ; 0224FA50
-	.word    0xE5960000          ; 0224FA54
-	.word    0xE1A01008          ; 0224FA58
-	.word    0xE5900020          ; 0224FA5C
-	.word    0xE2800C02          ; 0224FA60
-	.word    0xE1D002FE          ; 0224FA64
-	.word    0xE0800100          ; 0224FA68
-	.word    0xE19900D0          ; 0224FA6C
-	.word    0xE7970100          ; 0224FA70
-	.word    0xE1D000F0          ; 0224FA74
-	.word    0xEBF905FC          ; 0224FA78
-	.word    0xE3A00E19          ; 0224FA7C
-	.word    0xE584001C          ; 0224FA80
-	.word    0xE5960000          ; 0224FA84
-	.word    0xE3A01007          ; 0224FA88
-	.word    0xE5900020          ; 0224FA8C
-	.word    0xE28DD07C          ; 0224FA90
-	.word    0xE2800C02          ; 0224FA94
-	.word    0xE1C013B0          ; 0224FA98
-	.word    0xE8BD8FF0          ; 0224FA9C
-	.word    0xE3A0901D          ; 0224FAA0
-	.word    0xE1A00009          ; 0224FAA4
-	.word    0xEB000BD5          ; 0224FAA8
-	.word    0xEB000C77          ; 0224FAAC
-	.word    0xEBFFFB98          ; 0224FAB0
-	.word    0xE5960000          ; 0224FAB4
-	.word    0xE51F7208          ; 0224FAB8
-	.word    0xE5900020          ; 0224FABC
-	.word    0xE51F521C          ; 0224FAC0
-	.word    0xE2800C02          ; 0224FAC4
-	.word    0xE1D002FE          ; 0224FAC8
-	.word    0xE0800100          ; 0224FACC
-	.word    0xE19700D0          ; 0224FAD0
-	.word    0xE795A100          ; 0224FAD4
-	.word    0xE1A0000A          ; 0224FAD8
-	.word    0xEB000AEB          ; 0224FADC
-	.word    0xE1A0100A          ; 0224FAE0
-	.word    0xE1A02008          ; 0224FAE4
-	.word    0xEBFFF36C          ; 0224FAE8
-	.word    0xE2690E22          ; 0224FAEC
-	.word    0xE1A01008          ; 0224FAF0
-	.word    0xEBF8FD8E          ; 0224FAF4
-	.word    0xE5960000          ; 0224FAF8
-	.word    0xE5900020          ; 0224FAFC
-	.word    0xE2800C02          ; 0224FB00
-	.word    0xE1D002FE          ; 0224FB04
-	.word    0xE0800100          ; 0224FB08
-	.word    0xE19700D0          ; 0224FB0C
-	.word    0xE7950100          ; 0224FB10
-	.word    0xE1D000F0          ; 0224FB14
-	.word    0xEBF90A3A          ; 0224FB18
-	.word    0xE3A00E19          ; 0224FB1C
-	.word    0xE584001C          ; 0224FB20
-	.word    0xE5960000          ; 0224FB24
-	.word    0xE3A01008          ; 0224FB28
-	.word    0xE5900020          ; 0224FB2C
-	.word    0xE28DD07C          ; 0224FB30
-	.word    0xE2800C02          ; 0224FB34
-	.word    0xE1C013B0          ; 0224FB38
-	.word    0xE8BD8FF0          ; 0224FB3C
-	.word    0xE3A05033          ; 0224FB40
-	.word    0xE1A00005          ; 0224FB44
-	.word    0xEB000BAD          ; 0224FB48
-	.word    0xEB000C4F          ; 0224FB4C
-	.word    0xEBFFFB70          ; 0224FB50
-	.word    0xE5962000          ; 0224FB54
-	.word    0xE2850E1D          ; 0224FB58
-	.word    0xE5922020          ; 0224FB5C
-	.word    0xE1A01008          ; 0224FB60
-	.word    0xE2822B01          ; 0224FB64
-	.word    0xE1C283BA          ; 0224FB68
-	.word    0xEBF8FD70          ; 0224FB6C
-	.word    0xE5960000          ; 0224FB70
-	.word    0xE1A01008          ; 0224FB74
-	.word    0xE5900020          ; 0224FB78
-	.word    0xE1A02008          ; 0224FB7C
-	.word    0xE2800B01          ; 0224FB80
-	.word    0xE1D004F4          ; 0224FB84
-	.word    0xEBF9F02A          ; 0224FB88
-	.word    0xE1A01000          ; 0224FB8C
-	.word    0xE5960000          ; 0224FB90
-	.word    0xE5900020          ; 0224FB94
-	.word    0xE2800B01          ; 0224FB98
-	.word    0xE1D003FA          ; 0224FB9C
-	.word    0xEBF90949          ; 0224FBA0
-	.word    0xE5963000          ; 0224FBA4
-	.word    0xE3A05009          ; 0224FBA8
-	.word    0xE5933020          ; 0224FBAC
-	.word    0xE51F12FC          ; 0224FBB0
-	.word    0xE2833B01          ; 0224FBB4
-	.word    0xE1D334F4          ; 0224FBB8
-	.word    0xE1A00005          ; 0224FBBC
-	.word    0xE1A02007          ; 0224FBC0
-	.word    0xEBFFF172          ; 0224FBC4
-	.word    0xE3A00E19          ; 0224FBC8
-	.word    0xE584001C          ; 0224FBCC
-	.word    0xE5960000          ; 0224FBD0
-	.word    0xE28DD07C          ; 0224FBD4
-	.word    0xE5900020          ; 0224FBD8
-	.word    0xE2800C02          ; 0224FBDC
-	.word    0xE1C053B0          ; 0224FBE0
-	.word    0xE8BD8FF0          ; 0224FBE4
-	.word    0xE3A00034          ; 0224FBE8
-	.word    0xEB000B84          ; 0224FBEC
-	.word    0xEB000C26          ; 0224FBF0
-	.word    0xEBFFFB47          ; 0224FBF4
-	.word    0xE5962000          ; 0224FBF8
-	.word    0xE2850002          ; 0224FBFC
-	.word    0xE5922020          ; 0224FC00
-	.word    0xE1A01008          ; 0224FC04
-	.word    0xE2822B01          ; 0224FC08
-	.word    0xE1C283BA          ; 0224FC0C
-	.word    0xEBF8FD47          ; 0224FC10
-	.word    0xE5960000          ; 0224FC14
-	.word    0xE1A02008          ; 0224FC18
-	.word    0xE5900020          ; 0224FC1C
-	.word    0xE1A01007          ; 0224FC20
-	.word    0xE2800B01          ; 0224FC24
-	.word    0xE1D004F4          ; 0224FC28
-	.word    0xEBF9F001          ; 0224FC2C
-	.word    0xE1A01000          ; 0224FC30
-	.word    0xE5960000          ; 0224FC34
-	.word    0xE5900020          ; 0224FC38
-	.word    0xE2800B01          ; 0224FC3C
-	.word    0xE1D003FA          ; 0224FC40
-	.word    0xE2800009          ; 0224FC44
-	.word    0xE1A00800          ; 0224FC48
-	.word    0xE1A00840          ; 0224FC4C
-	.word    0xEBF9091D          ; 0224FC50
-	.word    0xE5963000          ; 0224FC54
-	.word    0xE51F13A4          ; 0224FC58
-	.word    0xE5933020          ; 0224FC5C
-	.word    0xE1A02007          ; 0224FC60
-	.word    0xE2833B01          ; 0224FC64
-	.word    0xE1D334F4          ; 0224FC68
-	.word    0xE3A00009          ; 0224FC6C
-	.word    0xEBFFF22E          ; 0224FC70
-	.word    0xE3A00E19          ; 0224FC74
-	.word    0xE584001C          ; 0224FC78
-	.word    0xE5960000          ; 0224FC7C
-	.word    0xE3A0100A          ; 0224FC80
-	.word    0xE5900020          ; 0224FC84
-	.word    0xE28DD07C          ; 0224FC88
-	.word    0xE2800C02          ; 0224FC8C
-	.word    0xE1C013B0          ; 0224FC90
-	.word    0xE8BD8FF0          ; 0224FC94
-	.word    0xE3A05F7D          ; 0224FC98
-	.word    0xEBFFFB1D          ; 0224FC9C
-	.word    0xE3A0001E          ; 0224FCA0
-	.word    0xEB000B56          ; 0224FCA4
-	.word    0xEB000BF8          ; 0224FCA8
-	.word    0xEB000B2A          ; 0224FCAC
-	.word    0xE5961000          ; 0224FCB0
-	.word    0xE1A02007          ; 0224FCB4
-	.word    0xE5911020          ; 0224FCB8
-	.word    0xE2811B01          ; 0224FCBC
-	.word    0xE1C104B6          ; 0224FCC0
-	.word    0xE5960000          ; 0224FCC4
-	.word    0xE5901020          ; 0224FCC8
-	.word    0xE2810B01          ; 0224FCCC
-	.word    0xE1D004F6          ; 0224FCD0
-	.word    0xE2811F8E          ; 0224FCD4
-	.word    0xEBFFEEAF          ; 0224FCD8
-	.word    0xE5960000          ; 0224FCDC
-	.word    0xE5900020          ; 0224FCE0
-	.word    0xE2800B01          ; 0224FCE4
-	.word    0xE1D004F6          ; 0224FCE8
-	.word    0xE3500000          ; 0224FCEC
-	.word    0x0A000008          ; 0224FCF0
-	.word    0xE1A01008          ; 0224FCF4
-	.word    0xE2670F81          ; 0224FCF8
-	.word    0xEBF8FD0C          ; 0224FCFC
-	.word    0xE5960000          ; 0224FD00
-	.word    0xE1A01007          ; 0224FD04
-	.word    0xE5900020          ; 0224FD08
-	.word    0xE2800C02          ; 0224FD0C
-	.word    0xE1D003F8          ; 0224FD10
-	.word    0xEBF902C5          ; 0224FD14
-	.word    0xE5960000          ; 0224FD18
-	.word    0xE28DD07C          ; 0224FD1C
-	.word    0xE5900020          ; 0224FD20
-	.word    0xE2800C02          ; 0224FD24
-	.word    0xE1C0A3B0          ; 0224FD28
-	.word    0xE584501C          ; 0224FD2C
-	.word    0xE8BD8FF0          ; 0224FD30
-	.word    0xE3A09004          ; 0224FD34
-	.word    0xE3A05F7D          ; 0224FD38
-	.word    0xEBFFFAF5          ; 0224FD3C
-	.word    0xE3A0001F          ; 0224FD40
-	.word    0xEB000B2E          ; 0224FD44
-	.word    0xEB000BD0          ; 0224FD48
-	.word    0xEB000AE4          ; 0224FD4C
-	.word    0xE5961000          ; 0224FD50
-	.word    0xE1A02007          ; 0224FD54
-	.word    0xE5911020          ; 0224FD58
-	.word    0xE2811B01          ; 0224FD5C
-	.word    0xE1C104B6          ; 0224FD60
-	.word    0xE5960000          ; 0224FD64
-	.word    0xE5901020          ; 0224FD68
-	.word    0xE2810B01          ; 0224FD6C
-	.word    0xE1D004F6          ; 0224FD70
-	.word    0xE2811F8E          ; 0224FD74
-	.word    0xEBFFEDC8          ; 0224FD78
-	.word    0xE5960000          ; 0224FD7C
-	.word    0xE5900020          ; 0224FD80
-	.word    0xE2800B01          ; 0224FD84
-	.word    0xE1D004F6          ; 0224FD88
-	.word    0xE3500000          ; 0224FD8C
-	.word    0x0A000008          ; 0224FD90
-	.word    0xE1A01008          ; 0224FD94
-	.word    0xE2670F81          ; 0224FD98
-	.word    0xEBF8FCE4          ; 0224FD9C
-	.word    0xE5960000          ; 0224FDA0
-	.word    0xE1A01007          ; 0224FDA4
-	.word    0xE5900020          ; 0224FDA8
-	.word    0xE2800C02          ; 0224FDAC
-	.word    0xE1D003F8          ; 0224FDB0
-	.word    0xEBF90447          ; 0224FDB4
-	.word    0xE5960000          ; 0224FDB8
-	.word    0xE28DD07C          ; 0224FDBC
-	.word    0xE5900020          ; 0224FDC0
-	.word    0xE2800C02          ; 0224FDC4
-	.word    0xE1C093B0          ; 0224FDC8
-	.word    0xE584501C          ; 0224FDCC
-	.word    0xE8BD8FF0          ; 0224FDD0
-	.word    0xE3A09005          ; 0224FDD4
-	.word    0xE3A05F7D          ; 0224FDD8
-	.word    0xEBFFFACD          ; 0224FDDC
-	.word    0xE3A00020          ; 0224FDE0
-	.word    0xEB000B06          ; 0224FDE4
-	.word    0xEB000BA8          ; 0224FDE8
-	.word    0xEB000A77          ; 0224FDEC
-	.word    0xE5961000          ; 0224FDF0
-	.word    0xE1A02007          ; 0224FDF4
-	.word    0xE5911020          ; 0224FDF8
-	.word    0xE2811B01          ; 0224FDFC
-	.word    0xE1C104B6          ; 0224FE00
-	.word    0xE5960000          ; 0224FE04
-	.word    0xE5901020          ; 0224FE08
-	.word    0xE2810B01          ; 0224FE0C
-	.word    0xE1D004F6          ; 0224FE10
-	.word    0xE2811F8E          ; 0224FE14
-	.word    0xEBFFEF3F          ; 0224FE18
-	.word    0xE5960000          ; 0224FE1C
-	.word    0xE5900020          ; 0224FE20
-	.word    0xE2800B01          ; 0224FE24
-	.word    0xE1D004F6          ; 0224FE28
-	.word    0xE3500000          ; 0224FE2C
-	.word    0x0A000008          ; 0224FE30
-	.word    0xE1A01008          ; 0224FE34
-	.word    0xE2670F81          ; 0224FE38
-	.word    0xEBF8FCBC          ; 0224FE3C
-	.word    0xE5960000          ; 0224FE40
-	.word    0xE1A01007          ; 0224FE44
-	.word    0xE5900020          ; 0224FE48
-	.word    0xE2800C02          ; 0224FE4C
-	.word    0xE1D003F8          ; 0224FE50
-	.word    0xEBF90505          ; 0224FE54
-	.word    0xE5960000          ; 0224FE58
-	.word    0xE28DD07C          ; 0224FE5C
-	.word    0xE5900020          ; 0224FE60
-	.word    0xE2800C02          ; 0224FE64
-	.word    0xE1C093B0          ; 0224FE68
-	.word    0xE584501C          ; 0224FE6C
-	.word    0xE8BD8FF0          ; 0224FE70
-	.word    0xE3A09006          ; 0224FE74
-	.word    0xE3A05F7D          ; 0224FE78
-	.word    0xEBFFFAA5          ; 0224FE7C
-	.word    0xE3A00021          ; 0224FE80
-	.word    0xEB000ADE          ; 0224FE84
-	.word    0xEB000B80          ; 0224FE88
-	.word    0xEB000A09          ; 0224FE8C
-	.word    0xE5961000          ; 0224FE90
-	.word    0xE1A02007          ; 0224FE94
-	.word    0xE5911020          ; 0224FE98
-	.word    0xE2811B01          ; 0224FE9C
-	.word    0xE1C104B6          ; 0224FEA0
-	.word    0xE5960000          ; 0224FEA4
-	.word    0xE5901020          ; 0224FEA8
-	.word    0xE2810B01          ; 0224FEAC
-	.word    0xE1D004F6          ; 0224FEB0
-	.word    0xE2811F8E          ; 0224FEB4
-	.word    0xEBFFEFF2          ; 0224FEB8
-	.word    0xE5960000          ; 0224FEBC
-	.word    0xE5900020          ; 0224FEC0
-	.word    0xE2800B01          ; 0224FEC4
-	.word    0xE1D004F6          ; 0224FEC8
-	.word    0xE3500000          ; 0224FECC
-	.word    0x0A000008          ; 0224FED0
-	.word    0xE1A01008          ; 0224FED4
-	.word    0xE2670F81          ; 0224FED8
-	.word    0xEBF8FC94          ; 0224FEDC
-	.word    0xE5960000          ; 0224FEE0
-	.word    0xE1A01007          ; 0224FEE4
-	.word    0xE5900020          ; 0224FEE8
-	.word    0xE2800C02          ; 0224FEEC
-	.word    0xE1D003F8          ; 0224FEF0
-	.word    0xEBF90651          ; 0224FEF4
-	.word    0xE5960000          ; 0224FEF8
-	.word    0xE28DD07C          ; 0224FEFC
-	.word    0xE5900020          ; 0224FF00
-	.word    0xE2800C02          ; 0224FF04
-	.word    0xE1C093B0          ; 0224FF08
-	.word    0xE584501C          ; 0224FF0C
-	.word    0xE8BD8FF0          ; 0224FF10
+.loc_0224F8C0:
+	mov      r0, #0x1a                ; 0224F8C0 1a00a0e3
+	bl       Sub_02252A04             ; 0224F8C4 4e0c00eb
+	bl       Sub_02252C90             ; 0224F8C8 f00c00eb
+	bl       Sub_0224E918             ; 0224F8CC 11fcffeb
+	ldr      r0, [r6]                 ; 0224F8D0 000096e5
+	; ptr 0x0226137F
+	ldr      sb, [pc, #-0x34]         ; 0224F8D4 34901fe5
+	ldr      r0, [r0, #0x20]          ; 0224F8D8 200090e5
+	; ptr 0x022613BC
+	ldr      fp, [pc, #-0x38]         ; 0224F8DC 38b01fe5
+	add      r0, r0, #0x200           ; 0224F8E0 020c80e2
+	ldrsh    r0, [r0, #0x2e]          ; 0224F8E4 fe02d0e1
+	add      r0, r0, r0, lsl #2       ; 0224F8E8 000180e0
+	ldrsb    r0, [sb, r0]             ; 0224F8EC d00099e1
+	ldr      sl, [fp, r0, lsl #2]     ; 0224F8F0 00a19be7
+	mov      r0, sl                   ; 0224F8F4 0a00a0e1
+	bl       Strlen_02252690          ; 0224F8F8 640b00eb
+	mov      r1, sl                   ; 0224F8FC 0a10a0e1
+	mov      r2, r8                   ; 0224F900 0820a0e1
+	bl       Sub_0224B79C             ; 0224F904 a4efffeb
+	add      r0, r5, #2               ; 0224F908 020085e2
+	mov      r1, r8                   ; 0224F90C 0810a0e1
+	bl       Sub_0208F134             ; 0224F910 07fef8eb
+	ldr      r0, [r6]                 ; 0224F914 000096e5
+	mov      r1, r8                   ; 0224F918 0810a0e1
+	ldr      r0, [r0, #0x20]          ; 0224F91C 200090e5
+	add      r0, r0, #0x200           ; 0224F920 020c80e2
+	ldrsh    r0, [r0, #0x2e]          ; 0224F924 fe02d0e1
+	add      r0, r0, r0, lsl #2       ; 0224F928 000180e0
+	ldrsb    r0, [sb, r0]             ; 0224F92C d00099e1
+	ldr      r0, [fp, r0, lsl #2]     ; 0224F930 00019be7
+	ldrsh    r0, [r0]                 ; 0224F934 f000d0e1
+	bl       Sub_02090830             ; 0224F938 bc03f9eb
+	mov      r0, #0x190               ; 0224F93C 190ea0e3
+	str      r0, [r4, #0x1c]          ; 0224F940 1c0084e5
+	ldr      r0, [r6]                 ; 0224F944 000096e5
+	add      sp, sp, #0x7c            ; 0224F948 7cd08de2
+	ldr      r0, [r0, #0x20]          ; 0224F94C 200090e5
+	add      r0, r0, #0x200           ; 0224F950 020c80e2
+	strh     r7, [r0, #0x30]          ; 0224F954 b073c0e1
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0224F958 f08fbde8
+.loc_0224F95C:
+	mov      sb, #0x1b                ; 0224F95C 1b90a0e3
+	mov      r0, sb                   ; 0224F960 0900a0e1
+	bl       Sub_02252A04             ; 0224F964 260c00eb
+	bl       Sub_02252C90             ; 0224F968 c80c00eb
+	bl       Sub_0224E918             ; 0224F96C e9fbffeb
+	ldr      r0, [r6]                 ; 0224F970 000096e5
+	; ptr 0x0226137E
+	ldr      r7, [pc, #-0xcc]         ; 0224F974 cc701fe5
+	ldr      r0, [r0, #0x20]          ; 0224F978 200090e5
+	; ptr 0x022613BC
+	ldr      r5, [pc, #-0xd8]         ; 0224F97C d8501fe5
+	add      r0, r0, #0x200           ; 0224F980 020c80e2
+	ldrsh    r0, [r0, #0x2e]          ; 0224F984 fe02d0e1
+	add      r0, r0, r0, lsl #2       ; 0224F988 000180e0
+	ldrsb    r0, [r7, r0]             ; 0224F98C d00097e1
+	ldr      sl, [r5, r0, lsl #2]     ; 0224F990 00a195e7
+	mov      r0, sl                   ; 0224F994 0a00a0e1
+	bl       Strlen_02252690          ; 0224F998 3c0b00eb
+	mov      r1, sl                   ; 0224F99C 0a10a0e1
+	mov      r2, r8                   ; 0224F9A0 0820a0e1
+	bl       Sub_0224B4A0             ; 0224F9A4 bdeeffeb
+	add      r0, sb, #0x1e8           ; 0224F9A8 7a0f89e2
+	mov      r1, r8                   ; 0224F9AC 0810a0e1
+	bl       Sub_0208F134             ; 0224F9B0 dffdf8eb
+	ldr      r0, [r6]                 ; 0224F9B4 000096e5
+	mov      r1, r8                   ; 0224F9B8 0810a0e1
+	ldr      r0, [r0, #0x20]          ; 0224F9BC 200090e5
+	add      r0, r0, #0x200           ; 0224F9C0 020c80e2
+	ldrsh    r0, [r0, #0x2e]          ; 0224F9C4 fe02d0e1
+	add      r0, r0, r0, lsl #2       ; 0224F9C8 000180e0
+	ldrsb    r0, [r7, r0]             ; 0224F9CC d00097e1
+	ldr      r0, [r5, r0, lsl #2]     ; 0224F9D0 000195e7
+	ldrsh    r0, [r0]                 ; 0224F9D4 f000d0e1
+	bl       Sub_02090ED8             ; 0224F9D8 3e05f9eb
+	mov      r0, #0x190               ; 0224F9DC 190ea0e3
+	str      r0, [r4, #0x1c]          ; 0224F9E0 1c0084e5
+	ldr      r0, [r6]                 ; 0224F9E4 000096e5
+	mov      r1, #2                   ; 0224F9E8 0210a0e3
+	ldr      r0, [r0, #0x20]          ; 0224F9EC 200090e5
+	add      sp, sp, #0x7c            ; 0224F9F0 7cd08de2
+	add      r0, r0, #0x200           ; 0224F9F4 020c80e2
+	strh     r1, [r0, #0x30]          ; 0224F9F8 b013c0e1
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0224F9FC f08fbde8
+.loc_0224FA00:
+	mov      r0, #0x1c                ; 0224FA00 1c00a0e3
+	bl       Sub_02252A04             ; 0224FA04 fe0b00eb
+	bl       Sub_02252C90             ; 0224FA08 a00c00eb
+	bl       Sub_0224E918             ; 0224FA0C c1fbffeb
+	ldr      r0, [r6]                 ; 0224FA10 000096e5
+	; ptr 0x02261380
+	ldr      sb, [pc, #-0x168]        ; 0224FA14 68911fe5
+	ldr      r0, [r0, #0x20]          ; 0224FA18 200090e5
+	; ptr 0x022613BC
+	ldr      r7, [pc, #-0x178]        ; 0224FA1C 78711fe5
+	add      r0, r0, #0x200           ; 0224FA20 020c80e2
+	ldrsh    r0, [r0, #0x2e]          ; 0224FA24 fe02d0e1
+	add      r0, r0, r0, lsl #2       ; 0224FA28 000180e0
+	ldrsb    r0, [sb, r0]             ; 0224FA2C d00099e1
+	ldr      sl, [r7, r0, lsl #2]     ; 0224FA30 00a197e7
+	mov      r0, sl                   ; 0224FA34 0a00a0e1
+	bl       Strlen_02252690          ; 0224FA38 140b00eb
+	mov      r1, sl                   ; 0224FA3C 0a10a0e1
+	mov      r2, r8                   ; 0224FA40 0820a0e1
+	bl       Sub_0224BB1C             ; 0224FA44 34f0ffeb
+	add      r0, r5, #2               ; 0224FA48 020085e2
+	mov      r1, r8                   ; 0224FA4C 0810a0e1
+	bl       Sub_0208F134             ; 0224FA50 b7fdf8eb
+	ldr      r0, [r6]                 ; 0224FA54 000096e5
+	mov      r1, r8                   ; 0224FA58 0810a0e1
+	ldr      r0, [r0, #0x20]          ; 0224FA5C 200090e5
+	add      r0, r0, #0x200           ; 0224FA60 020c80e2
+	ldrsh    r0, [r0, #0x2e]          ; 0224FA64 fe02d0e1
+	add      r0, r0, r0, lsl #2       ; 0224FA68 000180e0
+	ldrsb    r0, [sb, r0]             ; 0224FA6C d00099e1
+	ldr      r0, [r7, r0, lsl #2]     ; 0224FA70 000197e7
+	ldrsh    r0, [r0]                 ; 0224FA74 f000d0e1
+	bl       Sub_02091270             ; 0224FA78 fc05f9eb
+	mov      r0, #0x190               ; 0224FA7C 190ea0e3
+	str      r0, [r4, #0x1c]          ; 0224FA80 1c0084e5
+	ldr      r0, [r6]                 ; 0224FA84 000096e5
+	mov      r1, #7                   ; 0224FA88 0710a0e3
+	ldr      r0, [r0, #0x20]          ; 0224FA8C 200090e5
+	add      sp, sp, #0x7c            ; 0224FA90 7cd08de2
+	add      r0, r0, #0x200           ; 0224FA94 020c80e2
+	strh     r1, [r0, #0x30]          ; 0224FA98 b013c0e1
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0224FA9C f08fbde8
+.loc_0224FAA0:
+	mov      sb, #0x1d                ; 0224FAA0 1d90a0e3
+	mov      r0, sb                   ; 0224FAA4 0900a0e1
+	bl       Sub_02252A04             ; 0224FAA8 d50b00eb
+	bl       Sub_02252C90             ; 0224FAAC 770c00eb
+	bl       Sub_0224E918             ; 0224FAB0 98fbffeb
+	ldr      r0, [r6]                 ; 0224FAB4 000096e5
+	; ptr 0x02261381
+	ldr      r7, [pc, #-0x208]        ; 0224FAB8 08721fe5
+	ldr      r0, [r0, #0x20]          ; 0224FABC 200090e5
+	; ptr 0x022613BC
+	ldr      r5, [pc, #-0x21c]        ; 0224FAC0 1c521fe5
+	add      r0, r0, #0x200           ; 0224FAC4 020c80e2
+	ldrsh    r0, [r0, #0x2e]          ; 0224FAC8 fe02d0e1
+	add      r0, r0, r0, lsl #2       ; 0224FACC 000180e0
+	ldrsb    r0, [r7, r0]             ; 0224FAD0 d00097e1
+	ldr      sl, [r5, r0, lsl #2]     ; 0224FAD4 00a195e7
+	mov      r0, sl                   ; 0224FAD8 0a00a0e1
+	bl       Strlen_02252690          ; 0224FADC eb0a00eb
+	mov      r1, sl                   ; 0224FAE0 0a10a0e1
+	mov      r2, r8                   ; 0224FAE4 0820a0e1
+	bl       Sub_0224C8A0             ; 0224FAE8 6cf3ffeb
+	rsb      r0, sb, #0x220           ; 0224FAEC 220e69e2
+	mov      r1, r8                   ; 0224FAF0 0810a0e1
+	bl       Sub_0208F134             ; 0224FAF4 8efdf8eb
+	ldr      r0, [r6]                 ; 0224FAF8 000096e5
+	ldr      r0, [r0, #0x20]          ; 0224FAFC 200090e5
+	add      r0, r0, #0x200           ; 0224FB00 020c80e2
+	ldrsh    r0, [r0, #0x2e]          ; 0224FB04 fe02d0e1
+	add      r0, r0, r0, lsl #2       ; 0224FB08 000180e0
+	ldrsb    r0, [r7, r0]             ; 0224FB0C d00097e1
+	ldr      r0, [r5, r0, lsl #2]     ; 0224FB10 000195e7
+	ldrsh    r0, [r0]                 ; 0224FB14 f000d0e1
+	bl       Sub_02092408             ; 0224FB18 3a0af9eb
+	mov      r0, #0x190               ; 0224FB1C 190ea0e3
+	str      r0, [r4, #0x1c]          ; 0224FB20 1c0084e5
+	ldr      r0, [r6]                 ; 0224FB24 000096e5
+	mov      r1, #8                   ; 0224FB28 0810a0e3
+	ldr      r0, [r0, #0x20]          ; 0224FB2C 200090e5
+	add      sp, sp, #0x7c            ; 0224FB30 7cd08de2
+	add      r0, r0, #0x200           ; 0224FB34 020c80e2
+	strh     r1, [r0, #0x30]          ; 0224FB38 b013c0e1
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0224FB3C f08fbde8
+.loc_0224FB40:
+	mov      r5, #0x33                ; 0224FB40 3350a0e3
+	mov      r0, r5                   ; 0224FB44 0500a0e1
+	bl       Sub_02252A04             ; 0224FB48 ad0b00eb
+	bl       Sub_02252C90             ; 0224FB4C 4f0c00eb
+	bl       Sub_0224E918             ; 0224FB50 70fbffeb
+	ldr      r2, [r6]                 ; 0224FB54 002096e5
+	add      r0, r5, #0x1d0           ; 0224FB58 1d0e85e2
+	ldr      r2, [r2, #0x20]          ; 0224FB5C 202092e5
+	mov      r1, r8                   ; 0224FB60 0810a0e1
+	add      r2, r2, #0x400           ; 0224FB64 012b82e2
+	strh     r8, [r2, #0x3a]          ; 0224FB68 ba83c2e1
+	bl       Sub_0208F134             ; 0224FB6C 70fdf8eb
+	ldr      r0, [r6]                 ; 0224FB70 000096e5
+	mov      r1, r8                   ; 0224FB74 0810a0e1
+	ldr      r0, [r0, #0x20]          ; 0224FB78 200090e5
+	mov      r2, r8                   ; 0224FB7C 0820a0e1
+	add      r0, r0, #0x400           ; 0224FB80 010b80e2
+	ldrsh    r0, [r0, #0x44]          ; 0224FB84 f404d0e1
+	bl       Sub_020CBC38             ; 0224FB88 2af0f9eb
+	mov      r1, r0                   ; 0224FB8C 0010a0e1
+	ldr      r0, [r6]                 ; 0224FB90 000096e5
+	ldr      r0, [r0, #0x20]          ; 0224FB94 200090e5
+	add      r0, r0, #0x400           ; 0224FB98 010b80e2
+	ldrsh    r0, [r0, #0x3a]          ; 0224FB9C fa03d0e1
+	bl       Sub_020920CC             ; 0224FBA0 4909f9eb
+	ldr      r3, [r6]                 ; 0224FBA4 003096e5
+	mov      r5, #9                   ; 0224FBA8 0950a0e3
+	ldr      r3, [r3, #0x20]          ; 0224FBAC 203093e5
+	; ptr 0x02261208
+	ldr      r1, [pc, #-0x2fc]        ; 0224FBB0 fc121fe5
+	add      r3, r3, #0x400           ; 0224FBB4 013b83e2
+	ldrsh    r3, [r3, #0x44]          ; 0224FBB8 f434d3e1
+	mov      r0, r5                   ; 0224FBBC 0500a0e1
+	mov      r2, r7                   ; 0224FBC0 0720a0e1
+	bl       Sub_0224C194             ; 0224FBC4 72f1ffeb
+	mov      r0, #0x190               ; 0224FBC8 190ea0e3
+	str      r0, [r4, #0x1c]          ; 0224FBCC 1c0084e5
+	ldr      r0, [r6]                 ; 0224FBD0 000096e5
+	add      sp, sp, #0x7c            ; 0224FBD4 7cd08de2
+	ldr      r0, [r0, #0x20]          ; 0224FBD8 200090e5
+	add      r0, r0, #0x200           ; 0224FBDC 020c80e2
+	strh     r5, [r0, #0x30]          ; 0224FBE0 b053c0e1
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0224FBE4 f08fbde8
+.loc_0224FBE8:
+	mov      r0, #0x34                ; 0224FBE8 3400a0e3
+	bl       Sub_02252A04             ; 0224FBEC 840b00eb
+	bl       Sub_02252C90             ; 0224FBF0 260c00eb
+	bl       Sub_0224E918             ; 0224FBF4 47fbffeb
+	ldr      r2, [r6]                 ; 0224FBF8 002096e5
+	add      r0, r5, #2               ; 0224FBFC 020085e2
+	ldr      r2, [r2, #0x20]          ; 0224FC00 202092e5
+	mov      r1, r8                   ; 0224FC04 0810a0e1
+	add      r2, r2, #0x400           ; 0224FC08 012b82e2
+	strh     r8, [r2, #0x3a]          ; 0224FC0C ba83c2e1
+	bl       Sub_0208F134             ; 0224FC10 47fdf8eb
+	ldr      r0, [r6]                 ; 0224FC14 000096e5
+	mov      r2, r8                   ; 0224FC18 0820a0e1
+	ldr      r0, [r0, #0x20]          ; 0224FC1C 200090e5
+	mov      r1, r7                   ; 0224FC20 0710a0e1
+	add      r0, r0, #0x400           ; 0224FC24 010b80e2
+	ldrsh    r0, [r0, #0x44]          ; 0224FC28 f404d0e1
+	bl       Sub_020CBC38             ; 0224FC2C 01f0f9eb
+	mov      r1, r0                   ; 0224FC30 0010a0e1
+	ldr      r0, [r6]                 ; 0224FC34 000096e5
+	ldr      r0, [r0, #0x20]          ; 0224FC38 200090e5
+	add      r0, r0, #0x400           ; 0224FC3C 010b80e2
+	ldrsh    r0, [r0, #0x3a]          ; 0224FC40 fa03d0e1
+	add      r0, r0, #9               ; 0224FC44 090080e2
+	lsl      r0, r0, #0x10            ; 0224FC48 0008a0e1
+	asr      r0, r0, #0x10            ; 0224FC4C 4008a0e1
+	bl       Sub_020920CC             ; 0224FC50 1d09f9eb
+	ldr      r3, [r6]                 ; 0224FC54 003096e5
+	; ptr 0x02261208
+	ldr      r1, [pc, #-0x3a4]        ; 0224FC58 a4131fe5
+	ldr      r3, [r3, #0x20]          ; 0224FC5C 203093e5
+	mov      r2, r7                   ; 0224FC60 0720a0e1
+	add      r3, r3, #0x400           ; 0224FC64 013b83e2
+	ldrsh    r3, [r3, #0x44]          ; 0224FC68 f434d3e1
+	mov      r0, #9                   ; 0224FC6C 0900a0e3
+	bl       Sub_0224C530             ; 0224FC70 2ef2ffeb
+	mov      r0, #0x190               ; 0224FC74 190ea0e3
+	str      r0, [r4, #0x1c]          ; 0224FC78 1c0084e5
+	ldr      r0, [r6]                 ; 0224FC7C 000096e5
+	mov      r1, #0xa                 ; 0224FC80 0a10a0e3
+	ldr      r0, [r0, #0x20]          ; 0224FC84 200090e5
+	add      sp, sp, #0x7c            ; 0224FC88 7cd08de2
+	add      r0, r0, #0x200           ; 0224FC8C 020c80e2
+	strh     r1, [r0, #0x30]          ; 0224FC90 b013c0e1
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0224FC94 f08fbde8
+.loc_0224FC98:
+	mov      r5, #0x1f4               ; 0224FC98 7d5fa0e3
+	bl       Sub_0224E918             ; 0224FC9C 1dfbffeb
+	mov      r0, #0x1e                ; 0224FCA0 1e00a0e3
+	bl       Sub_02252A04             ; 0224FCA4 560b00eb
+	bl       Sub_02252C90             ; 0224FCA8 f80b00eb
+	bl       Memcpy_0225295C          ; 0224FCAC 2a0b00eb
+	ldr      r1, [r6]                 ; 0224FCB0 001096e5
+	mov      r2, r7                   ; 0224FCB4 0720a0e1
+	ldr      r1, [r1, #0x20]          ; 0224FCB8 201091e5
+	add      r1, r1, #0x400           ; 0224FCBC 011b81e2
+	strh     r0, [r1, #0x46]          ; 0224FCC0 b604c1e1
+	ldr      r0, [r6]                 ; 0224FCC4 000096e5
+	ldr      r1, [r0, #0x20]          ; 0224FCC8 201090e5
+	add      r0, r1, #0x400           ; 0224FCCC 010b81e2
+	ldrsh    r0, [r0, #0x46]          ; 0224FCD0 f604d0e1
+	add      r1, r1, #0x238           ; 0224FCD4 8e1f81e2
+	bl       Sub_0224B79C             ; 0224FCD8 afeeffeb
+	ldr      r0, [r6]                 ; 0224FCDC 000096e5
+	ldr      r0, [r0, #0x20]          ; 0224FCE0 200090e5
+	add      r0, r0, #0x400           ; 0224FCE4 010b80e2
+	ldrsh    r0, [r0, #0x46]          ; 0224FCE8 f604d0e1
+	cmp      r0, #0                   ; 0224FCEC 000050e3
+	beq      .loc_0224FD18            ; 0224FCF0 0800000a
+	mov      r1, r8                   ; 0224FCF4 0810a0e1
+	rsb      r0, r7, #0x204           ; 0224FCF8 810f67e2
+	bl       Sub_0208F134             ; 0224FCFC 0cfdf8eb
+	ldr      r0, [r6]                 ; 0224FD00 000096e5
+	mov      r1, r7                   ; 0224FD04 0710a0e1
+	ldr      r0, [r0, #0x20]          ; 0224FD08 200090e5
+	add      r0, r0, #0x200           ; 0224FD0C 020c80e2
+	ldrsh    r0, [r0, #0x38]          ; 0224FD10 f803d0e1
+	bl       Sub_02090830             ; 0224FD14 c502f9eb
+.loc_0224FD18:
+	ldr      r0, [r6]                 ; 0224FD18 000096e5
+	add      sp, sp, #0x7c            ; 0224FD1C 7cd08de2
+	ldr      r0, [r0, #0x20]          ; 0224FD20 200090e5
+	add      r0, r0, #0x200           ; 0224FD24 020c80e2
+	strh     sl, [r0, #0x30]          ; 0224FD28 b0a3c0e1
+	str      r5, [r4, #0x1c]          ; 0224FD2C 1c5084e5
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0224FD30 f08fbde8
+.loc_0224FD34:
+	mov      sb, #4                   ; 0224FD34 0490a0e3
+	mov      r5, #0x1f4               ; 0224FD38 7d5fa0e3
+	bl       Sub_0224E918             ; 0224FD3C f5faffeb
+	mov      r0, #0x1f                ; 0224FD40 1f00a0e3
+	bl       Sub_02252A04             ; 0224FD44 2e0b00eb
+	bl       Sub_02252C90             ; 0224FD48 d00b00eb
+	bl       Memcpy_022528E4          ; 0224FD4C e40a00eb
+	ldr      r1, [r6]                 ; 0224FD50 001096e5
+	mov      r2, r7                   ; 0224FD54 0720a0e1
+	ldr      r1, [r1, #0x20]          ; 0224FD58 201091e5
+	add      r1, r1, #0x400           ; 0224FD5C 011b81e2
+	strh     r0, [r1, #0x46]          ; 0224FD60 b604c1e1
+	ldr      r0, [r6]                 ; 0224FD64 000096e5
+	ldr      r1, [r0, #0x20]          ; 0224FD68 201090e5
+	add      r0, r1, #0x400           ; 0224FD6C 010b81e2
+	ldrsh    r0, [r0, #0x46]          ; 0224FD70 f604d0e1
+	add      r1, r1, #0x238           ; 0224FD74 8e1f81e2
+	bl       Sub_0224B4A0             ; 0224FD78 c8edffeb
+	ldr      r0, [r6]                 ; 0224FD7C 000096e5
+	ldr      r0, [r0, #0x20]          ; 0224FD80 200090e5
+	add      r0, r0, #0x400           ; 0224FD84 010b80e2
+	ldrsh    r0, [r0, #0x46]          ; 0224FD88 f604d0e1
+	cmp      r0, #0                   ; 0224FD8C 000050e3
+	beq      .loc_0224FDB8            ; 0224FD90 0800000a
+	mov      r1, r8                   ; 0224FD94 0810a0e1
+	rsb      r0, r7, #0x204           ; 0224FD98 810f67e2
+	bl       Sub_0208F134             ; 0224FD9C e4fcf8eb
+	ldr      r0, [r6]                 ; 0224FDA0 000096e5
+	mov      r1, r7                   ; 0224FDA4 0710a0e1
+	ldr      r0, [r0, #0x20]          ; 0224FDA8 200090e5
+	add      r0, r0, #0x200           ; 0224FDAC 020c80e2
+	ldrsh    r0, [r0, #0x38]          ; 0224FDB0 f803d0e1
+	bl       Sub_02090ED8             ; 0224FDB4 4704f9eb
+.loc_0224FDB8:
+	ldr      r0, [r6]                 ; 0224FDB8 000096e5
+	add      sp, sp, #0x7c            ; 0224FDBC 7cd08de2
+	ldr      r0, [r0, #0x20]          ; 0224FDC0 200090e5
+	add      r0, r0, #0x200           ; 0224FDC4 020c80e2
+	strh     sb, [r0, #0x30]          ; 0224FDC8 b093c0e1
+	str      r5, [r4, #0x1c]          ; 0224FDCC 1c5084e5
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0224FDD0 f08fbde8
+.loc_0224FDD4:
+	mov      sb, #5                   ; 0224FDD4 0590a0e3
+	mov      r5, #0x1f4               ; 0224FDD8 7d5fa0e3
+	bl       Sub_0224E918             ; 0224FDDC cdfaffeb
+	mov      r0, #0x20                ; 0224FDE0 2000a0e3
+	bl       Sub_02252A04             ; 0224FDE4 060b00eb
+	bl       Sub_02252C90             ; 0224FDE8 a80b00eb
+	bl       Sub_022527D0             ; 0224FDEC 770a00eb
+	ldr      r1, [r6]                 ; 0224FDF0 001096e5
+	mov      r2, r7                   ; 0224FDF4 0720a0e1
+	ldr      r1, [r1, #0x20]          ; 0224FDF8 201091e5
+	add      r1, r1, #0x400           ; 0224FDFC 011b81e2
+	strh     r0, [r1, #0x46]          ; 0224FE00 b604c1e1
+	ldr      r0, [r6]                 ; 0224FE04 000096e5
+	ldr      r1, [r0, #0x20]          ; 0224FE08 201090e5
+	add      r0, r1, #0x400           ; 0224FE0C 010b81e2
+	ldrsh    r0, [r0, #0x46]          ; 0224FE10 f604d0e1
+	add      r1, r1, #0x238           ; 0224FE14 8e1f81e2
+	bl       Sub_0224BB1C             ; 0224FE18 3fefffeb
+	ldr      r0, [r6]                 ; 0224FE1C 000096e5
+	ldr      r0, [r0, #0x20]          ; 0224FE20 200090e5
+	add      r0, r0, #0x400           ; 0224FE24 010b80e2
+	ldrsh    r0, [r0, #0x46]          ; 0224FE28 f604d0e1
+	cmp      r0, #0                   ; 0224FE2C 000050e3
+	beq      .loc_0224FE58            ; 0224FE30 0800000a
+	mov      r1, r8                   ; 0224FE34 0810a0e1
+	rsb      r0, r7, #0x204           ; 0224FE38 810f67e2
+	bl       Sub_0208F134             ; 0224FE3C bcfcf8eb
+	ldr      r0, [r6]                 ; 0224FE40 000096e5
+	mov      r1, r7                   ; 0224FE44 0710a0e1
+	ldr      r0, [r0, #0x20]          ; 0224FE48 200090e5
+	add      r0, r0, #0x200           ; 0224FE4C 020c80e2
+	ldrsh    r0, [r0, #0x38]          ; 0224FE50 f803d0e1
+	bl       Sub_02091270             ; 0224FE54 0505f9eb
+.loc_0224FE58:
+	ldr      r0, [r6]                 ; 0224FE58 000096e5
+	add      sp, sp, #0x7c            ; 0224FE5C 7cd08de2
+	ldr      r0, [r0, #0x20]          ; 0224FE60 200090e5
+	add      r0, r0, #0x200           ; 0224FE64 020c80e2
+	strh     sb, [r0, #0x30]          ; 0224FE68 b093c0e1
+	str      r5, [r4, #0x1c]          ; 0224FE6C 1c5084e5
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0224FE70 f08fbde8
+.loc_0224FE74:
+	mov      sb, #6                   ; 0224FE74 0690a0e3
+	mov      r5, #0x1f4               ; 0224FE78 7d5fa0e3
+	bl       Sub_0224E918             ; 0224FE7C a5faffeb
+	mov      r0, #0x21                ; 0224FE80 2100a0e3
+	bl       Sub_02252A04             ; 0224FE84 de0a00eb
+	bl       Sub_02252C90             ; 0224FE88 800b00eb
+	bl       Sub_022526B8             ; 0224FE8C 090a00eb
+	ldr      r1, [r6]                 ; 0224FE90 001096e5
+	mov      r2, r7                   ; 0224FE94 0720a0e1
+	ldr      r1, [r1, #0x20]          ; 0224FE98 201091e5
+	add      r1, r1, #0x400           ; 0224FE9C 011b81e2
+	strh     r0, [r1, #0x46]          ; 0224FEA0 b604c1e1
+	ldr      r0, [r6]                 ; 0224FEA4 000096e5
+	ldr      r1, [r0, #0x20]          ; 0224FEA8 201090e5
+	add      r0, r1, #0x400           ; 0224FEAC 010b81e2
+	ldrsh    r0, [r0, #0x46]          ; 0224FEB0 f604d0e1
+	add      r1, r1, #0x238           ; 0224FEB4 8e1f81e2
+	bl       Sub_0224BE88             ; 0224FEB8 f2efffeb
+	ldr      r0, [r6]                 ; 0224FEBC 000096e5
+	ldr      r0, [r0, #0x20]          ; 0224FEC0 200090e5
+	add      r0, r0, #0x400           ; 0224FEC4 010b80e2
+	ldrsh    r0, [r0, #0x46]          ; 0224FEC8 f604d0e1
+	cmp      r0, #0                   ; 0224FECC 000050e3
+	beq      .loc_0224FEF8            ; 0224FED0 0800000a
+	mov      r1, r8                   ; 0224FED4 0810a0e1
+	rsb      r0, r7, #0x204           ; 0224FED8 810f67e2
+	bl       Sub_0208F134             ; 0224FEDC 94fcf8eb
+	ldr      r0, [r6]                 ; 0224FEE0 000096e5
+	mov      r1, r7                   ; 0224FEE4 0710a0e1
+	ldr      r0, [r0, #0x20]          ; 0224FEE8 200090e5
+	add      r0, r0, #0x200           ; 0224FEEC 020c80e2
+	ldrsh    r0, [r0, #0x38]          ; 0224FEF0 f803d0e1
+	bl       Sub_02091840             ; 0224FEF4 5106f9eb
+.loc_0224FEF8:
+	ldr      r0, [r6]                 ; 0224FEF8 000096e5
+	add      sp, sp, #0x7c            ; 0224FEFC 7cd08de2
+	ldr      r0, [r0, #0x20]          ; 0224FF00 200090e5
+	add      r0, r0, #0x200           ; 0224FF04 020c80e2
+	strh     sb, [r0, #0x30]          ; 0224FF08 b093c0e1
+	str      r5, [r4, #0x1c]          ; 0224FF0C 1c5084e5
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0224FF10 f08fbde8
 .loc_0224FF14:
 	add      r1, r1, #1               ; 0224FF14 011081e2
 	mov      r0, #0x35                ; 0224FF18 3500a0e3
@@ -3912,7 +3939,7 @@ Sub_0224F178::
 	ldr      r0, [r0, #0x20]          ; 02250040 200090e5
 	add      r0, r0, #0x400           ; 02250044 010b80e2
 	ldrsh    r0, [r0, #0x44]          ; 02250048 f404d0e1
-	bl       Sub_020AE894             ; 0225004C 107af9eb
+	bl       FarmGetName              ; 0225004C 107af9eb
 	mov      r7, r0                   ; 02250050 0070a0e1
 	mov      r0, #0x36                ; 02250054 3600a0e3
 	bl       Sub_02252A04             ; 02250058 690a00eb
@@ -3960,7 +3987,7 @@ Sub_0224F178::
 	mov      r0, #2                   ; 022500F4 0200a0e3
 	add      r1, r1, #1               ; 022500F8 011081e2
 	str      r1, [r4, #0x1c]          ; 022500FC 1c1084e5
-	bl       Sub_0208C1D4             ; 02250100 33f0f8eb
+	bl       SoundEffectPlay          ; 02250100 33f0f8eb
 	add      sp, sp, #0x7c            ; 02250104 7cd08de2
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02250108 f08fbde8
 .loc_0225010C:
@@ -4006,43 +4033,69 @@ Sub_0224F178::
 	cmp      r2, #0xa                 ; 022501A0 0a0052e3
 	addls    pc, pc, r2, lsl #2       ; 022501A4 02f18f90
 	b        .loc_02250240            ; 022501A8 240000ea
-	.word    0xEA000023          ; 022501AC
-	.word    0xEA00000F          ; 022501B0
-	.word    0xEA000007          ; 022501B4
-	.word    0xEA000020          ; 022501B8
-	.word    0xEA00001F          ; 022501BC
-	.word    0xEA00001E          ; 022501C0
-	.word    0xEA00001D          ; 022501C4
-	.word    0xEA00000C          ; 022501C8
-	.word    0xEA000012          ; 022501CC
-	.word    0xEA000018          ; 022501D0
-	.word    0xEA000017          ; 022501D4
-	.word    0xE1D132FE          ; 022501D8
-	.word    0xE51F2934          ; 022501DC
-	.word    0xE0833103          ; 022501E0
-	.word    0xE19220D3          ; 022501E4
-	.word    0xE51F1944          ; 022501E8
-	.word    0xE7916102          ; 022501EC
-	.word    0xEA000012          ; 022501F0
-	.word    0xE1D132FE          ; 022501F4
-	.word    0xE51F2958          ; 022501F8
-	.word    0xEAFFFFF7          ; 022501FC
-	.word    0xE1D132FE          ; 02250200
-	.word    0xE51F2958          ; 02250204
-	.word    0xE51F1964          ; 02250208
-	.word    0xE0833103          ; 0225020C
-	.word    0xE19220D3          ; 02250210
-	.word    0xE3A05009          ; 02250214
-	.word    0xEAFFFFF3          ; 02250218
-	.word    0xE1D132FE          ; 0225021C
-	.word    0xE51F2970          ; 02250220
-	.word    0xE51F1980          ; 02250224
-	.word    0xE0833103          ; 02250228
-	.word    0xE19220D3          ; 0225022C
-	.word    0xE3A05001          ; 02250230
-	.word    0xEAFFFFEC          ; 02250234
-	.word    0xE51F6984          ; 02250238
-	.word    0xE3A05001          ; 0225023C
+.loc_022501AC:
+	b        .loc_02250240            ; 022501AC 230000ea
+.loc_022501B0:
+	b        .loc_022501F4            ; 022501B0 0f0000ea
+.loc_022501B4:
+	b        .loc_022501D8            ; 022501B4 070000ea
+.loc_022501B8:
+	b        .loc_02250240            ; 022501B8 200000ea
+.loc_022501BC:
+	b        .loc_02250240            ; 022501BC 1f0000ea
+.loc_022501C0:
+	b        .loc_02250240            ; 022501C0 1e0000ea
+.loc_022501C4:
+	b        .loc_02250240            ; 022501C4 1d0000ea
+.loc_022501C8:
+	b        .loc_02250200            ; 022501C8 0c0000ea
+.loc_022501CC:
+	b        .loc_0225021C            ; 022501CC 120000ea
+.loc_022501D0:
+	b        .loc_02250238            ; 022501D0 180000ea
+.loc_022501D4:
+	b        .loc_02250238            ; 022501D4 170000ea
+.loc_022501D8:
+	ldrsh    r3, [r1, #0x2e]          ; 022501D8 fe32d1e1
+	; ptr 0x0226137E
+	ldr      r2, [pc, #-0x934]        ; 022501DC 34291fe5
+.loc_022501E0:
+	add      r3, r3, r3, lsl #2       ; 022501E0 033183e0
+	ldrsb    r2, [r2, r3]             ; 022501E4 d32092e1
+	; ptr 0x022613BC
+	ldr      r1, [pc, #-0x944]        ; 022501E8 44191fe5
+.loc_022501EC:
+	ldr      r6, [r1, r2, lsl #2]     ; 022501EC 026191e7
+	b        .loc_02250240            ; 022501F0 120000ea
+.loc_022501F4:
+	ldrsh    r3, [r1, #0x2e]          ; 022501F4 fe32d1e1
+	; ptr 0x0226137F
+	ldr      r2, [pc, #-0x958]        ; 022501F8 58291fe5
+	b        .loc_022501E0            ; 022501FC f7ffffea
+.loc_02250200:
+	ldrsh    r3, [r1, #0x2e]          ; 02250200 fe32d1e1
+	; ptr 0x02261380
+	ldr      r2, [pc, #-0x958]        ; 02250204 58291fe5
+	; ptr 0x022613BC
+	ldr      r1, [pc, #-0x964]        ; 02250208 64191fe5
+	add      r3, r3, r3, lsl #2       ; 0225020C 033183e0
+	ldrsb    r2, [r2, r3]             ; 02250210 d32092e1
+	mov      r5, #9                   ; 02250214 0950a0e3
+	b        .loc_022501EC            ; 02250218 f3ffffea
+.loc_0225021C:
+	ldrsh    r3, [r1, #0x2e]          ; 0225021C fe32d1e1
+	; ptr 0x02261381
+	ldr      r2, [pc, #-0x970]        ; 02250220 70291fe5
+	; ptr 0x022613BC
+	ldr      r1, [pc, #-0x980]        ; 02250224 80191fe5
+	add      r3, r3, r3, lsl #2       ; 02250228 033183e0
+	ldrsb    r2, [r2, r3]             ; 0225022C d32092e1
+	mov      r5, #1                   ; 02250230 0150a0e3
+	b        .loc_022501EC            ; 02250234 ecffffea
+.loc_02250238:
+	; ptr 0x02261208
+	ldr      r6, [pc, #-0x984]        ; 02250238 84691fe5
+	mov      r5, #1                   ; 0225023C 0150a0e3
 .loc_02250240:
 	lsl      r1, r7, #1               ; 02250240 8710a0e1
 	ldrsh    r1, [r6, r1]             ; 02250244 f11096e1
@@ -4057,154 +4110,181 @@ Sub_0224F178::
 	cmp      r0, #0xa                 ; 02250268 0a0050e3
 	addls    pc, pc, r0, lsl #2       ; 0225026C 00f18f90
 	b        .loc_022504C4            ; 02250270 930000ea
-	.word    0xEA000092          ; 02250274
-	.word    0xEA000008          ; 02250278
-	.word    0xEA000007          ; 0225027C
-	.word    0xEA00008F          ; 02250280
-	.word    0xEA00008E          ; 02250284
-	.word    0xEA00008D          ; 02250288
-	.word    0xEA00008C          ; 0225028C
-	.word    0xEA000002          ; 02250290
-	.word    0xEA00002F          ; 02250294
-	.word    0xEA00004C          ; 02250298
-	.word    0xEA00004B          ; 0225029C
-	.word    0xE2810B01          ; 022502A0
-	.word    0xE1D003FA          ; 022502A4
-	.word    0xE3A0B000          ; 022502A8
-	.word    0xEBF97442          ; 022502AC
-	.word    0xE1500005          ; 022502B0
-	.word    0xBA000002          ; 022502B4
-	.word    0xE59F1F54          ; 022502B8
-	.word    0xE3A00001          ; 022502BC
-	.word    0xEA00007D          ; 022502C0
-	.word    0xE5980000          ; 022502C4
-	.word    0xE5900020          ; 022502C8
-	.word    0xE2800B01          ; 022502CC
-	.word    0xE1D003FA          ; 022502D0
-	.word    0xEBF97182          ; 022502D4
-	.word    0xE1A05000          ; 022502D8
-	.word    0xEBF97551          ; 022502DC
-	.word    0xE5951008          ; 022502E0
-	.word    0xE1510000          ; 022502E4
-	.word    0xE3A00001          ; 022502E8
-	.word    0x9A000000          ; 022502EC
-	.word    0xEA00006A          ; 022502F0
-	.word    0xE59F1F1C          ; 022502F4
-	.word    0xE584101C          ; 022502F8
-	.word    0xE3A04009          ; 022502FC
-	.word    0xEBFFF1EC          ; 02250300
-	.word    0xE5980000          ; 02250304
-	.word    0xE5900020          ; 02250308
-	.word    0xE2800C02          ; 0225030C
-	.word    0xE1D003F0          ; 02250310
-	.word    0xE3500007          ; 02250314
-	.word    0xE3A00022          ; 02250318
-	.word    0x1A000007          ; 0225031C
-	.word    0xEB0009B7          ; 02250320
-	.word    0xE88D0810          ; 02250324
-	.word    0xE24B1001          ; 02250328
-	.word    0xE1A02087          ; 0225032C
-	.word    0xE19630F2          ; 02250330
-	.word    0xE1A02001          ; 02250334
-	.word    0xEBFFF1ED          ; 02250338
-	.word    0xEA000060          ; 0225033C
-	.word    0xEB0009AF          ; 02250340
-	.word    0xE3A01063          ; 02250344
-	.word    0xE58D1000          ; 02250348
-	.word    0xE24B1001          ; 0225034C
-	.word    0xE58DB004          ; 02250350
-	.word    0xEAFFFFF4          ; 02250354
-	.word    0xE2810B01          ; 02250358
-	.word    0xE1D003FA          ; 0225035C
-	.word    0xE3A06001          ; 02250360
-	.word    0xEBF97414          ; 02250364
-	.word    0xE1500005          ; 02250368
-	.word    0xBA000001          ; 0225036C
-	.word    0xE59F1E9C          ; 02250370
-	.word    0xEA00000A          ; 02250374
-	.word    0xE5980000          ; 02250378
-	.word    0xE5900020          ; 0225037C
-	.word    0xE2800B01          ; 02250380
-	.word    0xE1D003FA          ; 02250384
-	.word    0xEBF97155          ; 02250388
-	.word    0xE1A05000          ; 0225038C
-	.word    0xEBF97524          ; 02250390
-	.word    0xE5951008          ; 02250394
-	.word    0xE1510000          ; 02250398
-	.word    0x9A000002          ; 0225039C
-	.word    0xE3A01F69          ; 022503A0
-	.word    0xE1A00006          ; 022503A4
-	.word    0xEA000043          ; 022503A8
-	.word    0xE1A00006          ; 022503AC
-	.word    0xEBFFF1C0          ; 022503B0
-	.word    0xE2660F67          ; 022503B4
-	.word    0xE584001C          ; 022503B8
-	.word    0xE5980000          ; 022503BC
-	.word    0xE5900020          ; 022503C0
-	.word    0xE2800B01          ; 022503C4
-	.word    0xE1C063B8          ; 022503C8
-	.word    0xEA00003C          ; 022503CC
-	.word    0xE3500009          ; 022503D0
-	.word    0xE51F5B44          ; 022503D4
-	.word    0x1A000012          ; 022503D8
-	.word    0xE2810B01          ; 022503DC
-	.word    0xE1D013FA          ; 022503E0
-	.word    0xE1D004F4          ; 022503E4
-	.word    0xE3A06000          ; 022503E8
-	.word    0xE1A02C01          ; 022503EC
-	.word    0xE1A01006          ; 022503F0
-	.word    0xE1A02C42          ; 022503F4
-	.word    0xEBF9EE0E          ; 022503F8
-	.word    0xE5981000          ; 022503FC
-	.word    0xE1A0B000          ; 02250400
-	.word    0xE5910020          ; 02250404
-	.word    0xE28B1001          ; 02250408
-	.word    0xE2800B01          ; 0225040C
-	.word    0xE1A01801          ; 02250410
-	.word    0xE1D003FA          ; 02250414
-	.word    0xE1A02006          ; 02250418
-	.word    0xE1A01841          ; 0225041C
-	.word    0xEBF9EDD3          ; 02250420
-	.word    0xE58D0060          ; 02250424
-	.word    0xE5950000          ; 02250428
-	.word    0xE3A06001          ; 0225042C
-	.word    0xE5901020          ; 02250430
-	.word    0xE2810C02          ; 02250434
-	.word    0xE1D003F0          ; 02250438
-	.word    0xE350000A          ; 0225043C
-	.word    0x1A000011          ; 02250440
-	.word    0xE2810B01          ; 02250444
-	.word    0xE1D013FA          ; 02250448
-	.word    0xE1D004F4          ; 0225044C
-	.word    0xE1A02C01          ; 02250450
-	.word    0xE1A01006          ; 02250454
-	.word    0xE1A02C42          ; 02250458
-	.word    0xEBF9EDF5          ; 0225045C
-	.word    0xE5951000          ; 02250460
-	.word    0xE1A0B000          ; 02250464
-	.word    0xE5910020          ; 02250468
-	.word    0xE28B1001          ; 0225046C
-	.word    0xE2800B01          ; 02250470
-	.word    0xE1A01801          ; 02250474
-	.word    0xE1D003FA          ; 02250478
-	.word    0xE1A02006          ; 0225047C
-	.word    0xE1A01841          ; 02250480
-	.word    0xEBF9EDBA          ; 02250484
-	.word    0xE58D0060          ; 02250488
-	.word    0xEBF974E5          ; 0225048C
-	.word    0xE59D1060          ; 02250490
-	.word    0xE1510000          ; 02250494
-	.word    0xE3A00001          ; 02250498
-	.word    0xDA000001          ; 0225049C
-	.word    0xE3A01F69          ; 022504A0
-	.word    0xEA000004          ; 022504A4
-	.word    0xE35B000A          ; 022504A8
-	.word    0xBA000001          ; 022504AC
-	.word    0xE59F1D64          ; 022504B0
-	.word    0xEA000000          ; 022504B4
-	.word    0xE51F1C24          ; 022504B8
-	.word    0xE584101C          ; 022504BC
-	.word    0xEBFFF17C          ; 022504C0
+.loc_02250274:
+	b        .loc_022504C4            ; 02250274 920000ea
+.loc_02250278:
+	b        .loc_022502A0            ; 02250278 080000ea
+.loc_0225027C:
+	b        .loc_022502A0            ; 0225027C 070000ea
+.loc_02250280:
+	b        .loc_022504C4            ; 02250280 8f0000ea
+.loc_02250284:
+	b        .loc_022504C4            ; 02250284 8e0000ea
+.loc_02250288:
+	b        .loc_022504C4            ; 02250288 8d0000ea
+.loc_0225028C:
+	b        .loc_022504C4            ; 0225028C 8c0000ea
+.loc_02250290:
+	b        .loc_022502A0            ; 02250290 020000ea
+.loc_02250294:
+	b        .loc_02250358            ; 02250294 2f0000ea
+.loc_02250298:
+	b        .loc_022503D0            ; 02250298 4c0000ea
+.loc_0225029C:
+	b        .loc_022503D0            ; 0225029C 4b0000ea
+.loc_022502A0:
+	add      r0, r1, #0x400           ; 022502A0 010b81e2
+	ldrsh    r0, [r0, #0x3a]          ; 022502A4 fa03d0e1
+	mov      fp, #0                   ; 022502A8 00b0a0e3
+	bl       InventoryGetCountB       ; 022502AC 4274f9eb
+	cmp      r0, r5                   ; 022502B0 050050e1
+	blt      .loc_022502C4            ; 022502B4 020000ba
+	ldr      r1, [pc, #0xf54]         ; 022502B8 541f9fe5
+	mov      r0, #1                   ; 022502BC 0100a0e3
+	b        .loc_022504BC            ; 022502C0 7d0000ea
+.loc_022502C4:
+	ldr      r0, [r8]                 ; 022502C4 000098e5
+	ldr      r0, [r0, #0x20]          ; 022502C8 200090e5
+	add      r0, r0, #0x400           ; 022502CC 010b80e2
+	ldrsh    r0, [r0, #0x3a]          ; 022502D0 fa03d0e1
+	bl       ItemGetRecord            ; 022502D4 8271f9eb
+	mov      r5, r0                   ; 022502D8 0050a0e1
+	bl       BitsGet                  ; 022502DC 5175f9eb
+	ldr      r1, [r5, #8]             ; 022502E0 081095e5
+	cmp      r1, r0                   ; 022502E4 000051e1
+	mov      r0, #1                   ; 022502E8 0100a0e3
+	bls      .loc_022502F4            ; 022502EC 0000009a
+	b        .loc_022504A0            ; 022502F0 6a0000ea
+.loc_022502F4:
+	ldr      r1, [pc, #0xf1c]         ; 022502F4 1c1f9fe5
+	str      r1, [r4, #0x1c]          ; 022502F8 1c1084e5
+	mov      r4, #9                   ; 022502FC 0940a0e3
+	bl       Thunk_0224CAB8           ; 02250300 ecf1ffeb
+	ldr      r0, [r8]                 ; 02250304 000098e5
+	ldr      r0, [r0, #0x20]          ; 02250308 200090e5
+	add      r0, r0, #0x200           ; 0225030C 020c80e2
+	ldrsh    r0, [r0, #0x30]          ; 02250310 f003d0e1
+	cmp      r0, #7                   ; 02250314 070050e3
+	mov      r0, #0x22                ; 02250318 2200a0e3
+	bne      .loc_02250340            ; 0225031C 0700001a
+	bl       Sub_02252A04             ; 02250320 b70900eb
+	stm      sp, {r4, fp}             ; 02250324 10088de8
+	sub      r1, fp, #1               ; 02250328 01104be2
+.loc_0225032C:
+	lsl      r2, r7, #1               ; 0225032C 8720a0e1
+	ldrsh    r3, [r6, r2]             ; 02250330 f23096e1
+	mov      r2, r1                   ; 02250334 0120a0e1
+	bl       Format_0224CAF4          ; 02250338 edf1ffeb
+	b        .loc_022504C4            ; 0225033C 600000ea
+.loc_02250340:
+	bl       Sub_02252A04             ; 02250340 af0900eb
+	mov      r1, #0x63                ; 02250344 6310a0e3
+	str      r1, [sp]                 ; 02250348 00108de5
+	sub      r1, fp, #1               ; 0225034C 01104be2
+	str      fp, [sp, #4]             ; 02250350 04b08de5
+	b        .loc_0225032C            ; 02250354 f4ffffea
+.loc_02250358:
+	add      r0, r1, #0x400           ; 02250358 010b81e2
+	ldrsh    r0, [r0, #0x3a]          ; 0225035C fa03d0e1
+	mov      r6, #1                   ; 02250360 0160a0e3
+	bl       InventoryGetCountB       ; 02250364 1474f9eb
+	cmp      r0, r5                   ; 02250368 050050e1
+	blt      .loc_02250378            ; 0225036C 010000ba
+	ldr      r1, [pc, #0xe9c]         ; 02250370 9c1e9fe5
+	b        .loc_022503A4            ; 02250374 0a0000ea
+.loc_02250378:
+	ldr      r0, [r8]                 ; 02250378 000098e5
+	ldr      r0, [r0, #0x20]          ; 0225037C 200090e5
+	add      r0, r0, #0x400           ; 02250380 010b80e2
+	ldrsh    r0, [r0, #0x3a]          ; 02250384 fa03d0e1
+	bl       ItemGetRecord            ; 02250388 5571f9eb
+	mov      r5, r0                   ; 0225038C 0050a0e1
+	bl       BitsGet                  ; 02250390 2475f9eb
+	ldr      r1, [r5, #8]             ; 02250394 081095e5
+	cmp      r1, r0                   ; 02250398 000051e1
+	bls      .loc_022503AC            ; 0225039C 0200009a
+	mov      r1, #0x1a4               ; 022503A0 691fa0e3
+.loc_022503A4:
+	mov      r0, r6                   ; 022503A4 0600a0e1
+	b        .loc_022504BC            ; 022503A8 430000ea
+.loc_022503AC:
+	mov      r0, r6                   ; 022503AC 0600a0e1
+	bl       Thunk_0224CAB8           ; 022503B0 c0f1ffeb
+	rsb      r0, r6, #0x19c           ; 022503B4 670f66e2
+	str      r0, [r4, #0x1c]          ; 022503B8 1c0084e5
+	ldr      r0, [r8]                 ; 022503BC 000098e5
+	ldr      r0, [r0, #0x20]          ; 022503C0 200090e5
+	add      r0, r0, #0x400           ; 022503C4 010b80e2
+	strh     r6, [r0, #0x38]          ; 022503C8 b863c0e1
+	b        .loc_022504C4            ; 022503CC 3c0000ea
+.loc_022503D0:
+	cmp      r0, #9                   ; 022503D0 090050e3
+	ldr      r5, [pc, #-0xb44]        ; 022503D4 445b1fe5
+	bne      .loc_02250428            ; 022503D8 1200001a
+	add      r0, r1, #0x400           ; 022503DC 010b81e2
+	ldrsh    r1, [r0, #0x3a]          ; 022503E0 fa13d0e1
+	ldrsh    r0, [r0, #0x44]          ; 022503E4 f404d0e1
+	mov      r6, #0                   ; 022503E8 0060a0e3
+	lsl      r2, r1, #0x18            ; 022503EC 012ca0e1
+	mov      r1, r6                   ; 022503F0 0610a0e1
+	asr      r2, r2, #0x18            ; 022503F4 422ca0e1
+	bl       Sub_020CBC38             ; 022503F8 0eeef9eb
+	ldr      r1, [r8]                 ; 022503FC 001098e5
+	mov      fp, r0                   ; 02250400 00b0a0e1
+	ldr      r0, [r1, #0x20]          ; 02250404 200091e5
+	add      r1, fp, #1               ; 02250408 01108be2
+	add      r0, r0, #0x400           ; 0225040C 010b80e2
+	lsl      r1, r1, #0x10            ; 02250410 0118a0e1
+	ldrsh    r0, [r0, #0x3a]          ; 02250414 fa03d0e1
+	mov      r2, r6                   ; 02250418 0620a0e1
+	asr      r1, r1, #0x10            ; 0225041C 4118a0e1
+	bl       Sub_020CBB74             ; 02250420 d3edf9eb
+	str      r0, [sp, #0x60]          ; 02250424 60008de5
+.loc_02250428:
+	ldr      r0, [r5]                 ; 02250428 000095e5
+	mov      r6, #1                   ; 0225042C 0160a0e3
+	ldr      r1, [r0, #0x20]          ; 02250430 201090e5
+	add      r0, r1, #0x200           ; 02250434 020c81e2
+	ldrsh    r0, [r0, #0x30]          ; 02250438 f003d0e1
+	cmp      r0, #0xa                 ; 0225043C 0a0050e3
+	bne      .loc_0225048C            ; 02250440 1100001a
+	add      r0, r1, #0x400           ; 02250444 010b81e2
+	ldrsh    r1, [r0, #0x3a]          ; 02250448 fa13d0e1
+	ldrsh    r0, [r0, #0x44]          ; 0225044C f404d0e1
+	lsl      r2, r1, #0x18            ; 02250450 012ca0e1
+	mov      r1, r6                   ; 02250454 0610a0e1
+	asr      r2, r2, #0x18            ; 02250458 422ca0e1
+	bl       Sub_020CBC38             ; 0225045C f5edf9eb
+	ldr      r1, [r5]                 ; 02250460 001095e5
+	mov      fp, r0                   ; 02250464 00b0a0e1
+	ldr      r0, [r1, #0x20]          ; 02250468 200091e5
+	add      r1, fp, #1               ; 0225046C 01108be2
+	add      r0, r0, #0x400           ; 02250470 010b80e2
+	lsl      r1, r1, #0x10            ; 02250474 0118a0e1
+	ldrsh    r0, [r0, #0x3a]          ; 02250478 fa03d0e1
+	mov      r2, r6                   ; 0225047C 0620a0e1
+	asr      r1, r1, #0x10            ; 02250480 4118a0e1
+	bl       Sub_020CBB74             ; 02250484 baedf9eb
+	str      r0, [sp, #0x60]          ; 02250488 60008de5
+.loc_0225048C:
+	bl       BitsGet                  ; 0225048C e574f9eb
+	ldr      r1, [sp, #0x60]          ; 02250490 60109de5
+	cmp      r1, r0                   ; 02250494 000051e1
+	mov      r0, #1                   ; 02250498 0100a0e3
+	ble      .loc_022504A8            ; 0225049C 010000da
+.loc_022504A0:
+	mov      r1, #0x1a4               ; 022504A0 691fa0e3
+	b        .loc_022504BC            ; 022504A4 040000ea
+.loc_022504A8:
+	cmp      fp, #0xa                 ; 022504A8 0a005be3
+	blt      .loc_022504B8            ; 022504AC 010000ba
+	ldr      r1, [pc, #0xd64]         ; 022504B0 641d9fe5
+	b        .loc_022504BC            ; 022504B4 000000ea
+.loc_022504B8:
+	ldr      r1, [pc, #-0xc24]        ; 022504B8 241c1fe5
+.loc_022504BC:
+	str      r1, [r4, #0x1c]          ; 022504BC 1c1084e5
+	bl       Thunk_0224CAB8           ; 022504C0 7cf1ffeb
 .loc_022504C4:
 	; ptr 0x02261208
 	ldr      r6, [pc, #-0xc10]        ; 022504C4 106c1fe5
@@ -4257,89 +4337,110 @@ Sub_0224F178::
 	cmp      r1, #0xa                 ; 02250570 0a0051e3
 	addls    pc, pc, r1, lsl #2       ; 02250574 01f18f90
 	b        .loc_0225266C            ; 02250578 3b0800ea
-	.word    0xEA00083A          ; 0225057C
-	.word    0xEA000013          ; 02250580
-	.word    0xEA000007          ; 02250584
-	.word    0xEA000837          ; 02250588
-	.word    0xEA000836          ; 0225058C
-	.word    0xEA000835          ; 02250590
-	.word    0xEA000834          ; 02250594
-	.word    0xEA000018          ; 02250598
-	.word    0xEA000022          ; 0225059C
-	.word    0xEA00002B          ; 022505A0
-	.word    0xEA000037          ; 022505A4
-	.word    0xE1D012FE          ; 022505A8
-	.word    0xE51F0D04          ; 022505AC
-	.word    0xE0811101          ; 022505B0
-	.word    0xE19020D1          ; 022505B4
-	.word    0xE1A00085          ; 022505B8
-	.word    0xE1A01004          ; 022505BC
-	.word    0xE7972102          ; 022505C0
-	.word    0xE19200F0          ; 022505C4
-	.word    0xEBF90242          ; 022505C8
-	.word    0xE28DD07C          ; 022505CC
-	.word    0xE8BD8FF0          ; 022505D0
-	.word    0xE1D012FE          ; 022505D4
-	.word    0xE51F0D38          ; 022505D8
-	.word    0xE0811101          ; 022505DC
-	.word    0xE19020D1          ; 022505E0
-	.word    0xE1A00085          ; 022505E4
-	.word    0xE1A01004          ; 022505E8
-	.word    0xE7972102          ; 022505EC
-	.word    0xE19200F0          ; 022505F0
-	.word    0xEBF9008D          ; 022505F4
-	.word    0xE28DD07C          ; 022505F8
-	.word    0xE8BD8FF0          ; 022505FC
-	.word    0xE1D012FE          ; 02250600
-	.word    0xE51F0D58          ; 02250604
-	.word    0xE0811101          ; 02250608
-	.word    0xE19020D1          ; 0225060C
-	.word    0xE1A00085          ; 02250610
-	.word    0xE1A01004          ; 02250614
-	.word    0xE7972102          ; 02250618
-	.word    0xE19200F0          ; 0225061C
-	.word    0xEBF90312          ; 02250620
-	.word    0xE28DD07C          ; 02250624
-	.word    0xE8BD8FF0          ; 02250628
-	.word    0xE1D012FE          ; 0225062C
-	.word    0xE51F0D80          ; 02250630
-	.word    0xE0811101          ; 02250634
-	.word    0xE19010D1          ; 02250638
-	.word    0xE1A00085          ; 0225063C
-	.word    0xE7971101          ; 02250640
-	.word    0xE19100F0          ; 02250644
-	.word    0xEBF9076E          ; 02250648
-	.word    0xE28DD07C          ; 0225064C
-	.word    0xE8BD8FF0          ; 02250650
-	.word    0xE2820B01          ; 02250654
-	.word    0xE1D004F4          ; 02250658
-	.word    0xE1A01004          ; 0225065C
-	.word    0xE1A02005          ; 02250660
-	.word    0xEBF9ED73          ; 02250664
-	.word    0xE1A02085          ; 02250668
-	.word    0xE1A01000          ; 0225066C
-	.word    0xE19600F2          ; 02250670
-	.word    0xEBF90694          ; 02250674
-	.word    0xE3A00009          ; 02250678
-	.word    0xEBF90A42          ; 0225067C
-	.word    0xE28DD07C          ; 02250680
-	.word    0xE8BD8FF0          ; 02250684
-	.word    0xE2820B01          ; 02250688
-	.word    0xE1D004F4          ; 0225068C
-	.word    0xE1A02005          ; 02250690
-	.word    0xE3A01001          ; 02250694
-	.word    0xEBF9ED66          ; 02250698
-	.word    0xE1A01085          ; 0225069C
-	.word    0xE19620F1          ; 022506A0
-	.word    0xE1A01000          ; 022506A4
-	.word    0xE2820009          ; 022506A8
-	.word    0xE1A00800          ; 022506AC
-	.word    0xE1A00840          ; 022506B0
-	.word    0xEBF90684          ; 022506B4
-	.word    0xE3A00009          ; 022506B8
-	.word    0xEBF90A32          ; 022506BC
-	.word    0xE28DD07C          ; 022506C0
-	.word    0xE8BD8FF0          ; 022506C4
+.loc_0225057C:
+	b        .loc_0225266C            ; 0225057C 3a0800ea
+.loc_02250580:
+	b        .loc_022505D4            ; 02250580 130000ea
+.loc_02250584:
+	b        .loc_022505A8            ; 02250584 070000ea
+.loc_02250588:
+	b        .loc_0225266C            ; 02250588 370800ea
+.loc_0225058C:
+	b        .loc_0225266C            ; 0225058C 360800ea
+.loc_02250590:
+	b        .loc_0225266C            ; 02250590 350800ea
+.loc_02250594:
+	b        .loc_0225266C            ; 02250594 340800ea
+.loc_02250598:
+	b        .loc_02250600            ; 02250598 180000ea
+.loc_0225059C:
+	b        .loc_0225062C            ; 0225059C 220000ea
+.loc_022505A0:
+	b        .loc_02250654            ; 022505A0 2b0000ea
+.loc_022505A4:
+	b        .loc_02250688            ; 022505A4 370000ea
+.loc_022505A8:
+	ldrsh    r1, [r0, #0x2e]          ; 022505A8 fe12d0e1
+	; ptr 0x0226137E
+	ldr      r0, [pc, #-0xd04]        ; 022505AC 040d1fe5
+	add      r1, r1, r1, lsl #2       ; 022505B0 011181e0
+	ldrsb    r2, [r0, r1]             ; 022505B4 d12090e1
+	lsl      r0, r5, #1               ; 022505B8 8500a0e1
+	mov      r1, r4                   ; 022505BC 0410a0e1
+	ldr      r2, [r7, r2, lsl #2]     ; 022505C0 022197e7
+	ldrsh    r0, [r2, r0]             ; 022505C4 f00092e1
+	bl       Sub_02090ED8             ; 022505C8 4202f9eb
+	add      sp, sp, #0x7c            ; 022505CC 7cd08de2
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 022505D0 f08fbde8
+.loc_022505D4:
+	ldrsh    r1, [r0, #0x2e]          ; 022505D4 fe12d0e1
+	; ptr 0x0226137F
+	ldr      r0, [pc, #-0xd38]        ; 022505D8 380d1fe5
+	add      r1, r1, r1, lsl #2       ; 022505DC 011181e0
+	ldrsb    r2, [r0, r1]             ; 022505E0 d12090e1
+	lsl      r0, r5, #1               ; 022505E4 8500a0e1
+	mov      r1, r4                   ; 022505E8 0410a0e1
+	ldr      r2, [r7, r2, lsl #2]     ; 022505EC 022197e7
+	ldrsh    r0, [r2, r0]             ; 022505F0 f00092e1
+	bl       Sub_02090830             ; 022505F4 8d00f9eb
+	add      sp, sp, #0x7c            ; 022505F8 7cd08de2
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 022505FC f08fbde8
+.loc_02250600:
+	ldrsh    r1, [r0, #0x2e]          ; 02250600 fe12d0e1
+	; ptr 0x02261380
+	ldr      r0, [pc, #-0xd58]        ; 02250604 580d1fe5
+	add      r1, r1, r1, lsl #2       ; 02250608 011181e0
+	ldrsb    r2, [r0, r1]             ; 0225060C d12090e1
+	lsl      r0, r5, #1               ; 02250610 8500a0e1
+	mov      r1, r4                   ; 02250614 0410a0e1
+	ldr      r2, [r7, r2, lsl #2]     ; 02250618 022197e7
+	ldrsh    r0, [r2, r0]             ; 0225061C f00092e1
+	bl       Sub_02091270             ; 02250620 1203f9eb
+	add      sp, sp, #0x7c            ; 02250624 7cd08de2
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02250628 f08fbde8
+.loc_0225062C:
+	ldrsh    r1, [r0, #0x2e]          ; 0225062C fe12d0e1
+	; ptr 0x02261381
+	ldr      r0, [pc, #-0xd80]        ; 02250630 800d1fe5
+	add      r1, r1, r1, lsl #2       ; 02250634 011181e0
+	ldrsb    r1, [r0, r1]             ; 02250638 d11090e1
+	lsl      r0, r5, #1               ; 0225063C 8500a0e1
+	ldr      r1, [r7, r1, lsl #2]     ; 02250640 011197e7
+	ldrsh    r0, [r1, r0]             ; 02250644 f00091e1
+	bl       Sub_02092408             ; 02250648 6e07f9eb
+	add      sp, sp, #0x7c            ; 0225064C 7cd08de2
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02250650 f08fbde8
+.loc_02250654:
+	add      r0, r2, #0x400           ; 02250654 010b82e2
+	ldrsh    r0, [r0, #0x44]          ; 02250658 f404d0e1
+	mov      r1, r4                   ; 0225065C 0410a0e1
+	mov      r2, r5                   ; 02250660 0520a0e1
+	bl       Sub_020CBC38             ; 02250664 73edf9eb
+	lsl      r2, r5, #1               ; 02250668 8520a0e1
+	mov      r1, r0                   ; 0225066C 0010a0e1
+	ldrsh    r0, [r6, r2]             ; 02250670 f20096e1
+	bl       Sub_020920CC             ; 02250674 9406f9eb
+	mov      r0, #9                   ; 02250678 0900a0e3
+	bl       Sub_02092F8C             ; 0225067C 420af9eb
+	add      sp, sp, #0x7c            ; 02250680 7cd08de2
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02250684 f08fbde8
+.loc_02250688:
+	add      r0, r2, #0x400           ; 02250688 010b82e2
+	ldrsh    r0, [r0, #0x44]          ; 0225068C f404d0e1
+	mov      r2, r5                   ; 02250690 0520a0e1
+	mov      r1, #1                   ; 02250694 0110a0e3
+	bl       Sub_020CBC38             ; 02250698 66edf9eb
+	lsl      r1, r5, #1               ; 0225069C 8510a0e1
+	ldrsh    r2, [r6, r1]             ; 022506A0 f12096e1
+	mov      r1, r0                   ; 022506A4 0010a0e1
+	add      r0, r2, #9               ; 022506A8 090082e2
+	lsl      r0, r0, #0x10            ; 022506AC 0008a0e1
+	asr      r0, r0, #0x10            ; 022506B0 4008a0e1
+	bl       Sub_020920CC             ; 022506B4 8406f9eb
+	mov      r0, #9                   ; 022506B8 0900a0e3
+	bl       Sub_02092F8C             ; 022506BC 320af9eb
+	add      sp, sp, #0x7c            ; 022506C0 7cd08de2
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 022506C4 f08fbde8
 .loc_022506C8:
 	bl       Sub_0224CAC4             ; 022506C8 fdf0ffeb
 	cmp      r0, #0                   ; 022506CC 000050e3
@@ -4352,74 +4453,89 @@ Sub_0224F178::
 	cmp      r0, #0xa                 ; 022506E8 0a0050e3
 	addls    pc, pc, r0, lsl #2       ; 022506EC 00f18f90
 	b        .loc_02250804            ; 022506F0 430000ea
-	.word    0xEA000042          ; 022506F4
-	.word    0xEA000008          ; 022506F8
-	.word    0xEA000007          ; 022506FC
-	.word    0xEA00003F          ; 02250700
-	.word    0xEA00003E          ; 02250704
-	.word    0xEA00003D          ; 02250708
-	.word    0xEA00003C          ; 0225070C
-	.word    0xEA000019          ; 02250710
-	.word    0xEA000018          ; 02250714
-	.word    0xEA00001B          ; 02250718
-	.word    0xEA00001A          ; 0225071C
-	.word    0xE1A00009          ; 02250720
-	.word    0xEB0008B6          ; 02250724
-	.word    0xE1A0A000          ; 02250728
-	.word    0xE3A00001          ; 0225072C
-	.word    0xEB0008B3          ; 02250730
-	.word    0xE1A07000          ; 02250734
-	.word    0xE3A00002          ; 02250738
-	.word    0xEB0008B0          ; 0225073C
-	.word    0xE1A06000          ; 02250740
-	.word    0xE1A00005          ; 02250744
-	.word    0xEB0008AD          ; 02250748
-	.word    0xE58D9000          ; 0225074C
-	.word    0xE2883B01          ; 02250750
-	.word    0xE58D9004          ; 02250754
-	.word    0xE1A02006          ; 02250758
-	.word    0xE1D364F2          ; 0225075C
-	.word    0xE1A03000          ; 02250760
-	.word    0xE1A01007          ; 02250764
-	.word    0xE1A0000A          ; 02250768
-	.word    0xE58D6008          ; 0225076C
-	.word    0xEB0008F4          ; 02250770
-	.word    0xE2650E13          ; 02250774
-	.word    0xEA000020          ; 02250778
-	.word    0xE3A00000          ; 0225077C
-	.word    0xEBFFF517          ; 02250780
-	.word    0xE584701C          ; 02250784
-	.word    0xEA00001D          ; 02250788
-	.word    0xE2880B01          ; 0225078C
-	.word    0xE1D004F4          ; 02250790
-	.word    0xEBF9783E          ; 02250794
-	.word    0xE1A0A000          ; 02250798
-	.word    0xE3A00036          ; 0225079C
-	.word    0xEB000897          ; 022507A0
-	.word    0xE1A08000          ; 022507A4
-	.word    0xE3A00037          ; 022507A8
-	.word    0xEB000894          ; 022507AC
-	.word    0xE1A07000          ; 022507B0
-	.word    0xE1A00005          ; 022507B4
-	.word    0xEB000891          ; 022507B8
-	.word    0xE58D9000          ; 022507BC
-	.word    0xE58D9004          ; 022507C0
-	.word    0xE1A03000          ; 022507C4
-	.word    0xE1A01008          ; 022507C8
-	.word    0xE1A02007          ; 022507CC
-	.word    0xE1A0000A          ; 022507D0
-	.word    0xE58D9008          ; 022507D4
-	.word    0xEB0008DA          ; 022507D8
-	.word    0xE1A01009          ; 022507DC
-	.word    0xE2850C02          ; 022507E0
-	.word    0xEBF8FA52          ; 022507E4
-	.word    0xE5960000          ; 022507E8
-	.word    0xE5900020          ; 022507EC
-	.word    0xE2800B01          ; 022507F0
-	.word    0xE1D004F4          ; 022507F4
-	.word    0xEBF90746          ; 022507F8
-	.word    0xE2850F4B          ; 022507FC
-	.word    0xE584001C          ; 02250800
+.loc_022506F4:
+	b        .loc_02250804            ; 022506F4 420000ea
+.loc_022506F8:
+	b        .loc_02250720            ; 022506F8 080000ea
+.loc_022506FC:
+	b        .loc_02250720            ; 022506FC 070000ea
+.loc_02250700:
+	b        .loc_02250804            ; 02250700 3f0000ea
+.loc_02250704:
+	b        .loc_02250804            ; 02250704 3e0000ea
+.loc_02250708:
+	b        .loc_02250804            ; 02250708 3d0000ea
+.loc_0225070C:
+	b        .loc_02250804            ; 0225070C 3c0000ea
+.loc_02250710:
+	b        .loc_0225077C            ; 02250710 190000ea
+.loc_02250714:
+	b        .loc_0225077C            ; 02250714 180000ea
+.loc_02250718:
+	b        .loc_0225078C            ; 02250718 1b0000ea
+.loc_0225071C:
+	b        .loc_0225078C            ; 0225071C 1a0000ea
+.loc_02250720:
+	mov      r0, sb                   ; 02250720 0900a0e1
+	bl       Sub_02252A04             ; 02250724 b60800eb
+	mov      sl, r0                   ; 02250728 00a0a0e1
+	mov      r0, #1                   ; 0225072C 0100a0e3
+	bl       Sub_02252A04             ; 02250730 b30800eb
+	mov      r7, r0                   ; 02250734 0070a0e1
+	mov      r0, #2                   ; 02250738 0200a0e3
+	bl       Sub_02252A04             ; 0225073C b00800eb
+	mov      r6, r0                   ; 02250740 0060a0e1
+	mov      r0, r5                   ; 02250744 0500a0e1
+	bl       Sub_02252A04             ; 02250748 ad0800eb
+	str      sb, [sp]                 ; 0225074C 00908de5
+	add      r3, r8, #0x400           ; 02250750 013b88e2
+	str      sb, [sp, #4]             ; 02250754 04908de5
+	mov      r2, r6                   ; 02250758 0620a0e1
+	ldrsh    r6, [r3, #0x42]          ; 0225075C f264d3e1
+	mov      r3, r0                   ; 02250760 0030a0e1
+	mov      r1, r7                   ; 02250764 0710a0e1
+	mov      r0, sl                   ; 02250768 0a00a0e1
+	str      r6, [sp, #8]             ; 0225076C 08608de5
+	bl       Sub_02252B48             ; 02250770 f40800eb
+	rsb      r0, r5, #0x130           ; 02250774 130e65e2
+	b        .loc_02250800            ; 02250778 200000ea
+.loc_0225077C:
+	mov      r0, #0                   ; 0225077C 0000a0e3
+	bl       Sub_0224DBE4             ; 02250780 17f5ffeb
+	str      r7, [r4, #0x1c]          ; 02250784 1c7084e5
+	b        .loc_02250804            ; 02250788 1d0000ea
+.loc_0225078C:
+	add      r0, r8, #0x400           ; 0225078C 010b88e2
+	ldrsh    r0, [r0, #0x44]          ; 02250790 f404d0e1
+	bl       FarmGetName              ; 02250794 3e78f9eb
+	mov      sl, r0                   ; 02250798 00a0a0e1
+	mov      r0, #0x36                ; 0225079C 3600a0e3
+	bl       Sub_02252A04             ; 022507A0 970800eb
+	mov      r8, r0                   ; 022507A4 0080a0e1
+	mov      r0, #0x37                ; 022507A8 3700a0e3
+	bl       Sub_02252A04             ; 022507AC 940800eb
+	mov      r7, r0                   ; 022507B0 0070a0e1
+	mov      r0, r5                   ; 022507B4 0500a0e1
+	bl       Sub_02252A04             ; 022507B8 910800eb
+	str      sb, [sp]                 ; 022507BC 00908de5
+	str      sb, [sp, #4]             ; 022507C0 04908de5
+	mov      r3, r0                   ; 022507C4 0030a0e1
+	mov      r1, r8                   ; 022507C8 0810a0e1
+	mov      r2, r7                   ; 022507CC 0720a0e1
+	mov      r0, sl                   ; 022507D0 0a00a0e1
+	str      sb, [sp, #8]             ; 022507D4 08908de5
+	bl       Sub_02252B48             ; 022507D8 da0800eb
+	mov      r1, sb                   ; 022507DC 0910a0e1
+	add      r0, r5, #0x200           ; 022507E0 020c85e2
+	bl       Sub_0208F134             ; 022507E4 52faf8eb
+	ldr      r0, [r6]                 ; 022507E8 000096e5
+	ldr      r0, [r0, #0x20]          ; 022507EC 200090e5
+	add      r0, r0, #0x400           ; 022507F0 010b80e2
+	ldrsh    r0, [r0, #0x44]          ; 022507F4 f404d0e1
+	bl       Sub_02092518             ; 022507F8 4607f9eb
+	add      r0, r5, #0x12c           ; 022507FC 4b0f85e2
+.loc_02250800:
+	str      r0, [r4, #0x1c]          ; 02250800 1c0084e5
 .loc_02250804:
 	mov      r0, #0x17                ; 02250804 1700a0e3
 	bl       Sub_02252A04             ; 02250808 7d0800eb
@@ -4428,7 +4544,7 @@ Sub_0224F178::
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02250814 f08fbde8
 .loc_02250818:
 	bl       Sub_0224E938             ; 02250818 46f8ffeb
-	bl       Sub_020A50FC             ; 0225081C 3652f9eb
+	bl       Memcpy_020A50FC          ; 0225081C 3652f9eb
 	ldr      r0, [r6]                 ; 02250820 000096e5
 	ldr      r1, [r0, #0x20]          ; 02250824 201090e5
 	add      r0, r1, #0x200           ; 02250828 020c81e2
@@ -4442,7 +4558,7 @@ Sub_0224F178::
 	bl       MsgGetStringBank7        ; 02250848 09d7faeb
 	mov      r1, r0                   ; 0225084C 0010a0e1
 	mov      r0, sb                   ; 02250850 0900a0e1
-	bl       Sub_020A513C             ; 02250854 3852f9eb
+	bl       MsgNameSlotSet           ; 02250854 3852f9eb
 	ldr      r0, [r6]                 ; 02250858 000096e5
 	mov      r1, sb                   ; 0225085C 0910a0e1
 	ldr      r0, [r0, #0x20]          ; 02250860 200090e5
@@ -4473,7 +4589,7 @@ Sub_0224F178::
 	bl       MsgGetStringBank7        ; 022508BC ecd6faeb
 	mov      r1, r0                   ; 022508C0 0010a0e1
 	mov      r0, #0                   ; 022508C4 0000a0e3
-	bl       Sub_020A513C             ; 022508C8 1b52f9eb
+	bl       MsgNameSlotSet           ; 022508C8 1b52f9eb
 	ldr      r0, [r6]                 ; 022508CC 000096e5
 	mov      r1, #1                   ; 022508D0 0110a0e3
 	ldr      r0, [r0, #0x20]          ; 022508D4 200090e5
@@ -4495,7 +4611,7 @@ Sub_0224F178::
 	ldr      r1, [r0, #0x20]          ; 0225090C 201090e5
 	mov      r0, sl                   ; 02250910 0a00a0e1
 	add      r1, r1, #0x168           ; 02250914 5a1f81e2
-	bl       Sub_020A513C             ; 02250918 0752f9eb
+	bl       MsgNameSlotSet           ; 02250918 0752f9eb
 	mov      r0, #0x43                ; 0225091C 4300a0e3
 	bl       Sub_02252A04             ; 02250920 370800eb
 	ldr      r1, [r6]                 ; 02250924 001096e5
@@ -4550,7 +4666,7 @@ Sub_0224F178::
 	ldrsh    r0, [r0, #0x3a]          ; 022509E4 fa03d0e1
 	mov      r2, sb                   ; 022509E8 0920a0e1
 	asr      r1, r1, #0x10            ; 022509EC 4118a0e1
-	bl       #0x20cbb74               ; 022509F0 5fecf9eb
+	bl       Sub_020CBB74             ; 022509F0 5fecf9eb
 	ldr      r2, [r6]                 ; 022509F4 002096e5
 	lsl      r3, r5, #0x10            ; 022509F8 0538a0e1
 	ldr      r2, [r2, #0x20]          ; 022509FC 202092e5
@@ -4581,7 +4697,7 @@ Sub_0224F178::
 	ldrsh    r0, [r0, #0x3a]          ; 02250A5C fa03d0e1
 	mov      r2, sl                   ; 02250A60 0a20a0e1
 	asr      r1, r1, #0x10            ; 02250A64 4118a0e1
-	bl       #0x20cbb74               ; 02250A68 41ecf9eb
+	bl       Sub_020CBB74             ; 02250A68 41ecf9eb
 	ldr      r1, [r6]                 ; 02250A6C 001096e5
 	lsl      r3, r5, #0x10            ; 02250A70 0538a0e1
 	ldr      r1, [r1, #0x20]          ; 02250A74 201091e5
@@ -4613,7 +4729,7 @@ Sub_0224F178::
 	add      sp, sp, #0x7c            ; 02250AD4 7cd08de2
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02250AD8 f08fbde8
 .loc_02250ADC:
-	bl       Sub_020A50FC             ; 02250ADC 8651f9eb
+	bl       Memcpy_020A50FC          ; 02250ADC 8651f9eb
 	ldr      r0, [r6]                 ; 02250AE0 000096e5
 	ldr      r1, [r0, #0x20]          ; 02250AE4 201090e5
 	add      r0, r1, #0x200           ; 02250AE8 020c81e2
@@ -4627,7 +4743,7 @@ Sub_0224F178::
 	bl       MsgGetStringBank7        ; 02250B08 59d6faeb
 	mov      r1, r0                   ; 02250B0C 0010a0e1
 	mov      r0, #0                   ; 02250B10 0000a0e3
-	bl       Sub_020A513C             ; 02250B14 8851f9eb
+	bl       MsgNameSlotSet           ; 02250B14 8851f9eb
 .loc_02250B18:
 	ldr      r0, [r6]                 ; 02250B18 000096e5
 	ldr      r1, [r0, #0x20]          ; 02250B1C 201090e5
@@ -4642,13 +4758,13 @@ Sub_0224F178::
 	bl       MsgGetStringBank7        ; 02250B40 4bd6faeb
 	mov      r1, r0                   ; 02250B44 0010a0e1
 	mov      r0, #0                   ; 02250B48 0000a0e3
-	bl       Sub_020A513C             ; 02250B4C 7a51f9eb
+	bl       MsgNameSlotSet           ; 02250B4C 7a51f9eb
 .loc_02250B50:
 	ldr      r1, [r6]                 ; 02250B50 001096e5
 	mov      r0, #1                   ; 02250B54 0100a0e3
 	ldr      r1, [r1, #0x20]          ; 02250B58 201091e5
 	add      r1, r1, #0x168           ; 02250B5C 5a1f81e2
-	bl       Sub_020A513C             ; 02250B60 7551f9eb
+	bl       MsgNameSlotSet           ; 02250B60 7551f9eb
 	mov      r0, #0x44                ; 02250B64 4400a0e3
 	bl       Sub_02252A04             ; 02250B68 a50700eb
 	ldr      r1, [r6]                 ; 02250B6C 001096e5
@@ -4663,383 +4779,425 @@ Sub_0224F178::
 	add      r0, r0, #1               ; 02250B90 010080e2
 	str      r0, [r4, #0x1c]          ; 02250B94 1c0084e5
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02250B98 f08fbde8
-	.word    0xEB0007E3          ; 02250B9C
-	.word    0xE3500000          ; 02250BA0
-	.word    0xD28DD07C          ; 02250BA4
-	.word    0xD8BD8FF0          ; 02250BA8
-	.word    0xE1A00008          ; 02250BAC
-	.word    0xE584701C          ; 02250BB0
-	.word    0xEBFFEFBF          ; 02250BB4
-	.word    0xEBFFF756          ; 02250BB8
-	.word    0xE5960000          ; 02250BBC
-	.word    0xE28DD07C          ; 02250BC0
-	.word    0xE5900020          ; 02250BC4
-	.word    0xE2800B01          ; 02250BC8
-	.word    0xE1D013FC          ; 02250BCC
-	.word    0xE2811001          ; 02250BD0
-	.word    0xE1C013BC          ; 02250BD4
-	.word    0xE8BD8FF0          ; 02250BD8
-	.word    0xEBFFF74D          ; 02250BDC
-	.word    0xEBFFF75C          ; 02250BE0
-	.word    0xEBFFF02F          ; 02250BE4
-	.word    0xE2481002          ; 02250BE8
-	.word    0xE1500001          ; 02250BEC
-	.word    0x0A000004          ; 02250BF0
-	.word    0xE2651C02          ; 02250BF4
-	.word    0xE1500001          ; 02250BF8
-	.word    0x028DD07C          ; 02250BFC
-	.word    0x08BD8FF0          ; 02250C00
-	.word    0xEA000005          ; 02250C04
-	.word    0xE1A00008          ; 02250C08
-	.word    0xE584701C          ; 02250C0C
-	.word    0xEBFFEFA8          ; 02250C10
-	.word    0xEBFFF757          ; 02250C14
-	.word    0xE28DD07C          ; 02250C18
-	.word    0xE8BD8FF0          ; 02250C1C
-	.word    0xE594101C          ; 02250C20
-	.word    0xE2811001          ; 02250C24
-	.word    0xE584101C          ; 02250C28
-	.word    0xE5961000          ; 02250C2C
-	.word    0xE5911020          ; 02250C30
-	.word    0xE2811B01          ; 02250C34
-	.word    0xE1C103B8          ; 02250C38
-	.word    0xEBFFF74D          ; 02250C3C
-	.word    0xEBFFF73C          ; 02250C40
-	.word    0xE28DD07C          ; 02250C44
-	.word    0xE8BD8FF0          ; 02250C48
-	.word    0xE5960000          ; 02250C4C
-	.word    0xE1A02008          ; 02250C50
-	.word    0xE5901020          ; 02250C54
-	.word    0xE2810B01          ; 02250C58
-	.word    0xE1D003F8          ; 02250C5C
-	.word    0xE2811F5A          ; 02250C60
-	.word    0xEBF90A32          ; 02250C64
-	.word    0xE5960000          ; 02250C68
-	.word    0xE5900020          ; 02250C6C
-	.word    0xE2800C02          ; 02250C70
-	.word    0xE1D003F0          ; 02250C74
-	.word    0xE3500008          ; 02250C78
-	.word    0x0A000011          ; 02250C7C
-	.word    0xEBF9511D          ; 02250C80
-	.word    0xE5960000          ; 02250C84
-	.word    0xE5900020          ; 02250C88
-	.word    0xE2800B01          ; 02250C8C
-	.word    0xE1D003FA          ; 02250C90
-	.word    0xEBF96F12          ; 02250C94
-	.word    0xE1D000F4          ; 02250C98
-	.word    0xEBFAD5F4          ; 02250C9C
-	.word    0xE1A01000          ; 02250CA0
-	.word    0xE1A00008          ; 02250CA4
-	.word    0xEBF95123          ; 02250CA8
-	.word    0xE5961000          ; 02250CAC
-	.word    0xE1A0000A          ; 02250CB0
-	.word    0xE5911020          ; 02250CB4
-	.word    0xE2811F5A          ; 02250CB8
-	.word    0xEBF9511E          ; 02250CBC
-	.word    0xE3A00024          ; 02250CC0
-	.word    0xEA00000E          ; 02250CC4
-	.word    0xEBF9510B          ; 02250CC8
-	.word    0xE5960000          ; 02250CCC
-	.word    0xE5900020          ; 02250CD0
-	.word    0xE2800B01          ; 02250CD4
-	.word    0xE1D003FA          ; 02250CD8
-	.word    0xEBF96F00          ; 02250CDC
-	.word    0xE1D000F4          ; 02250CE0
-	.word    0xEBFAD5E2          ; 02250CE4
-	.word    0xE1A01000          ; 02250CE8
-	.word    0xE1A00008          ; 02250CEC
-	.word    0xEBF95111          ; 02250CF0
-	.word    0xE59F152C          ; 02250CF4
-	.word    0xE1A0000A          ; 02250CF8
-	.word    0xEBF9510E          ; 02250CFC
-	.word    0xE3A00043          ; 02250D00
-	.word    0xEB00073E          ; 02250D04
-	.word    0xE5961000          ; 02250D08
-	.word    0xE3A02078          ; 02250D0C
-	.word    0xE5911020          ; 02250D10
-	.word    0xEBF94F09          ; 02250D14
-	.word    0xE3A0000A          ; 02250D18
-	.word    0xEB000738          ; 02250D1C
-	.word    0xE5962000          ; 02250D20
-	.word    0xE1A01000          ; 02250D24
-	.word    0xE5920020          ; 02250D28
-	.word    0xE28000F0          ; 02250D2C
-	.word    0xEBF7369D          ; 02250D30
-	.word    0xE3A0000B          ; 02250D34
-	.word    0xEB000731          ; 02250D38
-	.word    0xE1A01000          ; 02250D3C
-	.word    0xE5960000          ; 02250D40
-	.word    0xE5900020          ; 02250D44
-	.word    0xE2800F4B          ; 02250D48
-	.word    0xEBF73696          ; 02250D4C
-	.word    0xE5960000          ; 02250D50
-	.word    0xE3A03001          ; 02250D54
-	.word    0xE5900020          ; 02250D58
-	.word    0xE28010F0          ; 02250D5C
-	.word    0xE2802F4B          ; 02250D60
-	.word    0xEB00072B          ; 02250D64
-	.word    0xE594001C          ; 02250D68
-	.word    0xE28DD07C          ; 02250D6C
-	.word    0xE2800001          ; 02250D70
-	.word    0xE584001C          ; 02250D74
-	.word    0xE8BD8FF0          ; 02250D78
-	.word    0xEB000743          ; 02250D7C
-	.word    0xE3500000          ; 02250D80
-	.word    0x1A00002F          ; 02250D84
-	.word    0xE5960000          ; 02250D88
-	.word    0xE5900020          ; 02250D8C
-	.word    0xE2801B01          ; 02250D90
-	.word    0xE1D103FA          ; 02250D94
-	.word    0xE1D113F8          ; 02250D98
-	.word    0xEBF971A1          ; 02250D9C
-	.word    0xE5960000          ; 02250DA0
-	.word    0xE5900020          ; 02250DA4
-	.word    0xE2800B01          ; 02250DA8
-	.word    0xE1D003FA          ; 02250DAC
-	.word    0xEBF96ECB          ; 02250DB0
-	.word    0xE5961000          ; 02250DB4
-	.word    0xE5900008          ; 02250DB8
-	.word    0xE5912020          ; 02250DBC
-	.word    0xE2601000          ; 02250DC0
-	.word    0xE2820B01          ; 02250DC4
-	.word    0xE1D023F8          ; 02250DC8
-	.word    0xE0000192          ; 02250DCC
-	.word    0xEBF97299          ; 02250DD0
-	.word    0xEBFFF5E4          ; 02250DD4
-	.word    0xE5960000          ; 02250DD8
-	.word    0xE5901020          ; 02250DDC
-	.word    0xE2810C02          ; 02250DE0
-	.word    0xE1D003F0          ; 02250DE4
-	.word    0xE3500001          ; 02250DE8
-	.word    0x0A000006          ; 02250DEC
-	.word    0xE3500002          ; 02250DF0
-	.word    0x1A000008          ; 02250DF4
-	.word    0xE2810B01          ; 02250DF8
-	.word    0xE1D003FA          ; 02250DFC
-	.word    0xE1A01008          ; 02250E00
-	.word    0xEBF90033          ; 02250E04
-	.word    0xEA000003          ; 02250E08
-	.word    0xE2810B01          ; 02250E0C
-	.word    0xE1D003FA          ; 02250E10
-	.word    0xE1A01008          ; 02250E14
-	.word    0xEBF8FE84          ; 02250E18
-	.word    0xE5960000          ; 02250E1C
-	.word    0xE28DD07C          ; 02250E20
-	.word    0xE5900020          ; 02250E24
-	.word    0xE2800B01          ; 02250E28
-	.word    0xE1D013FC          ; 02250E2C
-	.word    0xE2811001          ; 02250E30
-	.word    0xE1C013BC          ; 02250E34
-	.word    0xE594001C          ; 02250E38
-	.word    0xE2800001          ; 02250E3C
-	.word    0xE584001C          ; 02250E40
-	.word    0xE8BD8FF0          ; 02250E44
-	.word    0xE3500001          ; 02250E48
-	.word    0x128DD07C          ; 02250E4C
-	.word    0x18BD8FF0          ; 02250E50
-	.word    0xE1A00008          ; 02250E54
-	.word    0xE584701C          ; 02250E58
-	.word    0xEBFFEF15          ; 02250E5C
-	.word    0xE28DD07C          ; 02250E60
-	.word    0xE8BD8FF0          ; 02250E64
-	.word    0xE5960000          ; 02250E68
-	.word    0xE1A02008          ; 02250E6C
-	.word    0xE5901020          ; 02250E70
-	.word    0xE2810B01          ; 02250E74
-	.word    0xE1D003F8          ; 02250E78
-	.word    0xE2811F5A          ; 02250E7C
-	.word    0xEBF909AB          ; 02250E80
-	.word    0xE5960000          ; 02250E84
-	.word    0xE5900020          ; 02250E88
-	.word    0xE2800C02          ; 02250E8C
-	.word    0xE1D003F0          ; 02250E90
-	.word    0xE3500008          ; 02250E94
-	.word    0x0A000011          ; 02250E98
-	.word    0xEBF95096          ; 02250E9C
-	.word    0xE5960000          ; 02250EA0
-	.word    0xE5900020          ; 02250EA4
-	.word    0xE2800B01          ; 02250EA8
-	.word    0xE1D003FA          ; 02250EAC
-	.word    0xEBF96E8B          ; 02250EB0
-	.word    0xE1D000F4          ; 02250EB4
-	.word    0xEBFAD56D          ; 02250EB8
-	.word    0xE1A01000          ; 02250EBC
-	.word    0xE1A00008          ; 02250EC0
-	.word    0xEBF9509C          ; 02250EC4
-	.word    0xE5961000          ; 02250EC8
-	.word    0xE1A0000A          ; 02250ECC
-	.word    0xE5911020          ; 02250ED0
-	.word    0xE2811F5A          ; 02250ED4
-	.word    0xEBF95097          ; 02250ED8
-	.word    0xE3A00025          ; 02250EDC
-	.word    0xEA00000E          ; 02250EE0
-	.word    0xEBF95084          ; 02250EE4
-	.word    0xE5960000          ; 02250EE8
-	.word    0xE5900020          ; 02250EEC
-	.word    0xE2800B01          ; 02250EF0
-	.word    0xE1D003FA          ; 02250EF4
-	.word    0xEBF96E79          ; 02250EF8
-	.word    0xE1D000F4          ; 02250EFC
-	.word    0xEBFAD55B          ; 02250F00
-	.word    0xE1A01000          ; 02250F04
-	.word    0xE1A00008          ; 02250F08
-	.word    0xEBF9508A          ; 02250F0C
-	.word    0xE59F1314          ; 02250F10
-	.word    0xE1A0000A          ; 02250F14
-	.word    0xEBF95087          ; 02250F18
-	.word    0xE3A0004E          ; 02250F1C
-	.word    0xEB0006B7          ; 02250F20
-	.word    0xE5961000          ; 02250F24
-	.word    0xE3A02078          ; 02250F28
-	.word    0xE5911020          ; 02250F2C
-	.word    0xEBF94E82          ; 02250F30
-	.word    0xE5960000          ; 02250F34
-	.word    0xE5900020          ; 02250F38
-	.word    0xEB0006DF          ; 02250F3C
-	.word    0xE594001C          ; 02250F40
-	.word    0xE28DD07C          ; 02250F44
-	.word    0xE2800001          ; 02250F48
-	.word    0xE584001C          ; 02250F4C
-	.word    0xE8BD8FF0          ; 02250F50
-	.word    0xEB0006F5          ; 02250F54
-	.word    0xE3500000          ; 02250F58
-	.word    0xD28DD07C          ; 02250F5C
-	.word    0xD8BD8FF0          ; 02250F60
-	.word    0xE5960000          ; 02250F64
-	.word    0xE5900020          ; 02250F68
-	.word    0xE2800C02          ; 02250F6C
-	.word    0xE1D003F0          ; 02250F70
-	.word    0xE3500008          ; 02250F74
-	.word    0x0A000004          ; 02250F78
-	.word    0xE1A00008          ; 02250F7C
-	.word    0xE584701C          ; 02250F80
-	.word    0xEBFFEECB          ; 02250F84
-	.word    0xE28DD07C          ; 02250F88
-	.word    0xE8BD8FF0          ; 02250F8C
-	.word    0xEBF95059          ; 02250F90
-	.word    0xE5960000          ; 02250F94
-	.word    0xE5900020          ; 02250F98
-	.word    0xE2800B01          ; 02250F9C
-	.word    0xE1D003FA          ; 02250FA0
-	.word    0xEBF96E4E          ; 02250FA4
-	.word    0xE1D000F4          ; 02250FA8
-	.word    0xEBFAD530          ; 02250FAC
-	.word    0xE1A01000          ; 02250FB0
-	.word    0xE1A00008          ; 02250FB4
-	.word    0xEBF9505F          ; 02250FB8
-	.word    0xE3A0004F          ; 02250FBC
-	.word    0xEB00068F          ; 02250FC0
-	.word    0xE5961000          ; 02250FC4
-	.word    0xE3A02078          ; 02250FC8
-	.word    0xE5911020          ; 02250FCC
-	.word    0xEBF94E5A          ; 02250FD0
-	.word    0xE5960000          ; 02250FD4
-	.word    0xE5900020          ; 02250FD8
-	.word    0xEB0006B7          ; 02250FDC
-	.word    0xE594001C          ; 02250FE0
-	.word    0xE28DD07C          ; 02250FE4
-	.word    0xE2800001          ; 02250FE8
-	.word    0xE584001C          ; 02250FEC
-	.word    0xE8BD8FF0          ; 02250FF0
-	.word    0xEB0006CD          ; 02250FF4
-	.word    0xE3500000          ; 02250FF8
-	.word    0xD28DD07C          ; 02250FFC
-	.word    0xD8BD8FF0          ; 02251000
-	.word    0xE1A00008          ; 02251004
-	.word    0xE584701C          ; 02251008
-	.word    0xEBFFEEA9          ; 0225100C
-	.word    0xE2650C02          ; 02251010
-	.word    0xEBF907DC          ; 02251014
-	.word    0xE28DD07C          ; 02251018
-	.word    0xE8BD8FF0          ; 0225101C
-	.word    0xE5960000          ; 02251020
-	.word    0xE1A02008          ; 02251024
-	.word    0xE5901020          ; 02251028
-	.word    0xE2810B01          ; 0225102C
-	.word    0xE1D003F8          ; 02251030
-	.word    0xE2811F5A          ; 02251034
-	.word    0xEBF9093D          ; 02251038
-	.word    0xE3A00026          ; 0225103C
-	.word    0xEB00066F          ; 02251040
-	.word    0xE5962000          ; 02251044
-	.word    0xE1A01000          ; 02251048
-	.word    0xE5920020          ; 0225104C
-	.word    0xEBF735D5          ; 02251050
-	.word    0xE5960000          ; 02251054
-	.word    0xE5900020          ; 02251058
-	.word    0xEB000697          ; 0225105C
-	.word    0xE2450058          ; 02251060
-	.word    0xE28DD07C          ; 02251064
-	.word    0xE584001C          ; 02251068
-	.word    0xE8BD8FF0          ; 0225106C
-	.word    0xE5960000          ; 02251070
-	.word    0xE5900020          ; 02251074
-	.word    0xE2800C02          ; 02251078
-	.word    0xE1D003F0          ; 0225107C
-	.word    0xE3500008          ; 02251080
-	.word    0x908FF100          ; 02251084
-	.word    0xEA000014          ; 02251088
-	.word    0xEA000013          ; 0225108C
-	.word    0xEA000008          ; 02251090
-	.word    0xEA000005          ; 02251094
-	.word    0xEA000010          ; 02251098
-	.word    0xEA00000F          ; 0225109C
-	.word    0xEA00000E          ; 022510A0
-	.word    0xEA00000D          ; 022510A4
-	.word    0xEA000004          ; 022510A8
-	.word    0xEA000005          ; 022510AC
-	.word    0xE3A00027          ; 022510B0
-	.word    0xEA000004          ; 022510B4
-	.word    0xE3A00028          ; 022510B8
-	.word    0xEA000002          ; 022510BC
-	.word    0xE3A00029          ; 022510C0
-	.word    0xEA000000          ; 022510C4
-	.word    0xE3A0002A          ; 022510C8
-	.word    0xEB00064C          ; 022510CC
-	.word    0xE5962000          ; 022510D0
-	.word    0xE1A01000          ; 022510D4
-	.word    0xE5920020          ; 022510D8
-	.word    0xEBF735B2          ; 022510DC
-	.word    0xE5960000          ; 022510E0
-	.word    0xE5900020          ; 022510E4
-	.word    0xEB000674          ; 022510E8
-	.word    0xE59F013C          ; 022510EC
-	.word    0xE28DD07C          ; 022510F0
-	.word    0xE584001C          ; 022510F4
-	.word    0xE8BD8FF0          ; 022510F8
-	.word    0xE5960000          ; 022510FC
-	.word    0xE5900020          ; 02251100
-	.word    0xE2800C02          ; 02251104
-	.word    0xE1D003F0          ; 02251108
-	.word    0xE3500009          ; 0225110C
-	.word    0x0A000002          ; 02251110
-	.word    0xE350000A          ; 02251114
-	.word    0x0A000002          ; 02251118
-	.word    0xEA000007          ; 0225111C
-	.word    0xE3A00045          ; 02251120
-	.word    0xEA000000          ; 02251124
-	.word    0xE3A00046          ; 02251128
-	.word    0xEB000634          ; 0225112C
-	.word    0xE5962000          ; 02251130
-	.word    0xE1A01000          ; 02251134
-	.word    0xE5920020          ; 02251138
-	.word    0xEBF7359A          ; 0225113C
-	.word    0xE5960000          ; 02251140
-	.word    0xE5900020          ; 02251144
-	.word    0xEB00065C          ; 02251148
-	.word    0xE59F00DC          ; 0225114C
-	.word    0xE28DD07C          ; 02251150
-	.word    0xE584001C          ; 02251154
-	.word    0xE8BD8FF0          ; 02251158
-	.word    0xEB000673          ; 0225115C
-	.word    0xE3500000          ; 02251160
-	.word    0xD28DD07C          ; 02251164
-	.word    0xD8BD8FF0          ; 02251168
-	.word    0xE1A00008          ; 0225116C
-	.word    0xE584701C          ; 02251170
-	.word    0xEBFFEE4F          ; 02251174
-	.word    0xE28DD07C          ; 02251178
-	.word    0xE8BD8FF0          ; 0225117C
+.loc_02250B9C:
+	bl       Sub_02252B30             ; 02250B9C e30700eb
+	cmp      r0, #0                   ; 02250BA0 000050e3
+	addle    sp, sp, #0x7c            ; 02250BA4 7cd08dd2
+	pople    {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02250BA8 f08fbdd8
+	mov      r0, r8                   ; 02250BAC 0800a0e1
+	str      r7, [r4, #0x1c]          ; 02250BB0 1c7084e5
+	bl       Thunk_0224CAB8           ; 02250BB4 bfefffeb
+	bl       Sub_0224E918             ; 02250BB8 56f7ffeb
+	ldr      r0, [r6]                 ; 02250BBC 000096e5
+	add      sp, sp, #0x7c            ; 02250BC0 7cd08de2
+	ldr      r0, [r0, #0x20]          ; 02250BC4 200090e5
+	add      r0, r0, #0x400           ; 02250BC8 010b80e2
+	ldrsh    r1, [r0, #0x3c]          ; 02250BCC fc13d0e1
+	add      r1, r1, #1               ; 02250BD0 011081e2
+	strh     r1, [r0, #0x3c]          ; 02250BD4 bc13c0e1
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02250BD8 f08fbde8
+.loc_02250BDC:
+	bl       Sub_0224E918             ; 02250BDC 4df7ffeb
+	bl       Sub_0224E958             ; 02250BE0 5cf7ffeb
+	bl       Sub_0224CCA8             ; 02250BE4 2ff0ffeb
+	sub      r1, r8, #2               ; 02250BE8 021048e2
+	cmp      r0, r1                   ; 02250BEC 010050e1
+	beq      .loc_02250C08            ; 02250BF0 0400000a
+	rsb      r1, r5, #0x200           ; 02250BF4 021c65e2
+	cmp      r0, r1                   ; 02250BF8 010050e1
+	addeq    sp, sp, #0x7c            ; 02250BFC 7cd08d02
+	popeq    {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02250C00 f08fbd08
+	b        .loc_02250C20            ; 02250C04 050000ea
+.loc_02250C08:
+	mov      r0, r8                   ; 02250C08 0800a0e1
+	str      r7, [r4, #0x1c]          ; 02250C0C 1c7084e5
+	bl       Thunk_0224CAB8           ; 02250C10 a8efffeb
+	bl       Sub_0224E978             ; 02250C14 57f7ffeb
+	add      sp, sp, #0x7c            ; 02250C18 7cd08de2
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02250C1C f08fbde8
+.loc_02250C20:
+	ldr      r1, [r4, #0x1c]          ; 02250C20 1c1094e5
+	add      r1, r1, #1               ; 02250C24 011081e2
+	str      r1, [r4, #0x1c]          ; 02250C28 1c1084e5
+	ldr      r1, [r6]                 ; 02250C2C 001096e5
+	ldr      r1, [r1, #0x20]          ; 02250C30 201091e5
+	add      r1, r1, #0x400           ; 02250C34 011b81e2
+	strh     r0, [r1, #0x38]          ; 02250C38 b803c1e1
+	bl       Sub_0224E978             ; 02250C3C 4df7ffeb
+	bl       Sub_0224E938             ; 02250C40 3cf7ffeb
+	add      sp, sp, #0x7c            ; 02250C44 7cd08de2
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02250C48 f08fbde8
+.loc_02250C4C:
+	ldr      r0, [r6]                 ; 02250C4C 000096e5
+	mov      r2, r8                   ; 02250C50 0820a0e1
+	ldr      r1, [r0, #0x20]          ; 02250C54 201090e5
+	add      r0, r1, #0x400           ; 02250C58 010b81e2
+	ldrsh    r0, [r0, #0x38]          ; 02250C5C f803d0e1
+	add      r1, r1, #0x168           ; 02250C60 5a1f81e2
+	bl       Sub_02093534             ; 02250C64 320af9eb
+	ldr      r0, [r6]                 ; 02250C68 000096e5
+	ldr      r0, [r0, #0x20]          ; 02250C6C 200090e5
+	add      r0, r0, #0x200           ; 02250C70 020c80e2
+	ldrsh    r0, [r0, #0x30]          ; 02250C74 f003d0e1
+	cmp      r0, #8                   ; 02250C78 080050e3
+	beq      .loc_02250CC8            ; 02250C7C 1100000a
+	bl       Memcpy_020A50FC          ; 02250C80 1d51f9eb
+	ldr      r0, [r6]                 ; 02250C84 000096e5
+	ldr      r0, [r0, #0x20]          ; 02250C88 200090e5
+	add      r0, r0, #0x400           ; 02250C8C 010b80e2
+	ldrsh    r0, [r0, #0x3a]          ; 02250C90 fa03d0e1
+	bl       ItemGetRecord            ; 02250C94 126ff9eb
+	ldrsh    r0, [r0, #4]             ; 02250C98 f400d0e1
+	bl       MsgGetStringBank7        ; 02250C9C f4d5faeb
+	mov      r1, r0                   ; 02250CA0 0010a0e1
+	mov      r0, r8                   ; 02250CA4 0800a0e1
+	bl       MsgNameSlotSet           ; 02250CA8 2351f9eb
+	ldr      r1, [r6]                 ; 02250CAC 001096e5
+	mov      r0, sl                   ; 02250CB0 0a00a0e1
+	ldr      r1, [r1, #0x20]          ; 02250CB4 201091e5
+	add      r1, r1, #0x168           ; 02250CB8 5a1f81e2
+	bl       MsgNameSlotSet           ; 02250CBC 1e51f9eb
+	mov      r0, #0x24                ; 02250CC0 2400a0e3
+	b        .loc_02250D04            ; 02250CC4 0e0000ea
+.loc_02250CC8:
+	bl       Memcpy_020A50FC          ; 02250CC8 0b51f9eb
+	ldr      r0, [r6]                 ; 02250CCC 000096e5
+	ldr      r0, [r0, #0x20]          ; 02250CD0 200090e5
+	add      r0, r0, #0x400           ; 02250CD4 010b80e2
+	ldrsh    r0, [r0, #0x3a]          ; 02250CD8 fa03d0e1
+	bl       ItemGetRecord            ; 02250CDC 006ff9eb
+	ldrsh    r0, [r0, #4]             ; 02250CE0 f400d0e1
+	bl       MsgGetStringBank7        ; 02250CE4 e2d5faeb
+	mov      r1, r0                   ; 02250CE8 0010a0e1
+	mov      r0, r8                   ; 02250CEC 0800a0e1
+	bl       MsgNameSlotSet           ; 02250CF0 1151f9eb
+	; ptr 0x0226147C
+	ldr      r1, [pc, #0x52c]         ; 02250CF4 2c159fe5
+	mov      r0, sl                   ; 02250CF8 0a00a0e1
+	bl       MsgNameSlotSet           ; 02250CFC 0e51f9eb
+	mov      r0, #0x43                ; 02250D00 4300a0e3
+.loc_02250D04:
+	bl       Sub_02252A04             ; 02250D04 3e0700eb
+	ldr      r1, [r6]                 ; 02250D08 001096e5
+	mov      r2, #0x78                ; 02250D0C 7820a0e3
+	ldr      r1, [r1, #0x20]          ; 02250D10 201091e5
+	bl       MsgExpandEscapes         ; 02250D14 094ff9eb
+	mov      r0, #0xa                 ; 02250D18 0a00a0e3
+	bl       Sub_02252A04             ; 02250D1C 380700eb
+	ldr      r2, [r6]                 ; 02250D20 002096e5
+	mov      r1, r0                   ; 02250D24 0010a0e1
+	ldr      r0, [r2, #0x20]          ; 02250D28 200092e5
+	add      r0, r0, #0xf0            ; 02250D2C f00080e2
+	bl       Sprintf                  ; 02250D30 9d36f7eb
+	mov      r0, #0xb                 ; 02250D34 0b00a0e3
+	bl       Sub_02252A04             ; 02250D38 310700eb
+	mov      r1, r0                   ; 02250D3C 0010a0e1
+	ldr      r0, [r6]                 ; 02250D40 000096e5
+	ldr      r0, [r0, #0x20]          ; 02250D44 200090e5
+	add      r0, r0, #0x12c           ; 02250D48 4b0f80e2
+	bl       Sprintf                  ; 02250D4C 9636f7eb
+	ldr      r0, [r6]                 ; 02250D50 000096e5
+	mov      r3, #1                   ; 02250D54 0130a0e3
+	ldr      r0, [r0, #0x20]          ; 02250D58 200090e5
+	add      r1, r0, #0xf0            ; 02250D5C f01080e2
+	add      r2, r0, #0x12c           ; 02250D60 4b2f80e2
+	bl       Sub_02252A18             ; 02250D64 2b0700eb
+	ldr      r0, [r4, #0x1c]          ; 02250D68 1c0094e5
+	add      sp, sp, #0x7c            ; 02250D6C 7cd08de2
+	add      r0, r0, #1               ; 02250D70 010080e2
+	str      r0, [r4, #0x1c]          ; 02250D74 1c0084e5
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02250D78 f08fbde8
+.loc_02250D7C:
+	bl       Sub_02252A90             ; 02250D7C 430700eb
+	cmp      r0, #0                   ; 02250D80 000050e3
+	bne      .loc_02250E48            ; 02250D84 2f00001a
+	ldr      r0, [r6]                 ; 02250D88 000096e5
+	ldr      r0, [r0, #0x20]          ; 02250D8C 200090e5
+	add      r1, r0, #0x400           ; 02250D90 011b80e2
+	ldrsh    r0, [r1, #0x3a]          ; 02250D94 fa03d1e1
+	ldrsh    r1, [r1, #0x38]          ; 02250D98 f813d1e1
+	bl       InventoryAddItem         ; 02250D9C a171f9eb
+	ldr      r0, [r6]                 ; 02250DA0 000096e5
+	ldr      r0, [r0, #0x20]          ; 02250DA4 200090e5
+	add      r0, r0, #0x400           ; 02250DA8 010b80e2
+	ldrsh    r0, [r0, #0x3a]          ; 02250DAC fa03d0e1
+	bl       ItemGetRecord            ; 02250DB0 cb6ef9eb
+	ldr      r1, [r6]                 ; 02250DB4 001096e5
+	ldr      r0, [r0, #8]             ; 02250DB8 080090e5
+	ldr      r2, [r1, #0x20]          ; 02250DBC 202091e5
+	rsb      r1, r0, #0               ; 02250DC0 001060e2
+	add      r0, r2, #0x400           ; 02250DC4 010b82e2
+	ldrsh    r2, [r0, #0x38]          ; 02250DC8 f823d0e1
+	mul      r0, r2, r1               ; 02250DCC 920100e0
+	bl       BitsAdd                  ; 02250DD0 9972f9eb
+	bl       Sub_0224E56C             ; 02250DD4 e4f5ffeb
+	ldr      r0, [r6]                 ; 02250DD8 000096e5
+	ldr      r1, [r0, #0x20]          ; 02250DDC 201090e5
+	add      r0, r1, #0x200           ; 02250DE0 020c81e2
+	ldrsh    r0, [r0, #0x30]          ; 02250DE4 f003d0e1
+	cmp      r0, #1                   ; 02250DE8 010050e3
+	beq      .loc_02250E0C            ; 02250DEC 0600000a
+	cmp      r0, #2                   ; 02250DF0 020050e3
+	bne      .loc_02250E1C            ; 02250DF4 0800001a
+	add      r0, r1, #0x400           ; 02250DF8 010b81e2
+	ldrsh    r0, [r0, #0x3a]          ; 02250DFC fa03d0e1
+	mov      r1, r8                   ; 02250E00 0810a0e1
+	bl       Sub_02090ED8             ; 02250E04 3300f9eb
+	b        .loc_02250E1C            ; 02250E08 030000ea
+.loc_02250E0C:
+	add      r0, r1, #0x400           ; 02250E0C 010b81e2
+	ldrsh    r0, [r0, #0x3a]          ; 02250E10 fa03d0e1
+	mov      r1, r8                   ; 02250E14 0810a0e1
+	bl       Sub_02090830             ; 02250E18 84fef8eb
+.loc_02250E1C:
+	ldr      r0, [r6]                 ; 02250E1C 000096e5
+	add      sp, sp, #0x7c            ; 02250E20 7cd08de2
+	ldr      r0, [r0, #0x20]          ; 02250E24 200090e5
+	add      r0, r0, #0x400           ; 02250E28 010b80e2
+	ldrsh    r1, [r0, #0x3c]          ; 02250E2C fc13d0e1
+	add      r1, r1, #1               ; 02250E30 011081e2
+	strh     r1, [r0, #0x3c]          ; 02250E34 bc13c0e1
+	ldr      r0, [r4, #0x1c]          ; 02250E38 1c0094e5
+	add      r0, r0, #1               ; 02250E3C 010080e2
+	str      r0, [r4, #0x1c]          ; 02250E40 1c0084e5
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02250E44 f08fbde8
+.loc_02250E48:
+	cmp      r0, #1                   ; 02250E48 010050e3
+	addne    sp, sp, #0x7c            ; 02250E4C 7cd08d12
+	popne    {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02250E50 f08fbd18
+	mov      r0, r8                   ; 02250E54 0800a0e1
+	str      r7, [r4, #0x1c]          ; 02250E58 1c7084e5
+	bl       Thunk_0224CAB8           ; 02250E5C 15efffeb
+	add      sp, sp, #0x7c            ; 02250E60 7cd08de2
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02250E64 f08fbde8
+.loc_02250E68:
+	ldr      r0, [r6]                 ; 02250E68 000096e5
+	mov      r2, r8                   ; 02250E6C 0820a0e1
+	ldr      r1, [r0, #0x20]          ; 02250E70 201090e5
+	add      r0, r1, #0x400           ; 02250E74 010b81e2
+	ldrsh    r0, [r0, #0x38]          ; 02250E78 f803d0e1
+	add      r1, r1, #0x168           ; 02250E7C 5a1f81e2
+	bl       Sub_02093534             ; 02250E80 ab09f9eb
+	ldr      r0, [r6]                 ; 02250E84 000096e5
+	ldr      r0, [r0, #0x20]          ; 02250E88 200090e5
+	add      r0, r0, #0x200           ; 02250E8C 020c80e2
+	ldrsh    r0, [r0, #0x30]          ; 02250E90 f003d0e1
+	cmp      r0, #8                   ; 02250E94 080050e3
+	beq      .loc_02250EE4            ; 02250E98 1100000a
+	bl       Memcpy_020A50FC          ; 02250E9C 9650f9eb
+	ldr      r0, [r6]                 ; 02250EA0 000096e5
+	ldr      r0, [r0, #0x20]          ; 02250EA4 200090e5
+	add      r0, r0, #0x400           ; 02250EA8 010b80e2
+	ldrsh    r0, [r0, #0x3a]          ; 02250EAC fa03d0e1
+	bl       ItemGetRecord            ; 02250EB0 8b6ef9eb
+	ldrsh    r0, [r0, #4]             ; 02250EB4 f400d0e1
+	bl       MsgGetStringBank7        ; 02250EB8 6dd5faeb
+	mov      r1, r0                   ; 02250EBC 0010a0e1
+	mov      r0, r8                   ; 02250EC0 0800a0e1
+	bl       MsgNameSlotSet           ; 02250EC4 9c50f9eb
+	ldr      r1, [r6]                 ; 02250EC8 001096e5
+	mov      r0, sl                   ; 02250ECC 0a00a0e1
+	ldr      r1, [r1, #0x20]          ; 02250ED0 201091e5
+	add      r1, r1, #0x168           ; 02250ED4 5a1f81e2
+	bl       MsgNameSlotSet           ; 02250ED8 9750f9eb
+	mov      r0, #0x25                ; 02250EDC 2500a0e3
+	b        .loc_02250F20            ; 02250EE0 0e0000ea
+.loc_02250EE4:
+	bl       Memcpy_020A50FC          ; 02250EE4 8450f9eb
+	ldr      r0, [r6]                 ; 02250EE8 000096e5
+	ldr      r0, [r0, #0x20]          ; 02250EEC 200090e5
+	add      r0, r0, #0x400           ; 02250EF0 010b80e2
+	ldrsh    r0, [r0, #0x3a]          ; 02250EF4 fa03d0e1
+	bl       ItemGetRecord            ; 02250EF8 796ef9eb
+	ldrsh    r0, [r0, #4]             ; 02250EFC f400d0e1
+	bl       MsgGetStringBank7        ; 02250F00 5bd5faeb
+	mov      r1, r0                   ; 02250F04 0010a0e1
+	mov      r0, r8                   ; 02250F08 0800a0e1
+	bl       MsgNameSlotSet           ; 02250F0C 8a50f9eb
+	; ptr 0x02261480
+	ldr      r1, [pc, #0x314]         ; 02250F10 14139fe5
+	mov      r0, sl                   ; 02250F14 0a00a0e1
+	bl       MsgNameSlotSet           ; 02250F18 8750f9eb
+	mov      r0, #0x4e                ; 02250F1C 4e00a0e3
+.loc_02250F20:
+	bl       Sub_02252A04             ; 02250F20 b70600eb
+	ldr      r1, [r6]                 ; 02250F24 001096e5
+	mov      r2, #0x78                ; 02250F28 7820a0e3
+	ldr      r1, [r1, #0x20]          ; 02250F2C 201091e5
+	bl       MsgExpandEscapes         ; 02250F30 824ef9eb
+	ldr      r0, [r6]                 ; 02250F34 000096e5
+	ldr      r0, [r0, #0x20]          ; 02250F38 200090e5
+	bl       Sub_02252AC0             ; 02250F3C df0600eb
+	ldr      r0, [r4, #0x1c]          ; 02250F40 1c0094e5
+	add      sp, sp, #0x7c            ; 02250F44 7cd08de2
+	add      r0, r0, #1               ; 02250F48 010080e2
+	str      r0, [r4, #0x1c]          ; 02250F4C 1c0084e5
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02250F50 f08fbde8
+.loc_02250F54:
+	bl       Sub_02252B30             ; 02250F54 f50600eb
+	cmp      r0, #0                   ; 02250F58 000050e3
+	addle    sp, sp, #0x7c            ; 02250F5C 7cd08dd2
+	pople    {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02250F60 f08fbdd8
+	ldr      r0, [r6]                 ; 02250F64 000096e5
+	ldr      r0, [r0, #0x20]          ; 02250F68 200090e5
+	add      r0, r0, #0x200           ; 02250F6C 020c80e2
+	ldrsh    r0, [r0, #0x30]          ; 02250F70 f003d0e1
+	cmp      r0, #8                   ; 02250F74 080050e3
+	beq      .loc_02250F90            ; 02250F78 0400000a
+	mov      r0, r8                   ; 02250F7C 0800a0e1
+	str      r7, [r4, #0x1c]          ; 02250F80 1c7084e5
+	bl       Thunk_0224CAB8           ; 02250F84 cbeeffeb
+	add      sp, sp, #0x7c            ; 02250F88 7cd08de2
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02250F8C f08fbde8
+.loc_02250F90:
+	bl       Memcpy_020A50FC          ; 02250F90 5950f9eb
+	ldr      r0, [r6]                 ; 02250F94 000096e5
+	ldr      r0, [r0, #0x20]          ; 02250F98 200090e5
+	add      r0, r0, #0x400           ; 02250F9C 010b80e2
+	ldrsh    r0, [r0, #0x3a]          ; 02250FA0 fa03d0e1
+	bl       ItemGetRecord            ; 02250FA4 4e6ef9eb
+	ldrsh    r0, [r0, #4]             ; 02250FA8 f400d0e1
+	bl       MsgGetStringBank7        ; 02250FAC 30d5faeb
+	mov      r1, r0                   ; 02250FB0 0010a0e1
+	mov      r0, r8                   ; 02250FB4 0800a0e1
+	bl       MsgNameSlotSet           ; 02250FB8 5f50f9eb
+	mov      r0, #0x4f                ; 02250FBC 4f00a0e3
+	bl       Sub_02252A04             ; 02250FC0 8f0600eb
+	ldr      r1, [r6]                 ; 02250FC4 001096e5
+	mov      r2, #0x78                ; 02250FC8 7820a0e3
+	ldr      r1, [r1, #0x20]          ; 02250FCC 201091e5
+	bl       MsgExpandEscapes         ; 02250FD0 5a4ef9eb
+	ldr      r0, [r6]                 ; 02250FD4 000096e5
+	ldr      r0, [r0, #0x20]          ; 02250FD8 200090e5
+	bl       Sub_02252AC0             ; 02250FDC b70600eb
+	ldr      r0, [r4, #0x1c]          ; 02250FE0 1c0094e5
+	add      sp, sp, #0x7c            ; 02250FE4 7cd08de2
+	add      r0, r0, #1               ; 02250FE8 010080e2
+	str      r0, [r4, #0x1c]          ; 02250FEC 1c0084e5
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02250FF0 f08fbde8
+.loc_02250FF4:
+	bl       Sub_02252B30             ; 02250FF4 cd0600eb
+	cmp      r0, #0                   ; 02250FF8 000050e3
+	addle    sp, sp, #0x7c            ; 02250FFC 7cd08dd2
+	pople    {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02251000 f08fbdd8
+	mov      r0, r8                   ; 02251004 0800a0e1
+	str      r7, [r4, #0x1c]          ; 02251008 1c7084e5
+	bl       Thunk_0224CAB8           ; 0225100C a9eeffeb
+	rsb      r0, r5, #0x200           ; 02251010 020c65e2
+	bl       Sub_02092F8C             ; 02251014 dc07f9eb
+	add      sp, sp, #0x7c            ; 02251018 7cd08de2
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0225101C f08fbde8
+.loc_02251020:
+	ldr      r0, [r6]                 ; 02251020 000096e5
+	mov      r2, r8                   ; 02251024 0820a0e1
+	ldr      r1, [r0, #0x20]          ; 02251028 201090e5
+	add      r0, r1, #0x400           ; 0225102C 010b81e2
+	ldrsh    r0, [r0, #0x38]          ; 02251030 f803d0e1
+	add      r1, r1, #0x168           ; 02251034 5a1f81e2
+	bl       Sub_02093534             ; 02251038 3d09f9eb
+	mov      r0, #0x26                ; 0225103C 2600a0e3
+	bl       Sub_02252A04             ; 02251040 6f0600eb
+	ldr      r2, [r6]                 ; 02251044 002096e5
+	mov      r1, r0                   ; 02251048 0010a0e1
+	ldr      r0, [r2, #0x20]          ; 0225104C 200092e5
+	bl       Sprintf                  ; 02251050 d535f7eb
+	ldr      r0, [r6]                 ; 02251054 000096e5
+	ldr      r0, [r0, #0x20]          ; 02251058 200090e5
+	bl       Sub_02252AC0             ; 0225105C 970600eb
+	sub      r0, r5, #0x58            ; 02251060 580045e2
+	add      sp, sp, #0x7c            ; 02251064 7cd08de2
+	str      r0, [r4, #0x1c]          ; 02251068 1c0084e5
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0225106C f08fbde8
+.loc_02251070:
+	ldr      r0, [r6]                 ; 02251070 000096e5
+	ldr      r0, [r0, #0x20]          ; 02251074 200090e5
+	add      r0, r0, #0x200           ; 02251078 020c80e2
+	ldrsh    r0, [r0, #0x30]          ; 0225107C f003d0e1
+	cmp      r0, #8                   ; 02251080 080050e3
+	addls    pc, pc, r0, lsl #2       ; 02251084 00f18f90
+	b        .loc_022510E0            ; 02251088 140000ea
+.loc_0225108C:
+	b        .loc_022510E0            ; 0225108C 130000ea
+.loc_02251090:
+	b        .loc_022510B8            ; 02251090 080000ea
+.loc_02251094:
+	b        .loc_022510B0            ; 02251094 050000ea
+.loc_02251098:
+	b        .loc_022510E0            ; 02251098 100000ea
+.loc_0225109C:
+	b        .loc_022510E0            ; 0225109C 0f0000ea
+.loc_022510A0:
+	b        .loc_022510E0            ; 022510A0 0e0000ea
+.loc_022510A4:
+	b        .loc_022510E0            ; 022510A4 0d0000ea
+.loc_022510A8:
+	b        .loc_022510C0            ; 022510A8 040000ea
+.loc_022510AC:
+	b        .loc_022510C8            ; 022510AC 050000ea
+.loc_022510B0:
+	mov      r0, #0x27                ; 022510B0 2700a0e3
+	b        .loc_022510CC            ; 022510B4 040000ea
+.loc_022510B8:
+	mov      r0, #0x28                ; 022510B8 2800a0e3
+	b        .loc_022510CC            ; 022510BC 020000ea
+.loc_022510C0:
+	mov      r0, #0x29                ; 022510C0 2900a0e3
+	b        .loc_022510CC            ; 022510C4 000000ea
+.loc_022510C8:
+	mov      r0, #0x2a                ; 022510C8 2a00a0e3
+.loc_022510CC:
+	bl       Sub_02252A04             ; 022510CC 4c0600eb
+	ldr      r2, [r6]                 ; 022510D0 002096e5
+	mov      r1, r0                   ; 022510D4 0010a0e1
+	ldr      r0, [r2, #0x20]          ; 022510D8 200092e5
+	bl       Sprintf                  ; 022510DC b235f7eb
+.loc_022510E0:
+	ldr      r0, [r6]                 ; 022510E0 000096e5
+	ldr      r0, [r0, #0x20]          ; 022510E4 200090e5
+	bl       Sub_02252AC0             ; 022510E8 740600eb
+	ldr      r0, [pc, #0x13c]         ; 022510EC 3c019fe5
+	add      sp, sp, #0x7c            ; 022510F0 7cd08de2
+	str      r0, [r4, #0x1c]          ; 022510F4 1c0084e5
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 022510F8 f08fbde8
+.loc_022510FC:
+	ldr      r0, [r6]                 ; 022510FC 000096e5
+	ldr      r0, [r0, #0x20]          ; 02251100 200090e5
+	add      r0, r0, #0x200           ; 02251104 020c80e2
+	ldrsh    r0, [r0, #0x30]          ; 02251108 f003d0e1
+	cmp      r0, #9                   ; 0225110C 090050e3
+	beq      .loc_02251120            ; 02251110 0200000a
+	cmp      r0, #0xa                 ; 02251114 0a0050e3
+	beq      .loc_02251128            ; 02251118 0200000a
+	b        .loc_02251140            ; 0225111C 070000ea
+.loc_02251120:
+	mov      r0, #0x45                ; 02251120 4500a0e3
+	b        .loc_0225112C            ; 02251124 000000ea
+.loc_02251128:
+	mov      r0, #0x46                ; 02251128 4600a0e3
+.loc_0225112C:
+	bl       Sub_02252A04             ; 0225112C 340600eb
+	ldr      r2, [r6]                 ; 02251130 002096e5
+	mov      r1, r0                   ; 02251134 0010a0e1
+	ldr      r0, [r2, #0x20]          ; 02251138 200092e5
+	bl       Sprintf                  ; 0225113C 9a35f7eb
+.loc_02251140:
+	ldr      r0, [r6]                 ; 02251140 000096e5
+	ldr      r0, [r0, #0x20]          ; 02251144 200090e5
+	bl       Sub_02252AC0             ; 02251148 5c0600eb
+	ldr      r0, [pc, #0xdc]          ; 0225114C dc009fe5
+	add      sp, sp, #0x7c            ; 02251150 7cd08de2
+	str      r0, [r4, #0x1c]          ; 02251154 1c0084e5
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02251158 f08fbde8
+.loc_0225115C:
+	bl       Sub_02252B30             ; 0225115C 730600eb
+	cmp      r0, #0                   ; 02251160 000050e3
+	addle    sp, sp, #0x7c            ; 02251164 7cd08dd2
+	pople    {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02251168 f08fbdd8
+	mov      r0, r8                   ; 0225116C 0800a0e1
+	str      r7, [r4, #0x1c]          ; 02251170 1c7084e5
+	bl       Thunk_0224CAB8           ; 02251174 4feeffeb
+	add      sp, sp, #0x7c            ; 02251178 7cd08de2
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0225117C f08fbde8
 .loc_02251180:
 	bl       Sub_0224E918             ; 02251180 e4f5ffeb
 	add      r0, sp, #0x6c            ; 02251184 6c008de2
@@ -5050,7 +5208,7 @@ Sub_0224F178::
 	bl       Sub_0208F2F8             ; 02251198 56f8f8eb
 	bl       Thunk_0224CAA0           ; 0225119C 3feeffeb
 	mov      r0, #2                   ; 022511A0 0200a0e3
-	bl       Sub_0208C1D4             ; 022511A4 0aecf8eb
+	bl       SoundEffectPlay          ; 022511A4 0aecf8eb
 	ldr      r0, [r4, #0x1c]          ; 022511A8 1c0094e5
 	add      sp, sp, #0x7c            ; 022511AC 7cd08de2
 	add      r0, r0, #1               ; 022511B0 010080e2
@@ -5115,11 +5273,11 @@ Sub_0224F178::
 	bne      .loc_02251374            ; 02251290 3700001a
 	add      r0, r8, #0x400           ; 02251294 010b88e2
 	ldrsh    r0, [r0, #0x3a]          ; 02251298 fa03d0e1
-	bl       Sub_020AD3BC             ; 0225129C 4670f9eb
+	bl       InventoryGetCountB       ; 0225129C 4670f9eb
 	add      r1, r8, #0x400           ; 022512A0 011b88e2
 	mov      r8, r0                   ; 022512A4 0080a0e1
 	ldrsh    r0, [r1, #0x3a]          ; 022512A8 fa03d1e1
-	bl       Sub_020AD49C             ; 022512AC 7a70f9eb
+	bl       ItemCountEquipped        ; 022512AC 7a70f9eb
 	subs     r0, r8, r0               ; 022512B0 000058e0
 	mov      r0, #1                   ; 022512B4 0100a0e3
 	bne      .loc_022512CC            ; 022512B8 0300001a
@@ -5140,21 +5298,21 @@ Sub_0224F178::
 	ldr      r0, [r0, #0x20]          ; 022512F0 200090e5
 	add      r0, r0, #0x400           ; 022512F4 010b80e2
 	ldrsh    r0, [r0, #0x3a]          ; 022512F8 fa03d0e1
-	bl       Sub_020AD3BC             ; 022512FC 2e70f9eb
+	bl       InventoryGetCountB       ; 022512FC 2e70f9eb
 	mov      r8, r0                   ; 02251300 0080a0e1
 	add      r0, r4, #0x400           ; 02251304 010b84e2
 	ldrsh    r0, [r0, #0x3a]          ; 02251308 fa03d0e1
-	bl       Sub_020AD49C             ; 0225130C 6270f9eb
+	bl       ItemCountEquipped        ; 0225130C 6270f9eb
 	ldr      r1, [r7]                 ; 02251310 001097e5
 	mov      r5, r0                   ; 02251314 0050a0e1
 	ldr      r0, [r1, #0x20]          ; 02251318 200091e5
 	add      r0, r0, #0x400           ; 0225131C 010b80e2
 	ldrsh    r0, [r0, #0x3a]          ; 02251320 fa03d0e1
-	bl       Sub_020AD3BC             ; 02251324 2470f9eb
+	bl       InventoryGetCountB       ; 02251324 2470f9eb
 	mov      r7, r0                   ; 02251328 0070a0e1
 	add      r0, r4, #0x400           ; 0225132C 010b84e2
 	ldrsh    r0, [r0, #0x3a]          ; 02251330 fa03d0e1
-	bl       Sub_020AD49C             ; 02251334 5870f9eb
+	bl       ItemCountEquipped        ; 02251334 5870f9eb
 	sub      r0, r7, r0               ; 02251338 000047e0
 	sub      r1, r8, r5               ; 0225133C 051048e0
 	lsl      r0, r0, #0x10            ; 02251340 0008a0e1
@@ -5175,7 +5333,7 @@ Sub_0224F178::
 	add      r0, r8, #0x400           ; 02251378 010b88e2
 	ldrsh    r0, [r0, #0x3a]          ; 0225137C fa03d0e1
 	bne      .loc_0225145C            ; 02251380 3500001a
-	bl       Sub_020AD3BC             ; 02251384 0c70f9eb
+	bl       InventoryGetCountB       ; 02251384 0c70f9eb
 	add      r1, r8, #0x400           ; 02251388 011b88e2
 	mov      r8, r0                   ; 0225138C 0080a0e1
 	ldrsh    r0, [r1, #0x3a]          ; 02251390 fa03d1e1
@@ -5200,7 +5358,7 @@ Sub_0224F178::
 	ldr      r0, [r0, #0x20]          ; 022513D8 200090e5
 	add      r0, r0, #0x400           ; 022513DC 010b80e2
 	ldrsh    r0, [r0, #0x3a]          ; 022513E0 fa03d0e1
-	bl       Sub_020AD3BC             ; 022513E4 f46ff9eb
+	bl       InventoryGetCountB       ; 022513E4 f46ff9eb
 	mov      r8, r0                   ; 022513E8 0080a0e1
 	add      r0, r4, #0x400           ; 022513EC 010b84e2
 	ldrsh    r0, [r0, #0x3a]          ; 022513F0 fa03d0e1
@@ -5210,7 +5368,7 @@ Sub_0224F178::
 	ldr      r0, [r1, #0x20]          ; 02251400 200091e5
 	add      r0, r0, #0x400           ; 02251404 010b80e2
 	ldrsh    r0, [r0, #0x3a]          ; 02251408 fa03d0e1
-	bl       Sub_020AD3BC             ; 0225140C ea6ff9eb
+	bl       InventoryGetCountB       ; 0225140C ea6ff9eb
 	mov      r7, r0                   ; 02251410 0070a0e1
 	add      r0, r4, #0x400           ; 02251414 010b84e2
 	ldrsh    r0, [r0, #0x3a]          ; 02251418 fa03d0e1
@@ -5232,7 +5390,7 @@ Sub_0224F178::
 .loc_02251458:
 	b        .loc_022514E8            ; 02251458 220000ea
 .loc_0225145C:
-	bl       Sub_020AD3BC             ; 0225145C d66ff9eb
+	bl       InventoryGetCountB       ; 0225145C d66ff9eb
 	cmp      r0, #0                   ; 02251460 000050e3
 	mov      r0, #1                   ; 02251464 0100a0e3
 	bne      .loc_0225147C            ; 02251468 0300001a
@@ -5251,11 +5409,11 @@ Sub_0224F178::
 	mov      r7, r0                   ; 02251498 0070a0e1
 	add      r0, r5, #0x400           ; 0225149C 010b85e2
 	ldrsh    r0, [r0, #0x3a]          ; 022514A0 fa03d0e1
-	bl       Sub_020AD3BC             ; 022514A4 c46ff9eb
+	bl       InventoryGetCountB       ; 022514A4 c46ff9eb
 	mov      r4, r0                   ; 022514A8 0040a0e1
 	add      r0, r5, #0x400           ; 022514AC 010b85e2
 	ldrsh    r0, [r0, #0x3a]          ; 022514B0 fa03d0e1
-	bl       Sub_020AD3BC             ; 022514B4 c06ff9eb
+	bl       InventoryGetCountB       ; 022514B4 c06ff9eb
 	lsl      r0, r0, #0x10            ; 022514B8 0008a0e1
 	lsl      r1, r4, #0x10            ; 022514BC 0418a0e1
 	asr      r0, r0, #0x10            ; 022514C0 4008a0e1
@@ -5324,53 +5482,64 @@ Sub_0224F178::
 	cmp      r0, #6                   ; 022515A4 060050e3
 	addls    pc, pc, r0, lsl #2       ; 022515A8 00f18f90
 	b        .loc_0225266C            ; 022515AC 2e0400ea
-	.word    0xEA00042D          ; 022515B0
-	.word    0xEA00042C          ; 022515B4
-	.word    0xEA00042B          ; 022515B8
-	.word    0xEA000002          ; 022515BC
-	.word    0xEA00000B          ; 022515C0
-	.word    0xEA000014          ; 022515C4
-	.word    0xEA00001D          ; 022515C8
-	.word    0xEBFFED45          ; 022515CC
-	.word    0xE5962000          ; 022515D0
-	.word    0xE3A01001          ; 022515D4
-	.word    0xE5922020          ; 022515D8
-	.word    0xE0820080          ; 022515DC
-	.word    0xE2800C02          ; 022515E0
-	.word    0xE1D003F8          ; 022515E4
-	.word    0xEBF8FC90          ; 022515E8
-	.word    0xE28DD07C          ; 022515EC
-	.word    0xE8BD8FF0          ; 022515F0
-	.word    0xEBFFED3B          ; 022515F4
-	.word    0xE5962000          ; 022515F8
-	.word    0xE3A01001          ; 022515FC
-	.word    0xE5922020          ; 02251600
-	.word    0xE0820080          ; 02251604
-	.word    0xE2800C02          ; 02251608
-	.word    0xE1D003F8          ; 0225160C
-	.word    0xEBF8FE30          ; 02251610
-	.word    0xE28DD07C          ; 02251614
-	.word    0xE8BD8FF0          ; 02251618
-	.word    0xEBFFED31          ; 0225161C
-	.word    0xE5962000          ; 02251620
-	.word    0xE3A01001          ; 02251624
-	.word    0xE5922020          ; 02251628
-	.word    0xE0820080          ; 0225162C
-	.word    0xE2800C02          ; 02251630
-	.word    0xE1D003F8          ; 02251634
-	.word    0xEBF8FF0C          ; 02251638
-	.word    0xE28DD07C          ; 0225163C
-	.word    0xE8BD8FF0          ; 02251640
-	.word    0xEBFFED27          ; 02251644
-	.word    0xE5962000          ; 02251648
-	.word    0xE3A01001          ; 0225164C
-	.word    0xE5922020          ; 02251650
-	.word    0xE0820080          ; 02251654
-	.word    0xE2800C02          ; 02251658
-	.word    0xE1D003F8          ; 0225165C
-	.word    0xEBF90076          ; 02251660
-	.word    0xE28DD07C          ; 02251664
-	.word    0xE8BD8FF0          ; 02251668
+.loc_022515B0:
+	b        .loc_0225266C            ; 022515B0 2d0400ea
+.loc_022515B4:
+	b        .loc_0225266C            ; 022515B4 2c0400ea
+.loc_022515B8:
+	b        .loc_0225266C            ; 022515B8 2b0400ea
+.loc_022515BC:
+	b        .loc_022515CC            ; 022515BC 020000ea
+.loc_022515C0:
+	b        .loc_022515F4            ; 022515C0 0b0000ea
+.loc_022515C4:
+	b        .loc_0225161C            ; 022515C4 140000ea
+.loc_022515C8:
+	b        .loc_02251644            ; 022515C8 1d0000ea
+.loc_022515CC:
+	bl       Thunk_0224CAE8           ; 022515CC 45edffeb
+	ldr      r2, [r6]                 ; 022515D0 002096e5
+	mov      r1, #1                   ; 022515D4 0110a0e3
+	ldr      r2, [r2, #0x20]          ; 022515D8 202092e5
+	add      r0, r2, r0, lsl #1       ; 022515DC 800082e0
+	add      r0, r0, #0x200           ; 022515E0 020c80e2
+	ldrsh    r0, [r0, #0x38]          ; 022515E4 f803d0e1
+	bl       Sub_02090830             ; 022515E8 90fcf8eb
+	add      sp, sp, #0x7c            ; 022515EC 7cd08de2
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 022515F0 f08fbde8
+.loc_022515F4:
+	bl       Thunk_0224CAE8           ; 022515F4 3bedffeb
+	ldr      r2, [r6]                 ; 022515F8 002096e5
+	mov      r1, #1                   ; 022515FC 0110a0e3
+	ldr      r2, [r2, #0x20]          ; 02251600 202092e5
+	add      r0, r2, r0, lsl #1       ; 02251604 800082e0
+	add      r0, r0, #0x200           ; 02251608 020c80e2
+	ldrsh    r0, [r0, #0x38]          ; 0225160C f803d0e1
+	bl       Sub_02090ED8             ; 02251610 30fef8eb
+	add      sp, sp, #0x7c            ; 02251614 7cd08de2
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02251618 f08fbde8
+.loc_0225161C:
+	bl       Thunk_0224CAE8           ; 0225161C 31edffeb
+	ldr      r2, [r6]                 ; 02251620 002096e5
+	mov      r1, #1                   ; 02251624 0110a0e3
+	ldr      r2, [r2, #0x20]          ; 02251628 202092e5
+	add      r0, r2, r0, lsl #1       ; 0225162C 800082e0
+	add      r0, r0, #0x200           ; 02251630 020c80e2
+	ldrsh    r0, [r0, #0x38]          ; 02251634 f803d0e1
+	bl       Sub_02091270             ; 02251638 0cfff8eb
+	add      sp, sp, #0x7c            ; 0225163C 7cd08de2
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02251640 f08fbde8
+.loc_02251644:
+	bl       Thunk_0224CAE8           ; 02251644 27edffeb
+	ldr      r2, [r6]                 ; 02251648 002096e5
+	mov      r1, #1                   ; 0225164C 0110a0e3
+	ldr      r2, [r2, #0x20]          ; 02251650 202092e5
+	add      r0, r2, r0, lsl #1       ; 02251654 800082e0
+	add      r0, r0, #0x200           ; 02251658 020c80e2
+	ldrsh    r0, [r0, #0x38]          ; 0225165C f803d0e1
+	bl       Sub_02091840             ; 02251660 7600f9eb
+	add      sp, sp, #0x7c            ; 02251664 7cd08de2
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02251668 f08fbde8
 .loc_0225166C:
 	bl       Sub_0224CAC4             ; 0225166C 14edffeb
 	cmp      r0, #0                   ; 02251670 000050e3
@@ -5457,7 +5626,7 @@ Sub_0224F178::
 	ldrsh    r0, [r0, #0x30]          ; 022517A4 f003d0e1
 	cmp      r0, #6                   ; 022517A8 060050e3
 	bne      .loc_0225180C            ; 022517AC 1600001a
-	bl       Sub_020A50FC             ; 022517B0 514ef9eb
+	bl       Memcpy_020A50FC          ; 022517B0 514ef9eb
 	ldr      r0, [r6]                 ; 022517B4 000096e5
 	ldr      r0, [r0, #0x20]          ; 022517B8 200090e5
 	add      r0, r0, #0x400           ; 022517BC 010b80e2
@@ -5469,7 +5638,7 @@ Sub_0224F178::
 	ldr      r0, [r0, #0x20]          ; 022517D4 200090e5
 	add      r0, r0, #0x400           ; 022517D8 010b80e2
 	ldrsh    r0, [r0, #0x3a]          ; 022517DC fa03d0e1
-	bl       Sub_020AC8E4             ; 022517E0 3f6cf9eb
+	bl       ItemGetRecord            ; 022517E0 3f6cf9eb
 	ldrsh    r0, [r0, #4]             ; 022517E4 f400d0e1
 	bl       MsgGetStringBank7        ; 022517E8 21d3faeb
 	mov      r1, r0                   ; 022517EC 0010a0e1
@@ -5479,28 +5648,28 @@ Sub_0224F178::
 	ldr      r1, [pc, #0xe78]         ; 022517F4 781e9fe5
 .loc_022517F8:
 	mov      r0, r8                   ; 022517F8 0800a0e1
-	bl       Sub_020A513C             ; 022517FC 4e4ef9eb
+	bl       MsgNameSlotSet           ; 022517FC 4e4ef9eb
 	ldr      r1, [r6]                 ; 02251800 001096e5
 	mov      r0, #1                   ; 02251804 0100a0e3
 	b        .loc_02251840            ; 02251808 0c0000ea
 .loc_0225180C:
-	bl       Sub_020A50FC             ; 0225180C 3a4ef9eb
+	bl       Memcpy_020A50FC          ; 0225180C 3a4ef9eb
 	ldr      r0, [r6]                 ; 02251810 000096e5
 	ldr      r0, [r0, #0x20]          ; 02251814 200090e5
 	add      r0, r0, #0x400           ; 02251818 010b80e2
 	ldrsh    r0, [r0, #0x3a]          ; 0225181C fa03d0e1
-	bl       Sub_020AC8E4             ; 02251820 2f6cf9eb
+	bl       ItemGetRecord            ; 02251820 2f6cf9eb
 	ldrsh    r0, [r0, #4]             ; 02251824 f400d0e1
 	bl       MsgGetStringBank7        ; 02251828 11d3faeb
 	mov      r1, r0                   ; 0225182C 0010a0e1
 	mov      r0, r8                   ; 02251830 0800a0e1
-	bl       Sub_020A513C             ; 02251834 404ef9eb
+	bl       MsgNameSlotSet           ; 02251834 404ef9eb
 	mov      r0, #1                   ; 02251838 0100a0e3
 	ldr      r1, [r6]                 ; 0225183C 001096e5
 .loc_02251840:
 	ldr      r1, [r1, #0x20]          ; 02251840 201091e5
 	add      r1, r1, #0x168           ; 02251844 5a1f81e2
-	bl       Sub_020A513C             ; 02251848 3b4ef9eb
+	bl       MsgNameSlotSet           ; 02251848 3b4ef9eb
 	mov      r0, #0x2c                ; 0225184C 2c00a0e3
 	bl       Sub_02252A04             ; 02251850 6b0400eb
 	ldr      r1, [r6]                 ; 02251854 001096e5
@@ -5547,7 +5716,7 @@ Sub_0224F178::
 	ldr      r0, [r0, #0x20]          ; 022518F4 200090e5
 	add      r0, r0, #0x400           ; 022518F8 010b80e2
 	ldrsh    r0, [r0, #0x3a]          ; 022518FC fa03d0e1
-	bl       Sub_020AC8E4             ; 02251900 f76bf9eb
+	bl       ItemGetRecord            ; 02251900 f76bf9eb
 	ldr      r1, [r6]                 ; 02251904 001096e5
 	ldr      r0, [r0, #8]             ; 02251908 080090e5
 	ldr      r2, [r1, #0x20]          ; 0225190C 202091e5
@@ -5564,21 +5733,33 @@ Sub_0224F178::
 	cmp      r0, #6                   ; 02251938 060050e3
 	addls    pc, pc, r0, lsl #2       ; 0225193C 00f18f90
 	b        .loc_02251980            ; 02251940 0e0000ea
-	.word    0xEA00000D          ; 02251944
-	.word    0xEA00000C          ; 02251948
-	.word    0xEA00000B          ; 0225194C
-	.word    0xEA000002          ; 02251950
-	.word    0xEA000003          ; 02251954
-	.word    0xEA000004          ; 02251958
-	.word    0xEA000005          ; 0225195C
-	.word    0xEB0003FD          ; 02251960
-	.word    0xEA000004          ; 02251964
-	.word    0xEB0003DD          ; 02251968
-	.word    0xEA000002          ; 0225196C
-	.word    0xEB000396          ; 02251970
-	.word    0xEA000000          ; 02251974
-	.word    0xEB00034E          ; 02251978
-	.word    0xE1A08000          ; 0225197C
+.loc_02251944:
+	b        .loc_02251980            ; 02251944 0d0000ea
+.loc_02251948:
+	b        .loc_02251980            ; 02251948 0c0000ea
+.loc_0225194C:
+	b        .loc_02251980            ; 0225194C 0b0000ea
+.loc_02251950:
+	b        .loc_02251960            ; 02251950 020000ea
+.loc_02251954:
+	b        .loc_02251968            ; 02251954 030000ea
+.loc_02251958:
+	b        .loc_02251970            ; 02251958 040000ea
+.loc_0225195C:
+	b        .loc_02251978            ; 0225195C 050000ea
+.loc_02251960:
+	bl       Memcpy_0225295C          ; 02251960 fd0300eb
+	b        .loc_0225197C            ; 02251964 040000ea
+.loc_02251968:
+	bl       Memcpy_022528E4          ; 02251968 dd0300eb
+	b        .loc_0225197C            ; 0225196C 020000ea
+.loc_02251970:
+	bl       Sub_022527D0             ; 02251970 960300eb
+	b        .loc_0225197C            ; 02251974 000000ea
+.loc_02251978:
+	bl       Sub_022526B8             ; 02251978 4e0300eb
+.loc_0225197C:
+	mov      r8, r0                   ; 0225197C 0080a0e1
 .loc_02251980:
 	ldr      r0, [r6]                 ; 02251980 000096e5
 	ldr      r0, [r0, #0x20]          ; 02251984 200090e5
@@ -5598,48 +5779,59 @@ Sub_0224F178::
 	cmp      r0, #6                   ; 022519BC 060050e3
 	addls    pc, pc, r0, lsl #2       ; 022519C0 00f18f90
 	b        .loc_02251A70            ; 022519C4 290000ea
-	.word    0xEA000028          ; 022519C8
-	.word    0xEA000027          ; 022519CC
-	.word    0xEA000026          ; 022519D0
-	.word    0xEA000002          ; 022519D4
-	.word    0xEA00000A          ; 022519D8
-	.word    0xEA000012          ; 022519DC
-	.word    0xEA00001A          ; 022519E0
-	.word    0xEB0003DC          ; 022519E4
-	.word    0xEBF90567          ; 022519E8
-	.word    0xE5960000          ; 022519EC
-	.word    0xE3A01001          ; 022519F0
-	.word    0xE5900020          ; 022519F4
-	.word    0xE2800C02          ; 022519F8
-	.word    0xE1D003F8          ; 022519FC
-	.word    0xEBF8FB8A          ; 02251A00
-	.word    0xEA000019          ; 02251A04
-	.word    0xEB0003B5          ; 02251A08
-	.word    0xEBF9055E          ; 02251A0C
-	.word    0xE5960000          ; 02251A10
-	.word    0xE3A01001          ; 02251A14
-	.word    0xE5900020          ; 02251A18
-	.word    0xE2800C02          ; 02251A1C
-	.word    0xE1D003F8          ; 02251A20
-	.word    0xEBF8FD2B          ; 02251A24
-	.word    0xEA000010          ; 02251A28
-	.word    0xEB000367          ; 02251A2C
-	.word    0xEBF90555          ; 02251A30
-	.word    0xE5960000          ; 02251A34
-	.word    0xE3A01001          ; 02251A38
-	.word    0xE5900020          ; 02251A3C
-	.word    0xE2800C02          ; 02251A40
-	.word    0xE1D003F8          ; 02251A44
-	.word    0xEBF8FE08          ; 02251A48
-	.word    0xEA000007          ; 02251A4C
-	.word    0xEB000318          ; 02251A50
-	.word    0xEBF9054C          ; 02251A54
-	.word    0xE5960000          ; 02251A58
-	.word    0xE3A01001          ; 02251A5C
-	.word    0xE5900020          ; 02251A60
-	.word    0xE2800C02          ; 02251A64
-	.word    0xE1D003F8          ; 02251A68
-	.word    0xEBF8FF73          ; 02251A6C
+.loc_022519C8:
+	b        .loc_02251A70            ; 022519C8 280000ea
+.loc_022519CC:
+	b        .loc_02251A70            ; 022519CC 270000ea
+.loc_022519D0:
+	b        .loc_02251A70            ; 022519D0 260000ea
+.loc_022519D4:
+	b        .loc_022519E4            ; 022519D4 020000ea
+.loc_022519D8:
+	b        .loc_02251A08            ; 022519D8 0a0000ea
+.loc_022519DC:
+	b        .loc_02251A2C            ; 022519DC 120000ea
+.loc_022519E0:
+	b        .loc_02251A50            ; 022519E0 1a0000ea
+.loc_022519E4:
+	bl       Memcpy_0225295C          ; 022519E4 dc0300eb
+	bl       Sub_02092F8C             ; 022519E8 6705f9eb
+	ldr      r0, [r6]                 ; 022519EC 000096e5
+	mov      r1, #1                   ; 022519F0 0110a0e3
+	ldr      r0, [r0, #0x20]          ; 022519F4 200090e5
+	add      r0, r0, #0x200           ; 022519F8 020c80e2
+	ldrsh    r0, [r0, #0x38]          ; 022519FC f803d0e1
+	bl       Sub_02090830             ; 02251A00 8afbf8eb
+	b        .loc_02251A70            ; 02251A04 190000ea
+.loc_02251A08:
+	bl       Memcpy_022528E4          ; 02251A08 b50300eb
+	bl       Sub_02092F8C             ; 02251A0C 5e05f9eb
+	ldr      r0, [r6]                 ; 02251A10 000096e5
+	mov      r1, #1                   ; 02251A14 0110a0e3
+	ldr      r0, [r0, #0x20]          ; 02251A18 200090e5
+	add      r0, r0, #0x200           ; 02251A1C 020c80e2
+	ldrsh    r0, [r0, #0x38]          ; 02251A20 f803d0e1
+	bl       Sub_02090ED8             ; 02251A24 2bfdf8eb
+	b        .loc_02251A70            ; 02251A28 100000ea
+.loc_02251A2C:
+	bl       Sub_022527D0             ; 02251A2C 670300eb
+	bl       Sub_02092F8C             ; 02251A30 5505f9eb
+	ldr      r0, [r6]                 ; 02251A34 000096e5
+	mov      r1, #1                   ; 02251A38 0110a0e3
+	ldr      r0, [r0, #0x20]          ; 02251A3C 200090e5
+	add      r0, r0, #0x200           ; 02251A40 020c80e2
+	ldrsh    r0, [r0, #0x38]          ; 02251A44 f803d0e1
+	bl       Sub_02091270             ; 02251A48 08fef8eb
+	b        .loc_02251A70            ; 02251A4C 070000ea
+.loc_02251A50:
+	bl       Sub_022526B8             ; 02251A50 180300eb
+	bl       Sub_02092F8C             ; 02251A54 4c05f9eb
+	ldr      r0, [r6]                 ; 02251A58 000096e5
+	mov      r1, #1                   ; 02251A5C 0110a0e3
+	ldr      r0, [r0, #0x20]          ; 02251A60 200090e5
+	add      r0, r0, #0x200           ; 02251A64 020c80e2
+	ldrsh    r0, [r0, #0x38]          ; 02251A68 f803d0e1
+	bl       Sub_02091840             ; 02251A6C 73fff8eb
 .loc_02251A70:
 	cmp      r8, #0                   ; 02251A70 000058e3
 	bne      .loc_02251A7C            ; 02251A74 0000001a
@@ -5680,7 +5872,7 @@ Sub_0224F178::
 	ldrsh    r0, [r0, #0x30]          ; 02251AF4 f003d0e1
 	cmp      r0, #6                   ; 02251AF8 060050e3
 	bne      .loc_02251B5C            ; 02251AFC 1600001a
-	bl       Sub_020A50FC             ; 02251B00 7d4df9eb
+	bl       Memcpy_020A50FC          ; 02251B00 7d4df9eb
 	ldr      r0, [r5]                 ; 02251B04 000095e5
 	ldr      r0, [r0, #0x20]          ; 02251B08 200090e5
 	add      r0, r0, #0x400           ; 02251B0C 010b80e2
@@ -5692,7 +5884,7 @@ Sub_0224F178::
 	ldr      r0, [r0, #0x20]          ; 02251B24 200090e5
 	add      r0, r0, #0x400           ; 02251B28 010b80e2
 	ldrsh    r0, [r0, #0x3a]          ; 02251B2C fa03d0e1
-	bl       Sub_020AC8E4             ; 02251B30 6b6bf9eb
+	bl       ItemGetRecord            ; 02251B30 6b6bf9eb
 	ldrsh    r0, [r0, #4]             ; 02251B34 f400d0e1
 	bl       MsgGetStringBank7        ; 02251B38 4dd2faeb
 	mov      r1, r0                   ; 02251B3C 0010a0e1
@@ -5702,28 +5894,28 @@ Sub_0224F178::
 	ldr      r1, [pc, #0xb2c]         ; 02251B44 2c1b9fe5
 .loc_02251B48:
 	mov      r0, r8                   ; 02251B48 0800a0e1
-	bl       Sub_020A513C             ; 02251B4C 7a4df9eb
+	bl       MsgNameSlotSet           ; 02251B4C 7a4df9eb
 	ldr      r1, [r5]                 ; 02251B50 001095e5
 	mov      r0, #1                   ; 02251B54 0100a0e3
 	b        .loc_02251B90            ; 02251B58 0c0000ea
 .loc_02251B5C:
-	bl       Sub_020A50FC             ; 02251B5C 664df9eb
+	bl       Memcpy_020A50FC          ; 02251B5C 664df9eb
 	ldr      r0, [r5]                 ; 02251B60 000095e5
 	ldr      r0, [r0, #0x20]          ; 02251B64 200090e5
 	add      r0, r0, #0x400           ; 02251B68 010b80e2
 	ldrsh    r0, [r0, #0x3a]          ; 02251B6C fa03d0e1
-	bl       Sub_020AC8E4             ; 02251B70 5b6bf9eb
+	bl       ItemGetRecord            ; 02251B70 5b6bf9eb
 	ldrsh    r0, [r0, #4]             ; 02251B74 f400d0e1
 	bl       MsgGetStringBank7        ; 02251B78 3dd2faeb
 	mov      r1, r0                   ; 02251B7C 0010a0e1
 	mov      r0, r8                   ; 02251B80 0800a0e1
-	bl       Sub_020A513C             ; 02251B84 6c4df9eb
+	bl       MsgNameSlotSet           ; 02251B84 6c4df9eb
 	mov      r0, #1                   ; 02251B88 0100a0e3
 	ldr      r1, [r5]                 ; 02251B8C 001095e5
 .loc_02251B90:
 	ldr      r1, [r1, #0x20]          ; 02251B90 201091e5
 	add      r1, r1, #0x168           ; 02251B94 5a1f81e2
-	bl       Sub_020A513C             ; 02251B98 674df9eb
+	bl       MsgNameSlotSet           ; 02251B98 674df9eb
 	mov      r0, #0x2f                ; 02251B9C 2f00a0e3
 	bl       Sub_02252A04             ; 02251BA0 970300eb
 	ldr      r1, [r5]                 ; 02251BA4 001095e5
@@ -5819,22 +6011,15 @@ Sub_0224F178::
 	bl       Sub_02252A90             ; 02251CF8 640300eb
 	cmp      r0, #0                   ; 02251CFC 000050e3
 	bne      .loc_02251D68            ; 02251D00 1800001a
-	bl       Sub_020AE81C             ; 02251D04 c472f9eb
+	bl       FarmGetCount             ; 02251D04 c472f9eb
 	cmp      r0, #4                   ; 02251D08 040050e3
-	blt      Sub_02251D24             ; 02251D0C 040000ba
+	blt      .loc_02251D24            ; 02251D0C 040000ba
 	add      r0, r5, #0x6c            ; 02251D10 6c0085e2
 	str      r0, [r4, #0x1c]          ; 02251D14 1c0084e5
 	bl       Sub_0224E938             ; 02251D18 06f3ffeb
 	add      sp, sp, #0x7c            ; 02251D1C 7cd08de2
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02251D20 f08fbde8
-
-
-Sub_02251D24::
-; Contains a loop
-; arm at 0x02251D24, 0x994 bytes
-; calls: Sub_0224E938, Sub_0224E56C, Sub_0224DBE4, Sub_02252A04, Sub_02252AC0, Sub_02252B30, Sub_02252C90, Sub_0224C194 ...
-; called from 1 known site(s)
-	.arm
+.loc_02251D24:
 	bl       BitsGet                  ; 02251D24 bf6ef9eb
 	ldr      r1, [pc, #0x94c]         ; 02251D28 4c199fe5
 	cmp      r0, r1                   ; 02251D2C 010050e1
@@ -5886,7 +6071,7 @@ Sub_02251D24::
 	strge    r0, [r4, #0x1c]          ; 02251DD4 1c0084a5
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02251DD8 f08fbde8
 .loc_02251DDC:
-	bl       Sub_020AE81C             ; 02251DDC 8e72f9eb
+	bl       FarmGetCount             ; 02251DDC 8e72f9eb
 	ldr      r1, [r6]                 ; 02251DE0 001096e5
 	ldr      sb, [pc, #0x894]         ; 02251DE4 94989fe5
 	ldr      r2, [r1, #0x20]          ; 02251DE8 202091e5
@@ -5949,7 +6134,7 @@ Sub_02251D24::
 	str      r1, [r4, #0x1c]          ; 02251EC4 1c1084e5
 	bl       Sub_02252A04             ; 02251EC8 cd0200eb
 	bl       Sub_02252C90             ; 02251ECC 6f0300eb
-	bl       ScriptSub_020AE83C       ; 02251ED0 5972f9eb
+	bl       FarmCreate               ; 02251ED0 5972f9eb
 	ldr      r0, [r6]                 ; 02251ED4 000096e5
 	ldr      r1, [r0, #0x20]          ; 02251ED8 201090e5
 	add      r0, r1, #0x400           ; 02251EDC 010b81e2
@@ -5967,7 +6152,7 @@ Sub_02251D24::
 	ldr      r0, [r0, #0x20]          ; 02251F08 200090e5
 	add      r0, r0, #0x400           ; 02251F0C 010b80e2
 	ldrsh    r0, [r0, #0x3a]          ; 02251F10 fa03d0e1
-	bl       Format_020920CC          ; 02251F14 6c00f9eb
+	bl       Sub_020920CC             ; 02251F14 6c00f9eb
 	ldr      r0, [r6]                 ; 02251F18 000096e5
 	; ptr 0x02261208
 	ldr      r1, [pc, #0x768]         ; 02251F1C 68179fe5
@@ -6011,7 +6196,7 @@ Sub_02251D24::
 	add      r1, r1, #1               ; 02251FB0 011081e2
 	str      r1, [r4, #0x1c]          ; 02251FB4 1c1084e5
 	bl       Thunk_0224CAB8           ; 02251FB8 beeaffeb
-	bl       Sub_020A50FC             ; 02251FBC 4e4cf9eb
+	bl       Memcpy_020A50FC          ; 02251FBC 4e4cf9eb
 	ldr      r0, [r6]                 ; 02251FC0 000096e5
 	ldr      r0, [r0, #0x20]          ; 02251FC4 200090e5
 	add      r0, r0, #0x400           ; 02251FC8 010b80e2
@@ -6021,7 +6206,7 @@ Sub_02251D24::
 	bl       MsgGetStringBank7        ; 02251FD8 25d1faeb
 	mov      r1, r0                   ; 02251FDC 0010a0e1
 	mov      r0, r8                   ; 02251FE0 0800a0e1
-	bl       Sub_020A513C             ; 02251FE4 544cf9eb
+	bl       MsgNameSlotSet           ; 02251FE4 544cf9eb
 	mov      r0, #0xf                 ; 02251FE8 0f00a0e3
 	bl       Sub_02252A04             ; 02251FEC 840200eb
 	ldr      r1, [r6]                 ; 02251FF0 001096e5
@@ -6094,7 +6279,7 @@ Sub_02251D24::
 	ldr      r0, [r0, #0x20]          ; 022520EC 200090e5
 	add      r0, r0, #0x400           ; 022520F0 010b80e2
 	ldrsh    r0, [r0, #0x3a]          ; 022520F4 fa03d0e1
-	bl       Format_020920CC          ; 022520F8 f3fff8eb
+	bl       Sub_020920CC             ; 022520F8 f3fff8eb
 	add      sp, sp, #0x7c            ; 022520FC 7cd08de2
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02252100 f08fbde8
 .loc_02252104:
@@ -6134,7 +6319,7 @@ Sub_02251D24::
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02252184 f08fbde8
 .loc_02252188:
 	bl       Thunk_0224CAA0           ; 02252188 44eaffeb
-	bl       Sub_020A50FC             ; 0225218C da4bf9eb
+	bl       Memcpy_020A50FC          ; 0225218C da4bf9eb
 	ldr      r0, [r6]                 ; 02252190 000096e5
 	ldr      r0, [r0, #0x20]          ; 02252194 200090e5
 	add      r0, r0, #0x400           ; 02252198 010b80e2
@@ -6144,7 +6329,7 @@ Sub_02251D24::
 	bl       MsgGetStringBank7        ; 022521A8 b1d0faeb
 	mov      r1, r0                   ; 022521AC 0010a0e1
 	mov      r0, r8                   ; 022521B0 0800a0e1
-	bl       Sub_020A513C             ; 022521B4 e04bf9eb
+	bl       MsgNameSlotSet           ; 022521B4 e04bf9eb
 	mov      r0, #0x12                ; 022521B8 1200a0e3
 	bl       Sub_02252A04             ; 022521BC 100200eb
 	ldr      r1, [r6]                 ; 022521C0 001096e5
@@ -6166,7 +6351,7 @@ Sub_02251D24::
 	pople    {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 022521FC f08fbdd8
 	mov      r0, r5                   ; 02252200 0500a0e1
 	mov      r1, r8                   ; 02252204 0810a0e1
-	bl       Format_020920CC          ; 02252208 affff8eb
+	bl       Sub_020920CC             ; 02252208 affff8eb
 	ldr      r0, [r6]                 ; 0225220C 000096e5
 	; ptr 0x02261208
 	ldr      r1, [pc, #0x474]         ; 02252210 74149fe5
@@ -6212,7 +6397,7 @@ Sub_02251D24::
 	add      r2, r2, #1               ; 022522AC 012082e2
 	strh     r2, [r1, #0x3e]          ; 022522B0 be23c1e1
 	bl       Thunk_0224CAB8           ; 022522B4 ffe9ffeb
-	bl       Sub_020A50FC             ; 022522B8 8f4bf9eb
+	bl       Memcpy_020A50FC          ; 022522B8 8f4bf9eb
 	ldr      r0, [r6]                 ; 022522BC 000096e5
 	ldr      r0, [r0, #0x20]          ; 022522C0 200090e5
 	add      r0, r0, #0x400           ; 022522C4 010b80e2
@@ -6222,7 +6407,7 @@ Sub_02251D24::
 	bl       MsgGetStringBank7        ; 022522D4 66d0faeb
 	mov      r1, r0                   ; 022522D8 0010a0e1
 	mov      r0, r8                   ; 022522DC 0800a0e1
-	bl       Sub_020A513C             ; 022522E0 954bf9eb
+	bl       MsgNameSlotSet           ; 022522E0 954bf9eb
 	mov      r0, #0x13                ; 022522E4 1300a0e3
 	bl       Sub_02252A04             ; 022522E8 c50100eb
 	ldr      r1, [r6]                 ; 022522EC 001096e5
@@ -6298,7 +6483,7 @@ Sub_02251D24::
 	add      r0, r0, #9               ; 022523F4 090080e2
 	lsl      r0, r0, #0x10            ; 022523F8 0008a0e1
 	asr      r0, r0, #0x10            ; 022523FC 4008a0e1
-	bl       Format_020920CC          ; 02252400 31fff8eb
+	bl       Sub_020920CC             ; 02252400 31fff8eb
 	add      sp, sp, #0x7c            ; 02252404 7cd08de2
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02252408 f08fbde8
 .loc_0225240C:
@@ -6338,7 +6523,7 @@ Sub_02251D24::
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0225248C f08fbde8
 .loc_02252490:
 	bl       Thunk_0224CAA0           ; 02252490 82e9ffeb
-	bl       Sub_020A50FC             ; 02252494 184bf9eb
+	bl       Memcpy_020A50FC          ; 02252494 184bf9eb
 	ldr      r0, [r6]                 ; 02252498 000096e5
 	ldr      r0, [r0, #0x20]          ; 0225249C 200090e5
 	add      r0, r0, #0x400           ; 022524A0 010b80e2
@@ -6348,7 +6533,7 @@ Sub_02251D24::
 	bl       MsgGetStringBank7        ; 022524B0 efcffaeb
 	mov      r1, r0                   ; 022524B4 0010a0e1
 	mov      r0, r8                   ; 022524B8 0800a0e1
-	bl       Sub_020A513C             ; 022524BC 1e4bf9eb
+	bl       MsgNameSlotSet           ; 022524BC 1e4bf9eb
 	mov      r0, #0x12                ; 022524C0 1200a0e3
 	bl       Sub_02252A04             ; 022524C4 4e0100eb
 	ldr      r1, [r6]                 ; 022524C8 001096e5
@@ -6472,22 +6657,34 @@ Sub_02251D24::
 	.word    0x02263E08          ; 02252684
 	.word    0x02263E40          ; 02252688
 	.word    0x02261208          ; 0225268C
-	.word    0xE3A02000          ; 02252690
-	.word    0xE1A01082          ; 02252694
-	.word    0xE19010F1          ; 02252698
-	.word    0xE3510000          ; 0225269C
-	.word    0xA2821001          ; 022526A0
-	.word    0xA1A01801          ; 022526A4
-	.word    0xA1A02841          ; 022526A8
-	.word    0xAAFFFFF8          ; 022526AC
-	.word    0xE1A00002          ; 022526B0
-	.word    0xE12FFF1E          ; 022526B4
+
+
+Strlen_02252690::
+; Small leaf loop that only reads memory (strlen/compare/scan-style)
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x02252690, 0x28 bytes, class: strlen
+; called from 1 known site(s)
+	.arm
+	mov      r2, #0                   ; 02252690 0020a0e3
+.loc_02252694:
+	lsl      r1, r2, #1               ; 02252694 8210a0e1
+	ldrsh    r1, [r0, r1]             ; 02252698 f11090e1
+	cmp      r1, #0                   ; 0225269C 000051e3
+	addge    r1, r2, #1               ; 022526A0 011082a2
+	lslge    r1, r1, #0x10            ; 022526A4 0118a0a1
+	asrge    r2, r1, #0x10            ; 022526A8 4128a0a1
+	bge      .loc_02252694            ; 022526AC f8ffffaa
+	mov      r0, r2                   ; 022526B0 0200a0e1
+	bx       lr                       ; 022526B4 1eff2fe1
 
 
 Sub_022526B8::
+; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x022526B8, 0x2C bytes
-; called from 0 known site(s)
+; Contains a loop
+; arm at 0x022526B8, 0x118 bytes
+; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 022526B8 f8432de9
 	ldr      r4, [pc, #0x108]         ; 022526BC 08419fe5
@@ -6500,25 +6697,17 @@ Sub_022526B8::
 	mov      r6, #0                   ; 022526D8 0060a0e3
 	mov      r5, r6                   ; 022526DC 0650a0e1
 	mov      sb, #0x8c                ; 022526E0 8c90a0e3
-
-
-Sub_022526E4::
-; Uses multiply instructions
-; Contains a loop
-; arm at 0x022526E4, 0xE0 bytes
-; calls: Sub_022526E4, Sub_022527C4
-; called from 1 known site(s)
-	.arm
+.loc_022526E4:
 	add      r0, r5, #0x1b            ; 022526E4 1b0085e2
 	add      r8, r0, #0x200           ; 022526E8 028c80e2
 	mov      r0, r8                   ; 022526EC 0800a0e1
-	bl       Sub_020AD3BC             ; 022526F0 316bf9eb
+	bl       InventoryGetCountB       ; 022526F0 316bf9eb
 	cmp      r0, #0                   ; 022526F4 000050e3
 	beq      .loc_02252750            ; 022526F8 1400000a
 	lsl      r0, r8, #0x10            ; 022526FC 0808a0e1
 	asr      r0, r0, #0x10            ; 02252700 4008a0e1
 	smulbb   r7, r6, sb               ; 02252704 860967e1
-	bl       Sub_020AC8E4             ; 02252708 7568f9eb
+	bl       ItemGetRecord            ; 02252708 7568f9eb
 	ldrsh    r0, [r0, #4]             ; 0225270C f400d0e1
 	bl       MsgGetStringBank7        ; 02252710 57cffaeb
 	ldr      r2, [r4]                 ; 02252714 002094e5
@@ -6541,7 +6730,7 @@ Sub_022526E4::
 	lsl      r0, r0, #0x10            ; 02252754 0008a0e1
 	asr      r5, r0, #0x10            ; 02252758 4058a0e1
 	cmp      r5, #0xfd                ; 0225275C fd0055e3
-	blt      Sub_022526E4             ; 02252760 dfffffba
+	blt      .loc_022526E4            ; 02252760 dfffffba
 	ldr      r4, [pc, #0x60]          ; 02252764 60409fe5
 	mov      r1, r6                   ; 02252768 0610a0e1
 	ldr      r0, [r4]                 ; 0225276C 000094e5
@@ -6551,7 +6740,7 @@ Sub_022526E4::
 	bl       Sub_020CAC0C             ; 0225277C 22e1f9eb
 	cmp      r6, #0                   ; 02252780 000056e3
 	mov      r7, #0                   ; 02252784 0070a0e3
-	ble      Sub_022527C4             ; 02252788 0d0000da
+	ble      .loc_022527C4            ; 02252788 0d0000da
 	mov      r0, #0x8c                ; 0225278C 8c00a0e3
 .loc_02252790:
 	ldr      r2, [r4]                 ; 02252790 002094e5
@@ -6567,22 +6756,18 @@ Sub_022526E4::
 	cmp      r6, r2, asr #16          ; 022527B8 420856e1
 	asr      r7, r2, #0x10            ; 022527BC 4278a0e1
 	bgt      .loc_02252790            ; 022527C0 f2ffffca
-
-
-Sub_022527C4::
-; General logic (not yet identified)
-; arm at 0x022527C4, 0xC bytes
-; called from 1 known site(s)
-	.arm
+.loc_022527C4:
 	mov      r0, r6                   ; 022527C4 0600a0e1
 	pop      {r3, r4, r5, r6, r7, r8, sb, pc} ; 022527C8 f883bde8
 	.word    0x02263DE8          ; 022527CC
 
 
 Sub_022527D0::
+; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x022527D0, 0x2C bytes
-; called from 0 known site(s)
+; Contains a loop
+; arm at 0x022527D0, 0x114 bytes
+; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 022527D0 f8432de9
 	ldr      r4, [pc, #0x104]         ; 022527D4 04419fe5
@@ -6595,24 +6780,16 @@ Sub_022527D0::
 	mov      r6, #0                   ; 022527F0 0060a0e3
 	mov      r5, r6                   ; 022527F4 0650a0e1
 	mov      sb, #0x8c                ; 022527F8 8c90a0e3
-
-
-Sub_022527FC::
-; Uses multiply instructions
-; Contains a loop
-; arm at 0x022527FC, 0xDC bytes
-; calls: Sub_022527FC, Sub_022528D8
-; called from 1 known site(s)
-	.arm
+.loc_022527FC:
 	add      r8, r5, #0xe2            ; 022527FC e28085e2
 	mov      r0, r8                   ; 02252800 0800a0e1
-	bl       Sub_020AD3BC             ; 02252804 ec6af9eb
+	bl       InventoryGetCountB       ; 02252804 ec6af9eb
 	cmp      r0, #0                   ; 02252808 000050e3
 	beq      .loc_02252864            ; 0225280C 1400000a
 	lsl      r0, r8, #0x10            ; 02252810 0808a0e1
 	asr      r0, r0, #0x10            ; 02252814 4008a0e1
 	smulbb   r7, r6, sb               ; 02252818 860967e1
-	bl       Sub_020AC8E4             ; 0225281C 3068f9eb
+	bl       ItemGetRecord            ; 0225281C 3068f9eb
 	ldrsh    r0, [r0, #4]             ; 02252820 f400d0e1
 	bl       MsgGetStringBank7        ; 02252824 12cffaeb
 	ldr      r2, [r4]                 ; 02252828 002094e5
@@ -6635,7 +6812,7 @@ Sub_022527FC::
 	lsl      r0, r0, #0x10            ; 02252868 0008a0e1
 	asr      r5, r0, #0x10            ; 0225286C 4058a0e1
 	cmp      r5, #0x3c                ; 02252870 3c0055e3
-	blt      Sub_022527FC             ; 02252874 e0ffffba
+	blt      .loc_022527FC            ; 02252874 e0ffffba
 	ldr      r4, [pc, #0x60]          ; 02252878 60409fe5
 	mov      r1, r6                   ; 0225287C 0610a0e1
 	ldr      r0, [r4]                 ; 02252880 000094e5
@@ -6645,7 +6822,7 @@ Sub_022527FC::
 	bl       Sub_020CAC0C             ; 02252890 dde0f9eb
 	cmp      r6, #0                   ; 02252894 000056e3
 	mov      r7, #0                   ; 02252898 0070a0e3
-	ble      Sub_022528D8             ; 0225289C 0d0000da
+	ble      .loc_022528D8            ; 0225289C 0d0000da
 	mov      r0, #0x8c                ; 022528A0 8c00a0e3
 .loc_022528A4:
 	ldr      r2, [r4]                 ; 022528A4 002094e5
@@ -6661,22 +6838,18 @@ Sub_022527FC::
 	cmp      r6, r2, asr #16          ; 022528CC 420856e1
 	asr      r7, r2, #0x10            ; 022528D0 4278a0e1
 	bgt      .loc_022528A4            ; 022528D4 f2ffffca
-
-
-Sub_022528D8::
-; General logic (not yet identified)
-; arm at 0x022528D8, 0xC bytes
-; called from 1 known site(s)
-	.arm
+.loc_022528D8:
 	mov      r0, r6                   ; 022528D8 0600a0e1
 	pop      {r3, r4, r5, r6, r7, r8, sb, pc} ; 022528DC f883bde8
 	.word    0x02263DE8          ; 022528E0
 
 
-Sub_022528E4::
+Memcpy_022528E4::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Leaf function (calls nothing)
-; arm at 0x022528E4, 0x28 bytes
-; called from 0 known site(s)
+; Contains a loop
+; arm at 0x022528E4, 0x78 bytes, class: memcpy
+; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 022528E4 70402de9
 	ldr      r6, [pc, #0x68]          ; 022528E8 68609fe5
@@ -6688,16 +6861,9 @@ Sub_022528E4::
 	bl       MiCpuFill8               ; 02252900 a0d5f6eb
 	mov      r5, #0                   ; 02252904 0050a0e3
 	mov      r4, r5                   ; 02252908 0540a0e1
-
-
-Sub_0225290C::
-; General logic (not yet identified)
-; arm at 0x0225290C, 0x50 bytes
-; calls: Sub_0225290C
-; called from 1 known site(s)
-	.arm
+.loc_0225290C:
 	mov      r0, r4                   ; 0225290C 0400a0e1
-	bl       Sub_020AD3BC             ; 02252910 a96af9eb
+	bl       InventoryGetCountB       ; 02252910 a96af9eb
 	cmp      r0, #0                   ; 02252914 000050e3
 	beq      .loc_0225293C            ; 02252918 0700000a
 	ldr      r0, [r6]                 ; 0225291C 000096e5
@@ -6713,16 +6879,18 @@ Sub_0225290C::
 	lsl      r0, r0, #0x10            ; 02252940 0008a0e1
 	asr      r4, r0, #0x10            ; 02252944 4048a0e1
 	cmp      r4, #0x18                ; 02252948 180054e3
-	blt      Sub_0225290C             ; 0225294C eeffffba
+	blt      .loc_0225290C            ; 0225294C eeffffba
 	mov      r0, r5                   ; 02252950 0500a0e1
 	pop      {r4, r5, r6, pc}         ; 02252954 7080bde8
 	.word    0x02263DE8          ; 02252958
 
 
-Sub_0225295C::
+Memcpy_0225295C::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Leaf function (calls nothing)
-; arm at 0x0225295C, 0x28 bytes
-; called from 0 known site(s)
+; Contains a loop
+; arm at 0x0225295C, 0x7C bytes, class: memcpy
+; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0225295C f8402de9
 	ldr      r7, [pc, #0x6c]          ; 02252960 6c709fe5
@@ -6734,17 +6902,10 @@ Sub_0225295C::
 	bl       MiCpuFill8               ; 02252978 82d5f6eb
 	mov      r5, #0                   ; 0225297C 0050a0e3
 	mov      r4, r5                   ; 02252980 0540a0e1
-
-
-Sub_02252984::
-; General logic (not yet identified)
-; arm at 0x02252984, 0x54 bytes
-; calls: Sub_02252984
-; called from 1 known site(s)
-	.arm
+.loc_02252984:
 	add      r6, r4, #0x18            ; 02252984 186084e2
 	mov      r0, r6                   ; 02252988 0600a0e1
-	bl       Sub_020AD3BC             ; 0225298C 8a6af9eb
+	bl       InventoryGetCountB       ; 0225298C 8a6af9eb
 	cmp      r0, #0                   ; 02252990 000050e3
 	beq      .loc_022529B8            ; 02252994 0700000a
 	ldr      r0, [r7]                 ; 02252998 000097e5
@@ -6760,7 +6921,7 @@ Sub_02252984::
 	lsl      r0, r0, #0x10            ; 022529BC 0008a0e1
 	asr      r4, r0, #0x10            ; 022529C0 4048a0e1
 	cmp      r4, #0xca                ; 022529C4 ca0054e3
-	blt      Sub_02252984             ; 022529C8 edffffba
+	blt      .loc_02252984            ; 022529C8 edffffba
 	mov      r0, r5                   ; 022529CC 0500a0e1
 	pop      {r3, r4, r5, r6, r7, pc} ; 022529D0 f880bde8
 	.word    0x02263DE8          ; 022529D4
@@ -6796,7 +6957,7 @@ Thunk_022529F4::
 Sub_02252A04::
 ; Leaf function (calls nothing)
 ; arm at 0x02252A04, 0x14 bytes
-; called from 2 known site(s)
+; called from 1 known site(s)
 	.arm
 	; func pointer
 	ldr      ip, [pc, #8]             ; 02252A04 08c09fe5
@@ -6809,7 +6970,7 @@ Sub_02252A04::
 Sub_02252A18::
 ; Leaf function (calls nothing)
 ; arm at 0x02252A18, 0x78 bytes
-; called from 2 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, lr} ; 02252A18 f8412de9
 	sub      sp, sp, #0x54            ; 02252A1C 54d04de2
@@ -6837,7 +6998,7 @@ Sub_02252A18::
 	str      r3, [sp, #0x1c]          ; 02252A74 1c308de5
 	str      lr, [sp, #0x2c]          ; 02252A78 2ce08de5
 	str      ip, [sp, #0x30]          ; 02252A7C 30c08de5
-	bl       Sub_02098EC0             ; 02252A80 0e19f9eb
+	bl       MsgWindowOpen            ; 02252A80 0e19f9eb
 	add      sp, sp, #0x54            ; 02252A84 54d08de2
 	pop      {r3, r4, r5, r6, r7, r8, pc} ; 02252A88 f881bde8
 	.word    0x02263D90          ; 02252A8C
@@ -6846,10 +7007,10 @@ Sub_02252A18::
 Sub_02252A90::
 ; Leaf function (calls nothing)
 ; arm at 0x02252A90, 0x30 bytes
-; called from 2 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02252A90 08402de9
-	bl       Sub_0209AB68             ; 02252A94 3320f9eb
+	bl       MsgWindowIsClosed        ; 02252A94 3320f9eb
 	cmp      r0, #0                   ; 02252A98 000050e3
 	mvneq    r0, #0                   ; 02252A9C 0000e003
 	popeq    {r3, pc}                 ; 02252AA0 0880bd08
@@ -6865,7 +7026,7 @@ Sub_02252A90::
 Sub_02252AC0::
 ; Leaf function (calls nothing)
 ; arm at 0x02252AC0, 0x70 bytes
-; called from 2 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 02252AC0 70402de9
 	sub      sp, sp, #0x50            ; 02252AC4 50d04de2
@@ -6891,7 +7052,7 @@ Sub_02252AC0::
 	str      r1, [sp, #0x28]          ; 02252B10 28108de5
 	str      ip, [sp, #0x2c]          ; 02252B14 2cc08de5
 	str      r3, [sp, #0x34]          ; 02252B18 34308de5
-	bl       Sub_02098EC0             ; 02252B1C e718f9eb
+	bl       MsgWindowOpen            ; 02252B1C e718f9eb
 	add      sp, sp, #0x50            ; 02252B20 50d08de2
 	pop      {r4, r5, r6, pc}         ; 02252B24 7080bde8
 	.word    0x02262460          ; 02252B28
@@ -6901,10 +7062,10 @@ Sub_02252AC0::
 Sub_02252B30::
 ; Leaf function (calls nothing)
 ; arm at 0x02252B30, 0x18 bytes
-; called from 2 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02252B30 08402de9
-	bl       Sub_0209AB68             ; 02252B34 0b20f9eb
+	bl       MsgWindowIsClosed        ; 02252B34 0b20f9eb
 	cmp      r0, #0                   ; 02252B38 000050e3
 	movne    r0, #1                   ; 02252B3C 0100a013
 	mvneq    r0, #0                   ; 02252B40 0000e003
@@ -6971,7 +7132,7 @@ Sub_02252B48::
 	add      r0, sp, #0               ; 02252C14 00008de2
 	mov      r1, lr                   ; 02252C18 0e10a0e1
 	str      r3, [ip, #0x10]          ; 02252C1C 10308ce5
-	bl       Sub_02098EC0             ; 02252C20 a618f9eb
+	bl       MsgWindowOpen            ; 02252C20 a618f9eb
 	add      sp, sp, #0x4c            ; 02252C24 4cd08de2
 	pop      {r4, r5, r6, r7, r8, sb, pc} ; 02252C28 f083bde8
 	.word    0x02263D90          ; 02252C2C
@@ -7020,7 +7181,7 @@ Sub_02252C90::
 ; Leaf function (calls nothing)
 ; Contains a loop
 ; arm at 0x02252C90, 0xE8 bytes
-; called from 2 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 02252C90 38402de9
 	sub      sp, sp, #8               ; 02252C94 08d04de2
@@ -7033,7 +7194,7 @@ Sub_02252C90::
 	addne    sp, sp, #8               ; 02252CB0 08d08d12
 	popne    {r3, r4, r5, pc}         ; 02252CB4 3880bd18
 	add      r0, r1, #0x114           ; 02252CB8 450f81e2
-	bl       Sub_020892D0             ; 02252CBC 83d9f8eb
+	bl       CanvasClear              ; 02252CBC 83d9f8eb
 	cmp      r4, #0                   ; 02252CC0 000054e3
 	addeq    sp, sp, #8               ; 02252CC4 08d08d02
 	popeq    {r3, r4, r5, pc}         ; 02252CC8 3880bd08
@@ -7063,9 +7224,9 @@ Sub_02252C90::
 	add      r0, r5, #0x114           ; 02252D20 450f85e2
 	mov      r2, #8                   ; 02252D24 0820a0e3
 	str      r4, [sp, #4]             ; 02252D28 04408de5
-	bl       Sub_0208927C             ; 02252D2C 52d9f8eb
+	bl       CanvasDrawText           ; 02252D2C 52d9f8eb
 	add      r0, r5, #0x114           ; 02252D30 450f85e2
-	bl       Sub_020892A4             ; 02252D34 5ad9f8eb
+	bl       CanvasUpload             ; 02252D34 5ad9f8eb
 	add      sp, sp, #8               ; 02252D38 08d08de2
 	pop      {r3, r4, r5, pc}         ; 02252D3C 3880bde8
 .loc_02252D40:
@@ -7077,9 +7238,9 @@ Sub_02252C90::
 	mov      r3, r1                   ; 02252D54 0130a0e1
 	add      r0, r5, #0x114           ; 02252D58 450f85e2
 	str      r4, [sp, #4]             ; 02252D5C 04408de5
-	bl       Sub_0208927C             ; 02252D60 45d9f8eb
+	bl       CanvasDrawText           ; 02252D60 45d9f8eb
 	add      r0, r5, #0x114           ; 02252D64 450f85e2
-	bl       Sub_020892A4             ; 02252D68 4dd9f8eb
+	bl       CanvasUpload             ; 02252D68 4dd9f8eb
 	add      sp, sp, #8               ; 02252D6C 08d08de2
 	pop      {r3, r4, r5, pc}         ; 02252D70 3880bde8
 	.word    0x02263D90          ; 02252D74
@@ -7128,7 +7289,7 @@ Sub_02252DA0::
 	cmp      r0, #0                   ; 02252DE8 000050e3
 	beq      .loc_02252E30            ; 02252DEC 0f00000a
 	add      r0, r1, #0x114           ; 02252DF0 450f81e2
-	bl       Sub_020892D0             ; 02252DF4 35d9f8eb
+	bl       CanvasClear              ; 02252DF4 35d9f8eb
 	ldr      r0, [r8]                 ; 02252DF8 000098e5
 	add      r0, r0, #0x114           ; 02252DFC 450f80e2
 	bl       GfxResourceFree          ; 02252E00 04d9f8eb
@@ -7156,7 +7317,8 @@ Sub_02252DA0::
 
 Sub_02252E50::
 ; Leaf function (calls nothing)
-; arm at 0x02252E50, 0x1C4 bytes
+; Contains a loop
+; arm at 0x02252E50, 0x254 bytes
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 02252E50 f84f2de9
@@ -7177,7 +7339,7 @@ Sub_02252E50::
 	strh     r4, [sp, #0x16]          ; 02252E8C b641cde1
 	strh     r7, [sp, #0xc]           ; 02252E90 bc70cde1
 	strh     r5, [sp, #0xe]           ; 02252E94 be50cde1
-	bl       Thunk_02088128           ; 02252E98 a2d4f8eb
+	bl       ImageLoad                ; 02252E98 a2d4f8eb
 	add      sl, sp, #0x10            ; 02252E9C 10a08de2
 	mov      r8, #2                   ; 02252EA0 0280a0e3
 	mov      fp, #0xd                 ; 02252EA4 0db0a0e3
@@ -7199,7 +7361,7 @@ Sub_02252E50::
 	strh     r5, [sp, #0x12]          ; 02252EE4 b251cde1
 	strh     r5, [sp, #0xc]           ; 02252EE8 bc50cde1
 	strh     r5, [sp, #0xe]           ; 02252EEC be50cde1
-	bl       Thunk_02088128           ; 02252EF0 8cd4f8eb
+	bl       ImageLoad                ; 02252EF0 8cd4f8eb
 	mov      r7, #8                   ; 02252EF4 0870a0e3
 	stm      sp, {r7, sl}             ; 02252EF8 80048de8
 	mov      r0, r5                   ; 02252EFC 0500a0e1
@@ -7234,7 +7396,7 @@ Sub_02252E50::
 	bl       Thunk_02088E5C           ; 02252F70 b9d7f8eb
 	ldr      r0, [r6]                 ; 02252F74 000096e5
 	add      r0, r0, #0x114           ; 02252F78 450f80e2
-	bl       Sub_020892D0             ; 02252F7C d3d8f8eb
+	bl       CanvasClear              ; 02252F7C d3d8f8eb
 	mov      r2, r7                   ; 02252F80 0720a0e1
 	ldr      r7, [r6]                 ; 02252F84 007096e5
 	mov      r1, r5                   ; 02252F88 0510a0e1
@@ -7243,9 +7405,9 @@ Sub_02252E50::
 	ldr      r5, [r7, #0x168]         ; 02252F94 685197e5
 	add      r0, r7, #0x114           ; 02252F98 450f87e2
 	str      r5, [sp, #4]             ; 02252F9C 04508de5
-	bl       Sub_0208927C             ; 02252FA0 b5d8f8eb
+	bl       CanvasDrawText           ; 02252FA0 b5d8f8eb
 	add      r0, r7, #0x114           ; 02252FA4 450f87e2
-	bl       Sub_020892A4             ; 02252FA8 bdd8f8eb
+	bl       CanvasUpload             ; 02252FA8 bdd8f8eb
 	ldr      r0, [r6]                 ; 02252FAC 000096e5
 	add      r0, r0, #0x100           ; 02252FB0 010c80e2
 	strh     r4, [r0, #0x66]          ; 02252FB4 b646c0e1
@@ -7254,7 +7416,7 @@ Sub_02252E50::
 	cmp      r0, #2                   ; 02252FBC 020050e3
 	bne      .loc_02253004            ; 02252FC0 0f00001a
 	add      r0, r1, #0x114           ; 02252FC4 450f81e2
-	bl       Sub_020892D0             ; 02252FC8 c0d8f8eb
+	bl       CanvasClear              ; 02252FC8 c0d8f8eb
 	ldr      r5, [r6]                 ; 02252FCC 005096e5
 	mvn      r0, #0                   ; 02252FD0 0000e0e3
 	str      r0, [sp]                 ; 02252FD4 00008de5
@@ -7264,9 +7426,9 @@ Sub_02252E50::
 	add      r0, r5, #0x114           ; 02252FE4 450f85e2
 	mov      r2, #8                   ; 02252FE8 0820a0e3
 	str      r4, [sp, #4]             ; 02252FEC 04408de5
-	bl       Sub_0208927C             ; 02252FF0 a1d8f8eb
+	bl       CanvasDrawText           ; 02252FF0 a1d8f8eb
 	add      r0, r5, #0x114           ; 02252FF4 450f85e2
-	bl       Sub_020892A4             ; 02252FF8 a9d8f8eb
+	bl       CanvasUpload             ; 02252FF8 a9d8f8eb
 .loc_02252FFC:
 	ldr      r0, [r6]                 ; 02252FFC 000096e5
 	b        .loc_02253074            ; 02253000 1b0000ea
@@ -7275,14 +7437,7 @@ Sub_02252E50::
 	bne      .loc_02253084            ; 02253008 1d00001a
 	bl       Display_02002078         ; 0225300C 19bcf6eb
 	mov      r4, r5                   ; 02253010 0540a0e1
-
-
-Sub_02253014::
-; General logic (not yet identified)
-; arm at 0x02253014, 0x30 bytes
-; calls: Sub_02253014
-; called from 1 known site(s)
-	.arm
+.loc_02253014:
 	lsl      r3, r4, #1               ; 02253014 8430a0e1
 	add      r1, r4, #1               ; 02253018 011084e2
 	add      r2, r0, r4, lsl #1       ; 0225301C 842080e0
@@ -7292,17 +7447,10 @@ Sub_02253014::
 	add      r1, r2, #0x800           ; 0225302C 021b82e2
 	cmp      r4, #0x80                ; 02253030 800054e3
 	strh     r3, [r1]                 ; 02253034 b030c1e1
-	blo      Sub_02253014             ; 02253038 f5ffff3a
+	blo      .loc_02253014            ; 02253038 f5ffff3a
 	bl       Display_02002024         ; 0225303C f8bbf6eb
 	mov      r4, #0                   ; 02253040 0040a0e3
-
-
-Sub_02253044::
-; General logic (not yet identified)
-; arm at 0x02253044, 0x60 bytes
-; calls: Sub_02253044
-; called from 1 known site(s)
-	.arm
+.loc_02253044:
 	lsl      r3, r4, #1               ; 02253044 8430a0e1
 	add      r1, r4, #1               ; 02253048 011084e2
 	add      r2, r0, r4, lsl #1       ; 0225304C 842080e0
@@ -7312,7 +7460,7 @@ Sub_02253044::
 	add      r1, r2, #0x800           ; 0225305C 021b82e2
 	cmp      r4, #0x80                ; 02253060 800054e3
 	strh     r3, [r1]                 ; 02253064 b030c1e1
-	blo      Sub_02253044             ; 02253068 f5ffff3a
+	blo      .loc_02253044            ; 02253068 f5ffff3a
 	ldr      r0, [pc, #0x2c]          ; 0225306C 2c009fe5
 	ldr      r0, [r0]                 ; 02253070 000090e5
 .loc_02253074:
@@ -7325,15 +7473,17 @@ Sub_02253044::
 	mov      r2, r0                   ; 02253088 0020a0e1
 	mov      r1, #2                   ; 0225308C 0210a0e3
 	mov      r3, #5                   ; 02253090 0530a0e3
-	bl       Sub_0207FB50             ; 02253094 adb2f8eb
+	bl       BgSetScroll              ; 02253094 adb2f8eb
 	add      sp, sp, #0x48            ; 02253098 48d08de2
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0225309C f88fbde8
 	.word    0x02263D90          ; 022530A0
 
 
-Sub_022530A4::
+Memcpy_022530A4::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Leaf function (calls nothing)
-; arm at 0x022530A4, 0x58 bytes
+; Contains a loop
+; arm at 0x022530A4, 0x88 bytes, class: memcpy
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 022530A4 10402de9
@@ -7360,34 +7510,27 @@ Sub_022530A4::
 	str      r2, [r0, #0x54]          ; 022530F0 542080e5
 	str      r2, [r0, #0x4c]          ; 022530F4 4c2080e5
 	str      r2, [r0, #0x50]          ; 022530F8 502080e5
-
-
-Sub_022530FC::
-; General logic (not yet identified)
-; arm at 0x022530FC, 0x30 bytes
-; calls: Sub_022530FC
-; called from 1 known site(s)
-	.arm
+.loc_022530FC:
 	add      r1, r0, r3, lsl #3       ; 022530FC 831180e0
 	str      r2, [r1, #0x2c]          ; 02253100 2c2081e5
 	add      r3, r3, #1               ; 02253104 013083e2
 	str      r2, [r1, #0x30]          ; 02253108 302081e5
 	cmp      r3, #3                   ; 0225310C 030053e3
-	blt      Sub_022530FC             ; 02253110 f9ffffba
+	blt      .loc_022530FC            ; 02253110 f9ffffba
 	ldr      r1, [pc, #4]             ; 02253114 04109fe5
 	str      r0, [r1]                 ; 02253118 000081e5
 	pop      {r4, pc}                 ; 0225311C 1080bde8
 	.word    0x02263E78          ; 02253120
 	; func pointer -> Sub_0225312C
 	.word    0x0225312C          ; 02253124
-	; func pointer -> Sub_022532DC
+	; func pointer -> Memcpy_022532DC
 	.word    0x022532DC          ; 02253128
 
 
 Sub_0225312C::
-; General logic (not yet identified)
-; arm at 0x0225312C, 0x110 bytes
-; calls: Sub_02253338, Sub_0225F1D0
+; Contains a loop
+; arm at 0x0225312C, 0x1B0 bytes
+; calls: Sub_02253338, Sub_0225F1D0, Sub_0226090C
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 0225312C f0412de9
@@ -7436,10 +7579,10 @@ Sub_0225312C::
 	pop      {r4, r5, r6, r7, r8, pc} ; 022531C8 f081bde8
 .loc_022531CC:
 	mov      r0, #0xd7                ; 022531CC d700a0e3
-	bl       Sub_0208BE88             ; 022531D0 2ce3f8eb
+	bl       SoundMark                ; 022531D0 2ce3f8eb
 	mov      r0, #0xf0                ; 022531D4 f000a0e3
-	bl       Sub_0208BE88             ; 022531D8 2ae3f8eb
-	bl       Sub_0208BEB4             ; 022531DC 34e3f8eb
+	bl       SoundMark                ; 022531D8 2ae3f8eb
+	bl       SoundLoadMarked          ; 022531DC 34e3f8eb
 	ldr      r0, [r5, #0x1c]          ; 022531E0 1c0095e5
 	tst      r0, #0x40000000          ; 022531E4 010110e3
 	orrne    r1, r0, #0x40            ; 022531E8 40108013
@@ -7466,20 +7609,13 @@ Sub_0225312C::
 	bl       Sub_0225F1D0             ; 02253230 e62f00eb
 	mov      r6, #0                   ; 02253234 0060a0e3
 	mov      r8, #0xd7                ; 02253238 d780a0e3
-
-
-Sub_0225323C::
-; General logic (not yet identified)
-; arm at 0x0225323C, 0xA0 bytes
-; calls: Thunk_0226090C, Sub_0225323C
-; called from 1 known site(s)
-	.arm
+.loc_0225323C:
 	add      r1, r5, r6, lsl #3       ; 0225323C 861185e0
 	ldr      r0, [r1, #0x30]          ; 02253240 300091e5
 	cmp      r0, r7                   ; 02253244 070050e1
 	beq      .loc_02253298            ; 02253248 1200000a
 	ldr      r0, [r1, #0x2c]          ; 0225324C 2c0091e5
-	bl       Thunk_0226090C           ; 02253250 ad3500eb
+	bl       Sub_0226090C             ; 02253250 ad3500eb
 	add      r2, r5, r6, lsl #3       ; 02253254 862185e0
 	ldr      r3, [r5, #0x50]          ; 02253258 503095e5
 	ldr      r1, [r2, #0x2c]          ; 0225325C 2c1092e5
@@ -7487,9 +7623,9 @@ Sub_0225323C::
 	cmp      r3, r1                   ; 02253264 010053e1
 	bne      .loc_0225328C            ; 02253268 0700001a
 	mov      r0, r8                   ; 0225326C 0800a0e1
-	bl       Sub_0208C2DC             ; 02253270 19e4f8eb
+	bl       SoundEffectStop          ; 02253270 19e4f8eb
 	mov      r0, r8                   ; 02253274 0800a0e1
-	bl       Sub_0208C1D4             ; 02253278 d5e3f8eb
+	bl       SoundEffectPlay          ; 02253278 d5e3f8eb
 	add      r0, r5, r6, lsl #3       ; 0225327C 860185e0
 	ldr      r0, [r0, #0x30]          ; 02253280 300090e5
 	ldr      r1, [r4, #8]             ; 02253284 081094e5
@@ -7498,11 +7634,11 @@ Sub_0225323C::
 	ldr      r0, [r2, #0x30]          ; 0225328C 300092e5
 	ldr      r1, [r4, #0xc]           ; 02253290 0c1094e5
 .loc_02253294:
-	bl       Sub_02084F00             ; 02253294 19c7f8eb
+	bl       ObjSetAnim               ; 02253294 19c7f8eb
 .loc_02253298:
 	add      r6, r6, #1               ; 02253298 016086e2
 	cmp      r6, #3                   ; 0225329C 030056e3
-	blt      Sub_0225323C             ; 022532A0 e5ffffba
+	blt      .loc_0225323C            ; 022532A0 e5ffffba
 	ldr      r0, [r5, #0x50]          ; 022532A4 500095e5
 	str      r0, [r5, #0x4c]          ; 022532A8 4c0085e5
 .loc_022532AC:
@@ -7514,7 +7650,7 @@ Sub_0225323C::
 	pop      {r4, r5, r6, r7, r8, pc} ; 022532BC f081bde8
 .loc_022532C0:
 	mov      r0, r5                   ; 022532C0 0500a0e1
-	bl       Sub_02079118             ; 022532C4 9397f8eb
+	bl       TaskDelete               ; 022532C4 9397f8eb
 	pop      {r4, r5, r6, r7, r8, pc} ; 022532C8 f081bde8
 	.word    0x00002710          ; 022532CC
 	.word    0x022624A0          ; 022532D0
@@ -7522,9 +7658,11 @@ Sub_0225323C::
 	.word    0x0000270F          ; 022532D8
 
 
-Sub_022532DC::
+Memcpy_022532DC::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Leaf function (calls nothing)
-; arm at 0x022532DC, 0x24 bytes
+; Contains a loop
+; arm at 0x022532DC, 0x5C bytes, class: memcpy
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 022532DC 70402de9
@@ -7536,14 +7674,7 @@ Sub_022532DC::
 	bl       ObjDestroy               ; 022532F4 aac6f8eb
 	mov      r5, #0                   ; 022532F8 0050a0e3
 	mvn      r4, #0                   ; 022532FC 0040e0e3
-
-
-Sub_02253300::
-; General logic (not yet identified)
-; arm at 0x02253300, 0x38 bytes
-; calls: Sub_02253300
-; called from 1 known site(s)
-	.arm
+.loc_02253300:
 	add      r0, r6, r5, lsl #3       ; 02253300 850186e0
 	ldr      r0, [r0, #0x30]          ; 02253304 300090e5
 	cmp      r0, r4                   ; 02253308 040050e1
@@ -7552,8 +7683,8 @@ Sub_02253300::
 .loc_02253314:
 	add      r5, r5, #1               ; 02253314 015085e2
 	cmp      r5, #3                   ; 02253318 030055e3
-	blt      Sub_02253300             ; 0225331C f7ffffba
-	bl       Sub_0208BF10             ; 02253320 fae2f8eb
+	blt      .loc_02253300            ; 0225331C f7ffffba
+	bl       SoundFreeLoaded          ; 02253320 fae2f8eb
 	ldr      r0, [pc, #8]             ; 02253324 08009fe5
 	mov      r1, #0                   ; 02253328 0010a0e3
 	str      r1, [r0]                 ; 0225332C 001080e5
@@ -7562,8 +7693,9 @@ Sub_02253300::
 
 
 Sub_02253338::
-; Leaf function (calls nothing)
-; arm at 0x02253338, 0x84 bytes
+; Contains a loop
+; arm at 0x02253338, 0x1D0 bytes
+; calls: Sub_0226090C
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 02253338 f84f2de9
@@ -7599,19 +7731,12 @@ Sub_02253338::
 	mov      r4, #0x65                ; 022533B0 6540a0e3
 	mov      fp, #7                   ; 022533B4 07b0a0e3
 	mvn      sl, #0                   ; 022533B8 00a0e0e3
-
-
-Sub_022533BC::
-; General logic (not yet identified)
-; arm at 0x022533BC, 0x11C bytes
-; calls: Thunk_0226090C, Sub_022533BC
-; called from 1 known site(s)
-	.arm
+.loc_022533BC:
 	add      r0, sb, r6, lsl #3       ; 022533BC 860189e0
 	ldr      r0, [r0, #0x2c]          ; 022533C0 2c0090e5
 	cmp      r0, sl                   ; 022533C4 0a0050e1
 	beq      .loc_02253430            ; 022533C8 1800000a
-	bl       Thunk_0226090C           ; 022533CC 4e3500eb
+	bl       Sub_0226090C             ; 022533CC 4e3500eb
 	mov      r1, #1                   ; 022533D0 0110a0e3
 	strb     r1, [sp, #0x1d]          ; 022533D4 1d10cde5
 	str      r4, [sp, #4]             ; 022533D8 04408de5
@@ -7639,7 +7764,7 @@ Sub_022533BC::
 .loc_02253430:
 	add      r6, r6, #1               ; 02253430 016086e2
 	cmp      r6, #3                   ; 02253434 030056e3
-	blt      Sub_022533BC             ; 02253438 dfffffba
+	blt      .loc_022533BC            ; 02253438 dfffffba
 	mov      r0, #0x65                ; 0225343C 6500a0e3
 	str      r0, [sp, #4]             ; 02253440 04008de5
 	ldrsh    r2, [r8, #0x12]          ; 02253444 f221d8e1
@@ -7679,14 +7804,7 @@ Sub_022533BC::
 	bl       ObjFlagsSet              ; 022534CC ecc6f8eb
 	mov      r6, r5                   ; 022534D0 0560a0e1
 	mvn      r5, #0                   ; 022534D4 0050e0e3
-
-
-Sub_022534D8::
-; General logic (not yet identified)
-; arm at 0x022534D8, 0x30 bytes
-; calls: Sub_022534D8
-; called from 1 known site(s)
-	.arm
+.loc_022534D8:
 	add      r0, sb, r4, lsl #3       ; 022534D8 840189e0
 	ldr      r0, [r0, #0x30]          ; 022534DC 300090e5
 	cmp      r0, r5                   ; 022534E0 050050e1
@@ -7696,15 +7814,15 @@ Sub_022534D8::
 .loc_022534F0:
 	add      r4, r4, #1               ; 022534F0 014084e2
 	cmp      r4, #3                   ; 022534F4 030054e3
-	blt      Sub_022534D8             ; 022534F8 f6ffffba
+	blt      .loc_022534D8            ; 022534F8 f6ffffba
 	add      sp, sp, #0x28            ; 022534FC 28d08de2
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02253500 f88fbde8
 	.word    0x000009B6          ; 02253504
 
 
 Sub_02253508::
-; General logic (not yet identified)
-; arm at 0x02253508, 0x144 bytes
+; Contains a loop
+; arm at 0x02253508, 0x1D4 bytes
 ; calls: Sub_02253BB8
 ; called from 1 known site(s)
 	.arm
@@ -7762,7 +7880,7 @@ Sub_02253508::
 	ldr      r0, [r8, #0x44]          ; 022535CC 440098e5
 	mov      r3, r4                   ; 022535D0 0430a0e1
 	add      r1, r1, r7               ; 022535D4 071081e0
-	bl       ScriptSub_0208511C       ; 022535D8 cfc6f8eb
+	bl       ObjMoveTo                ; 022535D8 cfc6f8eb
 	ldr      r0, [r8, #0x48]          ; 022535DC 480098e5
 	mov      r1, r5                   ; 022535E0 0510a0e1
 	bl       ObjFlagsClear            ; 022535E4 b0c6f8eb
@@ -7786,19 +7904,12 @@ Sub_02253508::
 	ldr      r0, [r8, #0x48]          ; 0225362C 480098e5
 	add      r1, r7, r1               ; 02253630 011087e0
 	add      r2, r4, r2               ; 02253634 022084e0
-	bl       ScriptSub_0208511C       ; 02253638 b7c6f8eb
+	bl       ObjMoveTo                ; 02253638 b7c6f8eb
 	mov      r5, #0                   ; 0225363C 0050a0e3
 	mov      r4, #2                   ; 02253640 0240a0e3
 	mov      sl, #0x2000              ; 02253644 02aaa0e3
 	mvn      sb, #0                   ; 02253648 0090e0e3
-
-
-Sub_0225364C::
-; General logic (not yet identified)
-; arm at 0x0225364C, 0x90 bytes
-; calls: Sub_0225364C
-; called from 1 known site(s)
-	.arm
+.loc_0225364C:
 	add      r0, r8, r5, lsl #3       ; 0225364C 850188e0
 	ldr      r0, [r0, #0x30]          ; 02253650 300090e5
 	cmp      r0, sb                   ; 02253654 090050e1
@@ -7829,11 +7940,11 @@ Sub_0225364C::
 	add      r1, r1, lr               ; 022536B8 0e1081e0
 	add      r2, ip, r2               ; 022536BC 02208ce0
 	add      r1, r7, r1               ; 022536C0 011087e0
-	bl       ScriptSub_0208511C       ; 022536C4 94c6f8eb
+	bl       ObjMoveTo                ; 022536C4 94c6f8eb
 .loc_022536C8:
 	add      r5, r5, #1               ; 022536C8 015085e2
 	cmp      r5, #3                   ; 022536CC 030055e3
-	blt      Sub_0225364C             ; 022536D0 ddffffba
+	blt      .loc_0225364C            ; 022536D0 ddffffba
 	pop      {r4, r5, r6, r7, r8, sb, sl, pc} ; 022536D4 f087bde8
 	.word    0x02263E78          ; 022536D8
 
@@ -7850,7 +7961,7 @@ Sub_022536DC::
 	cmp      r0, #0                   ; 022536EC 000050e3
 	beq      .loc_02253704            ; 022536F0 0300000a
 	ldr      r0, [r0, #0x44]          ; 022536F4 440090e5
-	bl       Sub_020850D8             ; 022536F8 76c6f8eb
+	bl       ObjGetFlags              ; 022536F8 76c6f8eb
 	tst      r0, #0x30                ; 022536FC 300010e3
 	moveq    r4, #1                   ; 02253700 0140a003
 .loc_02253704:
@@ -7859,9 +7970,11 @@ Sub_022536DC::
 	.word    0x02263E78          ; 0225370C
 
 
-Sub_02253710::
+Memcpy_02253710::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Leaf function (calls nothing)
-; arm at 0x02253710, 0x3C bytes
+; Contains a loop
+; arm at 0x02253710, 0x74 bytes, class: memcpy
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 02253710 f8402de9
@@ -7879,14 +7992,7 @@ Sub_02253710::
 	mov      r6, r5                   ; 02253740 0560a0e1
 	mov      r7, #0                   ; 02253744 0070a0e3
 	mvn      r5, #0                   ; 02253748 0050e0e3
-
-
-Sub_0225374C::
-; General logic (not yet identified)
-; arm at 0x0225374C, 0x38 bytes
-; calls: Sub_0225374C
-; called from 1 known site(s)
-	.arm
+.loc_0225374C:
 	add      r0, r4, r7, lsl #3       ; 0225374C 870184e0
 	ldr      r0, [r0, #0x30]          ; 02253750 300090e5
 	cmp      r0, r5                   ; 02253754 050050e1
@@ -7896,7 +8002,7 @@ Sub_0225374C::
 .loc_02253764:
 	add      r7, r7, #1               ; 02253764 017087e2
 	cmp      r7, #3                   ; 02253768 030057e3
-	blt      Sub_0225374C             ; 0225376C f6ffffba
+	blt      .loc_0225374C            ; 0225376C f6ffffba
 	ldr      r0, [r4, #0x1c]          ; 02253770 1c0094e5
 	orr      r0, r0, #4               ; 02253774 040080e3
 	str      r0, [r4, #0x1c]          ; 02253778 1c0084e5
@@ -7904,9 +8010,11 @@ Sub_0225374C::
 	.word    0x02263E78          ; 02253780
 
 
-Sub_02253784::
+Memcpy_02253784::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Leaf function (calls nothing)
-; arm at 0x02253784, 0x3C bytes
+; Contains a loop
+; arm at 0x02253784, 0x74 bytes, class: memcpy
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 02253784 f8402de9
@@ -7924,14 +8032,7 @@ Sub_02253784::
 	mov      r6, r5                   ; 022537B4 0560a0e1
 	mov      r7, #0                   ; 022537B8 0070a0e3
 	mvn      r5, #0                   ; 022537BC 0050e0e3
-
-
-Sub_022537C0::
-; General logic (not yet identified)
-; arm at 0x022537C0, 0x38 bytes
-; calls: Sub_022537C0
-; called from 1 known site(s)
-	.arm
+.loc_022537C0:
 	add      r0, r4, r7, lsl #3       ; 022537C0 870184e0
 	ldr      r0, [r0, #0x30]          ; 022537C4 300090e5
 	cmp      r0, r5                   ; 022537C8 050050e1
@@ -7941,7 +8042,7 @@ Sub_022537C0::
 .loc_022537D8:
 	add      r7, r7, #1               ; 022537D8 017087e2
 	cmp      r7, #3                   ; 022537DC 030057e3
-	blt      Sub_022537C0             ; 022537E0 f6ffffba
+	blt      .loc_022537C0            ; 022537E0 f6ffffba
 	ldr      r0, [r4, #0x1c]          ; 022537E4 1c0094e5
 	orr      r0, r0, #4               ; 022537E8 040080e3
 	str      r0, [r4, #0x1c]          ; 022537EC 1c0084e5
@@ -7952,7 +8053,7 @@ Sub_022537C0::
 Sub_022537F8::
 ; Leaf function (calls nothing)
 ; arm at 0x022537F8, 0x20 bytes
-; called from 2 known site(s)
+; called from 3 known site(s)
 	.arm
 	ldr      r0, [pc, #0x10]          ; 022537F8 10009fe5
 	ldr      r1, [r0]                 ; 022537FC 001090e5
@@ -8036,7 +8137,7 @@ Sub_0225387C::
 	mov      r0, r7                   ; 022538C4 0700a0e1
 	mov      r1, r5                   ; 022538C8 0510a0e1
 	mov      r2, r6                   ; 022538CC 0620a0e1
-	bl       Sub_020852CC             ; 022538D0 7dc6f8eb
+	bl       CacheMpu_020852CC        ; 022538D0 7dc6f8eb
 	cmp      r0, #0                   ; 022538D4 000050e3
 	movne    r4, #1                   ; 022538D8 0140a013
 .loc_022538DC:
@@ -8065,7 +8166,7 @@ Sub_022538E8::
 	cmp      r0, r1                   ; 02253918 010050e1
 	beq      .loc_02253930            ; 0225391C 0300000a
 	mov      r1, r4                   ; 02253920 0410a0e1
-	bl       Sub_020852CC             ; 02253924 68c6f8eb
+	bl       CacheMpu_020852CC        ; 02253924 68c6f8eb
 	cmp      r0, #0                   ; 02253928 000050e3
 	movne    r5, #1                   ; 0225392C 0150a013
 .loc_02253930:
@@ -8074,9 +8175,11 @@ Sub_022538E8::
 	.word    0x02263E78          ; 02253938
 
 
-Sub_0225393C::
+Memcpy_0225393C::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Leaf function (calls nothing)
-; arm at 0x0225393C, 0x38 bytes
+; Contains a loop
+; arm at 0x0225393C, 0x78 bytes, class: memcpy
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 0225393C f0412de9
@@ -8093,28 +8196,21 @@ Sub_0225393C::
 	cmp      r0, #0                   ; 02253968 000050e3
 	beq      .loc_022539A8            ; 0225396C 0d00000a
 	mov      r5, #0                   ; 02253970 0050a0e3
-
-
-Sub_02253974::
-; General logic (not yet identified)
-; arm at 0x02253974, 0x40 bytes
-; calls: Sub_02253974
-; called from 1 known site(s)
-	.arm
+.loc_02253974:
 	add      r0, r8, r5, lsl #3       ; 02253974 850188e0
 	ldr      r0, [r0, #0x30]          ; 02253978 300090e5
 	cmp      r0, r4                   ; 0225397C 040050e1
 	beq      .loc_0225399C            ; 02253980 0500000a
 	mov      r1, r7                   ; 02253984 0710a0e1
 	mov      r2, r6                   ; 02253988 0620a0e1
-	bl       Sub_020852CC             ; 0225398C 4ec6f8eb
+	bl       CacheMpu_020852CC        ; 0225398C 4ec6f8eb
 	cmp      r0, #0                   ; 02253990 000050e3
 	movne    r4, r5                   ; 02253994 0540a011
 	bne      .loc_022539A8            ; 02253998 0200001a
 .loc_0225399C:
 	add      r5, r5, #1               ; 0225399C 015085e2
 	cmp      r5, #3                   ; 022539A0 030055e3
-	blt      Sub_02253974             ; 022539A4 f2ffffba
+	blt      .loc_02253974            ; 022539A4 f2ffffba
 .loc_022539A8:
 	mov      r0, r4                   ; 022539A8 0400a0e1
 	pop      {r4, r5, r6, r7, r8, pc} ; 022539AC f081bde8
@@ -8124,7 +8220,7 @@ Sub_02253974::
 Sub_022539B4::
 ; General logic (not yet identified)
 ; arm at 0x022539B4, 0x48 bytes
-; calls: Sub_022539FC
+; calls: Memcpy_022539FC
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 022539B4 10402de9
@@ -8136,21 +8232,23 @@ Sub_022539B4::
 	ldr      r0, [r0, #0x2c]          ; 022539CC 2c0090e5
 	cmn      r0, #1                   ; 022539D0 010070e3
 	beq      .loc_022539E0            ; 022539D4 0100000a
-	bl       Sub_022539FC             ; 022539D8 070000eb
+	bl       Memcpy_022539FC          ; 022539D8 070000eb
 	pop      {r4, pc}                 ; 022539DC 1080bde8
 .loc_022539E0:
 	mov      r4, #3                   ; 022539E0 0340a0e3
 	mov      r0, r4                   ; 022539E4 0400a0e1
-	bl       Sub_0208C2DC             ; 022539E8 3be2f8eb
+	bl       SoundEffectStop          ; 022539E8 3be2f8eb
 	mov      r0, r4                   ; 022539EC 0400a0e1
-	bl       Sub_0208C1D4             ; 022539F0 f7e1f8eb
+	bl       SoundEffectPlay          ; 022539F0 f7e1f8eb
 	pop      {r4, pc}                 ; 022539F4 1080bde8
 	.word    0x02263E78          ; 022539F8
 
 
-Sub_022539FC::
+Memcpy_022539FC::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Leaf function (calls nothing)
-; arm at 0x022539FC, 0x14 bytes
+; Contains a loop
+; arm at 0x022539FC, 0x44 bytes, class: memcpy
 ; called from 1 known site(s)
 	.arm
 	ldr      r1, [pc, #0x38]          ; 022539FC 38109fe5
@@ -8158,14 +8256,7 @@ Sub_022539FC::
 	cmp      r3, #0                   ; 02253A04 000053e3
 	bxeq     lr                       ; 02253A08 1eff2f01
 	mov      r2, #0                   ; 02253A0C 0020a0e3
-
-
-Sub_02253A10::
-; General logic (not yet identified)
-; arm at 0x02253A10, 0x30 bytes
-; calls: Sub_02253A10
-; called from 1 known site(s)
-	.arm
+.loc_02253A10:
 	add      r1, r3, r2, lsl #3       ; 02253A10 821183e0
 	ldr      r1, [r1, #0x2c]          ; 02253A14 2c1091e5
 	cmp      r0, r1                   ; 02253A18 010050e1
@@ -8175,16 +8266,16 @@ Sub_02253A10::
 	bxne     lr                       ; 02253A28 1eff2f11
 	add      r2, r2, #1               ; 02253A2C 012082e2
 	cmp      r2, #3                   ; 02253A30 030052e3
-	blt      Sub_02253A10             ; 02253A34 f5ffffba
+	blt      .loc_02253A10            ; 02253A34 f5ffffba
 	bx       lr                       ; 02253A38 1eff2fe1
 	.word    0x02263E78          ; 02253A3C
 
 
 Sub_02253A40::
-; General logic (not yet identified)
-; arm at 0x02253A40, 0x44 bytes
-; calls: Sub_02260920
-; called from 2 known site(s)
+; Contains a loop
+; arm at 0x02253A40, 0x128 bytes
+; calls: Sub_02260920, Sub_0226090C
+; called from 3 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 02253A40 f8402de9
 	sub      sp, sp, #0x30            ; 02253A44 30d04de2
@@ -8203,14 +8294,7 @@ Sub_02253A40::
 	cmp      r7, r0                   ; 02253A78 000057e1
 	bne      .loc_02253AA4            ; 02253A7C 0800001a
 	mov      r2, #0                   ; 02253A80 0020a0e3
-
-
-Sub_02253A84::
-; General logic (not yet identified)
-; arm at 0x02253A84, 0xE4 bytes
-; calls: Sub_02253A84, Thunk_0226090C
-; called from 1 known site(s)
-	.arm
+.loc_02253A84:
 	add      r1, r6, r2, lsl #3       ; 02253A84 821186e0
 	ldr      r1, [r1, #0x2c]          ; 02253A88 2c1091e5
 	cmp      r1, r0                   ; 02253A8C 000051e1
@@ -8218,10 +8302,10 @@ Sub_02253A84::
 	beq      .loc_02253AA4            ; 02253A94 0200000a
 	add      r2, r2, #1               ; 02253A98 012082e2
 	cmp      r2, #3                   ; 02253A9C 030052e3
-	blt      Sub_02253A84             ; 02253AA0 f7ffffba
+	blt      .loc_02253A84            ; 02253AA0 f7ffffba
 .loc_02253AA4:
 	mov      r0, r5                   ; 02253AA4 0500a0e1
-	bl       Thunk_0226090C           ; 02253AA8 973300eb
+	bl       Sub_0226090C             ; 02253AA8 973300eb
 	add      r1, r6, r7, lsl #3       ; 02253AAC 871186e0
 	mov      r4, r0                   ; 02253AB0 0040a0e1
 	ldr      r0, [r1, #0x30]          ; 02253AB4 300091e5
@@ -8230,7 +8314,7 @@ Sub_02253A84::
 	ldr      r0, [r6, #0x44]          ; 02253AC0 440096e5
 	add      r1, sp, #8               ; 02253AC4 08108de2
 	add      r2, sp, #4               ; 02253AC8 04208de2
-	bl       Sub_02084E94             ; 02253ACC f0c4f8eb
+	bl       ObjGetPosition           ; 02253ACC f0c4f8eb
 	mov      r2, #0x65                ; 02253AD0 6520a0e3
 	mov      r1, #7                   ; 02253AD4 0710a0e3
 	mov      r0, #1                   ; 02253AD8 0100a0e3
@@ -8263,7 +8347,7 @@ Sub_02253A84::
 	b        .loc_02253B50            ; 02253B44 010000ea
 .loc_02253B48:
 	ldr      r1, [r4, #0xc]           ; 02253B48 0c1094e5
-	bl       Sub_02084F00             ; 02253B4C ebc4f8eb
+	bl       ObjSetAnim               ; 02253B4C ebc4f8eb
 .loc_02253B50:
 	add      r0, r6, r7, lsl #3       ; 02253B50 870186e0
 	str      r5, [r0, #0x2c]          ; 02253B54 2c5080e5
@@ -8273,10 +8357,12 @@ Sub_02253A84::
 	.word    0x000009B6          ; 02253B64
 
 
-Sub_02253B68::
+Memcpy_02253B68::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Leaf function (calls nothing)
-; arm at 0x02253B68, 0x1C bytes
-; called from 2 known site(s)
+; Contains a loop
+; arm at 0x02253B68, 0x50 bytes, class: memcpy
+; called from 3 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 02253B68 70402de9
 	ldr      r0, [pc, #0x40]          ; 02253B6C 40009fe5
@@ -8285,14 +8371,7 @@ Sub_02253B68::
 	popeq    {r4, r5, r6, pc}         ; 02253B78 7080bd08
 	mov      r5, #0                   ; 02253B7C 0050a0e3
 	mvn      r4, #0                   ; 02253B80 0040e0e3
-
-
-Sub_02253B84::
-; General logic (not yet identified)
-; arm at 0x02253B84, 0x34 bytes
-; calls: Sub_02253B84
-; called from 1 known site(s)
-	.arm
+.loc_02253B84:
 	add      r0, r6, r5, lsl #3       ; 02253B84 850186e0
 	ldr      r0, [r0, #0x30]          ; 02253B88 300090e5
 	cmp      r0, r4                   ; 02253B8C 040050e1
@@ -8304,14 +8383,15 @@ Sub_02253B84::
 .loc_02253BA4:
 	add      r5, r5, #1               ; 02253BA4 015085e2
 	cmp      r5, #3                   ; 02253BA8 030055e3
-	blt      Sub_02253B84             ; 02253BAC f4ffffba
+	blt      .loc_02253B84            ; 02253BAC f4ffffba
 	pop      {r4, r5, r6, pc}         ; 02253BB0 7080bde8
 	.word    0x02263E78          ; 02253BB4
 
 
 Sub_02253BB8::
 ; Leaf function (calls nothing)
-; arm at 0x02253BB8, 0xB4 bytes
+; Contains a loop
+; arm at 0x02253BB8, 0x108 bytes
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 02253BB8 f8402de9
@@ -8352,7 +8432,7 @@ Sub_02253BB8::
 	ldr      r1, [r5, #0x58]          ; 02253C30 581095e5
 	ldr      r0, [r5, #0x44]          ; 02253C34 440095e5
 	ldrsh    r1, [r1]                 ; 02253C38 f010d1e1
-	bl       Sub_02084F00             ; 02253C3C afc4f8eb
+	bl       ObjSetAnim               ; 02253C3C afc4f8eb
 	ldr      r2, [r5, #0x58]          ; 02253C40 582095e5
 	ldr      r0, [r5, #0x48]          ; 02253C44 480095e5
 	ldrsh    r1, [r2, #2]             ; 02253C48 f210d2e1
@@ -8361,17 +8441,10 @@ Sub_02253BB8::
 	ldr      r1, [r5, #0x58]          ; 02253C54 581095e5
 	ldr      r0, [r5, #0x48]          ; 02253C58 480095e5
 	ldrsh    r1, [r1, #0x12]          ; 02253C5C f211d1e1
-	bl       Sub_02084F00             ; 02253C60 a6c4f8eb
+	bl       ObjSetAnim               ; 02253C60 a6c4f8eb
 	mov      r4, #0                   ; 02253C64 0040a0e3
 	mvn      r7, #0                   ; 02253C68 0070e0e3
-
-
-Sub_02253C6C::
-; General logic (not yet identified)
-; arm at 0x02253C6C, 0x54 bytes
-; calls: Sub_02253C6C
-; called from 1 known site(s)
-	.arm
+.loc_02253C6C:
 	add      r0, r5, r4, lsl #3       ; 02253C6C 840185e0
 	ldr      r0, [r0, #0x30]          ; 02253C70 300090e5
 	cmp      r0, r7                   ; 02253C74 070050e1
@@ -8388,7 +8461,7 @@ Sub_02253C6C::
 .loc_02253CA0:
 	add      r4, r4, #1               ; 02253CA0 014084e2
 	cmp      r4, #3                   ; 02253CA4 030054e3
-	blt      Sub_02253C6C             ; 02253CA8 efffffba
+	blt      .loc_02253C6C            ; 02253CA8 efffffba
 .loc_02253CAC:
 	mov      r0, r6                   ; 02253CAC 0600a0e1
 	pop      {r3, r4, r5, r6, r7, pc} ; 02253CB0 f880bde8
@@ -8436,8 +8509,8 @@ Sub_02253CC0::
 
 Sub_02253D28::
 ; General logic (not yet identified)
-; arm at 0x02253D28, 0xBC bytes
-; calls: Sub_0225C7D8, Sub_0225C888, Sub_02253DE4
+; arm at 0x02253D28, 0x29C bytes
+; calls: Sub_0225C7D8, Power_0225C888, Sub_0225468C, Sub_02256564, Sub_02254B8C, Sub_02254BAC, Sub_0225B6B8, Sub_0225E998 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 02253D28 38402de9
@@ -8455,7 +8528,7 @@ Sub_02253D28::
 	ldr      r0, [r4, #0x40]          ; 02253D54 400094e5
 	cmp      r0, #0                   ; 02253D58 000050e3
 	beq      .loc_02253D74            ; 02253D5C 0400000a
-	bl       Sub_0225C888             ; 02253D60 c82200eb
+	bl       Power_0225C888           ; 02253D60 c82200eb
 	cmp      r0, #0                   ; 02253D64 000050e3
 	moveq    r0, #0                   ; 02253D68 0000a003
 	streq    r0, [r4, #0x40]          ; 02253D6C 40008405
@@ -8482,7 +8555,7 @@ Sub_02253D28::
 	cmp      r2, r1                   ; 02253DB8 010052e1
 	bgt      .loc_02253DF0            ; 02253DBC 0b0000ca
 	cmp      r2, #0x190               ; 02253DC0 190e52e3
-	blt      Sub_02253DE4             ; 02253DC4 060000ba
+	blt      .loc_02253DE4            ; 02253DC4 060000ba
 	beq      .loc_02253EA0            ; 02253DC8 3400000a
 	sub      r0, r1, #1               ; 02253DCC 010041e2
 	cmp      r2, r0                   ; 02253DD0 000052e1
@@ -8490,14 +8563,7 @@ Sub_02253D28::
 	cmp      r2, r1                   ; 02253DD8 010052e1
 	beq      .loc_02253ECC            ; 02253DDC 3a00000a
 	pop      {r3, r4, r5, pc}         ; 02253DE0 3880bde8
-
-
-Sub_02253DE4::
-; General logic (not yet identified)
-; arm at 0x02253DE4, 0x1E0 bytes
-; calls: Sub_0225468C, Sub_02256564, Sub_02254B8C, Sub_02254BAC, Sub_0225B6B8, Sub_0225E998, Sub_0225F194, Sub_022537F8 ...
-; called from 1 known site(s)
-	.arm
+.loc_02253DE4:
 	cmp      r2, #0                   ; 02253DE4 000052e3
 	beq      .loc_02253E3C            ; 02253DE8 1300000a
 	pop      {r3, r4, r5, pc}         ; 02253DEC 3880bde8
@@ -8629,7 +8695,7 @@ Sub_02253DE4::
 	pop      {r3, r4, r5, pc}         ; 02253F94 3880bde8
 .loc_02253F98:
 	mov      r0, r4                   ; 02253F98 0400a0e1
-	bl       Sub_02079118             ; 02253F9C 5d94f8eb
+	bl       TaskDelete               ; 02253F9C 5d94f8eb
 	pop      {r3, r4, r5, pc}         ; 02253FA0 3880bde8
 	.word    0x00000192          ; 02253FA4
 	.word    0x00000708          ; 02253FA8
@@ -8644,11 +8710,11 @@ Sub_02253DE4::
 Sub_02253FC4::
 ; General logic (not yet identified)
 ; arm at 0x02253FC4, 0x30 bytes
-; calls: Sub_02253B68, Sub_02253A40
+; calls: Memcpy_02253B68, Sub_02253A40
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02253FC4 08402de9
-	bl       Sub_02253B68             ; 02253FC8 e6feffeb
+	bl       Memcpy_02253B68          ; 02253FC8 e6feffeb
 	mov      r0, #3                   ; 02253FCC 0300a0e3
 	mov      r1, #0                   ; 02253FD0 0010a0e3
 	bl       Sub_02253A40             ; 02253FD4 99feffeb
@@ -8674,13 +8740,13 @@ Sub_02253FF4::
 	bl       Sub_020E27AC             ; 02254004 e839faeb
 	ldr      r0, [r0, #8]             ; 02254008 080090e5
 	bl       Sub_0210CD64             ; 0225400C 54e3faeb
-	bl       Sub_020AC8E4             ; 02254010 3362f9eb
+	bl       ItemGetRecord            ; 02254010 3362f9eb
 	ldrsh    r0, [r0, #4]             ; 02254014 f400d0e1
 	bl       MsgGetStringBank7        ; 02254018 15c9faeb
 	mov      r1, r0                   ; 0225401C 0010a0e1
 	mov      r4, #0                   ; 02254020 0040a0e3
 	mov      r0, r4                   ; 02254024 0400a0e1
-	bl       Sub_020A513C             ; 02254028 4344f9eb
+	bl       MsgNameSlotSet           ; 02254028 4344f9eb
 	ldr      r0, [r5, #0x64]          ; 0225402C 640095e5
 	bl       Sub_022599B0             ; 02254030 5e1600eb
 	mov      r0, #2                   ; 02254034 0200a0e3
@@ -8689,7 +8755,7 @@ Sub_02253FF4::
 	mov      r1, r4                   ; 02254040 0410a0e1
 	mov      r2, #3                   ; 02254044 0320a0e3
 	mov      r3, #1                   ; 02254048 0130a0e3
-	bl       Sub_0207FC98             ; 0225404C 11aff8eb
+	bl       BgSetPriorities          ; 0225404C 11aff8eb
 	pop      {r3, r4, r5, pc}         ; 02254050 3880bde8
 
 
@@ -8709,7 +8775,7 @@ Sub_02254054::
 	ldr      r0, [r0, #8]             ; 02254070 080090e5
 	bl       Sub_0210CD64             ; 02254074 3ae3faeb
 	ldrsh    r1, [r4, #0x1c]          ; 02254078 fc11d4e1
-	bl       Sub_020AD52C             ; 0225407C 2a65f9eb
+	bl       InventoryRaiseCount      ; 0225407C 2a65f9eb
 	cmp      r0, #0                   ; 02254080 000050e3
 	bne      .loc_02254094            ; 02254084 0200001a
 	mov      r0, #0x14                ; 02254088 1400a0e3
@@ -8724,7 +8790,7 @@ Sub_02254054::
 	mov      r2, #3                   ; 022540A8 0320a0e3
 	mov      r3, #1                   ; 022540AC 0130a0e3
 	str      ip, [sp]                 ; 022540B0 00c08de5
-	bl       Sub_0207FC98             ; 022540B4 f7aef8eb
+	bl       BgSetPriorities          ; 022540B4 f7aef8eb
 	add      sp, sp, #4               ; 022540B8 04d08de2
 	pop      {r3, r4, pc}             ; 022540BC 1880bde8
 
@@ -8787,7 +8853,7 @@ Sub_02254108::
 Sub_02254124::
 ; Leaf function (calls nothing)
 ; arm at 0x02254124, 0x7C bytes
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 02254124 f0412de9
 	ldr      r8, [pc, #0x64]          ; 02254128 64809fe5
@@ -8827,9 +8893,8 @@ Sub_02254124::
 
 
 Sub_022541A0::
-; General logic (not yet identified)
-; arm at 0x022541A0, 0x50 bytes
-; calls: Sub_022541F0
+; Leaf function (calls nothing)
+; arm at 0x022541A0, 0x478 bytes
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, lr}     ; 022541A0 f0402de9
@@ -8846,19 +8911,13 @@ Sub_022541A0::
 	cmp      r2, r1                   ; 022541CC 010052e1
 	bgt      .loc_02254214            ; 022541D0 0f0000ca
 	cmp      r2, #0x190               ; 022541D4 190e52e3
-	blt      Sub_022541F0             ; 022541D8 040000ba
+	blt      .loc_022541F0            ; 022541D8 040000ba
 	beq      .loc_022543DC            ; 022541DC 7e00000a
 	cmp      r2, r1                   ; 022541E0 010052e1
 	beq      .loc_02254418            ; 022541E4 8b00000a
 	add      sp, sp, #0x34            ; 022541E8 34d08de2
 	pop      {r4, r5, r6, r7, pc}     ; 022541EC f080bde8
-
-
-Sub_022541F0::
-; Leaf function (calls nothing)
-; arm at 0x022541F0, 0x428 bytes
-; called from 1 known site(s)
-	.arm
+.loc_022541F0:
 	cmp      r2, #0                   ; 022541F0 000052e3
 	bgt      .loc_02254204            ; 022541F4 020000ca
 	beq      .loc_02254248            ; 022541F8 1200000a
@@ -8886,7 +8945,7 @@ Sub_022541F0::
 	pop      {r4, r5, r6, r7, pc}     ; 02254244 f080bde8
 .loc_02254248:
 	mov      r0, #9                   ; 02254248 0900a0e3
-	bl       Sub_0208BE88             ; 0225424C 0ddff8eb
+	bl       SoundMark                ; 0225424C 0ddff8eb
 	mov      r4, #0                   ; 02254250 0040a0e3
 	mov      r5, #1                   ; 02254254 0150a0e3
 	rsb      r1, r5, #0x3e8           ; 02254258 fa1f65e2
@@ -8915,7 +8974,7 @@ Sub_022541F0::
 	mov      r2, r5                   ; 022542B4 0520a0e1
 	mov      r3, r7                   ; 022542B8 0730a0e1
 	str      ip, [sp]                 ; 022542BC 00c08de5
-	bl       Sub_0207FC98             ; 022542C0 74aef8eb
+	bl       BgSetPriorities          ; 022542C0 74aef8eb
 .loc_022542C4:
 	ldr      r0, [r6, #0x2c]          ; 022542C4 2c0096e5
 	cmp      r0, #0                   ; 022542C8 000050e3
@@ -8931,7 +8990,7 @@ Sub_022541F0::
 	tst      r0, #0x40                ; 022542EC 400010e3
 	bne      .loc_022542FC            ; 022542F0 0100001a
 	mov      r0, #9                   ; 022542F4 0900a0e3
-	bl       Sub_0208C1D4             ; 022542F8 b5dff8eb
+	bl       SoundEffectPlay          ; 022542F8 b5dff8eb
 .loc_022542FC:
 	add      r0, r6, #0x3c            ; 022542FC 3c0086e2
 	sub      ip, sp, #0xc             ; 02254300 0cc04de2
@@ -8945,7 +9004,7 @@ Sub_022541F0::
 	stm      r4, {r0, r1}             ; 0225431C 030084e8
 	ldm      ip, {r1, r2, r3}         ; 02254320 0e009ce8
 	mov      r0, #0x20                ; 02254324 2000a0e3
-	bl       ScriptSub_02097930       ; 02254328 800df9eb
+	bl       CurveInit                ; 02254328 800df9eb
 	mov      r0, #0xc8                ; 0225432C c800a0e3
 	add      sp, sp, #0x34            ; 02254330 34d08de2
 	str      r0, [r6, #0x20]          ; 02254334 200086e5
@@ -8955,7 +9014,7 @@ Sub_022541F0::
 	tst      r0, #0x40                ; 02254340 400010e3
 	bne      .loc_02254350            ; 02254344 0100001a
 	mov      r0, #9                   ; 02254348 0900a0e3
-	bl       Sub_0208C1D4             ; 0225434C a0dff8eb
+	bl       SoundEffectPlay          ; 0225434C a0dff8eb
 .loc_02254350:
 	add      r0, r6, #0x3c            ; 02254350 3c0086e2
 	sub      ip, sp, #0xc             ; 02254354 0cc04de2
@@ -8969,7 +9028,7 @@ Sub_022541F0::
 	stm      r4, {r0, r1}             ; 02254370 030084e8
 	ldm      ip, {r1, r2, r3}         ; 02254374 0e009ce8
 	mov      r0, #0x20                ; 02254378 2000a0e3
-	bl       ScriptSub_02097930       ; 0225437C 6b0df9eb
+	bl       CurveInit                ; 0225437C 6b0df9eb
 	mov      r0, #0xc8                ; 02254380 c800a0e3
 	add      sp, sp, #0x34            ; 02254384 34d08de2
 	str      r0, [r6, #0x20]          ; 02254388 200086e5
@@ -8985,7 +9044,7 @@ Sub_022541F0::
 	pop      {r4, r5, r6, r7, pc}     ; 022543AC f080bde8
 .loc_022543B0:
 	add      r0, r6, #0x3c            ; 022543B0 3c0086e2
-	bl       Sub_02097A24             ; 022543B4 9a0df9eb
+	bl       CurveStep                ; 022543B4 9a0df9eb
 	cmp      r0, #0                   ; 022543B8 000050e3
 	moveq    r0, #0x190               ; 022543BC 190ea003
 	streq    r0, [r6, #0x20]          ; 022543C0 20008605
@@ -9024,42 +9083,43 @@ Sub_022541F0::
 	movlt    r0, #0x258               ; 02254438 960fa0b3
 	addlt    sp, sp, #0x34            ; 0225443C 34d08db2
 	strlt    r0, [r6, #0x20]          ; 02254440 200086b5
-	.thumb
-	strh     r0, [r6, #6]             ; 02254444 f080
-	.hword   0xB8BD              ; 02254446
-	.word    0xE3110008          ; 02254448
-	.word    0x0A00000A          ; 0225444C
-	.word    0xEBF897DA          ; 02254450
-	.word    0xE59F11AC          ; 02254454
-	.word    0xE1100001          ; 02254458
-	.word    0x0A000006          ; 0225445C
-	.word    0xE5960024          ; 02254460
-	.word    0xE3100040          ; 02254464
-	.word    0x1A000001          ; 02254468
-	.word    0xE3A00001          ; 0225446C
-	.word    0xEBF8DF57          ; 02254470
-	.word    0xE3A00F96          ; 02254474
-	.word    0xE5860020          ; 02254478
-	.word    0xE5960034          ; 0225447C
-	.word    0xE3100010          ; 02254480
-	.word    0x0A000009          ; 02254484
-	.word    0xEBF89BB8          ; 02254488
-	.word    0xE3500000          ; 0225448C
-	.word    0x0A000006          ; 02254490
-	.word    0xE5960024          ; 02254494
-	.word    0xE3100040          ; 02254498
-	.word    0x1A000001          ; 0225449C
-	.word    0xE3A00001          ; 022544A0
-	.word    0xEBF8DF4A          ; 022544A4
-	.word    0xE3A00F96          ; 022544A8
-	.word    0xE5860020          ; 022544AC
-	.word    0xE5960034          ; 022544B0
-	.word    0xE28DD034          ; 022544B4
-	.word    0xE3100001          ; 022544B8
-	.word    0x13A00F96          ; 022544BC
-	.word    0x15860020          ; 022544C0
-	.word    0xE8BD80F0          ; 022544C4
-	.arm
+	poplt    {r4, r5, r6, r7, pc}     ; 02254444 f080bdb8
+	tst      r1, #8                   ; 02254448 080011e3
+	beq      .loc_0225447C            ; 0225444C 0a00000a
+	bl       PadGetPressed            ; 02254450 da97f8eb
+	ldr      r1, [pc, #0x1ac]         ; 02254454 ac119fe5
+	tst      r0, r1                   ; 02254458 010010e1
+	beq      .loc_0225447C            ; 0225445C 0600000a
+	ldr      r0, [r6, #0x24]          ; 02254460 240096e5
+	tst      r0, #0x40                ; 02254464 400010e3
+	bne      .loc_02254474            ; 02254468 0100001a
+	mov      r0, #1                   ; 0225446C 0100a0e3
+	bl       SoundEffectPlay          ; 02254470 57dff8eb
+.loc_02254474:
+	mov      r0, #0x258               ; 02254474 960fa0e3
+	str      r0, [r6, #0x20]          ; 02254478 200086e5
+.loc_0225447C:
+	ldr      r0, [r6, #0x34]          ; 0225447C 340096e5
+	tst      r0, #0x10                ; 02254480 100010e3
+	beq      .loc_022544B0            ; 02254484 0900000a
+	bl       Thunk_0207B370           ; 02254488 b89bf8eb
+	cmp      r0, #0                   ; 0225448C 000050e3
+	beq      .loc_022544B0            ; 02254490 0600000a
+	ldr      r0, [r6, #0x24]          ; 02254494 240096e5
+	tst      r0, #0x40                ; 02254498 400010e3
+	bne      .loc_022544A8            ; 0225449C 0100001a
+	mov      r0, #1                   ; 022544A0 0100a0e3
+	bl       SoundEffectPlay          ; 022544A4 4adff8eb
+.loc_022544A8:
+	mov      r0, #0x258               ; 022544A8 960fa0e3
+	str      r0, [r6, #0x20]          ; 022544AC 200086e5
+.loc_022544B0:
+	ldr      r0, [r6, #0x34]          ; 022544B0 340096e5
+	add      sp, sp, #0x34            ; 022544B4 34d08de2
+	tst      r0, #1                   ; 022544B8 010010e3
+	movne    r0, #0x258               ; 022544BC 960fa013
+	strne    r0, [r6, #0x20]          ; 022544C0 20008615
+	pop      {r4, r5, r6, r7, pc}     ; 022544C4 f080bde8
 .loc_022544C8:
 	ldr      r0, [r6, #0x30]          ; 022544C8 300096e5
 	cmp      r0, #0                   ; 022544CC 000050e3
@@ -9075,7 +9135,7 @@ Sub_022541F0::
 	tst      r0, #0x40                ; 022544F0 400010e3
 	bne      .loc_02254500            ; 022544F4 0100001a
 	mov      r0, #9                   ; 022544F8 0900a0e3
-	bl       Sub_0208C1D4             ; 022544FC 34dff8eb
+	bl       SoundEffectPlay          ; 022544FC 34dff8eb
 .loc_02254500:
 	add      r0, r6, #0x3c            ; 02254500 3c0086e2
 	sub      ip, sp, #0xc             ; 02254504 0cc04de2
@@ -9089,7 +9149,7 @@ Sub_022541F0::
 	stm      r4, {r0, r1}             ; 02254520 030084e8
 	mov      r0, #0x20                ; 02254524 2000a0e3
 	ldm      ip, {r1, r2, r3}         ; 02254528 0e009ce8
-	bl       ScriptSub_02097930       ; 0225452C ff0cf9eb
+	bl       CurveInit                ; 0225452C ff0cf9eb
 	ldr      r0, [r6, #0x1c]          ; 02254530 1c0096e5
 	add      sp, sp, #0x34            ; 02254534 34d08de2
 	add      r0, r0, #1               ; 02254538 010080e2
@@ -9100,7 +9160,7 @@ Sub_022541F0::
 	tst      r0, #0x40                ; 02254548 400010e3
 	bne      .loc_02254558            ; 0225454C 0100001a
 	mov      r0, #9                   ; 02254550 0900a0e3
-	bl       Sub_0208C1D4             ; 02254554 1edff8eb
+	bl       SoundEffectPlay          ; 02254554 1edff8eb
 .loc_02254558:
 	add      r0, r6, #0x3c            ; 02254558 3c0086e2
 	sub      ip, sp, #0xc             ; 0225455C 0cc04de2
@@ -9114,7 +9174,7 @@ Sub_022541F0::
 	stm      r4, {r0, r1}             ; 02254578 030084e8
 	mov      r0, #0x20                ; 0225457C 2000a0e3
 	ldm      ip, {r1, r2, r3}         ; 02254580 0e009ce8
-	bl       ScriptSub_02097930       ; 02254584 e90cf9eb
+	bl       CurveInit                ; 02254584 e90cf9eb
 	ldr      r0, [r6, #0x1c]          ; 02254588 1c0096e5
 	add      sp, sp, #0x34            ; 0225458C 34d08de2
 	add      r0, r0, #1               ; 02254590 010080e2
@@ -9131,7 +9191,7 @@ Sub_022541F0::
 	pop      {r4, r5, r6, r7, pc}     ; 022545B8 f080bde8
 .loc_022545BC:
 	add      r0, r6, #0x3c            ; 022545BC 3c0086e2
-	bl       Sub_02097A24             ; 022545C0 170df9eb
+	bl       CurveStep                ; 022545C0 170df9eb
 	cmp      r0, #0                   ; 022545C4 000050e3
 	ldreq    r0, [pc, #0x2c]          ; 022545C8 2c009f05
 	streq    r0, [r6, #0x20]          ; 022545CC 20008605
@@ -9143,7 +9203,7 @@ Sub_022541F0::
 	pop      {r4, r5, r6, r7, pc}     ; 022545E4 f080bde8
 .loc_022545E8:
 	mov      r0, r6                   ; 022545E8 0600a0e1
-	bl       Sub_02079118             ; 022545EC c992f8eb
+	bl       TaskDelete               ; 022545EC c992f8eb
 	add      sp, sp, #0x34            ; 022545F0 34d08de2
 	pop      {r4, r5, r6, r7, pc}     ; 022545F4 f080bde8
 	.word    0x00000191          ; 022545F8
@@ -9174,7 +9234,7 @@ Sub_02254618::
 	mov      r1, #1                   ; 02254640 0110a0e3
 	mov      r2, #2                   ; 02254644 0220a0e3
 	str      ip, [sp]                 ; 02254648 00c08de5
-	bl       Sub_0207FC98             ; 0225464C 91adf8eb
+	bl       BgSetPriorities          ; 0225464C 91adf8eb
 .loc_02254650:
 	ldr      r0, [r4, #0x38]          ; 02254650 380094e5
 	bl       ObjDestroy               ; 02254654 d2c1f8eb
@@ -9303,7 +9363,7 @@ Sub_022546E4::
 .loc_022547CC:
 	mov      sb, #0x64                ; 022547CC 6490a0e3
 	mov      r0, sb                   ; 022547D0 0900a0e1
-	bl       Thunk_02088128           ; 022547D4 53cef8eb
+	bl       ImageLoad                ; 022547D4 53cef8eb
 	mov      r8, #0                   ; 022547D8 0080a0e3
 	mov      r7, #2                   ; 022547DC 0270a0e3
 	mov      r6, #0x10                ; 022547E0 1060a0e3
@@ -9400,7 +9460,7 @@ Sub_022546E4::
 	mov      r7, #0x20                ; 02254944 2070a0e3
 	ldm      r6, {r1, r2, r3}         ; 02254948 0e0096e8
 	mov      r0, r7                   ; 0225494C 0700a0e1
-	bl       ScriptSub_02097930       ; 02254950 f60bf9eb
+	bl       CurveInit                ; 02254950 f60bf9eb
 	add      r0, sl, #0x6c            ; 02254954 6c008ae2
 	sub      r6, sp, #0xc             ; 02254958 0c604de2
 	; ptr 0x02260A78
@@ -9413,9 +9473,9 @@ Sub_022546E4::
 	stm      r4, {r0, r1}             ; 02254974 030084e8
 	mov      r0, r7                   ; 02254978 0700a0e1
 	ldm      r6, {r1, r2, r3}         ; 0225497C 0e0096e8
-	bl       ScriptSub_02097930       ; 02254980 ea0bf9eb
+	bl       CurveInit                ; 02254980 ea0bf9eb
 	mov      r0, #0xd0                ; 02254984 d000a0e3
-	bl       Sub_0208C1D4             ; 02254988 11def8eb
+	bl       SoundEffectPlay          ; 02254988 11def8eb
 	mov      r0, #0xd1                ; 0225498C d100a0e3
 	str      r0, [sl, #0x9c]          ; 02254990 9c008ae5
 	ldr      r1, [sl, #0x24]          ; 02254994 24109ae5
@@ -9439,7 +9499,7 @@ Sub_022546E4::
 	mov      r7, #0x10                ; 022549D4 1070a0e3
 	ldm      r6, {r1, r2, r3}         ; 022549D8 0e0096e8
 	mov      r0, r7                   ; 022549DC 0700a0e1
-	bl       ScriptSub_02097930       ; 022549E0 d20bf9eb
+	bl       CurveInit                ; 022549E0 d20bf9eb
 	add      r0, sl, #0x6c            ; 022549E4 6c008ae2
 	sub      r6, sp, #0xc             ; 022549E8 0c604de2
 	; ptr 0x02260A90
@@ -9452,9 +9512,9 @@ Sub_022546E4::
 	stm      r4, {r0, r1}             ; 02254A04 030084e8
 	mov      r0, r7                   ; 02254A08 0700a0e1
 	ldm      r6, {r1, r2, r3}         ; 02254A0C 0e0096e8
-	bl       ScriptSub_02097930       ; 02254A10 c60bf9eb
+	bl       CurveInit                ; 02254A10 c60bf9eb
 	mov      r0, #0xd0                ; 02254A14 d000a0e3
-	bl       Sub_0208C1D4             ; 02254A18 edddf8eb
+	bl       SoundEffectPlay          ; 02254A18 edddf8eb
 	mov      r0, #0xd2                ; 02254A1C d200a0e3
 	str      r0, [sl, #0x9c]          ; 02254A20 9c008ae5
 	ldr      r1, [sl, #0x24]          ; 02254A24 24109ae5
@@ -9466,10 +9526,10 @@ Sub_022546E4::
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02254A3C f88fbde8
 .loc_02254A40:
 	add      r0, sl, #0x3c            ; 02254A40 3c008ae2
-	bl       Sub_02097A24             ; 02254A44 f60bf9eb
+	bl       CurveStep                ; 02254A44 f60bf9eb
 	mov      r5, r0                   ; 02254A48 0050a0e1
 	add      r0, sl, #0x6c            ; 02254A4C 6c008ae2
-	bl       Sub_02097A24             ; 02254A50 f30bf9eb
+	bl       CurveStep                ; 02254A50 f30bf9eb
 	cmp      r5, #0                   ; 02254A54 000055e3
 	cmpeq    r0, #0                   ; 02254A58 00005003
 	bne      .loc_02254A94            ; 02254A5C 0c00001a
@@ -9481,9 +9541,9 @@ Sub_022546E4::
 	mov      r1, r5                   ; 02254A74 0510a0e1
 	bl       ObjFlagsSet              ; 02254A78 81c1f8eb
 	ldr      r0, [sl, #0x9c]          ; 02254A7C 9c009ae5
-	bl       Sub_0208C1D4             ; 02254A80 d3ddf8eb
+	bl       SoundEffectPlay          ; 02254A80 d3ddf8eb
 	mov      r0, #0xd0                ; 02254A84 d000a0e3
-	bl       Sub_0208C2DC             ; 02254A88 13def8eb
+	bl       SoundEffectStop          ; 02254A88 13def8eb
 	str      r4, [sl, #0x20]          ; 02254A8C 20408ae5
 	b        .loc_02254AB0            ; 02254A90 060000ea
 .loc_02254A94:
@@ -9523,7 +9583,7 @@ Sub_022546E4::
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02254B14 f88fbde8
 .loc_02254B18:
 	mov      r0, sl                   ; 02254B18 0a00a0e1
-	bl       Sub_02079118             ; 02254B1C 7d91f8eb
+	bl       TaskDelete               ; 02254B1C 7d91f8eb
 	add      sp, sp, #0x68            ; 02254B20 68d08de2
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02254B24 f88fbde8
 	.word    0x000016A8          ; 02254B28
@@ -9552,7 +9612,7 @@ Sub_02254B44::
 	ldr      r0, [r4, #0x30]          ; 02254B68 300094e5
 	bl       Sub_020872E4             ; 02254B6C dcc9f8eb
 	mov      r0, #0x64                ; 02254B70 6400a0e3
-	bl       Thunk_02088148           ; 02254B74 73cdf8eb
+	bl       ImageFree                ; 02254B74 73cdf8eb
 	ldr      r0, [pc, #8]             ; 02254B78 08009fe5
 	mov      r1, #0                   ; 02254B7C 0010a0e3
 	str      r1, [r0]                 ; 02254B80 001080e5
@@ -9563,7 +9623,7 @@ Sub_02254B44::
 Sub_02254B8C::
 ; Leaf function (calls nothing)
 ; arm at 0x02254B8C, 0x20 bytes
-; called from 2 known site(s)
+; called from 3 known site(s)
 	.arm
 	ldr      r0, [pc, #0x10]          ; 02254B8C 10009fe5
 	ldr      r1, [r0]                 ; 02254B90 001090e5
@@ -9577,7 +9637,7 @@ Sub_02254B8C::
 
 Sub_02254BAC::
 ; General logic (not yet identified)
-; arm at 0x02254BAC, 0x6C bytes
+; arm at 0x02254BAC, 0x18 bytes
 ; calls: Sub_02254C18
 ; called from 2 known site(s)
 	.arm
@@ -9587,32 +9647,39 @@ Sub_02254BAC::
 	moveq    r0, #1                   ; 02254BB8 0100a003
 	movne    r0, #0                   ; 02254BBC 0000a013
 	pop      {r3, pc}                 ; 02254BC0 0880bde8
-	.word    0xE59F1044          ; 02254BC4
-	.word    0xE5912000          ; 02254BC8
-	.word    0xE3520000          ; 02254BCC
-	.word    0x012FFF1E          ; 02254BD0
-	.word    0xE3500000          ; 02254BD4
-	.word    0x03A00E19          ; 02254BD8
-	.word    0x05820020          ; 02254BDC
-	.word    0x012FFF1E          ; 02254BE0
-	.word    0xE3500001          ; 02254BE4
-	.word    0x03A00F96          ; 02254BE8
-	.word    0x05820020          ; 02254BEC
-	.word    0x012FFF1E          ; 02254BF0
-	.word    0xE3500002          ; 02254BF4
-	.word    0x0592101C          ; 02254BF8
-	.word    0x059F0010          ; 02254BFC
-	.word    0x01510000          ; 02254C00
-	.word    0x03A000C8          ; 02254C04
-	.word    0x05820020          ; 02254C08
-	.word    0xE12FFF1E          ; 02254C0C
+
+
+Sub_02254BC4::
+; Leaf function (calls nothing)
+; arm at 0x02254BC4, 0x54 bytes
+; called from 1 known site(s)
+	.arm
+	ldr      r1, [pc, #0x44]          ; 02254BC4 44109fe5
+	ldr      r2, [r1]                 ; 02254BC8 002091e5
+	cmp      r2, #0                   ; 02254BCC 000052e3
+	bxeq     lr                       ; 02254BD0 1eff2f01
+	cmp      r0, #0                   ; 02254BD4 000050e3
+	moveq    r0, #0x190               ; 02254BD8 190ea003
+	streq    r0, [r2, #0x20]          ; 02254BDC 20008205
+	bxeq     lr                       ; 02254BE0 1eff2f01
+	cmp      r0, #1                   ; 02254BE4 010050e3
+	moveq    r0, #0x258               ; 02254BE8 960fa003
+	streq    r0, [r2, #0x20]          ; 02254BEC 20008205
+	bxeq     lr                       ; 02254BF0 1eff2f01
+	cmp      r0, #2                   ; 02254BF4 020050e3
+	ldreq    r1, [r2, #0x1c]          ; 02254BF8 1c109205
+	ldreq    r0, [pc, #0x10]          ; 02254BFC 10009f05
+	cmpeq    r1, r0                   ; 02254C00 00005101
+	moveq    r0, #0xc8                ; 02254C04 c800a003
+	streq    r0, [r2, #0x20]          ; 02254C08 20008205
+	bx       lr                       ; 02254C0C 1eff2fe1
 	.word    0x02263E7C          ; 02254C10
 	.word    0x000016A8          ; 02254C14
 
 
 Sub_02254C18::
 ; Leaf function (calls nothing)
-; arm at 0x02254C18, 0x70 bytes
+; arm at 0x02254C18, 0x54 bytes
 ; called from 2 known site(s)
 	.arm
 	ldr      r1, [pc, #0x40]          ; 02254C18 40109fe5
@@ -9636,19 +9703,27 @@ Sub_02254C18::
 	.word    0x02263E7C          ; 02254C60
 	.word    0x0000270F          ; 02254C64
 	.word    0x000016A8          ; 02254C68
-	.word    0xE59F0010          ; 02254C6C
-	.word    0xE5900000          ; 02254C70
-	.word    0xE3500000          ; 02254C74
-	.word    0x15900024          ; 02254C78
-	.word    0x03A00000          ; 02254C7C
-	.word    0xE12FFF1E          ; 02254C80
+
+
+Sub_02254C6C::
+; Leaf function (calls nothing)
+; arm at 0x02254C6C, 0x1C bytes
+; called from 1 known site(s)
+	.arm
+	ldr      r0, [pc, #0x10]          ; 02254C6C 10009fe5
+	ldr      r0, [r0]                 ; 02254C70 000090e5
+	cmp      r0, #0                   ; 02254C74 000050e3
+	ldrne    r0, [r0, #0x24]          ; 02254C78 24009015
+	moveq    r0, #0                   ; 02254C7C 0000a003
+	bx       lr                       ; 02254C80 1eff2fe1
 	.word    0x02263E7C          ; 02254C84
 
 
 Sub_02254C88::
 ; Uses multiply instructions
-; arm at 0x02254C88, 0x90 bytes
-; calls: Sub_02254D30
+; Contains a loop
+; arm at 0x02254C88, 0x17C bytes
+; calls: Sub_02260920
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 02254C88 f8402de9
@@ -9686,31 +9761,17 @@ Sub_02254C88::
 	sub      r0, ip, #1               ; 02254D00 01004ce2
 	str      r0, [r4, #0x34]          ; 02254D04 340084e5
 	cmp      r6, #0                   ; 02254D08 000056e3
-	ble      Sub_02254D30             ; 02254D0C 070000da
+	ble      .loc_02254D30            ; 02254D0C 070000da
 	mov      r3, ip                   ; 02254D10 0c30a0e1
 	mov      r0, #0x68                ; 02254D14 6800a0e3
-
-
-Sub_02254D18::
-; Uses multiply instructions
-; arm at 0x02254D18, 0x18 bytes
-; calls: Sub_02254D18
-; called from 1 known site(s)
-	.arm
+.loc_02254D18:
 	mul      r1, ip, r0               ; 02254D18 9c0001e0
 	ldr      r2, [r4, #0x10]          ; 02254D1C 102094e5
 	add      ip, ip, #1               ; 02254D20 01c08ce2
 	str      r3, [r2, r1]             ; 02254D24 013082e7
 	cmp      ip, r6                   ; 02254D28 06005ce1
-	blt      Sub_02254D18             ; 02254D2C f9ffffba
-
-
-Sub_02254D30::
-; General logic (not yet identified)
-; arm at 0x02254D30, 0x9C bytes
-; calls: Sub_02260920
-; called from 1 known site(s)
-	.arm
+	blt      .loc_02254D18            ; 02254D2C f9ffffba
+.loc_02254D30:
 	mov      r0, #3                   ; 02254D30 0300a0e3
 	strh     r5, [r4, #0x44]          ; 02254D34 b454c4e1
 	bl       Sub_02260920             ; 02254D38 f82e00eb
@@ -9750,21 +9811,14 @@ Sub_02254D30::
 	bl       ObjCreate                ; 02254DC0 f9bef8eb
 	str      r0, [r4, #0x20]          ; 02254DC4 200084e5
 	mov      r5, r6                   ; 02254DC8 0650a0e1
-
-
-Sub_02254DCC::
-; General logic (not yet identified)
-; arm at 0x02254DCC, 0x38 bytes
-; calls: Sub_02254DCC
-; called from 1 known site(s)
-	.arm
+.loc_02254DCC:
 	add      r0, r4, r7, lsl #2       ; 02254DCC 070184e0
 	ldr      r0, [r0, #0x14]          ; 02254DD0 140090e5
 	mov      r1, r5                   ; 02254DD4 0510a0e1
 	bl       ObjFlagsSet              ; 02254DD8 a9c0f8eb
 	add      r7, r7, #1               ; 02254DDC 017087e2
 	cmp      r7, #4                   ; 02254DE0 040057e3
-	blt      Sub_02254DCC             ; 02254DE4 f8ffffba
+	blt      .loc_02254DCC            ; 02254DE4 f8ffffba
 	mov      r0, r4                   ; 02254DE8 0400a0e1
 	pop      {r3, r4, r5, r6, r7, pc} ; 02254DEC f880bde8
 	.word    0x02173614          ; 02254DF0
@@ -9806,9 +9860,10 @@ Sub_02254E04::
 
 
 Sub_02254E5C::
-; General logic (not yet identified)
-; arm at 0x02254E5C, 0x2C bytes
-; calls: Sub_02254EB8
+; Uses multiply instructions
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x02254E5C, 0xC0 bytes
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 02254E5C 70402de9
@@ -9820,16 +9875,9 @@ Sub_02254E5C::
 	ldr      r0, [r5, #8]             ; 02254E74 080095e5
 	mov      r4, #0                   ; 02254E78 0040a0e3
 	cmp      r0, #0                   ; 02254E7C 000050e3
-	ble      Sub_02254EB8             ; 02254E80 0c0000da
+	ble      .loc_02254EB8            ; 02254E80 0c0000da
 	mov      r6, #0x68                ; 02254E84 6860a0e3
-
-
-Sub_02254E88::
-; Uses multiply instructions
-; arm at 0x02254E88, 0x30 bytes
-; calls: Sub_02254E88
-; called from 1 known site(s)
-	.arm
+.loc_02254E88:
 	mul      r1, r4, r6               ; 02254E88 940601e0
 	ldr      r2, [r5, #0x10]          ; 02254E8C 102095e5
 	ldr      r0, [r2, r1]             ; 02254E90 010092e7
@@ -9842,29 +9890,16 @@ Sub_02254E88::
 	ldr      r0, [r5, #8]             ; 02254EA8 080095e5
 	add      r4, r4, #1               ; 02254EAC 014084e2
 	cmp      r4, r0                   ; 02254EB0 000054e1
-	blt      Sub_02254E88             ; 02254EB4 f3ffffba
-
-
-Sub_02254EB8::
-; General logic (not yet identified)
-; arm at 0x02254EB8, 0x4 bytes
-; called from 1 known site(s)
-	.arm
+	blt      .loc_02254E88            ; 02254EB4 f3ffffba
+.loc_02254EB8:
 	mov      r4, #0                   ; 02254EB8 0040a0e3
-
-
-Sub_02254EBC::
-; General logic (not yet identified)
-; arm at 0x02254EBC, 0x60 bytes
-; calls: Sub_02254EBC
-; called from 1 known site(s)
-	.arm
+.loc_02254EBC:
 	add      r0, r5, r4, lsl #2       ; 02254EBC 040185e0
 	ldr      r0, [r0, #0x14]          ; 02254EC0 140090e5
 	bl       ObjDestroy               ; 02254EC4 b6bff8eb
 	add      r4, r4, #1               ; 02254EC8 014084e2
 	cmp      r4, #4                   ; 02254ECC 040054e3
-	blt      Sub_02254EBC             ; 02254ED0 f9ffffba
+	blt      .loc_02254EBC            ; 02254ED0 f9ffffba
 	ldr      r4, [r5, #0x10]          ; 02254ED4 104095e5
 	cmp      r4, #0                   ; 02254ED8 000054e3
 	beq      .loc_02254EE4            ; 02254EDC 0000000a
@@ -9887,9 +9922,12 @@ Sub_02254EBC::
 	.word    0x02173614          ; 02254F18
 
 
-Sub_02254F1C::
+Memcpy_02254F1C::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
+; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x02254F1C, 0x20 bytes
+; Contains a loop
+; arm at 0x02254F1C, 0x5C bytes, class: memcpy
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 02254F1C f0412de9
@@ -9900,14 +9938,7 @@ Sub_02254F1C::
 	pople    {r4, r5, r6, r7, r8, pc} ; 02254F30 f081bdd8
 	mov      r8, r4                   ; 02254F34 0480a0e1
 	mov      r7, #0x68                ; 02254F38 6870a0e3
-
-
-Sub_02254F3C::
-; Uses multiply instructions
-; arm at 0x02254F3C, 0x3C bytes
-; calls: Sub_02254F3C
-; called from 1 known site(s)
-	.arm
+.loc_02254F3C:
 	mul      r5, r4, r7               ; 02254F3C 940705e0
 	ldr      r1, [r6, #0x10]          ; 02254F40 101096e5
 	ldr      r0, [r1, r5]             ; 02254F44 050091e7
@@ -9922,7 +9953,7 @@ Sub_02254F3C::
 	ldr      r0, [r6, #8]             ; 02254F64 080096e5
 	add      r4, r4, #1               ; 02254F68 014084e2
 	cmp      r4, r0                   ; 02254F6C 000054e1
-	blt      Sub_02254F3C             ; 02254F70 f1ffffba
+	blt      .loc_02254F3C            ; 02254F70 f1ffffba
 	pop      {r4, r5, r6, r7, r8, pc} ; 02254F74 f081bde8
 
 
@@ -9930,7 +9961,7 @@ Sub_02254F78::
 ; General logic (not yet identified)
 ; arm at 0x02254F78, 0x78 bytes
 ; calls: Thunk_02256558, Sub_0225512C
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 02254F78 f8402de9
 	sub      sp, sp, #0x20            ; 02254F7C 20d04de2
@@ -9968,7 +9999,7 @@ Sub_02254FF0::
 ; Contains a loop
 ; arm at 0x02254FF0, 0x13C bytes
 ; calls: Sub_0225512C
-; called from 4 known site(s)
+; called from 5 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 02254FF0 f0412de9
 	sub      sp, sp, #0x20            ; 02254FF4 20d04de2
@@ -10061,8 +10092,10 @@ Sub_02254FF0::
 
 
 Sub_0225512C::
+; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x0225512C, 0x78 bytes
+; Contains a loop
+; arm at 0x0225512C, 0x230 bytes
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0225512C f04f2de9
@@ -10095,14 +10128,7 @@ Sub_0225512C::
 	mvn      r0, #0                   ; 02255198 0000e0e3
 	sub      r4, sp, #0xc             ; 0225519C 0c404de2
 	str      r0, [sp, #0x1c]          ; 022551A0 1c008de5
-
-
-Sub_022551A4::
-; Uses multiply instructions
-; arm at 0x022551A4, 0x1B8 bytes
-; calls: Sub_022551A4
-; called from 1 known site(s)
-	.arm
+.loc_022551A4:
 	ldr      r2, [sl, #0xc]           ; 022551A4 0c209ae5
 	mov      r0, #0x68                ; 022551A8 6800a0e3
 	mul      r6, r2, r0               ; 022551AC 920006e0
@@ -10173,7 +10199,7 @@ Sub_022551A4::
 	stm      ip, {r0, r1}             ; 022552AC 03008ce8
 	mov      r0, r8                   ; 022552B0 0800a0e1
 	ldm      r4, {r1, r2, r3}         ; 022552B4 0e0094e8
-	bl       ScriptSub_02097930       ; 022552B8 9c09f9eb
+	bl       CurveInit                ; 022552B8 9c09f9eb
 	ldr      r0, [sp, #0x1c]          ; 022552BC 1c009de5
 	cmp      r7, r0                   ; 022552C0 000057e1
 	bne      .loc_022552D4            ; 022552C4 0200001a
@@ -10212,7 +10238,7 @@ Sub_022551A4::
 	ldr      r0, [sp, #0x68]          ; 02255344 68009de5
 	add      fp, fp, #1               ; 02255348 01b08be2
 	cmp      fp, r0                   ; 0225534C 00005be1
-	blt      Sub_022551A4             ; 02255350 93ffffba
+	blt      .loc_022551A4            ; 02255350 93ffffba
 	add      sp, sp, #0x44            ; 02255354 44d08de2
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02255358 f08fbde8
 
@@ -10234,8 +10260,10 @@ Sub_0225535C::
 
 
 Sub_0225537C::
+; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x0225537C, 0x30 bytes
+; Contains a loop
+; arm at 0x0225537C, 0x17C bytes
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 0225537C f0472de9
@@ -10250,14 +10278,7 @@ Sub_0225537C::
 	mov      r4, r7                   ; 022553A0 0740a0e1
 	mov      r6, #2                   ; 022553A4 0260a0e3
 	mov      sl, #0x68                ; 022553A8 68a0a0e3
-
-
-Sub_022553AC::
-; Uses multiply instructions
-; arm at 0x022553AC, 0x10C bytes
-; calls: Sub_022554B8
-; called from 1 known site(s)
-	.arm
+.loc_022553AC:
 	mul      r1, r7, sl               ; 022553AC 970a01e0
 	ldr      r2, [sb, #0x10]          ; 022553B0 102099e5
 	ldr      r0, [r2, r1]             ; 022553B4 010092e7
@@ -10280,14 +10301,14 @@ Sub_022553AC::
 	b        .loc_022554E0            ; 022553F8 380000ea
 .loc_022553FC:
 	add      r0, r8, #0xc             ; 022553FC 0c0088e2
-	bl       Sub_02097A24             ; 02255400 8709f9eb
+	bl       CurveStep                ; 02255400 8709f9eb
 	cmp      r0, #0                   ; 02255404 000050e3
-	bne      Sub_022554B8             ; 02255408 2a00001a
+	bne      .loc_022554B8            ; 02255408 2a00001a
 	ldr      r0, [r8, #4]             ; 0225540C 040098e5
 	sub      r0, r0, #1               ; 02255410 010040e2
 	str      r0, [r8, #4]             ; 02255414 040088e5
 	cmp      r0, #0                   ; 02255418 000050e3
-	ble      Sub_022554B8             ; 0225541C 250000da
+	ble      .loc_022554B8            ; 0225541C 250000da
 	ldr      r1, [r8, #0x4c]          ; 02255420 4c1098e5
 	mov      ip, r5                   ; 02255424 05c0a0e1
 	str      r1, [r8, #0x3c]          ; 02255428 3c1088e5
@@ -10325,15 +10346,8 @@ Sub_022553AC::
 	stm      ip, {r0, r1}             ; 022554A8 03008ce8
 	ldr      r0, [r8, #0x64]          ; 022554AC 640098e5
 	ldm      r5, {r1, r2, r3}         ; 022554B0 0e0095e8
-	bl       ScriptSub_02097930       ; 022554B4 1d09f9eb
-
-
-Sub_022554B8::
-; General logic (not yet identified)
-; arm at 0x022554B8, 0x40 bytes
-; calls: Sub_022553AC
-; called from 1 known site(s)
-	.arm
+	bl       CurveInit                ; 022554B4 1d09f9eb
+.loc_022554B8:
 	ldr      r0, [r8, #8]             ; 022554B8 080098e5
 	ldr      r1, [r8, #0x2c]          ; 022554BC 2c1098e5
 	ldr      r2, [r8, #0x30]          ; 022554C0 302098e5
@@ -10348,7 +10362,7 @@ Sub_022554B8::
 	ldr      r0, [sb, #8]             ; 022554E0 080099e5
 	add      r7, r7, #1               ; 022554E4 017087e2
 	cmp      r7, r0                   ; 022554E8 000057e1
-	blt      Sub_022553AC             ; 022554EC aeffffba
+	blt      .loc_022553AC            ; 022554EC aeffffba
 	add      sp, sp, #0x10            ; 022554F0 10d08de2
 	pop      {r4, r5, r6, r7, r8, sb, sl, pc} ; 022554F4 f087bde8
 
@@ -10410,8 +10424,8 @@ Sub_022554F8::
 
 Sub_022555A4::
 ; General logic (not yet identified)
-; arm at 0x022555A4, 0x9C bytes
-; calls: Sub_022565A0, Sub_02255640
+; arm at 0x022555A4, 0xBC bytes
+; calls: Sub_022565A0
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 022555A4 10402de9
@@ -10448,19 +10462,13 @@ Sub_022555A4::
 	str      r2, [r4, #0x38]          ; 0225561C 382084e5
 	strle    r0, [r4, #0x3c]          ; 02255620 3c0084d5
 	strle    r2, [r4, #0x40]          ; 02255624 402084d5
-	ble      Sub_02255640             ; 02255628 040000da
+	ble      .loc_02255640            ; 02255628 040000da
 	cmp      r0, #0x1f                ; 0225562C 1f0050e3
 	movge    r1, #0x1f                ; 02255630 1f10a0a3
 	subge    r0, r1, #0x21            ; 02255634 210041a2
 	strge    r1, [r4, #0x3c]          ; 02255638 3c1084a5
 	strge    r0, [r4, #0x40]          ; 0225563C 400084a5
-
-
-Sub_02255640::
-; Leaf function (calls nothing)
-; arm at 0x02255640, 0x20 bytes
-; called from 1 known site(s)
-	.arm
+.loc_02255640:
 	ldr      r2, [r4, #0x3c]          ; 02255640 3c2094e5
 	ldr      r0, [r4, #0x34]          ; 02255644 340094e5
 	orr      r1, r2, r2, lsl #5       ; 02255648 821282e1
@@ -10503,16 +10511,16 @@ Sub_02255660::
 	beq      .loc_022556E4            ; 022556B0 0b00000a
 	mov      r7, #0xf6                ; 022556B4 f670a0e3
 	mov      r0, r7                   ; 022556B8 0700a0e1
-	bl       Sub_0208C3C0             ; 022556BC 3fdbf8eb
+	bl       SoundEffectIsPlaying     ; 022556BC 3fdbf8eb
 	cmp      r0, #0                   ; 022556C0 000050e3
 	bne      .loc_022557E0            ; 022556C4 4500001a
 	mov      r0, #0xf4                ; 022556C8 f400a0e3
-	bl       Sub_0208C2DC             ; 022556CC 02dbf8eb
+	bl       SoundEffectStop          ; 022556CC 02dbf8eb
 	mov      r0, r7                   ; 022556D0 0700a0e1
-	bl       Sub_0208C1D4             ; 022556D4 bedaf8eb
+	bl       SoundEffectPlay          ; 022556D4 bedaf8eb
 .loc_022556D8:
 	mov      r0, #0xf8                ; 022556D8 f800a0e3
-	bl       Sub_0208C2DC             ; 022556DC fedaf8eb
+	bl       SoundEffectStop          ; 022556DC fedaf8eb
 	b        .loc_022557E0            ; 022556E0 3e0000ea
 .loc_022556E4:
 	tst      r1, #0x100000            ; 022556E4 010611e3
@@ -10533,13 +10541,13 @@ Sub_02255660::
 	beq      .loc_02255744            ; 02255718 0900000a
 	mov      r7, #0xf4                ; 0225571C f470a0e3
 	mov      r0, r7                   ; 02255720 0700a0e1
-	bl       Sub_0208C3C0             ; 02255724 25dbf8eb
+	bl       SoundEffectIsPlaying     ; 02255724 25dbf8eb
 	cmp      r0, #0                   ; 02255728 000050e3
 	bne      .loc_022557E0            ; 0225572C 2b00001a
 	mov      r0, r7                   ; 02255730 0700a0e1
-	bl       Sub_0208C1D4             ; 02255734 a6daf8eb
+	bl       SoundEffectPlay          ; 02255734 a6daf8eb
 	mov      r0, #0xf6                ; 02255738 f600a0e3
-	bl       Sub_0208C2DC             ; 0225573C e6daf8eb
+	bl       SoundEffectStop          ; 0225573C e6daf8eb
 	b        .loc_022556D8            ; 02255740 e4ffffea
 .loc_02255744:
 	tst      r0, #0x100000            ; 02255744 010610e3
@@ -10550,7 +10558,7 @@ Sub_02255660::
 	tst      r0, #0x80000             ; 02255754 020710e3
 	beq      .loc_022557E0            ; 02255758 2000000a
 	add      r0, r4, #0x108           ; 0225575C 420f84e2
-	bl       Sub_0208C2DC             ; 02255760 dddaf8eb
+	bl       SoundEffectStop          ; 02255760 dddaf8eb
 	add      r0, r4, #0x108           ; 02255764 420f84e2
 .loc_02255768:
 	b        .loc_022557DC            ; 02255768 1b0000ea
@@ -10564,13 +10572,13 @@ Sub_02255660::
 	beq      .loc_022557B4            ; 02255784 0a00000a
 	mov      r7, #0xf8                ; 02255788 f870a0e3
 	mov      r0, r7                   ; 0225578C 0700a0e1
-	bl       Sub_0208C3C0             ; 02255790 0adbf8eb
+	bl       SoundEffectIsPlaying     ; 02255790 0adbf8eb
 	cmp      r0, #0                   ; 02255794 000050e3
 	bne      .loc_022557E0            ; 02255798 1000001a
 	mov      r0, #0xf4                ; 0225579C f400a0e3
-	bl       Sub_0208C2DC             ; 022557A0 cddaf8eb
+	bl       SoundEffectStop          ; 022557A0 cddaf8eb
 	mov      r0, #0xf6                ; 022557A4 f600a0e3
-	bl       Sub_0208C2DC             ; 022557A8 cbdaf8eb
+	bl       SoundEffectStop          ; 022557A8 cbdaf8eb
 	mov      r0, r7                   ; 022557AC 0700a0e1
 	b        .loc_02255768            ; 022557B0 ecffffea
 .loc_022557B4:
@@ -10584,17 +10592,17 @@ Sub_02255660::
 	mov      r7, #0x108               ; 022557CC 427fa0e3
 .loc_022557D0:
 	mov      r0, r7                   ; 022557D0 0700a0e1
-	bl       Sub_0208C2DC             ; 022557D4 c0daf8eb
+	bl       SoundEffectStop          ; 022557D4 c0daf8eb
 	mov      r0, r7                   ; 022557D8 0700a0e1
 .loc_022557DC:
-	bl       Sub_0208C1D4             ; 022557DC 7cdaf8eb
+	bl       SoundEffectPlay          ; 022557DC 7cdaf8eb
 .loc_022557E0:
 	ldr      r0, [r6, #4]             ; 022557E0 040096e5
 	tst      r0, #0x10                ; 022557E4 100010e3
 	beq      .loc_02255800            ; 022557E8 0400000a
 	mov      r7, #0xdd                ; 022557EC dd70a0e3
 	mov      r0, r7                   ; 022557F0 0700a0e1
-	bl       Sub_0208C2DC             ; 022557F4 b8daf8eb
+	bl       SoundEffectStop          ; 022557F4 b8daf8eb
 	mov      r0, r7                   ; 022557F8 0700a0e1
 	b        .loc_0225580C            ; 022557FC 020000ea
 .loc_02255800:
@@ -10602,7 +10610,7 @@ Sub_02255660::
 	beq      .loc_02255810            ; 02255804 0100000a
 	mov      r0, #0xdc                ; 02255808 dc00a0e3
 .loc_0225580C:
-	bl       Sub_0208C1D4             ; 0225580C 70daf8eb
+	bl       SoundEffectPlay          ; 0225580C 70daf8eb
 .loc_02255810:
 	ldr      r0, [r6, #4]             ; 02255810 040096e5
 	tst      r0, #0x40                ; 02255814 400010e3
@@ -10614,7 +10622,7 @@ Sub_02255660::
 	beq      .loc_02255848            ; 02255828 0600000a
 	mov      r7, #0xf4                ; 0225582C f470a0e3
 	mov      r0, r7                   ; 02255830 0700a0e1
-	bl       Sub_0208C3C0             ; 02255834 e1daf8eb
+	bl       SoundEffectIsPlaying     ; 02255834 e1daf8eb
 	cmp      r0, #0                   ; 02255838 000050e3
 	bne      .loc_02255914            ; 0225583C 3400001a
 	mov      r0, r7                   ; 02255840 0700a0e1
@@ -10642,7 +10650,7 @@ Sub_02255660::
 	beq      .loc_022558A0            ; 02255880 0600000a
 	mov      r7, #0xe4                ; 02255884 e470a0e3
 	mov      r0, r7                   ; 02255888 0700a0e1
-	bl       Sub_0208C3C0             ; 0225588C cbdaf8eb
+	bl       SoundEffectIsPlaying     ; 0225588C cbdaf8eb
 	cmp      r0, #0                   ; 02255890 000050e3
 	bne      .loc_02255914            ; 02255894 1e00001a
 	mov      r0, #0xe5                ; 02255898 e500a0e3
@@ -10652,7 +10660,7 @@ Sub_02255660::
 	beq      .loc_022558C4            ; 022558A4 0600000a
 	mov      r7, #0xe5                ; 022558A8 e570a0e3
 	mov      r0, r7                   ; 022558AC 0700a0e1
-	bl       Sub_0208C3C0             ; 022558B0 c2daf8eb
+	bl       SoundEffectIsPlaying     ; 022558B0 c2daf8eb
 	cmp      r0, #0                   ; 022558B4 000050e3
 	bne      .loc_02255914            ; 022558B8 1500001a
 	mov      r0, #0xe4                ; 022558BC e400a0e3
@@ -10662,7 +10670,7 @@ Sub_02255660::
 	beq      .loc_022558E8            ; 022558C8 0600000a
 	ldr      r7, [pc, #0xe0]          ; 022558CC e0709fe5
 	mov      r0, r7                   ; 022558D0 0700a0e1
-	bl       Sub_0208C3C0             ; 022558D4 b9daf8eb
+	bl       SoundEffectIsPlaying     ; 022558D4 b9daf8eb
 	cmp      r0, #0                   ; 022558D8 000050e3
 	bne      .loc_02255914            ; 022558DC 0c00001a
 	add      r0, r7, #1               ; 022558E0 010087e2
@@ -10672,15 +10680,15 @@ Sub_02255660::
 	beq      .loc_02255914            ; 022558EC 0800000a
 	ldr      r7, [pc, #0xc0]          ; 022558F0 c0709fe5
 	mov      r0, r7                   ; 022558F4 0700a0e1
-	bl       Sub_0208C3C0             ; 022558F8 b0daf8eb
+	bl       SoundEffectIsPlaying     ; 022558F8 b0daf8eb
 	cmp      r0, #0                   ; 022558FC 000050e3
 	bne      .loc_02255914            ; 02255900 0300001a
 	sub      r0, r7, #1               ; 02255904 010047e2
 .loc_02255908:
-	bl       Sub_0208C2DC             ; 02255908 73daf8eb
+	bl       SoundEffectStop          ; 02255908 73daf8eb
 	mov      r0, r7                   ; 0225590C 0700a0e1
 .loc_02255910:
-	bl       Sub_0208C1D4             ; 02255910 2fdaf8eb
+	bl       SoundEffectPlay          ; 02255910 2fdaf8eb
 .loc_02255914:
 	ldr      r0, [r6, #4]             ; 02255914 040096e5
 	tst      r0, #0x8000              ; 02255918 020910e3
@@ -10689,27 +10697,27 @@ Sub_02255660::
 	beq      .loc_0225593C            ; 02255924 0400000a
 	mov      r7, #0xfa                ; 02255928 fa70a0e3
 	mov      r0, r7                   ; 0225592C 0700a0e1
-	bl       Sub_0208C2DC             ; 02255930 69daf8eb
+	bl       SoundEffectStop          ; 02255930 69daf8eb
 	mov      r0, r7                   ; 02255934 0700a0e1
-	bl       Sub_0208C1D4             ; 02255938 25daf8eb
+	bl       SoundEffectPlay          ; 02255938 25daf8eb
 .loc_0225593C:
 	ldr      r0, [r6, #4]             ; 0225593C 040096e5
 	tst      r0, #0x20000             ; 02255940 020810e3
 	beq      .loc_0225595C            ; 02255944 0400000a
 	mov      r7, #0xd3                ; 02255948 d370a0e3
 	mov      r0, r7                   ; 0225594C 0700a0e1
-	bl       Sub_0208C2DC             ; 02255950 61daf8eb
+	bl       SoundEffectStop          ; 02255950 61daf8eb
 	mov      r0, r7                   ; 02255954 0700a0e1
-	bl       Sub_0208C1D4             ; 02255958 1ddaf8eb
+	bl       SoundEffectPlay          ; 02255958 1ddaf8eb
 .loc_0225595C:
 	ldr      r0, [r6, #4]             ; 0225595C 040096e5
 	tst      r0, #0x4000              ; 02255960 010910e3
 	beq      .loc_0225597C            ; 02255964 0400000a
 	mov      r6, #0x26                ; 02255968 2660a0e3
 	mov      r0, r6                   ; 0225596C 0600a0e1
-	bl       Sub_0208C2DC             ; 02255970 59daf8eb
+	bl       SoundEffectStop          ; 02255970 59daf8eb
 	mov      r0, r6                   ; 02255974 0600a0e1
-	bl       Sub_0208C1D4             ; 02255978 15daf8eb
+	bl       SoundEffectPlay          ; 02255978 15daf8eb
 .loc_0225597C:
 	bl       Sub_02255A08             ; 0225597C 210000eb
 	cmn      r4, #1                   ; 02255980 010074e3
@@ -10732,7 +10740,7 @@ Sub_02255660::
 Sub_022559BC::
 ; Leaf function (calls nothing)
 ; arm at 0x022559BC, 0x18 bytes
-; called from 9 known site(s)
+; called from 12 known site(s)
 	.arm
 	ldr      r1, [pc, #0xc]           ; 022559BC 0c109fe5
 	ldr      r2, [r1, #4]             ; 022559C0 042091e5
@@ -10749,16 +10757,16 @@ Sub_022559D4::
 	.arm
 	push     {r4, lr}                 ; 022559D4 10402de9
 	mov      r0, #0xf4                ; 022559D8 f400a0e3
-	bl       Sub_0208C2DC             ; 022559DC 3edaf8eb
+	bl       SoundEffectStop          ; 022559DC 3edaf8eb
 	mov      r0, #0xe4                ; 022559E0 e400a0e3
-	bl       Sub_0208C2DC             ; 022559E4 3cdaf8eb
+	bl       SoundEffectStop          ; 022559E4 3cdaf8eb
 	mov      r4, #0xe5                ; 022559E8 e540a0e3
 	mov      r0, r4                   ; 022559EC 0400a0e1
-	bl       Sub_0208C2DC             ; 022559F0 39daf8eb
+	bl       SoundEffectStop          ; 022559F0 39daf8eb
 	add      r0, r4, #0x29            ; 022559F4 290084e2
-	bl       Sub_0208C2DC             ; 022559F8 37daf8eb
+	bl       SoundEffectStop          ; 022559F8 37daf8eb
 	add      r0, r4, #0x2a            ; 022559FC 2a0084e2
-	bl       Sub_0208C2DC             ; 02255A00 35daf8eb
+	bl       SoundEffectStop          ; 02255A00 35daf8eb
 	pop      {r4, pc}                 ; 02255A04 1080bde8
 
 
@@ -10804,8 +10812,8 @@ Sub_02255A1C::
 
 Sub_02255A60::
 ; General logic (not yet identified)
-; arm at 0x02255A60, 0x7A bytes
-; calls: Sub_0225B874, Sub_0225BD80
+; arm at 0x02255A60, 0xB8 bytes
+; calls: Sub_0225B874, Sub_0225BD80, Sub_0225BDB8
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 02255A60 10402de9
@@ -10840,31 +10848,21 @@ Sub_02255A60::
 	str      r0, [r4, #0x2c]          ; 02255ACC 2c0084e5
 	cmp      r0, #1                   ; 02255AD0 010050e3
 	ldrlt    r0, [pc, #0x34]          ; 02255AD4 34009fb5
-	.thumb
-	movs     r0, r4                   ; 02255AD8 2000
-
-
-Sub_02255ADA::
-; Leaf function (calls nothing)
-; thumb at 0x02255ADA, 0x3E bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r2, r7, lr}             ; 02255ADA 84b5
-	movs     r4, r5                   ; 02255ADC 2c00
-	b        .loc_0225560A            ; 02255ADE 94e5
-	.word    0xE1A01FA0          ; 02255AE0
-	.word    0xE0610F00          ; 02255AE4
-	.word    0xE0910F60          ; 02255AE8
-	.word    0x1A000001          ; 02255AEC
-	.word    0xE59F001C          ; 02255AF0
-	.word    0xEBF8D9B6          ; 02255AF4
-	.word    0xE594002C          ; 02255AF8
-	.word    0xEB0018AD          ; 02255AFC
-	.word    0xE8BD8010          ; 02255B00
-	.arm
+	strlt    r0, [r4, #0x20]          ; 02255AD8 200084b5
+	ldr      r0, [r4, #0x2c]          ; 02255ADC 2c0094e5
+	lsr      r1, r0, #0x1f            ; 02255AE0 a01fa0e1
+	rsb      r0, r1, r0, lsl #30      ; 02255AE4 000f61e0
+	adds     r0, r1, r0, ror #30      ; 02255AE8 600f91e0
+	bne      .loc_02255AF8            ; 02255AEC 0100001a
+	ldr      r0, [pc, #0x1c]          ; 02255AF0 1c009fe5
+	bl       SoundEffectPlay          ; 02255AF4 b6d9f8eb
+.loc_02255AF8:
+	ldr      r0, [r4, #0x2c]          ; 02255AF8 2c0094e5
+	bl       Sub_0225BDB8             ; 02255AFC ad1800eb
+	pop      {r4, pc}                 ; 02255B00 1080bde8
 .loc_02255B04:
 	mov      r0, r4                   ; 02255B04 0400a0e1
-	bl       Sub_02079118             ; 02255B08 828df8eb
+	bl       TaskDelete               ; 02255B08 828df8eb
 	pop      {r4, pc}                 ; 02255B0C 1080bde8
 	.word    0x00002710          ; 02255B10
 	.word    0x0000010A          ; 02255B14
@@ -10872,7 +10870,7 @@ Sub_02255ADA::
 
 Sub_02255B18::
 ; Leaf function (calls nothing)
-; arm at 0x02255B18, 0x38 bytes
+; arm at 0x02255B18, 0x1C bytes
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02255B18 08402de9
@@ -10882,12 +10880,19 @@ Sub_02255B18::
 	str      r1, [r0, #0xc]           ; 02255B28 0c1080e5
 	pop      {r3, pc}                 ; 02255B2C 0880bde8
 	.word    0x02263E7C          ; 02255B30
-	.word    0xE59F0010          ; 02255B34
-	.word    0xE590000C          ; 02255B38
-	.word    0xE3500000          ; 02255B3C
-	.word    0x03A00001          ; 02255B40
-	.word    0x13A00000          ; 02255B44
-	.word    0xE12FFF1E          ; 02255B48
+
+
+Sub_02255B34::
+; Leaf function (calls nothing)
+; arm at 0x02255B34, 0x1C bytes
+; called from 0 known site(s)
+	.arm
+	ldr      r0, [pc, #0x10]          ; 02255B34 10009fe5
+	ldr      r0, [r0, #0xc]           ; 02255B38 0c0090e5
+	cmp      r0, #0                   ; 02255B3C 000050e3
+	moveq    r0, #1                   ; 02255B40 0100a003
+	movne    r0, #0                   ; 02255B44 0000a013
+	bx       lr                       ; 02255B48 1eff2fe1
 	.word    0x02263E7C          ; 02255B4C
 
 
@@ -10949,7 +10954,7 @@ Gx3d_02255B68::
 	mov      r1, r7                   ; 02255BE4 0710a0e1
 	mov      r2, #1                   ; 02255BE8 0120a0e3
 	mov      r3, #2                   ; 02255BEC 0230a0e3
-	bl       Sub_0207FC98             ; 02255BF0 28a8f8eb
+	bl       BgSetPriorities          ; 02255BF0 28a8f8eb
 	pop      {r3, r4, r5, r6, r7, pc} ; 02255BF4 f880bde8
 	.word    0x02263E90          ; 02255BF8
 	; func pointer -> Sub_02255C08

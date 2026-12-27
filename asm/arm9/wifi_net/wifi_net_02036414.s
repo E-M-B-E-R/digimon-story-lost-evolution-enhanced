@@ -1,4 +1,4 @@
-; wifi_net/wifi_net_02036414.s  0x02036414-0x02038F4C  (wifi_net)
+; wifi_net/wifi_net_02036414.s  0x02036414-0x020389FC  (wifi_net)
 ; Nintendo WiFi / networking library code (identified by HTTP/UDP/DWC strings). Categories are heuristic.
 
 	.text
@@ -6,8 +6,9 @@
 
 UdpEngine_02036414::
 ; References strings: "[Udp Engine] Socket error, passing to ap"
-; arm at 0x02036414, 0x54 bytes, class: wifi_net
-; calls: Thunk_0203638C, Sub_02035E3C, ArrayGetCount
+; Contains a loop
+; arm at 0x02036414, 0x8C bytes, class: wifi_net
+; calls: Thunk_0203638C, Sub_02035E3C, ArrayGetCount, ArrayGetElement
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 02036414 f8402de9
@@ -33,14 +34,7 @@ UdpEngine_02036414::
 	cmp      r6, #0                   ; 0203645C 000056e3
 	pople    {r3, r4, r5, r6, r7, pc} ; 02036460 f880bdd8
 	mov      r4, #3                   ; 02036464 0340a0e3
-
-
-WifiNet_02036468::
-; General logic (not yet identified)
-; arm at 0x02036468, 0x38 bytes, class: wifi_net
-; calls: ArrayGetElement, WifiNet_02036468
-; called from 1 known site(s)
-	.arm
+.loc_02036468:
 	ldr      r0, [r7, #8]             ; 02036468 080097e5
 	mov      r1, r5                   ; 0203646C 0510a0e1
 	bl       ArrayGetElement          ; 02036470 e0f5ffeb
@@ -53,16 +47,17 @@ WifiNet_02036468::
 .loc_0203648C:
 	add      r5, r5, #1               ; 0203648C 015085e2
 	cmp      r5, r6                   ; 02036490 060055e1
-	blt      WifiNet_02036468         ; 02036494 f3ffffba
+	blt      .loc_02036468            ; 02036494 f3ffffba
 	pop      {r3, r4, r5, r6, r7, pc} ; 02036498 f880bde8
 	; ptr to string "[Udp Engine] Socket error, passing to app and me"
 	.word    0x0214C564          ; 0203649C
 
 
-WifiNet_020364A0::
-; General logic (not yet identified)
-; arm at 0x020364A0, 0x30 bytes, class: wifi_net
-; calls: Thunk_0203638C, UdpEngine_020364D0
+UdpEngine_020364A0::
+; References strings: "[Udp Engine] Connection closed to %s\n" | "[Udp Engine] Connection closed: passed t" | "[Udp Engine] Connection closed: passed t"
+; Contains a loop
+; arm at 0x020364A0, 0x190 bytes, class: wifi_net
+; calls: Thunk_0203638C, UdpSub_02047204, UdpSub_0204720C, Format_02049A20, Sub_02035E3C, ArrayGetCount, ArrayGetElement, Sub_02033DD8 ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020364A0 f84f2de9
@@ -74,17 +69,10 @@ WifiNet_020364A0::
 	cmp      r1, #1                   ; 020364B8 010051e3
 	mov      r6, r0                   ; 020364BC 0060a0e1
 	movls    sb, #2                   ; 020364C0 0290a093
-	bls      UdpEngine_020364D0       ; 020364C4 0100009a
+	bls      .loc_020364D0            ; 020364C4 0100009a
 	cmp      sb, #4                   ; 020364C8 040059e3
 	moveq    sb, #3                   ; 020364CC 0390a003
-
-
-UdpEngine_020364D0::
-; References strings: "[Udp Engine] Connection closed to %s\n"
-; arm at 0x020364D0, 0x58 bytes, class: wifi_net
-; calls: UdpSub_02047204, UdpSub_0204720C, Format_02049A20, Sub_02035E3C, ArrayGetCount, UdpEngine_02036590
-; called from 1 known site(s)
-	.arm
+.loc_020364D0:
 	mov      r0, sl                   ; 020364D0 0a00a0e1
 	bl       UdpSub_02047204          ; 020364D4 4a4300eb
 	mov      r4, r0                   ; 020364D8 0040a0e1
@@ -106,16 +94,9 @@ UdpEngine_020364D0::
 	bl       ArrayGetCount            ; 02036514 b5f5ffeb
 	mov      r8, r0                   ; 02036518 0080a0e1
 	cmp      r8, #0                   ; 0203651C 000058e3
-	ble      UdpEngine_02036590       ; 02036520 1a0000da
+	ble      .loc_02036590            ; 02036520 1a0000da
 	mov      fp, #0xa                 ; 02036524 0ab0a0e3
-
-
-UdpEngine_02036528::
-; References strings: "[Udp Engine] Connection closed: passed t"
-; arm at 0x02036528, 0x68 bytes, class: wifi_net
-; calls: ArrayGetElement, Sub_02035E3C, UdpSub_02047204, UdpSub_0204720C, UdpEngine_02036528
-; called from 1 known site(s)
-	.arm
+.loc_02036528:
 	ldr      r0, [r6, #8]             ; 02036528 080096e5
 	mov      r1, r7                   ; 0203652C 0710a0e1
 	bl       ArrayGetElement          ; 02036530 b0f5ffeb
@@ -143,15 +124,8 @@ UdpEngine_02036528::
 .loc_02036584:
 	add      r7, r7, #1               ; 02036584 017087e2
 	cmp      r7, r8                   ; 02036588 080057e1
-	blt      UdpEngine_02036528       ; 0203658C e5ffffba
-
-
-UdpEngine_02036590::
-; References strings: "[Udp Engine] Connection closed: passed t"
-; arm at 0x02036590, 0xA0 bytes, class: wifi_net
-; calls: Sub_02035E3C, UdpSub_02047204, UdpSub_0204720C, Sub_02033DD8, Sub_02033D6C
-; called from 1 known site(s)
-	.arm
+	blt      .loc_02036528            ; 0203658C e5ffffba
+.loc_02036590:
 	ldr      r0, [r6, #0x14]          ; 02036590 140096e5
 	cmp      r0, #0                   ; 02036594 000050e3
 	beq      .loc_020365DC            ; 02036598 0f00000a
@@ -177,7 +151,7 @@ UdpEngine_02036590::
 	str      sl, [sp, #0x24]          ; 020365E0 24a08de5
 	str      r4, [sp]                 ; 020365E4 00408de5
 	ldr      r0, [r6, #4]             ; 020365E8 040096e5
-	; ptr 0x020363FC
+	; func pointer
 	ldr      r2, [pc, #0x38]          ; 020365EC 38209fe5
 	add      r1, sp, #0x1c            ; 020365F0 1c108de2
 	mov      r3, r4                   ; 020365F4 0430a0e1
@@ -197,12 +171,14 @@ UdpEngine_02036590::
 	.word    0x0214C5CC          ; 02036624
 	; ptr to string "[Udp Engine] Connection closed: passed to app\n"
 	.word    0x0214C608          ; 02036628
+	; func pointer -> Sub_020363FC
 	.word    0x020363FC          ; 0203662C
 
 
 UdpEngine_02036630::
-; References strings: "[Udp Engine] Connect rejected by %s\n"
-; arm at 0x02036630, 0x120 bytes, class: wifi_net
+; References strings: "[Udp Engine] Connect rejected by %s\n" | "[Udp Engine] Passing connect result to m" | "[Udp Engine] Passing connect result to a"
+; Contains a loop
+; arm at 0x02036630, 0x27C bytes, class: wifi_net
 ; calls: Thunk_0203638C, UdpSub_02047204, UdpSub_0204720C, Sub_02033DD8, Format_02049A20, Sub_02035E3C, Sub_02033D6C, ArrayGetCount ...
 ; called from 0 known site(s)
 	.arm
@@ -216,24 +192,37 @@ UdpEngine_02036630::
 	cmp      fp, #7                   ; 0203664C 07005be3
 	addls    pc, pc, fp, lsl #2       ; 02036650 0bf18f90
 	b        .loc_02036698            ; 02036654 0f0000ea
-	.word    0xEA00000C          ; 02036658
-	.word    0xEA00000D          ; 0203665C
-	.word    0xEA000006          ; 02036660
-	.word    0xEA00000B          ; 02036664
-	.word    0xEA00000A          ; 02036668
-	.word    0xEA000009          ; 0203666C
-	.word    0xEA000004          ; 02036670
-	.word    0xEAFFFFFF          ; 02036674
-	.word    0xE3A00007          ; 02036678
-	.word    0xEA000006          ; 0203667C
-	.word    0xE3A00002          ; 02036680
-	.word    0xEA000004          ; 02036684
-	.word    0xE3A00006          ; 02036688
-	.word    0xEA000002          ; 0203668C
-	.word    0xE1A00005          ; 02036690
-	.word    0xEA000000          ; 02036694
+.loc_02036658:
+	b        .loc_02036690            ; 02036658 0c0000ea
+.loc_0203665C:
+	b        .loc_02036698            ; 0203665C 0d0000ea
+.loc_02036660:
+	b        .loc_02036680            ; 02036660 060000ea
+.loc_02036664:
+	b        .loc_02036698            ; 02036664 0b0000ea
+.loc_02036668:
+	b        .loc_02036698            ; 02036668 0a0000ea
+.loc_0203666C:
+	b        .loc_02036698            ; 0203666C 090000ea
+.loc_02036670:
+	b        .loc_02036688            ; 02036670 040000ea
+.loc_02036674:
+	b        .loc_02036678            ; 02036674 ffffffea
+.loc_02036678:
+	mov      r0, #7                   ; 02036678 0700a0e3
+	b        .loc_0203669C            ; 0203667C 060000ea
+.loc_02036680:
+	mov      r0, #2                   ; 02036680 0200a0e3
+	b        .loc_0203669C            ; 02036684 040000ea
+.loc_02036688:
+	mov      r0, #6                   ; 02036688 0600a0e3
+	b        .loc_0203669C            ; 0203668C 020000ea
+.loc_02036690:
+	mov      r0, r5                   ; 02036690 0500a0e1
+	b        .loc_0203669C            ; 02036694 000000ea
 .loc_02036698:
 	mov      r0, #0xd                 ; 02036698 0d00a0e3
+.loc_0203669C:
 	str      r0, [sp, #8]             ; 0203669C 08008de5
 	cmp      fp, #2                   ; 020366A0 02005be3
 	bne      .loc_02036730            ; 020366A4 2100001a
@@ -245,7 +234,7 @@ UdpEngine_02036630::
 	strh     r0, [sp, #0x1c]          ; 020366BC bc01cde1
 	str      r5, [sp]                 ; 020366C0 00508de5
 	ldr      r0, [r6, #4]             ; 020366C4 040096e5
-	; ptr 0x020363D0
+	; func pointer
 	ldr      r2, [pc, #0x1cc]         ; 020366C8 cc219fe5
 	add      r1, sp, #0x18            ; 020366CC 18108de2
 	mov      r3, r5                   ; 020366D0 0530a0e1
@@ -279,17 +268,10 @@ UdpEngine_02036630::
 	mov      r8, r0                   ; 02036738 0080a0e1
 	cmp      r8, #0                   ; 0203673C 000058e3
 	mov      r7, #0                   ; 02036740 0070a0e3
-	ble      UdpEngine_02036818       ; 02036744 330000da
+	ble      .loc_02036818            ; 02036744 330000da
 	mov      sl, r7                   ; 02036748 07a0a0e1
 	mvn      r5, #0                   ; 0203674C 0050e0e3
-
-
-UdpEngine_02036750::
-; References strings: "[Udp Engine] Passing connect result to m"
-; arm at 0x02036750, 0xC8 bytes, class: wifi_net
-; calls: ArrayGetElement, UdpSub_02047204, UdpSub_0204720C, Sub_02033DD8, Sub_02035E3C, Sub_02033D6C, UdpEngine_02036750
-; called from 1 known site(s)
-	.arm
+.loc_02036750:
 	ldr      r0, [r6, #8]             ; 02036750 080096e5
 	mov      r1, r7                   ; 02036754 0710a0e1
 	bl       ArrayGetElement          ; 02036758 26f5ffeb
@@ -302,7 +284,7 @@ UdpEngine_02036750::
 	strh     r0, [sp, #0x10]          ; 02036774 b001cde1
 	str      sl, [sp]                 ; 02036778 00a08de5
 	ldr      r0, [sb, #0x20]          ; 0203677C 200099e5
-	; ptr 0x020363D0
+	; func pointer
 	ldr      r2, [pc, #0x114]         ; 02036780 14219fe5
 	add      r1, sp, #0xc             ; 02036784 0c108de2
 	mov      r3, sl                   ; 02036788 0a30a0e1
@@ -343,15 +325,8 @@ UdpEngine_02036750::
 .loc_0203680C:
 	add      r7, r7, #1               ; 0203680C 017087e2
 	cmp      r7, r8                   ; 02036810 080057e1
-	blt      UdpEngine_02036750       ; 02036814 cdffffba
-
-
-UdpEngine_02036818::
-; References strings: "[Udp Engine] Passing connect result to a"
-; arm at 0x02036818, 0x94 bytes, class: wifi_net
-; calls: Sub_02035E3C, UdpSub_02047204, UdpSub_0204720C
-; called from 1 known site(s)
-	.arm
+	blt      .loc_02036750            ; 02036814 cdffffba
+.loc_02036818:
 	ldr      r0, [r6, #0x30]          ; 02036818 300096e5
 	cmp      r0, #0                   ; 0203681C 000050e3
 	addle    sp, sp, #0x3c            ; 02036820 3cd08dd2
@@ -387,6 +362,7 @@ UdpEngine_02036818::
 	str      r0, [r6, #0x30]          ; 02036890 300086e5
 	add      sp, sp, #0x3c            ; 02036894 3cd08de2
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02036898 f08fbde8
+	; func pointer -> Sub_020363D0
 	.word    0x020363D0          ; 0203689C
 	; ptr to string "[Udp Engine] Connect rejected by %s\n"
 	.word    0x0214C638          ; 020368A0
@@ -397,9 +373,10 @@ UdpEngine_02036818::
 
 
 UdpEngine_020368AC::
-; References strings: "[Udp Engine] Received ping from %s\n"
-; arm at 0x020368AC, 0x6C bytes, class: wifi_net
-; calls: Thunk_0203638C, UdpSub_02047204, UdpSub_0204720C, Format_02049A20, Sub_02035E3C, ArrayGetCount, UdpEngine_02036988
+; References strings: "[Udp Engine] Received ping from %s\n" | "[Udp Engine] Passed to message handler\n" | "[Udp Engine] Passed to app\n"
+; Contains a loop
+; arm at 0x020368AC, 0x140 bytes, class: wifi_net
+; calls: Thunk_0203638C, UdpSub_02047204, UdpSub_0204720C, Format_02049A20, Sub_02035E3C, ArrayGetCount, ArrayGetElement
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, lr} ; 020368AC f0432de9
@@ -429,15 +406,8 @@ UdpEngine_020368AC::
 	bl       ArrayGetCount            ; 02036908 b8f4ffeb
 	mov      sb, r0                   ; 0203690C 0090a0e1
 	cmp      sb, #0                   ; 02036910 000059e3
-	ble      UdpEngine_02036988       ; 02036914 1b0000da
-
-
-UdpEngine_02036918::
-; References strings: "[Udp Engine] Passed to message handler\n"
-; arm at 0x02036918, 0x70 bytes, class: wifi_net
-; calls: ArrayGetElement, Sub_02035E3C, UdpSub_02047204, UdpSub_0204720C, UdpEngine_02036918
-; called from 1 known site(s)
-	.arm
+	ble      .loc_02036988            ; 02036914 1b0000da
+.loc_02036918:
 	ldr      r0, [r4, #8]             ; 02036918 080094e5
 	mov      r1, r8                   ; 0203691C 0810a0e1
 	bl       ArrayGetElement          ; 02036920 b4f4ffeb
@@ -467,15 +437,8 @@ UdpEngine_02036918::
 .loc_0203697C:
 	add      r8, r8, #1               ; 0203697C 018088e2
 	cmp      r8, sb                   ; 02036980 090058e1
-	blt      UdpEngine_02036918       ; 02036984 e3ffffba
-
-
-UdpEngine_02036988::
-; References strings: "[Udp Engine] Passed to app\n"
-; arm at 0x02036988, 0x64 bytes, class: wifi_net
-; calls: Sub_02035E3C, UdpSub_02047204, UdpSub_0204720C
-; called from 1 known site(s)
-	.arm
+	blt      .loc_02036918            ; 02036984 e3ffffba
+.loc_02036988:
 	ldr      r0, [r4, #0x18]          ; 02036988 180094e5
 	cmp      r0, #0                   ; 0203698C 000050e3
 	addeq    sp, sp, #0x1c            ; 02036990 1cd08d02
@@ -508,10 +471,10 @@ UdpEngine_02036988::
 
 
 UdpEngine_020369EC::
-; References strings: "[Udp Engine] Received data from %s\n" | "[Udp Engine] Passed to message handler\n"
+; References strings: "[Udp Engine] Received data from %s\n" | "[Udp Engine] Passed to message handler\n" | "[Udp Engine] Passed to app\n"
 ; Contains a loop
-; arm at 0x020369EC, 0x124 bytes, class: wifi_net
-; calls: Thunk_0203638C, UdpSub_02047204, UdpSub_0204720C, Format_02049A20, Sub_02035E3C, UdpEngine_02036B10, Sub_02033DD8, ArrayGetElement
+; arm at 0x020369EC, 0x198 bytes, class: wifi_net
+; calls: Thunk_0203638C, UdpSub_02047204, UdpSub_0204720C, Format_02049A20, Sub_02035E3C, Sub_02033DD8, ArrayGetElement
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, lr} ; 020369EC f8472de9
@@ -539,7 +502,7 @@ UdpEngine_020369EC::
 	mov      r2, #0x10                ; 02036A40 1020a0e3
 	bl       Sub_02035E3C             ; 02036A44 fcfcffeb
 	cmp      r8, #0x10                ; 02036A48 100058e3
-	blt      UdpEngine_02036B10       ; 02036A4C 2f0000ba
+	blt      .loc_02036B10            ; 02036A4C 2f0000ba
 	add      r4, sp, #0x30            ; 02036A50 30408de2
 	mov      r3, sb                   ; 02036A54 0930a0e1
 	mov      r2, #8                   ; 02036A58 0820a0e3
@@ -554,7 +517,7 @@ UdpEngine_020369EC::
 	mov      r5, #0                   ; 02036A78 0050a0e3
 	str      r5, [sp]                 ; 02036A7C 00508de5
 	ldr      r0, [r6, #8]             ; 02036A80 080096e5
-	; ptr 0x020363B8
+	; func pointer
 	ldr      r2, [pc, #0xec]          ; 02036A84 ec209fe5
 	add      r1, sp, #0x20            ; 02036A88 20108de2
 	mov      r3, r5                   ; 02036A8C 0530a0e1
@@ -562,13 +525,13 @@ UdpEngine_020369EC::
 	mov      r1, r0                   ; 02036A94 0010a0e1
 	sub      r0, r5, #1               ; 02036A98 010045e2
 	cmp      r1, r0                   ; 02036A9C 000051e1
-	beq      UdpEngine_02036B10       ; 02036AA0 1a00000a
+	beq      .loc_02036B10            ; 02036AA0 1a00000a
 	ldr      r0, [r6, #8]             ; 02036AA4 080096e5
 	bl       ArrayGetElement          ; 02036AA8 52f4ffeb
 	mov      r4, r0                   ; 02036AAC 0040a0e1
 	ldr      r0, [r4, #0x28]          ; 02036AB0 280094e5
 	cmp      r0, #0                   ; 02036AB4 000050e3
-	beq      UdpEngine_02036B10       ; 02036AB8 1400000a
+	beq      .loc_02036B10            ; 02036AB8 1400000a
 	; string "[Udp Engine] Passed to message handler\n"
 	ldr      r3, [pc, #0xb8]          ; 02036ABC b8309fe5
 	mov      r1, r5                   ; 02036AC0 0510a0e1
@@ -591,14 +554,7 @@ UdpEngine_020369EC::
 	blx      r4                       ; 02036B04 34ff2fe1
 	add      sp, sp, #0x5c            ; 02036B08 5cd08de2
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, pc} ; 02036B0C f887bde8
-
-
-UdpEngine_02036B10::
-; References strings: "[Udp Engine] Passed to app\n"
-; arm at 0x02036B10, 0x74 bytes, class: wifi_net
-; calls: Sub_02035E3C, UdpSub_02047204, UdpSub_0204720C
-; called from 1 known site(s)
-	.arm
+.loc_02036B10:
 	ldr      r0, [r6, #0x1c]          ; 02036B10 1c0096e5
 	cmp      r0, #0                   ; 02036B14 000050e3
 	addeq    sp, sp, #0x5c            ; 02036B18 5cd08d02
@@ -627,6 +583,7 @@ UdpEngine_02036B10::
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, pc} ; 02036B70 f887bde8
 	; ptr to string "[Udp Engine] Received data from %s\n"
 	.word    0x0214C72C          ; 02036B74
+	; func pointer -> Sub_020363B8
 	.word    0x020363B8          ; 02036B78
 	; ptr to string "[Udp Engine] Passed to message handler\n"
 	.word    0x0214C6E8          ; 02036B7C
@@ -684,10 +641,10 @@ UdpEngine_02036B84::
 
 
 UdpEngine_02036C1C::
-; References strings: "[Udp Engine] Connection attempt from %s\n" | "[Udp Engine] Connection attempt auto-acc"
+; References strings: "[Udp Engine] Connection attempt from %s\n" | "[Udp Engine] Connection attempt auto-acc" | "[Udp Engine] Connection attempt from %s,"
 ; Contains a loop
-; arm at 0x02036C1C, 0x100 bytes, class: wifi_net
-; calls: Thunk_0203638C, Format_02049A20, Sub_02035E3C, UdpEngine_02036D1C, Sub_02033C24, Sub_02033DD8, Thunk_02046EE4
+; arm at 0x02036C1C, 0x1B4 bytes, class: wifi_net
+; calls: Thunk_0203638C, Format_02049A20, Sub_02035E3C, Sub_02033C24, Sub_02033DD8, Thunk_02046EE4, Thunk_02046EF0, ArrayGetCount ...
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 02036C1C f0412de9
@@ -710,7 +667,7 @@ UdpEngine_02036C1C::
 	bl       Sub_02035E3C             ; 02036C5C 76fcffeb
 	ldr      r0, [sp, #0x98]          ; 02036C60 98009de5
 	cmp      r0, #0x10                ; 02036C64 100050e3
-	blt      UdpEngine_02036D1C       ; 02036C68 2b0000ba
+	blt      .loc_02036D1C            ; 02036C68 2b0000ba
 	ldr      r3, [sp, #0x94]          ; 02036C6C 94309de5
 	add      r4, sp, #0x3c            ; 02036C70 3c408de2
 	mov      r2, #8                   ; 02036C74 0820a0e3
@@ -731,14 +688,14 @@ UdpEngine_02036C1C::
 	mov      r4, #0                   ; 02036CAC 0040a0e3
 	str      r4, [sp]                 ; 02036CB0 00408de5
 	ldr      r0, [r5, #8]             ; 02036CB4 080095e5
-	; ptr 0x020363A8
+	; func pointer
 	ldr      r2, [pc, #0xf4]          ; 02036CB8 f4209fe5
 	add      r1, sp, #0x3c            ; 02036CBC 3c108de2
 	mov      r3, r4                   ; 02036CC0 0430a0e1
 	bl       Sub_02033DD8             ; 02036CC4 43f4ffeb
 	sub      r1, r4, #1               ; 02036CC8 011044e2
 	cmp      r0, r1                   ; 02036CCC 010050e1
-	beq      UdpEngine_02036D1C       ; 02036CD0 1100000a
+	beq      .loc_02036D1C            ; 02036CD0 1100000a
 	; func pointer
 	ldr      r6, [pc, #0xdc]          ; 02036CD4 dc609fe5
 	; func pointer
@@ -762,14 +719,7 @@ UdpEngine_02036C1C::
 	bl       Sub_02035E3C             ; 02036D10 49fcffeb
 	add      sp, sp, #0x78            ; 02036D14 78d08de2
 	pop      {r4, r5, r6, r7, r8, pc} ; 02036D18 f081bde8
-
-
-UdpEngine_02036D1C::
-; References strings: "[Udp Engine] Connection attempt from %s,"
-; arm at 0x02036D1C, 0xB4 bytes, class: wifi_net
-; calls: Format_02049A20, Sub_02035E3C, Thunk_02046EF0, ArrayGetCount, Thunk_02033D14
-; called from 1 known site(s)
-	.arm
+.loc_02036D1C:
 	ldr      r0, [r5, #0x20]          ; 02036D1C 200095e5
 	cmp      r0, #0                   ; 02036D20 000050e3
 	beq      .loc_02036D80            ; 02036D24 1500000a
@@ -806,13 +756,14 @@ UdpEngine_02036D1C::
 	mov      r1, r0                   ; 02036D98 0010a0e1
 	ldr      r0, [r5, #4]             ; 02036D9C 040095e5
 	sub      r1, r1, #1               ; 02036DA0 011041e2
-	bl       Thunk_02033D14           ; 02036DA4 daf3ffeb
+	bl       Sub_02033D14             ; 02036DA4 daf3ffeb
 	add      sp, sp, #0x78            ; 02036DA8 78d08de2
 	pop      {r4, r5, r6, r7, r8, pc} ; 02036DAC f081bde8
 	; ptr to string "[Udp Engine] Connection attempt from %s\n"
 	.word    0x0214C788          ; 02036DB0
+	; func pointer -> Thunk_020363A8
 	.word    0x020363A8          ; 02036DB4
-	; func pointer -> WifiNet_020364A0
+	; func pointer -> UdpEngine_020364A0
 	.word    0x020364A0          ; 02036DB8
 	; func pointer -> UdpEngine_02036630
 	.word    0x02036630          ; 02036DBC
@@ -842,7 +793,7 @@ UdpEngine_02036DE0::
 ; References strings: "[Udp Engine] error creating gt2 socket, " | "[Udp Engine] No more memory!!!\n"
 ; arm at 0x02036DE0, 0x1B4 bytes, class: wifi_net
 ; calls: Thunk_0203638C, Format_02049A20, Sub_02046E6C, Sub_02035E3C, Sub_02033B54, Thunk_02047244, Thunk_02046ED8, UdpSub_02047214 ...
-; called from 2 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, lr} ; 02036DE0 f0432de9
 	sub      sp, sp, #0x1c            ; 02036DE4 1cd04de2
@@ -914,7 +865,7 @@ UdpEngine_02036DE0::
 	mov      r0, r6                   ; 02036EDC 0600a0e1
 	pop      {r4, r5, r6, r7, r8, sb, pc} ; 02036EE0 f083bde8
 .loc_02036EE4:
-	; ptr 0x02036398
+	; func pointer
 	ldr      r2, [pc, #0x9c]          ; 02036EE4 9c209fe5
 	mov      r1, r6                   ; 02036EE8 0610a0e1
 	mov      r0, #0x3c                ; 02036EEC 3c00a0e3
@@ -963,6 +914,7 @@ UdpEngine_02036DE0::
 	.word    0x0214C840          ; 02036F80
 	; ptr to string "[Udp Engine] No more memory!!!\n"
 	.word    0x0214C878          ; 02036F84
+	; func pointer -> Thunk_02036398
 	.word    0x02036398          ; 02036F88
 	; func pointer -> UdpEngine_02036B84
 	.word    0x02036B84          ; 02036F8C
@@ -974,7 +926,7 @@ UdpEngine_02036F94::
 ; References strings: "[Udp Engine] Engine not initialized\n"
 ; arm at 0x02036F94, 0xBC bytes, class: wifi_net
 ; calls: Thunk_0203638C, Sub_02035E3C, Sub_02033DD8, ArrayGetElement, UdpSub_020471DC
-; called from 4 known site(s)
+; called from 5 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 02036F94 f0412de9
 	sub      sp, sp, #0x10            ; 02036F98 10d04de2
@@ -1003,7 +955,7 @@ UdpEngine_02036F94::
 	strh     r7, [sp, #8]             ; 02036FEC b870cde1
 	str      r4, [sp]                 ; 02036FF0 00408de5
 	ldr      r0, [r5, #4]             ; 02036FF4 040095e5
-	; ptr 0x020363D0
+	; func pointer
 	ldr      r2, [pc, #0x4c]          ; 02036FF8 4c209fe5
 	add      r1, sp, #4               ; 02036FFC 04108de2
 	mov      r3, r4                   ; 02037000 0430a0e1
@@ -1026,6 +978,7 @@ UdpEngine_02036F94::
 	pop      {r4, r5, r6, r7, r8, pc} ; 02037044 f081bde8
 	; ptr to string "[Udp Engine] Engine not initialized\n"
 	.word    0x0214C898          ; 02037048
+	; func pointer -> Sub_020363D0
 	.word    0x020363D0          ; 0203704C
 
 
@@ -1077,7 +1030,7 @@ UdpEngine_02037050::
 	str      r5, [sp]                 ; 020370D8 00508de5
 	add      fp, sp, #0x60            ; 020370DC 60b08de2
 	ldr      r0, [r6, #4]             ; 020370E0 040096e5
-	; ptr 0x020363D0
+	; func pointer
 	ldr      r2, [pc, #0x1d0]         ; 020370E4 d0219fe5
 	mov      r1, fp                   ; 020370E8 0b10a0e1
 	mov      r3, r5                   ; 020370EC 0530a0e1
@@ -1118,7 +1071,7 @@ UdpEngine_02037050::
 	bne      .loc_02037154            ; 0203716C f8ffff1a
 	str      r7, [sp]                 ; 02037170 00708de5
 	ldr      r0, [r6, #8]             ; 02037174 080096e5
-	; ptr 0x020363A8
+	; func pointer
 	ldr      r2, [pc, #0x144]         ; 02037178 44219fe5
 	add      r1, sp, #0x24            ; 0203717C 24108de2
 	mov      r3, r7                   ; 02037180 0730a0e1
@@ -1177,7 +1130,7 @@ UdpEngine_02037050::
 	bne      .loc_02037224            ; 0203723C f8ffff1a
 	str      sb, [sp]                 ; 02037240 00908de5
 	ldr      r0, [r6, #8]             ; 02037244 080096e5
-	; ptr 0x020363A8
+	; func pointer
 	ldr      r2, [pc, #0x74]          ; 02037248 74209fe5
 	add      r1, sp, #0x24            ; 0203724C 24108de2
 	mov      r3, sb                   ; 02037250 0930a0e1
@@ -1211,11 +1164,13 @@ UdpEngine_02037050::
 	.word    0x0214C898          ; 020372B4
 	; ptr to string "[Udp Engine] Invalid parameter(s), check ip, por"
 	.word    0x0214C8C0          ; 020372B8
+	; func pointer -> Sub_020363D0
 	.word    0x020363D0          ; 020372BC
 	; ptr to string "[Udp Engine] Engine is already talking to remote"
 	.word    0x0214C8F4          ; 020372C0
+	; func pointer -> Thunk_020363A8
 	.word    0x020363A8          ; 020372C4
-	; func pointer -> WifiNet_020364A0
+	; func pointer -> UdpEngine_020364A0
 	.word    0x020364A0          ; 020372C8
 	; func pointer -> UdpEngine_02036630
 	.word    0x02036630          ; 020372CC
@@ -1227,8 +1182,9 @@ UdpEngine_02037050::
 
 UdpEngine_020372D8::
 ; References strings: "[Udp Engine] Engine not initialized\n" | "[Udp Engine] address not found for sendi" | "[Udp Engine] Message Size too large, dro"
-; arm at 0x020372D8, 0x114 bytes, class: wifi_net
-; calls: Thunk_0203638C, Sub_02035E3C, Sub_02033DD8, Format_02049A20, ArrayGetElement, UdpSub_02047224, UdpSub_020373EC
+; Contains a loop
+; arm at 0x020372D8, 0x198 bytes, class: wifi_net
+; calls: Thunk_0203638C, Sub_02035E3C, Sub_02033DD8, Format_02049A20, ArrayGetElement, UdpSub_02047224, Sub_02035FB4, Memcpy_0201C5C0 ...
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 020372D8 f0472de9
@@ -1254,7 +1210,7 @@ UdpEngine_020372D8::
 .loc_02037324:
 	ldrsb    r0, [r8]                 ; 02037324 d000d8e1
 	mov      r4, #0                   ; 02037328 0040a0e3
-	; ptr 0x020363D0
+	; func pointer
 	ldr      r2, [pc, #0x130]         ; 0203732C 30219fe5
 	cmp      r0, #0                   ; 02037330 000050e3
 	ldrne    r0, [sp, #0x48]          ; 02037334 48009d15
@@ -1293,10 +1249,10 @@ UdpEngine_020372D8::
 	ldr      r0, [r5, #8]             ; 020373B0 080095e5
 	bl       UdpSub_02047224          ; 020373B4 9a3f00eb
 	cmp      r6, r0                   ; 020373B8 000056e1
-	ble      UdpSub_020373EC          ; 020373BC 0a0000da
+	ble      .loc_020373EC            ; 020373BC 0a0000da
 	ldr      r0, [sp, #0x4c]          ; 020373C0 4c009de5
 	cmp      r0, #0                   ; 020373C4 000050e3
-	beq      UdpSub_020373EC          ; 020373C8 0700000a
+	beq      .loc_020373EC            ; 020373C8 0700000a
 	; string "[Udp Engine] Message Size too large, dropping me"
 	ldr      r3, [pc, #0x98]          ; 020373CC 98309fe5
 	mov      r1, r4                   ; 020373D0 0410a0e1
@@ -1306,14 +1262,7 @@ UdpEngine_020372D8::
 	add      sp, sp, #0x28            ; 020373E0 28d08de2
 	mov      r0, #0xc                 ; 020373E4 0c00a0e3
 	pop      {r4, r5, r6, r7, r8, sb, sl, pc} ; 020373E8 f087bde8
-
-
-UdpSub_020373EC::
-; Contains a loop
-; arm at 0x020373EC, 0x84 bytes, class: wifi_net
-; calls: Sub_02035FB4, Memcpy_0201C5C0, Sub_02047078, Sub_02035FE4
-; called from 1 known site(s)
-	.arm
+.loc_020373EC:
 	mov      r0, r6                   ; 020373EC 0600a0e1
 	bl       Sub_02035FB4             ; 020373F0 effaffeb
 	mov      r4, r0                   ; 020373F4 0040a0e1
@@ -1346,6 +1295,7 @@ UdpSub_020373EC::
 	pop      {r4, r5, r6, r7, r8, sb, sl, pc} ; 0203745C f087bde8
 	; ptr to string "[Udp Engine] Engine not initialized\n"
 	.word    0x0214C898          ; 02037460
+	; func pointer -> Sub_020363D0
 	.word    0x020363D0          ; 02037464
 	; ptr to string "[Udp Engine] address not found for sending messa"
 	.word    0x0214C930          ; 02037468
@@ -1614,7 +1564,7 @@ UdpEngine_020376D4::
 	mov      r5, #0                   ; 0203776C 0050a0e3
 	str      r5, [sp]                 ; 02037770 00508de5
 	ldr      r0, [r4, #8]             ; 02037774 080094e5
-	; ptr 0x020363B8
+	; func pointer
 	ldr      r2, [pc, #0x34]          ; 02037778 34209fe5
 	add      r1, sp, #4               ; 0203777C 04108de2
 	mov      r3, r5                   ; 02037780 0530a0e1
@@ -1633,6 +1583,7 @@ UdpEngine_020376D4::
 	.word    0x0214C898          ; 020377AC
 	; ptr to string "[Udp Engine] invalid or empty header\n"
 	.word    0x0214C9E0          ; 020377B0
+	; func pointer -> Sub_020363B8
 	.word    0x020363B8          ; 020377B4
 
 
@@ -1737,7 +1688,7 @@ UdpEngine_0203787C::
 	strh     r6, [sp, #8]             ; 020378C8 b860cde1
 	str      r4, [sp]                 ; 020378CC 00408de5
 	ldr      r0, [r5, #4]             ; 020378D0 040095e5
-	; ptr 0x020363D0
+	; func pointer
 	ldr      r2, [pc, #0x3c]          ; 020378D4 3c209fe5
 	add      r1, sp, #4               ; 020378D8 04108de2
 	mov      r3, r4                   ; 020378DC 0430a0e1
@@ -1756,6 +1707,7 @@ UdpEngine_0203787C::
 	pop      {r3, r4, r5, r6, r7, pc} ; 02037910 f880bde8
 	; ptr to string "[Udp Engine] Engine not initialized\n"
 	.word    0x0214C898          ; 02037914
+	; func pointer -> Sub_020363D0
 	.word    0x020363D0          ; 02037918
 
 
@@ -1763,7 +1715,7 @@ Sub_0203791C::
 ; General logic (not yet identified)
 ; arm at 0x0203791C, 0x30 bytes
 ; calls: Sub_02038664
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0203791C 08402de9
 	ldr      ip, [pc, #0x20]          ; 02037920 20c09fe5
@@ -1797,8 +1749,8 @@ Sub_0203794C::
 Sub_02037968::
 ; General logic (not yet identified)
 ; arm at 0x02037968, 0x34 bytes
-; calls: Sub_02038DD8
-; called from 2 known site(s)
+; calls: Filesys_02038DD8
+; called from 3 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02037968 08402de9
 	cmp      r0, #0                   ; 0203796C 000050e3
@@ -1811,7 +1763,7 @@ Sub_02037968::
 	movne    r0, #0                   ; 02037988 0000a013
 	popne    {r3, pc}                 ; 0203798C 0880bd18
 	mov      r1, #0                   ; 02037990 0010a0e3
-	bl       Sub_02038DD8             ; 02037994 0f0500eb
+	bl       Filesys_02038DD8         ; 02037994 0f0500eb
 	pop      {r3, pc}                 ; 02037998 0880bde8
 
 
@@ -1819,7 +1771,7 @@ Sub_0203799C::
 ; References strings: "Invalid func."
 ; arm at 0x0203799C, 0x44 bytes
 ; calls: Sub_02044AEC
-; called from 1 known site(s)
+; called from 2 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0203799C 08402de9
 	cmp      r0, #0                   ; 020379A0 000050e3
@@ -2341,9 +2293,9 @@ Sub_02037FA0::
 
 
 Sub_02037FD0::
-; References strings: "Invalid status."
-; arm at 0x02037FD0, 0x70 bytes
-; calls: Sub_0201C62C, Sub_02044AEC, Sub_02038040, Sub_02038054
+; References strings: "Invalid status." | "Invalid index."
+; arm at 0x02037FD0, 0x184 bytes
+; calls: Sub_0201C62C, Sub_02044AEC, Sub_02041BA8, Sub_020446D4
 ; called from 4 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 02037FD0 f8402de9
@@ -2374,31 +2326,17 @@ Sub_02037FD0::
 .loc_0203802C:
 	cmp      r1, #0                   ; 0203802C 000051e3
 	ldr      r2, [r3, #0x5d0]         ; 02038030 d02593e5
-	blt      Sub_02038040             ; 02038034 010000ba
+	blt      .loc_02038040            ; 02038034 010000ba
 	cmp      r1, r2                   ; 02038038 020051e1
-	blt      Sub_02038054             ; 0203803C 040000ba
-
-
-Sub_02038040::
-; References strings: "Invalid index."
-; arm at 0x02038040, 0x14 bytes
-; calls: Sub_02044AEC
-; called from 1 known site(s)
-	.arm
+	blt      .loc_02038054            ; 0203803C 040000ba
+.loc_02038040:
 	; string "Invalid index."
 	ldr      r1, [pc, #0x108]         ; 02038040 08119fe5
 	mov      r0, r7                   ; 02038044 0700a0e1
 	bl       Sub_02044AEC             ; 02038048 a73200eb
 	mov      r0, #2                   ; 0203804C 0200a0e3
 	pop      {r3, r4, r5, r6, r7, pc} ; 02038050 f880bde8
-
-
-Sub_02038054::
-; References strings: "Invalid index."
-; arm at 0x02038054, 0x100 bytes
-; calls: Sub_02041BA8, Sub_02044AEC, Sub_020446D4
-; called from 1 known site(s)
-	.arm
+.loc_02038054:
 	bl       Sub_02041BA8             ; 02038054 d32600eb
 	movs     r5, r0                   ; 02038058 0050b0e1
 	bne      .loc_02038074            ; 0203805C 0400001a
@@ -2526,7 +2464,7 @@ Sub_020381F4::
 ; General logic (not yet identified)
 ; arm at 0x020381F4, 0x78 bytes
 ; calls: Sub_020418B8
-; called from 6 known site(s)
+; called from 7 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020381F4 38402de9
 	movs     r5, r0                   ; 020381F8 0050b0e1
@@ -2888,9 +2826,9 @@ WifiNet_020385B0::
 
 
 Sub_02038664::
-; General logic (not yet identified)
-; arm at 0x02038664, 0xBC bytes
-; calls: Sub_02035FB4, Sub_0201C62C, Sub_02041640, Sub_02035FE4
+; Contains a loop
+; arm at 0x02038664, 0x124 bytes
+; calls: Sub_02035FB4, Sub_0201C62C, Sub_02041640, Sub_02035FE4, Sub_020387E0, Sub_02038788, Thunk_020358AC, Timer_020358B4 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 02038664 f8432de9
@@ -2941,14 +2879,7 @@ Sub_02038664::
 	ldr      r0, [sp]                 ; 02038714 00009de5
 	mov      r4, r5                   ; 02038718 0540a0e1
 	str      r5, [r0, #0x5c0]         ; 0203871C c05580e5
-
-
-Sub_02038720::
-; General logic (not yet identified)
-; arm at 0x02038720, 0x68 bytes
-; calls: Sub_02038720, Sub_020387E0, Sub_02038788, Thunk_020358AC, Timer_020358B4, Thunk_0201E944
-; called from 1 known site(s)
-	.arm
+.loc_02038720:
 	ldr      r0, [sp]                 ; 02038720 00009de5
 	add      r0, r0, r5, lsl #3       ; 02038724 850180e0
 	str      r4, [r0, #0x1a8]         ; 02038728 a84180e5
@@ -2957,7 +2888,7 @@ Sub_02038720::
 	add      r5, r5, #1               ; 02038734 015085e2
 	str      r4, [r0, #0x1ac]         ; 02038738 ac4180e5
 	cmp      r5, #9                   ; 0203873C 090055e3
-	blt      Sub_02038720             ; 02038740 f6ffffba
+	blt      .loc_02038720            ; 02038740 f6ffffba
 	add      r6, sp, #0               ; 02038744 00608de2
 	mov      r0, r6                   ; 02038748 0600a0e1
 	bl       Sub_020387E0             ; 0203874C 230000eb
@@ -2980,7 +2911,7 @@ Sub_02038720::
 
 Sub_02038788::
 ; General logic (not yet identified)
-; arm at 0x02038788, 0x58 bytes
+; arm at 0x02038788, 0x38 bytes
 ; calls: Gamespy_0203D380, Sub_0203F374, Sub_020340A4, Sub_02035FE4
 ; called from 3 known site(s)
 	.arm
@@ -2998,14 +2929,21 @@ Sub_02038788::
 	mov      r0, #0                   ; 020387B4 0000a0e3
 	str      r0, [r5]                 ; 020387B8 000085e5
 	pop      {r3, r4, r5, pc}         ; 020387BC 3880bde8
-	.word    0xE3A00000          ; 020387C0
-	.word    0xE5810008          ; 020387C4
-	.word    0xE581000C          ; 020387C8
-	.word    0xE5810014          ; 020387CC
-	.word    0xE5810018          ; 020387D0
-	.word    0xE581001C          ; 020387D4
-	.word    0xE3A00001          ; 020387D8
-	.word    0xE12FFF1E          ; 020387DC
+
+
+Sub_020387C0::
+; Leaf function (calls nothing)
+; arm at 0x020387C0, 0x20 bytes
+; called from 0 known site(s)
+	.arm
+	mov      r0, #0                   ; 020387C0 0000a0e3
+	str      r0, [r1, #8]             ; 020387C4 080081e5
+	str      r0, [r1, #0xc]           ; 020387C8 0c0081e5
+	str      r0, [r1, #0x14]          ; 020387CC 140081e5
+	str      r0, [r1, #0x18]          ; 020387D0 180081e5
+	str      r0, [r1, #0x1c]          ; 020387D4 1c0081e5
+	mov      r0, #1                   ; 020387D8 0100a0e3
+	bx       lr                       ; 020387DC 1eff2fe1
 
 
 Sub_020387E0::
@@ -3122,7 +3060,7 @@ Sub_020387E0::
 	mov      r4, #0                   ; 02038978 0040a0e3
 	str      r4, [r0, #0x5c4]         ; 0203897C c44580e5
 	ldr      r3, [sp]                 ; 02038980 00309de5
-	; ptr 0x020387C0
+	; func pointer
 	ldr      r1, [pc, #0x6c]          ; 02038984 6c109fe5
 	mov      r0, r5                   ; 02038988 0500a0e1
 	mov      r2, r4                   ; 0203898C 0420a0e1
@@ -3152,431 +3090,6 @@ Sub_020387E0::
 	str      r4, [r1, #0x630]         ; 020389EC 304681e5
 	add      sp, sp, #4               ; 020389F0 04d08de2
 	pop      {r3, r4, r5, r6, pc}     ; 020389F4 7880bde8
+	; func pointer -> Sub_020387C0
 	.word    0x020387C0          ; 020389F8
-
-
-Gamespy_020389FC::
-; References strings: "There was an error reading from the serv" | "\final\" | "\lt\"
-; arm at 0x020389FC, 0x168 bytes, class: filesys
-; calls: Timer_020358B4, Gamespy_0203E120, Format_0203B5BC, GamespySub_0203B3B0, Sub_02044AC8, Sub_0203B9A8, Memcpy_0201ECDC, Sub_02035E3C ...
-; called from 1 known site(s)
-	.arm
-	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020389FC f04f2de9
-	sub      sp, sp, #0x14            ; 02038A00 14d04de2
-	mov      r1, #0                   ; 02038A04 0010a0e3
-	mov      r4, r0                   ; 02038A08 0040a0e1
-	str      r1, [sp, #8]             ; 02038A0C 08108de5
-	ldr      sb, [r4]                 ; 02038A10 009094e5
-	bl       Timer_020358B4           ; 02038A14 a6f3ffeb
-	mov      sl, r0                   ; 02038A18 00a0a0e1
-.loc_02038A1C:
-	mov      r0, r4                   ; 02038A1C 0400a0e1
-	add      r1, sb, #0x210           ; 02038A20 211e89e2
-	bl       Gamespy_0203E120         ; 02038A24 bd1500eb
-	ldr      r0, [sb, #0x218]         ; 02038A28 180299e5
-	add      r5, sp, #8               ; 02038A2C 08508de2
-	cmp      r0, #0                   ; 02038A30 000050e3
-	; ptr 0x0214CB34
-	ldr      r6, [pc, #0x360]         ; 02038A34 60639fe5
-	strgt    sl, [sb, #0x630]         ; 02038A38 30a689c5
-	mov      r0, #1                   ; 02038A3C 0100a0e3
-	stm      sp, {r0, r6}             ; 02038A40 41008de8
-	ldr      r1, [sb, #0x1f0]         ; 02038A44 f01199e5
-	mov      r0, r4                   ; 02038A48 0400a0e1
-	mov      r3, r5                   ; 02038A4C 0530a0e1
-	add      r2, sb, #0x210           ; 02038A50 212e89e2
-	bl       Format_0203B5BC          ; 02038A54 d80a00eb
-	cmp      r0, #0                   ; 02038A58 000050e3
-	addne    sp, sp, #0x14            ; 02038A5C 14d08d12
-	popne    {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02038A60 f08fbd18
-	stm      sp, {r5, r6}             ; 02038A64 60008de8
-	ldr      r1, [sb, #0x1f0]         ; 02038A68 f01199e5
-	add      r3, sp, #0xc             ; 02038A6C 0c308de2
-	mov      r0, r4                   ; 02038A70 0400a0e1
-	add      r2, sb, #0x1f8           ; 02038A74 7e2f89e2
-	mov      r7, #1                   ; 02038A78 0170a0e3
-	mov      r8, #0                   ; 02038A7C 0080a0e3
-	bl       GamespySub_0203B3B0      ; 02038A80 4a0a00eb
-	cmp      r0, #0                   ; 02038A84 000050e3
-	beq      .loc_02038AC8            ; 02038A88 0e00000a
-	cmp      r0, #3                   ; 02038A8C 030050e3
-	addne    sp, sp, #0x14            ; 02038A90 14d08d12
-	popne    {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02038A94 f08fbd18
-	; string "There was an error reading from the server."
-	ldr      r2, [pc, #0x300]         ; 02038A98 00239fe5
-	mov      r0, r4                   ; 02038A9C 0400a0e1
-	mov      r1, #5                   ; 02038AA0 0510a0e3
-	bl       Sub_02044AC8             ; 02038AA4 073000eb
-	mov      r5, #3                   ; 02038AA8 0350a0e3
-	mov      r0, r4                   ; 02038AAC 0400a0e1
-	mov      r1, r5                   ; 02038AB0 0510a0e1
-	mov      r2, r7                   ; 02038AB4 0720a0e1
-	bl       Sub_0203B9A8             ; 02038AB8 ba0b00eb
-	add      sp, sp, #0x14            ; 02038ABC 14d08de2
-	mov      r0, r5                   ; 02038AC0 0500a0e1
-	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02038AC4 f08fbde8
-.loc_02038AC8:
-	ldr      r0, [sb, #0x1f8]         ; 02038AC8 f80199e5
-	; string "\final\"
-	ldr      r1, [pc, #0x2d0]         ; 02038ACC d0129fe5
-	bl       Memcpy_0201ECDC          ; 02038AD0 8198ffeb
-	movs     r6, r0                   ; 02038AD4 0060b0e1
-	beq      .loc_02038D08            ; 02038AD8 8a00000a
-	; string "\lt\"
-	ldr      fp, [pc, #0x2c4]         ; 02038ADC c4b29fe5
-	mov      r5, #4                   ; 02038AE0 0450a0e3
-.loc_02038AE4:
-	str      sl, [sb, #0x630]         ; 02038AE4 30a689e5
-	strb     r8, [r6]                 ; 02038AE8 0080c6e5
-	ldr      r1, [sb, #0x1f8]         ; 02038AEC f81199e5
-	; string "CMD: %s\n"
-	ldr      r3, [pc, #0x2b4]         ; 02038AF0 b4329fe5
-	str      r1, [sp]                 ; 02038AF4 00108de5
-	mov      r0, r7                   ; 02038AF8 0700a0e1
-	mov      r1, r8                   ; 02038AFC 0810a0e1
-	mov      r2, #0x20                ; 02038B00 2020a0e3
-	bl       Sub_02035E3C             ; 02038B04 ccf4ffeb
-	ldr      r0, [sb, #0x1f8]         ; 02038B08 f80199e5
-	sub      r1, r6, r0               ; 02038B0C 001046e0
-	str      r1, [sp, #0xc]           ; 02038B10 0c108de5
-	ldr      r0, [sb, #0x20c]         ; 02038B14 0c0299e5
-	cmp      r1, r0                   ; 02038B18 000051e1
-	ble      GamespySub_02038B64      ; 02038B1C 100000da
-	ldr      r0, [sb, #0x20c]         ; 02038B20 0c0299e5
-	cmp      r1, #0x800               ; 02038B24 020b51e3
-	movlt    r1, #0x800               ; 02038B28 021ba0b3
-	add      r0, r0, r1               ; 02038B2C 010080e0
-	str      r0, [sb, #0x20c]         ; 02038B30 0c0289e5
-	add      r1, r0, #1               ; 02038B34 011080e2
-	ldr      r0, [sb, #0x208]         ; 02038B38 080299e5
-	bl       Sub_02035FCC             ; 02038B3C 22f5ffeb
-	cmp      r0, #0                   ; 02038B40 000050e3
-	bne      .loc_02038B60            ; 02038B44 0500001a
-	; string "Out of memory."
-	ldr      r1, [pc, #0x260]         ; 02038B48 60129fe5
-	mov      r0, r4                   ; 02038B4C 0400a0e1
-	bl       Sub_02044AEC             ; 02038B50 e52f00eb
-	add      sp, sp, #0x14            ; 02038B54 14d08de2
-	mov      r0, #1                   ; 02038B58 0100a0e3
-	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02038B5C f08fbde8
-.loc_02038B60:
-	str      r0, [sb, #0x208]         ; 02038B60 080289e5
-
-
-GamespySub_02038B64::
-; References strings: "\id\" | "No matching operation found for id %d\n" | "\bm\"
-; arm at 0x02038B64, 0x22C bytes, class: format
-; calls: Memcpy_0201C5C0, Sub_0201C5E0, Memcpy_0201ECDC, Sub_020201C0, Memcpy_0203FDBC, GamespySub_0203FE44, Sub_020446F4, Strlen_0201EC70 ...
-; called from 1 known site(s)
-	.arm
-	ldr      r2, [sp, #0xc]           ; 02038B64 0c209de5
-	ldr      r0, [sb, #0x208]         ; 02038B68 080299e5
-	ldr      r1, [sb, #0x1f8]         ; 02038B6C f81199e5
-	add      r2, r2, #1               ; 02038B70 012082e2
-	bl       Memcpy_0201C5C0          ; 02038B74 918effeb
-	ldr      r0, [sb, #0x1f8]         ; 02038B78 f80199e5
-	add      r1, r6, #7               ; 02038B7C 071086e2
-	ldr      r2, [sb, #0x200]         ; 02038B80 002299e5
-	sub      r0, r1, r0               ; 02038B84 000041e0
-	sub      r0, r2, r0               ; 02038B88 000042e0
-	str      r0, [sb, #0x200]         ; 02038B8C 000289e5
-	add      r2, r0, #1               ; 02038B90 012080e2
-	ldr      r0, [sb, #0x1f8]         ; 02038B94 f80199e5
-	bl       Sub_0201C5E0             ; 02038B98 908effeb
-	ldr      r6, [sb, #0x208]         ; 02038B9C 086299e5
-	; string "\id\"
-	ldr      r1, [pc, #0x20c]         ; 02038BA0 0c129fe5
-	mov      r0, r6                   ; 02038BA4 0600a0e1
-	bl       Memcpy_0201ECDC          ; 02038BA8 4b98ffeb
-	cmp      r0, #0                   ; 02038BAC 000050e3
-	beq      .loc_02038C10            ; 02038BB0 1600000a
-	add      r0, r0, #4               ; 02038BB4 040080e2
-	bl       Sub_020201C0             ; 02038BB8 809dffeb
-	mov      r6, r0                   ; 02038BBC 0060a0e1
-	mov      r0, r4                   ; 02038BC0 0400a0e1
-	add      r1, sp, #0x10            ; 02038BC4 10108de2
-	mov      r2, r6                   ; 02038BC8 0620a0e1
-	bl       Memcpy_0203FDBC          ; 02038BCC 7a1c00eb
-	cmp      r0, #0                   ; 02038BD0 000050e3
-	bne      .loc_02038BF0            ; 02038BD4 0500001a
-	str      r6, [sp]                 ; 02038BD8 00608de5
-	mov      r0, r7                   ; 02038BDC 0700a0e1
-	mov      r1, r8                   ; 02038BE0 0810a0e1
-	mov      r2, r7                   ; 02038BE4 0720a0e1
-	; string "No matching operation found for id %d\n"
-	ldr      r3, [pc, #0x1c8]         ; 02038BE8 c8319fe5
-	b        .loc_02038CF0            ; 02038BEC 3f0000ea
-.loc_02038BF0:
-	mov      r0, r4                   ; 02038BF0 0400a0e1
-	ldr      r1, [sp, #0x10]          ; 02038BF4 10109de5
-	ldr      r2, [sb, #0x208]         ; 02038BF8 082299e5
-	bl       GamespySub_0203FE44      ; 02038BFC 901c00eb
-	cmp      r0, #0                   ; 02038C00 000050e3
-	beq      .loc_02038CF4            ; 02038C04 3a00000a
-	add      sp, sp, #0x14            ; 02038C08 14d08de2
-	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02038C0C f08fbde8
-.loc_02038C10:
-	mov      r1, r6                   ; 02038C10 0610a0e1
-	mov      r0, r4                   ; 02038C14 0400a0e1
-	mov      r2, r7                   ; 02038C18 0720a0e1
-	bl       Sub_020446F4             ; 02038C1C b42e00eb
-	cmp      r0, #0                   ; 02038C20 000050e3
-	addne    sp, sp, #0x14            ; 02038C24 14d08d12
-	movne    r0, #4                   ; 02038C28 0400a013
-	popne    {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02038C2C f08fbd18
-	ldr      r6, [sb, #0x208]         ; 02038C30 086299e5
-	; string "\bm\"
-	ldr      r1, [pc, #0x180]         ; 02038C34 80119fe5
-	mov      r0, r6                   ; 02038C38 0600a0e1
-	mov      r2, r5                   ; 02038C3C 0520a0e1
-	bl       Strlen_0201EC70          ; 02038C40 0a98ffeb
-	cmp      r0, #0                   ; 02038C44 000050e3
-	bne      .loc_02038C68            ; 02038C48 0600001a
-	mov      r1, r6                   ; 02038C4C 0610a0e1
-	mov      r0, r4                   ; 02038C50 0400a0e1
-	bl       GamespySub_02038FF4      ; 02038C54 e60000eb
-	cmp      r0, #0                   ; 02038C58 000050e3
-	beq      .loc_02038CF4            ; 02038C5C 2400000a
-	add      sp, sp, #0x14            ; 02038C60 14d08de2
-	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02038C64 f08fbde8
-.loc_02038C68:
-	; string "\ka\"
-	ldr      r1, [pc, #0x150]         ; 02038C68 50119fe5
-	mov      r0, r6                   ; 02038C6C 0600a0e1
-	mov      r2, r5                   ; 02038C70 0520a0e1
-	bl       Strlen_0201EC70          ; 02038C74 fd97ffeb
-	cmp      r0, #0                   ; 02038C78 000050e3
-	beq      .loc_02038CF4            ; 02038C7C 1c00000a
-	mov      r0, r6                   ; 02038C80 0600a0e1
-	mov      r1, fp                   ; 02038C84 0b10a0e1
-	mov      r2, r5                   ; 02038C88 0520a0e1
-	bl       Strlen_0201EC70          ; 02038C8C f797ffeb
-	cmp      r0, #0                   ; 02038C90 000050e3
-	mov      r0, r6                   ; 02038C94 0600a0e1
-	bne      .loc_02038CB0            ; 02038C98 0400001a
-	mov      r1, fp                   ; 02038C9C 0b10a0e1
-	add      r2, sb, #0x610           ; 02038CA0 612e89e2
-	mov      r3, #0x19                ; 02038CA4 1930a0e3
-	bl       Sub_020447D0             ; 02038CA8 c82e00eb
-	b        .loc_02038CF4            ; 02038CAC 100000ea
-.loc_02038CB0:
-	; string "\bsi\"
-	ldr      r1, [pc, #0x10c]         ; 02038CB0 0c119fe5
-	mov      r2, #5                   ; 02038CB4 0520a0e3
-	bl       Strlen_0201EC70          ; 02038CB8 ec97ffeb
-	cmp      r0, #0                   ; 02038CBC 000050e3
-	bne      .loc_02038CE0            ; 02038CC0 0600001a
-	mov      r1, r6                   ; 02038CC4 0610a0e1
-	mov      r0, r4                   ; 02038CC8 0400a0e1
-	bl       GamespySub_02039C54      ; 02038CCC e00300eb
-	cmp      r0, #0                   ; 02038CD0 000050e3
-	beq      .loc_02038CF4            ; 02038CD4 0600000a
-	add      sp, sp, #0x14            ; 02038CD8 14d08de2
-	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02038CDC f08fbde8
-.loc_02038CE0:
-	; string "Received an unrecognized message.\n"
-	ldr      r3, [pc, #0xe0]          ; 02038CE0 e0309fe5
-	mov      r0, r7                   ; 02038CE4 0700a0e1
-	mov      r1, r8                   ; 02038CE8 0810a0e1
-	mov      r2, r7                   ; 02038CEC 0720a0e1
-.loc_02038CF0:
-	bl       Sub_02035E3C             ; 02038CF0 51f4ffeb
-.loc_02038CF4:
-	ldr      r0, [sb, #0x1f8]         ; 02038CF4 f80199e5
-	; string "\final\"
-	ldr      r1, [pc, #0xa4]          ; 02038CF8 a4109fe5
-	bl       Memcpy_0201ECDC          ; 02038CFC f697ffeb
-	movs     r6, r0                   ; 02038D00 0060b0e1
-	bne      .loc_02038AE4            ; 02038D04 76ffff1a
-.loc_02038D08:
-	ldr      r0, [sp, #8]             ; 02038D08 08009de5
-	cmp      r0, #0                   ; 02038D0C 000050e3
-	ldrne    r0, [sb, #0x1f4]         ; 02038D10 f4019915
-	cmpne    r0, #5                   ; 02038D14 05005013
-	beq      .loc_02038D48            ; 02038D18 0a00000a
-	; string "The server has closed the connection."
-	ldr      r2, [pc, #0xa8]          ; 02038D1C a8209fe5
-	mov      r0, r4                   ; 02038D20 0400a0e1
-	mov      r1, #7                   ; 02038D24 0710a0e3
-	bl       Sub_02044AC8             ; 02038D28 662f00eb
-	mov      r0, r4                   ; 02038D2C 0400a0e1
-	mov      r1, #3                   ; 02038D30 0310a0e3
-	mov      r2, #1                   ; 02038D34 0120a0e3
-	bl       Sub_0203B9A8             ; 02038D38 1a0b00eb
-	add      sp, sp, #0x14            ; 02038D3C 14d08de2
-	mov      r0, #0                   ; 02038D40 0000a0e3
-	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02038D44 f08fbde8
-.loc_02038D48:
-	mov      r0, r4                   ; 02038D48 0400a0e1
-	bl       GamespySub_0203FE08      ; 02038D4C 2d1c00eb
-	movs     r5, r0                   ; 02038D50 0050b0e1
-	beq      .loc_02038D60            ; 02038D54 0100000a
-	mov      r0, #0xa                 ; 02038D58 0a00a0e3
-	bl       Thunk_020358DC           ; 02038D5C def2ffeb
-.loc_02038D60:
-	cmp      r5, #0                   ; 02038D60 000055e3
-	bne      .loc_02038A1C            ; 02038D64 2cffff1a
-	ldr      r1, [sb, #0x630]         ; 02038D68 301699e5
-	ldr      r0, [pc, #0x5c]          ; 02038D6C 5c009fe5
-	sub      r1, sl, r1               ; 02038D70 01104ae0
-	cmp      r1, r0                   ; 02038D74 000051e1
-	bls      GamespySub_02038D90      ; 02038D78 0400009a
-	; string "\ka\\final\"
-	ldr      r2, [pc, #0x50]          ; 02038D7C 50209fe5
-	mov      r0, r4                   ; 02038D80 0400a0e1
-	add      r1, sb, #0x210           ; 02038D84 211e89e2
-	bl       TextDrawCstr             ; 02038D88 c30800eb
-	str      sl, [sb, #0x630]         ; 02038D8C 30a689e5
-
-
-GamespySub_02038D90::
-; General logic (not yet identified)
-; arm at 0x02038D90, 0x48 bytes
-; called from 1 known site(s)
-	.arm
-	mov      r0, #0                   ; 02038D90 0000a0e3
-	add      sp, sp, #0x14            ; 02038D94 14d08de2
-	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02038D98 f08fbde8
-	.word    0x0214CB34          ; 02038D9C
-	; ptr to string "There was an error reading from the server."
-	.word    0x0214CB38          ; 02038DA0
-	; ptr to string "\final\"
-	.word    0x0214CB64          ; 02038DA4
-	; ptr to string "\lt\"
-	.word    0x0214CBC8          ; 02038DA8
-	; ptr to string "CMD: %s\n"
-	.word    0x0214CB6C          ; 02038DAC
-	; ptr to string "Out of memory."
-	.word    0x0214CB78          ; 02038DB0
-	; ptr to string "\id\"
-	.word    0x0214CB88          ; 02038DB4
-	; ptr to string "No matching operation found for id %d\n"
-	.word    0x0214CB90          ; 02038DB8
-	; ptr to string "\bm\"
-	.word    0x0214CBB8          ; 02038DBC
-	; ptr to string "\ka\"
-	.word    0x0214CBC0          ; 02038DC0
-	; ptr to string "\bsi\"
-	.word    0x0214CBD0          ; 02038DC4
-	; ptr to string "Received an unrecognized message.\n"
-	.word    0x0214CBD8          ; 02038DC8
-	; ptr to string "The server has closed the connection."
-	.word    0x0214CBFC          ; 02038DCC
-	.word    0x0001D4C0          ; 02038DD0
-	; ptr to string "\ka\\final\"
-	.word    0x0214CC24          ; 02038DD4
-
-
-Sub_02038DD8::
-; Contains a loop
-; arm at 0x02038DD8, 0x174 bytes
-; calls: Sub_0203D1C0, Thunk_020358DC, Memcpy_0203FDBC, Gamespy_020389FC, Format_02040B18, Sub_02044268, Sub_0203F8B4, Sub_0203FD6C ...
-; called from 4 known site(s)
-	.arm
-	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 02038DD8 f84f2de9
-	mov      sl, r0                   ; 02038DDC 00a0a0e1
-	ldr      r6, [sl]                 ; 02038DE0 00609ae5
-	mov      sb, r1                   ; 02038DE4 0190a0e1
-	ldr      r0, [r6, #0x1f4]         ; 02038DE8 f40196e5
-	mov      r7, #0                   ; 02038DEC 0070a0e3
-	cmp      r0, #1                   ; 02038DF0 010050e3
-	bne      .loc_02038E70            ; 02038DF4 1d00001a
-	mov      r4, r7                   ; 02038DF8 0740a0e1
-	mov      r5, #1                   ; 02038DFC 0150a0e3
-	mov      fp, #0xa                 ; 02038E00 0ab0a0e3
-.loc_02038E04:
-	mov      r0, sl                   ; 02038E04 0a00a0e1
-	bl       Sub_0203D1C0             ; 02038E08 ec1000eb
-	movs     r7, r0                   ; 02038E0C 0070b0e1
-	bne      .loc_02038E2C            ; 02038E10 0500001a
-	cmp      sb, #0                   ; 02038E14 000059e3
-	beq      .loc_02038E2C            ; 02038E18 0300000a
-	ldr      r0, [r6, #0x1f4]         ; 02038E1C f40196e5
-	cmp      r0, #1                   ; 02038E20 010050e3
-	moveq    r8, r5                   ; 02038E24 0580a001
-	beq      .loc_02038E30            ; 02038E28 0000000a
-.loc_02038E2C:
-	mov      r8, r4                   ; 02038E2C 0480a0e1
-.loc_02038E30:
-	cmp      r8, #0                   ; 02038E30 000058e3
-	beq      .loc_02038E40            ; 02038E34 0100000a
-	mov      r0, fp                   ; 02038E38 0b00a0e1
-	bl       Thunk_020358DC           ; 02038E3C a6f2ffeb
-.loc_02038E40:
-	cmp      r8, #0                   ; 02038E40 000058e3
-	bne      .loc_02038E04            ; 02038E44 eeffff1a
-	cmp      r7, #0                   ; 02038E48 000057e3
-	beq      .loc_02038E70            ; 02038E4C 0700000a
-	add      r1, sp, #0               ; 02038E50 00108de2
-	mov      r0, sl                   ; 02038E54 0a00a0e1
-	mov      r2, #1                   ; 02038E58 0120a0e3
-	bl       Memcpy_0203FDBC          ; 02038E5C d61b00eb
-	cmp      r0, #0                   ; 02038E60 000050e3
-	ldrne    r0, [sp]                 ; 02038E64 00009d15
-	movne    r1, #4                   ; 02038E68 0410a013
-	strne    r1, [r0, #0x1c]          ; 02038E6C 1c108015
-.loc_02038E70:
-	ldr      r0, [r6, #0x1f4]         ; 02038E70 f40196e5
-	cmp      r0, #3                   ; 02038E74 030050e3
-	cmpne    r0, #2                   ; 02038E78 02005013
-	beq      .loc_02038E88            ; 02038E7C 0100000a
-	cmp      r0, #5                   ; 02038E80 050050e3
-	bne      .loc_02038EB0            ; 02038E84 0900001a
-.loc_02038E88:
-	cmp      r7, #0                   ; 02038E88 000057e3
-	bne      .loc_02038E9C            ; 02038E8C 0200001a
-	mov      r0, sl                   ; 02038E90 0a00a0e1
-	bl       Gamespy_020389FC         ; 02038E94 d8feffeb
-	mov      r7, r0                   ; 02038E98 0070a0e1
-.loc_02038E9C:
-	cmp      r7, #0                   ; 02038E9C 000057e3
-	bne      .loc_02038EB0            ; 02038EA0 0200001a
-	mov      r0, sl                   ; 02038EA4 0a00a0e1
-	bl       Format_02040B18          ; 02038EA8 1a1f00eb
-	mov      r7, r0                   ; 02038EAC 0070a0e1
-.loc_02038EB0:
-	cmp      r7, #0                   ; 02038EB0 000057e3
-	bne      .loc_02038EC4            ; 02038EB4 0200001a
-	mov      r0, sl                   ; 02038EB8 0a00a0e1
-	bl       Sub_02044268             ; 02038EBC e92c00eb
-	mov      r7, r0                   ; 02038EC0 0070a0e1
-.loc_02038EC4:
-	ldr      r1, [r6, #0x5c4]         ; 02038EC4 c41596e5
-	str      r1, [sp]                 ; 02038EC8 00108de5
-	cmp      r1, #0                   ; 02038ECC 000051e3
-	beq      .loc_02038F10            ; 02038ED0 0e00000a
-.loc_02038ED4:
-	ldr      r0, [r1, #0x1c]          ; 02038ED4 1c0091e5
-	cmp      r0, #0                   ; 02038ED8 000050e3
-	ldreq    r0, [r1, #0x20]          ; 02038EDC 20009105
-	streq    r0, [sp]                 ; 02038EE0 00008d05
-	beq      .loc_02038F04            ; 02038EE4 0600000a
-	mov      r0, sl                   ; 02038EE8 0a00a0e1
-	bl       Sub_0203F8B4             ; 02038EEC 701a00eb
-	ldr      r1, [sp]                 ; 02038EF0 00109de5
-	mov      r0, sl                   ; 02038EF4 0a00a0e1
-	ldr      r2, [r1, #0x20]          ; 02038EF8 202091e5
-	str      r2, [sp]                 ; 02038EFC 00208de5
-	bl       Sub_0203FD6C             ; 02038F00 991b00eb
-.loc_02038F04:
-	ldr      r1, [sp]                 ; 02038F04 00109de5
-	cmp      r1, #0                   ; 02038F08 000051e3
-	bne      .loc_02038ED4            ; 02038F0C f0ffff1a
-.loc_02038F10:
-	mov      r0, sl                   ; 02038F10 0a00a0e1
-	mov      r1, sb                   ; 02038F14 0910a0e1
-	bl       Sub_0203BCF8             ; 02038F18 760b00eb
-	cmp      r0, #0                   ; 02038F1C 000050e3
-	popne    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02038F20 f88fbd18
-	ldr      r0, [r6, #0x5bc]         ; 02038F24 bc0596e5
-	cmp      r0, #0                   ; 02038F28 000050e3
-	beq      .loc_02038F44            ; 02038F2C 0400000a
-	mov      r0, sl                   ; 02038F30 0a00a0e1
-	mov      r1, #0                   ; 02038F34 0010a0e3
-	bl       Gamespy_0203D380         ; 02038F38 101100eb
-	mov      r0, sl                   ; 02038F3C 0a00a0e1
-	bl       Sub_020387E0             ; 02038F40 26feffeb
-.loc_02038F44:
-	mov      r0, r7                   ; 02038F44 0700a0e1
-	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02038F48 f88fbde8
 

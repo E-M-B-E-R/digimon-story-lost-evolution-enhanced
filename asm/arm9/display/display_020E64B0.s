@@ -1,4 +1,4 @@
-; display/display_020E64B0.s  0x020E64B0-0x020ED948  (display)
+; display/display_020E64B0.s  0x020E64B0-0x020EB978  (display)
 ; Display engine (2D engine A/B) control: DISPCNT, backgrounds, windows, blending. Categories are heuristic.
 
 	.text
@@ -7,7 +7,7 @@
 Display_020E64B0::
 ; General logic (not yet identified)
 ; arm at 0x020E64B0, 0x6C bytes, class: display
-; calls: ModeChange, ResourceRefAcquire, Sub_020CA784, MsgCopyStringPack1
+; calls: ModeChange, ResourceRefAcquire, Memset_020CA784, MsgCopyStringPack1
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020E64B0 70402de9
@@ -22,7 +22,7 @@ Display_020E64B0::
 	ldr      r2, [r5]                 ; 020E64D4 002095e5
 	mov      r1, r6                   ; 020E64D8 0610a0e1
 	ldr      r2, [r2, #0x1c]          ; 020E64DC 1c2092e5
-	bl       Sub_020CA784             ; 020E64E0 a790ffeb
+	bl       Memset_020CA784          ; 020E64E0 a790ffeb
 	ldr      r1, [r5]                 ; 020E64E4 001095e5
 	mov      r0, #6                   ; 020E64E8 0600a0e3
 	ldr      r1, [r1, #0x1c]          ; 020E64EC 1c1091e5
@@ -78,8 +78,8 @@ Sub_020E651C::
 Sub_020E6588::
 ; General logic (not yet identified)
 ; arm at 0x020E6588, 0x20C bytes
-; calls: Sub_020E30A4
-; called from 4 known site(s)
+; calls: Sub_020E30A4, Sub_020CB68C, Sub_020EA1E0, Sub_020E2FAC
+; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020E6588 70402de9
 	mov      r5, #0                   ; 020E658C 0050a0e3
@@ -91,126 +91,142 @@ Sub_020E6588::
 	cmp      r6, #7                   ; 020E65A4 070056e3
 	addls    pc, pc, r6, lsl #2       ; 020E65A8 06f18f90
 	pop      {r4, r5, r6, pc}         ; 020E65AC 7080bde8
-	.word    0xEA000006          ; 020E65B0
-	.word    0xEA000013          ; 020E65B4
-	.word    0xEA000020          ; 020E65B8
-	.word    0xEA00002D          ; 020E65BC
-	.word    0xEA00003A          ; 020E65C0
-	.word    0xEA000047          ; 020E65C4
-	.word    0xEA000054          ; 020E65C8
-	.word    0xEA000061          ; 020E65CC
-	.word    0xE5941000          ; 020E65D0
-	.word    0xE1A00005          ; 020E65D4
-	.word    0xE591101C          ; 020E65D8
-	.word    0xE281106E          ; 020E65DC
-	.word    0xE2811B01          ; 020E65E0
-	.word    0xEBFF9428          ; 020E65E4
-	.word    0xE5940000          ; 020E65E8
-	.word    0xE590001C          ; 020E65EC
-	.word    0xE280006E          ; 020E65F0
-	.word    0xE2800B01          ; 020E65F4
-	.word    0xEB000EF8          ; 020E65F8
-	.word    0xE3A00001          ; 020E65FC
-	.word    0xEBFFF269          ; 020E6600
-	.word    0xE8BD8070          ; 020E6604
-	.word    0xE5941000          ; 020E6608
-	.word    0xE3A00001          ; 020E660C
-	.word    0xE591101C          ; 020E6610
-	.word    0xE281106E          ; 020E6614
-	.word    0xE2811B01          ; 020E6618
-	.word    0xEBFF941A          ; 020E661C
-	.word    0xE3A00002          ; 020E6620
-	.word    0xEBFFF260          ; 020E6624
-	.word    0xE5940000          ; 020E6628
-	.word    0xE590001C          ; 020E662C
-	.word    0xE280006E          ; 020E6630
-	.word    0xE2800B01          ; 020E6634
-	.word    0xEB000EE8          ; 020E6638
-	.word    0xE8BD8070          ; 020E663C
-	.word    0xE5941000          ; 020E6640
-	.word    0xE3A00002          ; 020E6644
-	.word    0xE591101C          ; 020E6648
-	.word    0xE281106E          ; 020E664C
-	.word    0xE2811B01          ; 020E6650
-	.word    0xEBFF940C          ; 020E6654
-	.word    0xE3A00004          ; 020E6658
-	.word    0xEBFFF252          ; 020E665C
-	.word    0xE5940000          ; 020E6660
-	.word    0xE590001C          ; 020E6664
-	.word    0xE280006E          ; 020E6668
-	.word    0xE2800B01          ; 020E666C
-	.word    0xEB000EDA          ; 020E6670
-	.word    0xE8BD8070          ; 020E6674
-	.word    0xE5941000          ; 020E6678
-	.word    0xE3A00003          ; 020E667C
-	.word    0xE591101C          ; 020E6680
-	.word    0xE281106E          ; 020E6684
-	.word    0xE2811B01          ; 020E6688
-	.word    0xEBFF93FE          ; 020E668C
-	.word    0xE3A00008          ; 020E6690
-	.word    0xEBFFF244          ; 020E6694
-	.word    0xE5940000          ; 020E6698
-	.word    0xE590001C          ; 020E669C
-	.word    0xE280006E          ; 020E66A0
-	.word    0xE2800B01          ; 020E66A4
-	.word    0xEB000ECC          ; 020E66A8
-	.word    0xE8BD8070          ; 020E66AC
-	.word    0xE5941000          ; 020E66B0
-	.word    0xE3A00004          ; 020E66B4
-	.word    0xE591101C          ; 020E66B8
-	.word    0xE281106E          ; 020E66BC
-	.word    0xE2811B01          ; 020E66C0
-	.word    0xEBFF93F0          ; 020E66C4
-	.word    0xE3A00010          ; 020E66C8
-	.word    0xEBFFF236          ; 020E66CC
-	.word    0xE5940000          ; 020E66D0
-	.word    0xE590001C          ; 020E66D4
-	.word    0xE280006E          ; 020E66D8
-	.word    0xE2800B01          ; 020E66DC
-	.word    0xEB000EBE          ; 020E66E0
-	.word    0xE8BD8070          ; 020E66E4
-	.word    0xE5941000          ; 020E66E8
-	.word    0xE3A00005          ; 020E66EC
-	.word    0xE591101C          ; 020E66F0
-	.word    0xE281106E          ; 020E66F4
-	.word    0xE2811B01          ; 020E66F8
-	.word    0xEBFF93E2          ; 020E66FC
-	.word    0xE5940000          ; 020E6700
-	.word    0xE590001C          ; 020E6704
-	.word    0xE280006E          ; 020E6708
-	.word    0xE2800B01          ; 020E670C
-	.word    0xEB000EB2          ; 020E6710
-	.word    0xE3A00020          ; 020E6714
-	.word    0xEBFFF223          ; 020E6718
-	.word    0xE8BD8070          ; 020E671C
-	.word    0xE5941000          ; 020E6720
-	.word    0xE3A00006          ; 020E6724
-	.word    0xE591101C          ; 020E6728
-	.word    0xE281106E          ; 020E672C
-	.word    0xE2811B01          ; 020E6730
-	.word    0xEBFF93D4          ; 020E6734
-	.word    0xE5940000          ; 020E6738
-	.word    0xE590001C          ; 020E673C
-	.word    0xE280006E          ; 020E6740
-	.word    0xE2800B01          ; 020E6744
-	.word    0xEB000EA4          ; 020E6748
-	.word    0xE3A00040          ; 020E674C
-	.word    0xEBFFF215          ; 020E6750
-	.word    0xE8BD8070          ; 020E6754
-	.word    0xE5941000          ; 020E6758
-	.word    0xE3A00007          ; 020E675C
-	.word    0xE591101C          ; 020E6760
-	.word    0xE281106E          ; 020E6764
-	.word    0xE2811B01          ; 020E6768
-	.word    0xEBFF93C6          ; 020E676C
-	.word    0xE5940000          ; 020E6770
-	.word    0xE590001C          ; 020E6774
-	.word    0xE280006E          ; 020E6778
-	.word    0xE2800B01          ; 020E677C
-	.word    0xEB000E96          ; 020E6780
-	.word    0xE3A0007F          ; 020E6784
-	.word    0xEBFFF207          ; 020E6788
-	.word    0xE8BD8070          ; 020E678C
+.loc_020E65B0:
+	b        .loc_020E65D0            ; 020E65B0 060000ea
+.loc_020E65B4:
+	b        .loc_020E6608            ; 020E65B4 130000ea
+.loc_020E65B8:
+	b        .loc_020E6640            ; 020E65B8 200000ea
+.loc_020E65BC:
+	b        .loc_020E6678            ; 020E65BC 2d0000ea
+.loc_020E65C0:
+	b        .loc_020E66B0            ; 020E65C0 3a0000ea
+.loc_020E65C4:
+	b        .loc_020E66E8            ; 020E65C4 470000ea
+.loc_020E65C8:
+	b        .loc_020E6720            ; 020E65C8 540000ea
+.loc_020E65CC:
+	b        .loc_020E6758            ; 020E65CC 610000ea
+.loc_020E65D0:
+	ldr      r1, [r4]                 ; 020E65D0 001094e5
+	mov      r0, r5                   ; 020E65D4 0500a0e1
+	ldr      r1, [r1, #0x1c]          ; 020E65D8 1c1091e5
+	add      r1, r1, #0x6e            ; 020E65DC 6e1081e2
+	add      r1, r1, #0x400           ; 020E65E0 011b81e2
+	bl       Sub_020CB68C             ; 020E65E4 2894ffeb
+	ldr      r0, [r4]                 ; 020E65E8 000094e5
+	ldr      r0, [r0, #0x1c]          ; 020E65EC 1c0090e5
+	add      r0, r0, #0x6e            ; 020E65F0 6e0080e2
+	add      r0, r0, #0x400           ; 020E65F4 010b80e2
+	bl       Sub_020EA1E0             ; 020E65F8 f80e00eb
+	mov      r0, #1                   ; 020E65FC 0100a0e3
+	bl       Sub_020E2FAC             ; 020E6600 69f2ffeb
+	pop      {r4, r5, r6, pc}         ; 020E6604 7080bde8
+.loc_020E6608:
+	ldr      r1, [r4]                 ; 020E6608 001094e5
+	mov      r0, #1                   ; 020E660C 0100a0e3
+	ldr      r1, [r1, #0x1c]          ; 020E6610 1c1091e5
+	add      r1, r1, #0x6e            ; 020E6614 6e1081e2
+	add      r1, r1, #0x400           ; 020E6618 011b81e2
+	bl       Sub_020CB68C             ; 020E661C 1a94ffeb
+	mov      r0, #2                   ; 020E6620 0200a0e3
+	bl       Sub_020E2FAC             ; 020E6624 60f2ffeb
+	ldr      r0, [r4]                 ; 020E6628 000094e5
+	ldr      r0, [r0, #0x1c]          ; 020E662C 1c0090e5
+	add      r0, r0, #0x6e            ; 020E6630 6e0080e2
+	add      r0, r0, #0x400           ; 020E6634 010b80e2
+	bl       Sub_020EA1E0             ; 020E6638 e80e00eb
+	pop      {r4, r5, r6, pc}         ; 020E663C 7080bde8
+.loc_020E6640:
+	ldr      r1, [r4]                 ; 020E6640 001094e5
+	mov      r0, #2                   ; 020E6644 0200a0e3
+	ldr      r1, [r1, #0x1c]          ; 020E6648 1c1091e5
+	add      r1, r1, #0x6e            ; 020E664C 6e1081e2
+	add      r1, r1, #0x400           ; 020E6650 011b81e2
+	bl       Sub_020CB68C             ; 020E6654 0c94ffeb
+	mov      r0, #4                   ; 020E6658 0400a0e3
+	bl       Sub_020E2FAC             ; 020E665C 52f2ffeb
+	ldr      r0, [r4]                 ; 020E6660 000094e5
+	ldr      r0, [r0, #0x1c]          ; 020E6664 1c0090e5
+	add      r0, r0, #0x6e            ; 020E6668 6e0080e2
+	add      r0, r0, #0x400           ; 020E666C 010b80e2
+	bl       Sub_020EA1E0             ; 020E6670 da0e00eb
+	pop      {r4, r5, r6, pc}         ; 020E6674 7080bde8
+.loc_020E6678:
+	ldr      r1, [r4]                 ; 020E6678 001094e5
+	mov      r0, #3                   ; 020E667C 0300a0e3
+	ldr      r1, [r1, #0x1c]          ; 020E6680 1c1091e5
+	add      r1, r1, #0x6e            ; 020E6684 6e1081e2
+	add      r1, r1, #0x400           ; 020E6688 011b81e2
+	bl       Sub_020CB68C             ; 020E668C fe93ffeb
+	mov      r0, #8                   ; 020E6690 0800a0e3
+	bl       Sub_020E2FAC             ; 020E6694 44f2ffeb
+	ldr      r0, [r4]                 ; 020E6698 000094e5
+	ldr      r0, [r0, #0x1c]          ; 020E669C 1c0090e5
+	add      r0, r0, #0x6e            ; 020E66A0 6e0080e2
+	add      r0, r0, #0x400           ; 020E66A4 010b80e2
+	bl       Sub_020EA1E0             ; 020E66A8 cc0e00eb
+	pop      {r4, r5, r6, pc}         ; 020E66AC 7080bde8
+.loc_020E66B0:
+	ldr      r1, [r4]                 ; 020E66B0 001094e5
+	mov      r0, #4                   ; 020E66B4 0400a0e3
+	ldr      r1, [r1, #0x1c]          ; 020E66B8 1c1091e5
+	add      r1, r1, #0x6e            ; 020E66BC 6e1081e2
+	add      r1, r1, #0x400           ; 020E66C0 011b81e2
+	bl       Sub_020CB68C             ; 020E66C4 f093ffeb
+	mov      r0, #0x10                ; 020E66C8 1000a0e3
+	bl       Sub_020E2FAC             ; 020E66CC 36f2ffeb
+	ldr      r0, [r4]                 ; 020E66D0 000094e5
+	ldr      r0, [r0, #0x1c]          ; 020E66D4 1c0090e5
+	add      r0, r0, #0x6e            ; 020E66D8 6e0080e2
+	add      r0, r0, #0x400           ; 020E66DC 010b80e2
+	bl       Sub_020EA1E0             ; 020E66E0 be0e00eb
+	pop      {r4, r5, r6, pc}         ; 020E66E4 7080bde8
+.loc_020E66E8:
+	ldr      r1, [r4]                 ; 020E66E8 001094e5
+	mov      r0, #5                   ; 020E66EC 0500a0e3
+	ldr      r1, [r1, #0x1c]          ; 020E66F0 1c1091e5
+	add      r1, r1, #0x6e            ; 020E66F4 6e1081e2
+	add      r1, r1, #0x400           ; 020E66F8 011b81e2
+	bl       Sub_020CB68C             ; 020E66FC e293ffeb
+	ldr      r0, [r4]                 ; 020E6700 000094e5
+	ldr      r0, [r0, #0x1c]          ; 020E6704 1c0090e5
+	add      r0, r0, #0x6e            ; 020E6708 6e0080e2
+	add      r0, r0, #0x400           ; 020E670C 010b80e2
+	bl       Sub_020EA1E0             ; 020E6710 b20e00eb
+	mov      r0, #0x20                ; 020E6714 2000a0e3
+	bl       Sub_020E2FAC             ; 020E6718 23f2ffeb
+	pop      {r4, r5, r6, pc}         ; 020E671C 7080bde8
+.loc_020E6720:
+	ldr      r1, [r4]                 ; 020E6720 001094e5
+	mov      r0, #6                   ; 020E6724 0600a0e3
+	ldr      r1, [r1, #0x1c]          ; 020E6728 1c1091e5
+	add      r1, r1, #0x6e            ; 020E672C 6e1081e2
+	add      r1, r1, #0x400           ; 020E6730 011b81e2
+	bl       Sub_020CB68C             ; 020E6734 d493ffeb
+	ldr      r0, [r4]                 ; 020E6738 000094e5
+	ldr      r0, [r0, #0x1c]          ; 020E673C 1c0090e5
+	add      r0, r0, #0x6e            ; 020E6740 6e0080e2
+	add      r0, r0, #0x400           ; 020E6744 010b80e2
+	bl       Sub_020EA1E0             ; 020E6748 a40e00eb
+	mov      r0, #0x40                ; 020E674C 4000a0e3
+	bl       Sub_020E2FAC             ; 020E6750 15f2ffeb
+	pop      {r4, r5, r6, pc}         ; 020E6754 7080bde8
+.loc_020E6758:
+	ldr      r1, [r4]                 ; 020E6758 001094e5
+	mov      r0, #7                   ; 020E675C 0700a0e3
+	ldr      r1, [r1, #0x1c]          ; 020E6760 1c1091e5
+	add      r1, r1, #0x6e            ; 020E6764 6e1081e2
+	add      r1, r1, #0x400           ; 020E6768 011b81e2
+	bl       Sub_020CB68C             ; 020E676C c693ffeb
+	ldr      r0, [r4]                 ; 020E6770 000094e5
+	ldr      r0, [r0, #0x1c]          ; 020E6774 1c0090e5
+	add      r0, r0, #0x6e            ; 020E6778 6e0080e2
+	add      r0, r0, #0x400           ; 020E677C 010b80e2
+	bl       Sub_020EA1E0             ; 020E6780 960e00eb
+	mov      r0, #0x7f                ; 020E6784 7f00a0e3
+	bl       Sub_020E2FAC             ; 020E6788 07f2ffeb
+	pop      {r4, r5, r6, pc}         ; 020E678C 7080bde8
 	.word    0x0223B42C          ; 020E6790
 
 
@@ -218,7 +234,7 @@ Sub_020E6794::
 ; Leaf function (calls nothing)
 ; Contains a loop
 ; arm at 0x020E6794, 0xBC bytes
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020E6794 08402de9
 	cmp      r0, #0                   ; 020E6798 000050e3
@@ -275,7 +291,7 @@ Sub_020E6794::
 Sub_020E6850::
 ; General logic (not yet identified)
 ; arm at 0x020E6850, 0x230 bytes
-; calls: Sub_020E2E8C, SaveDigimonFindSlot, SaveDigimonGet, Strcpy, MsgCopyStringPack1, Sub_02098EC0
+; calls: Sub_020E2E8C, SaveDigimonFindSlot, SaveDigimonGet, Strcpy, MsgCopyStringPack1, MsgWindowOpen
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 020E6850 f8402de9
@@ -417,7 +433,7 @@ Sub_020E6850::
 	ldr      r1, [r1, #0x1c]          ; 020E6A60 1c1091e5
 	add      r1, r1, #0x6e            ; 020E6A64 6e1081e2
 	add      r1, r1, #0x100           ; 020E6A68 011c81e2
-	bl       Sub_02098EC0             ; 020E6A6C 13c9feeb
+	bl       MsgWindowOpen            ; 020E6A6C 13c9feeb
 	add      sp, sp, #0x60            ; 020E6A70 60d08de2
 	pop      {r3, r4, r5, r6, r7, pc} ; 020E6A74 f880bde8
 	.word    0x0223B42C          ; 020E6A78
@@ -427,7 +443,7 @@ Sub_020E6850::
 Sub_020E6A80::
 ; General logic (not yet identified)
 ; arm at 0x020E6A80, 0x160 bytes
-; calls: Sub_020A50FC, Sub_020A513C, MsgCopyStringPack1, MsgExpandEscapes, Sub_02098EC0
+; calls: Memcpy_020A50FC, MsgNameSlotSet, MsgCopyStringPack1, MsgExpandEscapes, MsgWindowOpen
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, lr} ; 020E6A80 f8412de9
@@ -439,10 +455,10 @@ Sub_020E6A80::
 	mov      r5, r3                   ; 020E6A98 0350a0e1
 	cmp      r4, #0                   ; 020E6A9C 000054e3
 	beq      .loc_020E6AF8            ; 020E6AA0 1400000a
-	bl       Sub_020A50FC             ; 020E6AA4 94f9feeb
+	bl       Memcpy_020A50FC          ; 020E6AA4 94f9feeb
 	ldr      r1, [sp, #0x70]          ; 020E6AA8 70109de5
 	mov      r0, #0                   ; 020E6AAC 0000a0e3
-	bl       Sub_020A513C             ; 020E6AB0 a1f9feeb
+	bl       MsgNameSlotSet           ; 020E6AB0 a1f9feeb
 	ldr      r4, [pc, #0x120]         ; 020E6AB4 20419fe5
 	mov      r0, r8                   ; 020E6AB8 0800a0e1
 	ldr      r1, [r4]                 ; 020E6ABC 001094e5
@@ -516,7 +532,7 @@ Sub_020E6A80::
 	ldr      r1, [r3, #0x1c]          ; 020E6BC4 1c1093e5
 	add      r1, r1, #0x16            ; 020E6BC8 161081e2
 	add      r1, r1, #0x600           ; 020E6BCC 061c81e2
-	bl       Sub_02098EC0             ; 020E6BD0 bac8feeb
+	bl       MsgWindowOpen            ; 020E6BD0 bac8feeb
 	add      sp, sp, #0x54            ; 020E6BD4 54d08de2
 	pop      {r3, r4, r5, r6, r7, r8, pc} ; 020E6BD8 f881bde8
 	.word    0x0223B42C          ; 020E6BDC
@@ -525,7 +541,7 @@ Sub_020E6A80::
 Sub_020E6BE0::
 ; General logic (not yet identified)
 ; arm at 0x020E6BE0, 0x70 bytes
-; calls: Sub_02098EC0
+; calls: MsgWindowOpen
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020E6BE0 70402de9
@@ -552,7 +568,7 @@ Sub_020E6BE0::
 	str      r1, [sp, #0x28]          ; 020E6C30 28108de5
 	str      ip, [sp, #0x2c]          ; 020E6C34 2cc08de5
 	str      r3, [sp, #0x34]          ; 020E6C38 34308de5
-	bl       Sub_02098EC0             ; 020E6C3C 9fc8feeb
+	bl       MsgWindowOpen            ; 020E6C3C 9fc8feeb
 	add      sp, sp, #0x50            ; 020E6C40 50d08de2
 	pop      {r4, r5, r6, pc}         ; 020E6C44 7080bde8
 	.word    0x0215AF4C          ; 020E6C48
@@ -562,7 +578,7 @@ Sub_020E6BE0::
 Sub_020E6C50::
 ; Leaf function (calls nothing)
 ; arm at 0x020E6C50, 0x24 bytes
-; called from 5 known site(s)
+; called from 1 known site(s)
 	.arm
 	ldr      r2, [pc, #0x14]          ; 020E6C50 14209fe5
 	mov      r1, r0                   ; 020E6C54 0010a0e1
@@ -580,14 +596,14 @@ Sub_020E6C50::
 Sub_020E6C74::
 ; General logic (not yet identified)
 ; arm at 0x020E6C74, 0x1A4 bytes
-; calls: Thunk_02088128, Sub_02087A48, Sub_020881FC, Sub_020E2CCC, Sub_020EA104, Sub_020CA7AC, Sub_020CA7D4
-; called from 2 known site(s)
+; calls: ImageLoad, Sub_02087A48, Sub_020881FC, Sub_020E2CCC, Sub_020EA104, Sub_020CA7AC, Sub_020CA7D4
+; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, lr} ; 020E6C74 f0432de9
 	sub      sp, sp, #0x6c            ; 020E6C78 6cd04de2
 	mov      r4, #0xcb                ; 020E6C7C cb40a0e3
 	mov      r0, r4                   ; 020E6C80 0400a0e1
-	bl       Thunk_02088128           ; 020E6C84 2785feeb
+	bl       ImageLoad                ; 020E6C84 2785feeb
 	mov      r7, #0                   ; 020E6C88 0070a0e3
 	str      r7, [sp]                 ; 020E6C8C 00708de5
 	str      r7, [sp, #4]             ; 020E6C90 04708de5
@@ -693,8 +709,8 @@ Sub_020E6C74::
 
 Sub_020E6E18::
 ; Contains a loop
-; arm at 0x020E6E18, 0x2A6 bytes
-; calls: Sub_020E6C74, MsgCopyStringPack1, ScreenEffectStart, Thunk_020930A8, Sub_020E2E8C, SaveDigimonFindSlot, Thunk_020F799C, ScreenEffectIsIdle ...
+; arm at 0x020E6E18, 0x1CB0 bytes
+; calls: Sub_020E6C74, MsgCopyStringPack1, Sub_020E9938, ScreenEffectStart, Sub_020930A8, Sub_020E2E8C, SaveDigimonFindSlot, SaveDigimonGet ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020E6E18 f84f2de9
@@ -734,13 +750,9 @@ Sub_020E6E18::
 	bl       MsgCopyStringPack1       ; 020E6E98 b591ffeb
 	ldr      r0, [sb]                 ; 020E6E9C 000099e5
 	ldr      r0, [r0, #0x1c]          ; 020E6EA0 1c0090e5
-	.thumb
-.loc_020E6EA4:
-	lsls     r6, r5, #1               ; 020E6EA4 6e00
-	b        .loc_020E73AA            ; 020E6EA6 80e2
-	.word    0xE2800C01          ; 020E6EA8
-	.word    0xEB000AA1          ; 020E6EAC
-	.arm
+	add      r0, r0, #0x6e            ; 020E6EA4 6e0080e2
+	add      r0, r0, #0x100           ; 020E6EA8 010c80e2
+	bl       Sub_020E9938             ; 020E6EAC a10a00eb
 .loc_020E6EB0:
 	mov      r1, #0                   ; 020E6EB0 0010a0e3
 	mov      r2, r1                   ; 020E6EB4 0120a0e1
@@ -750,20 +762,16 @@ Sub_020E6E18::
 	ldr      r0, [sb]                 ; 020E6EC4 000099e5
 	ldr      r1, [r0, #0x1c]          ; 020E6EC8 1c1090e5
 	mov      r0, #1                   ; 020E6ECC 0100a0e3
-	.thumb
-.loc_020E6ED0:
-	adds     r1, r0, #0               ; 020E6ED0 011c
-	b        .loc_020E73D8            ; 020E6ED2 81e2
-	.word    0xE1D126F8          ; 020E6ED4
-	.word    0xE2822001          ; 020E6ED8
-	.word    0xE1C126B8          ; 020E6EDC
-	.word    0xE5991000          ; 020E6EE0
-	.word    0xE591101C          ; 020E6EE4
-	.word    0xE2811C07          ; 020E6EE8
-	.word    0xE1C149B6          ; 020E6EEC
-	.arm
+	add      r1, r1, #0x100           ; 020E6ED0 011c81e2
+	ldrsh    r2, [r1, #0x68]          ; 020E6ED4 f826d1e1
+	add      r2, r2, #1               ; 020E6ED8 012082e2
+	strh     r2, [r1, #0x68]          ; 020E6EDC b826c1e1
+	ldr      r1, [sb]                 ; 020E6EE0 001099e5
+	ldr      r1, [r1, #0x1c]          ; 020E6EE4 1c1091e5
+	add      r1, r1, #0x700           ; 020E6EE8 071c81e2
+	strh     r4, [r1, #0x96]          ; 020E6EEC b649c1e1
 .loc_020E6EF0:
-	bl       Thunk_020930A8           ; 020E6EF0 6cb0feeb
+	bl       Sub_020930A8             ; 020E6EF0 6cb0feeb
 	b        .loc_020E8A68            ; 020E6EF4 db0600ea
 .loc_020E6EF8:
 	cmp      r0, #1                   ; 020E6EF8 010050e3
@@ -773,20 +781,17 @@ Sub_020E6E18::
 	cmpeq    r0, r6                   ; 020E6F08 06005001
 	beq      .loc_020E6F34            ; 020E6F0C 0800000a
 	bl       SaveDigimonFindSlot      ; 020E6F10 ba1bffeb
-	.thumb
-.loc_020E6F14:
-	subs     r2, r2, r7               ; 020E6F14 d21b
-	.hword   0xEBFF              ; 020E6F16
-	.word    0xE5991004          ; 020E6F18
-	.word    0xE3510001          ; 020E6F1C
-	.word    0x1A000001          ; 020E6F20
-	.word    0xEB00424D          ; 020E6F24
-	.word    0xEA000002          ; 020E6F28
-	.word    0xEB004228          ; 020E6F2C
-	.word    0xEA000000          ; 020E6F30
-	.arm
+	bl       SaveDigimonGet           ; 020E6F14 d21bffeb
+	ldr      r1, [sb, #4]             ; 020E6F18 041099e5
+	cmp      r1, #1                   ; 020E6F1C 010051e3
+	bne      .loc_020E6F2C            ; 020E6F20 0100001a
+	bl       Sub_020F7860             ; 020E6F24 4d4200eb
+	b        .loc_020E6F38            ; 020E6F28 020000ea
+.loc_020E6F2C:
+	bl       Sub_020F77D4             ; 020E6F2C 284200eb
+	b        .loc_020E6F38            ; 020E6F30 000000ea
 .loc_020E6F34:
-	bl       Thunk_020F799C           ; 020E6F34 984200eb
+	bl       Sub_020F799C             ; 020E6F34 984200eb
 .loc_020E6F38:
 	b        .loc_020E8640            ; 020E6F38 c00500ea
 .loc_020E6F3C:
@@ -803,7 +808,6 @@ Sub_020E6E18::
 	ldrsh    r2, [r1, #0x68]          ; 020E6F64 f826d1e1
 	add      r2, r2, #1               ; 020E6F68 012082e2
 	strh     r2, [r1, #0x68]          ; 020E6F6C b826c1e1
-.loc_020E6F70:
 	b        .loc_020E6EF0            ; 020E6F70 deffffea
 .loc_020E6F74:
 	cmp      r0, #3                   ; 020E6F74 030050e3
@@ -812,7 +816,7 @@ Sub_020E6E18::
 	mov      r5, r6                   ; 020E6F80 0650a0e1
 	bl       Sub_020E2DDC             ; 020E6F84 94efffeb
 	mov      r0, r6                   ; 020E6F88 0600a0e1
-	bl       Thunk_020EA1C4           ; 020E6F8C 8c0c00eb
+	bl       Sub_020EA1C4             ; 020E6F8C 8c0c00eb
 	bl       Sub_020E3354             ; 020E6F90 eff0ffeb
 	cmp      r0, #0                   ; 020E6F94 000050e3
 	bne      .loc_020E6FD0            ; 020E6F98 0c00001a
@@ -827,7 +831,7 @@ Sub_020E6E18::
 	lsl      r1, r0, #0x10            ; 020E6FBC 0018a0e1
 	mov      r0, #2                   ; 020E6FC0 0200a0e3
 	asr      r6, r1, #0x10            ; 020E6FC4 4168a0e1
-	bl       Sub_0208C1D4             ; 020E6FC8 8194feeb
+	bl       SoundEffectPlay          ; 020E6FC8 8194feeb
 	b        .loc_020E6FD8            ; 020E6FCC 010000ea
 .loc_020E6FD0:
 	mov      r0, r6                   ; 020E6FD0 0600a0e1
@@ -864,7 +868,7 @@ Sub_020E6E18::
 	bl       Sub_020F77D4             ; 020E703C e44100eb
 	b        .loc_020E7224            ; 020E7040 770000ea
 .loc_020E7044:
-	bl       Thunk_020F799C           ; 020E7044 544200eb
+	bl       Sub_020F799C             ; 020E7044 544200eb
 	b        .loc_020E7224            ; 020E7048 750000ea
 .loc_020E704C:
 	bl       Sub_020E2F00             ; 020E704C abefffeb
@@ -889,92 +893,62 @@ Sub_020E6E18::
 	cmp      r0, #0                   ; 020E708C 000050e3
 	bne      .loc_020E7158            ; 020E7090 3000001a
 	mov      r0, #0                   ; 020E7094 0000a0e3
-	bl       Thunk_020EA1C4           ; 020E7098 490c00eb
-	bl       Thunk_020EA250           ; 020E709C 6b0c00eb
+	bl       Sub_020EA1C4             ; 020E7098 490c00eb
+	bl       Sub_020EA250             ; 020E709C 6b0c00eb
 	mov      r7, r0                   ; 020E70A0 0070a0e1
 	mov      r8, #0xff                ; 020E70A4 ff80a0e3
-	bl       Sub_020AE81C             ; 020E70A8 db1dffeb
+	bl       FarmGetCount             ; 020E70A8 db1dffeb
 	cmp      r0, #1                   ; 020E70AC 010050e3
 	ldrlt    r1, [pc, #0xd08]         ; 020E70B0 081d9fb5
-	.thumb
-	strh     r1, [r0]                 ; 020E70B4 0180
-	add      sp, #0x20                ; 020E70B6 08b0
-	movs     r2, r0                   ; 020E70B8 0200
-	b        .loc_020E775E            ; 020E70BA 50e3
-	.hword   0x1D00              ; 020E70BC
-
-
-Sub_020E70BE::
-; Leaf function (calls nothing)
-; thumb at 0x020E70BE, 0xC bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r0, r1, r2, r3, r4, r7, lr} ; 020E70BE 9fb5
-	strh     r1, [r0]                 ; 020E70C0 0180
-	add      sp, #0x20                ; 020E70C2 08b0
-	movs     r3, r0                   ; 020E70C4 0300
-	b        .loc_020E776A            ; 020E70C6 50e3
-	.hword   0x1CF8              ; 020E70C8
-
-
-Sub_020E70CA::
-; Leaf function (calls nothing)
-; thumb at 0x020E70CA, 0xC bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r0, r1, r2, r3, r4, r7, lr} ; 020E70CA 9fb5
-	strh     r1, [r0]                 ; 020E70CC 0180
-	add      sp, #0x20                ; 020E70CE 08b0
-	movs     r4, r0                   ; 020E70D0 0400
-	b        .loc_020E7776            ; 020E70D2 50e3
-	.hword   0x0CF0              ; 020E70D4
-
-
-Sub_020E70D6::
-; Contains a loop
-; thumb at 0x020E70D6, 0x3E8 bytes
-; calls: Thunk_020EA1C4, Sub_020E2E8C, SaveDigimonFindSlot, SaveDigimonGet, Sub_020F7860, Sub_020F77D4, Thunk_020F799C, Sub_020E6850 ...
-; called from 0 known site(s)
-	.thumb
-	push     {r0, r1, r2, r3, r4, r7, lr} ; 020E70D6 9fb5
-	strh     r0, [r0]                 ; 020E70D8 0080
-	add      sp, #0x20                ; 020E70DA 08b0
-	movs     r1, r0                   ; 020E70DC 0100
-	b        .loc_020E7790            ; 020E70DE 57e3
-	.word    0x1A000002          ; 020E70E0
-	.word    0xE1A01008          ; 020E70E4
-	.word    0xE3A00000          ; 020E70E8
-	.word    0xEA000003          ; 020E70EC
-	.word    0xE3570002          ; 020E70F0
-	.word    0x1A000002          ; 020E70F4
-	.word    0xE1A01008          ; 020E70F8
-	.word    0xE3A00001          ; 020E70FC
-	.word    0xEBFFFDA3          ; 020E7100
-	.word    0xE3570000          ; 020E7104
-	.word    0x0A000045          ; 020E7108
-	.word    0xE5990000          ; 020E710C
-	.word    0xE1A01005          ; 020E7110
-	.word    0xE590001C          ; 020E7114
-	.word    0xE2800C07          ; 020E7118
-	.word    0xE1D009F6          ; 020E711C
-	.word    0xEBFFFD18          ; 020E7120
-	.word    0xEBFEB01B          ; 020E7124
-	.word    0xEBFFEF57          ; 020E7128
-	.word    0xE1510005          ; 020E712C
-	.word    0x01500005          ; 020E7130
-	.word    0x0A000006          ; 020E7134
-	.word    0xEBFF1B30          ; 020E7138
-	.word    0xEBFF1B48          ; 020E713C
-	.word    0xE5991004          ; 020E7140
-	.word    0xE3510001          ; 020E7144
-	.word    0x1A000000          ; 020E7148
-	.word    0xEAFFFFB8          ; 020E714C
-	.word    0xEAFFFFB9          ; 020E7150
-	.word    0xEAFFFFBA          ; 020E7154
-	.arm
+	andlt    r8, r8, r1               ; 020E70B4 018008b0
+	cmp      r0, #2                   ; 020E70B8 020050e3
+	ldrlt    r1, [pc, #0xd00]         ; 020E70BC 001d9fb5
+	andlt    r8, r8, r1               ; 020E70C0 018008b0
+	cmp      r0, #3                   ; 020E70C4 030050e3
+	ldrlt    r1, [pc, #0xcf8]         ; 020E70C8 f81c9fb5
+	andlt    r8, r8, r1               ; 020E70CC 018008b0
+	cmp      r0, #4                   ; 020E70D0 040050e3
+	ldrlt    r0, [pc, #0xcf0]         ; 020E70D4 f00c9fb5
+	andlt    r8, r8, r0               ; 020E70D8 008008b0
+	cmp      r7, #1                   ; 020E70DC 010057e3
+	bne      .loc_020E70F0            ; 020E70E0 0200001a
+	mov      r1, r8                   ; 020E70E4 0810a0e1
+	mov      r0, #0                   ; 020E70E8 0000a0e3
+	b        .loc_020E7100            ; 020E70EC 030000ea
+.loc_020E70F0:
+	cmp      r7, #2                   ; 020E70F0 020057e3
+	bne      .loc_020E7104            ; 020E70F4 0200001a
+	mov      r1, r8                   ; 020E70F8 0810a0e1
+	mov      r0, #1                   ; 020E70FC 0100a0e3
+.loc_020E7100:
+	bl       Sub_020E6794             ; 020E7100 a3fdffeb
+.loc_020E7104:
+	cmp      r7, #0                   ; 020E7104 000057e3
+	beq      .loc_020E7224            ; 020E7108 4500000a
+	ldr      r0, [sb]                 ; 020E710C 000099e5
+	mov      r1, r5                   ; 020E7110 0510a0e1
+	ldr      r0, [r0, #0x1c]          ; 020E7114 1c0090e5
+	add      r0, r0, #0x700           ; 020E7118 070c80e2
+	ldrsh    r0, [r0, #0x96]          ; 020E711C f609d0e1
+	bl       Sub_020E6588             ; 020E7120 18fdffeb
+	bl       Sub_02093198             ; 020E7124 1bb0feeb
+	bl       Sub_020E2E8C             ; 020E7128 57efffeb
+	cmp      r1, r5                   ; 020E712C 050051e1
+	cmpeq    r0, r5                   ; 020E7130 05005001
+	beq      .loc_020E7154            ; 020E7134 0600000a
+	bl       SaveDigimonFindSlot      ; 020E7138 301bffeb
+	bl       SaveDigimonGet           ; 020E713C 481bffeb
+	ldr      r1, [sb, #4]             ; 020E7140 041099e5
+	cmp      r1, #1                   ; 020E7144 010051e3
+	bne      .loc_020E7150            ; 020E7148 0000001a
+	b        .loc_020E7034            ; 020E714C b8ffffea
+.loc_020E7150:
+	b        .loc_020E703C            ; 020E7150 b9ffffea
+.loc_020E7154:
+	b        .loc_020E7044            ; 020E7154 baffffea
 .loc_020E7158:
 	mov      r0, #1                   ; 020E7158 0100a0e3
-	bl       Thunk_020EA1C4           ; 020E715C 180c00eb
+	bl       Sub_020EA1C4             ; 020E715C 180c00eb
 	b        .loc_020E7224            ; 020E7160 2f0000ea
 .loc_020E7164:
 	add      r0, r6, #1               ; 020E7164 010086e2
@@ -997,10 +971,10 @@ Sub_020E70D6::
 	bl       Sub_020F77D4             ; 020E71A0 8b4100eb
 	b        .loc_020E71AC            ; 020E71A4 000000ea
 .loc_020E71A8:
-	bl       Thunk_020F799C           ; 020E71A8 fb4100eb
+	bl       Sub_020F799C             ; 020E71A8 fb4100eb
 .loc_020E71AC:
 	mov      r0, #1                   ; 020E71AC 0100a0e3
-	bl       Thunk_020EA1C4           ; 020E71B0 030c00eb
+	bl       Sub_020EA1C4             ; 020E71B0 030c00eb
 	ldr      r0, [sb, #4]             ; 020E71B4 040099e5
 	cmp      r0, #0                   ; 020E71B8 000050e3
 	bne      .loc_020E71C4            ; 020E71BC 0000001a
@@ -1040,7 +1014,7 @@ Sub_020E70D6::
 	mov      r0, r4                   ; 020E722C 0400a0e1
 	bl       Sub_020E2E70             ; 020E7230 0eefffeb
 	mov      r0, r4                   ; 020E7234 0400a0e1
-	bl       Thunk_020930A8           ; 020E7238 9aaffeeb
+	bl       Sub_020930A8             ; 020E7238 9aaffeeb
 	ldr      r0, [sb]                 ; 020E723C 000099e5
 	mov      r2, #0xa                 ; 020E7240 0a20a0e3
 	ldr      r1, [r0, #0x1c]          ; 020E7244 1c1090e5
@@ -1065,6 +1039,7 @@ Sub_020E70D6::
 .loc_020E7288:
 	ldr      r0, [r0, #0x1c]          ; 020E7288 1c0090e5
 	add      r0, r0, #0x100           ; 020E728C 010c80e2
+.loc_020E7290:
 	b        .loc_020E8654            ; 020E7290 ef0400ea
 .loc_020E7294:
 	cmp      r0, #0xb                 ; 020E7294 0b0050e3
@@ -1074,19 +1049,19 @@ Sub_020E70D6::
 	cmp      r0, #0                   ; 020E72A4 000050e3
 	beq      .loc_020E8A68            ; 020E72A8 ee05000a
 	bl       Sub_020E2D64             ; 020E72AC aceeffeb
-	bl       Thunk_020EA1A4           ; 020E72B0 bb0b00eb
-	bl       Thunk_020F799C           ; 020E72B4 b84100eb
+	bl       Sub_020EA1A4             ; 020E72B0 bb0b00eb
+	bl       Sub_020F799C             ; 020E72B4 b84100eb
 	ldr      r0, [sb]                 ; 020E72B8 000099e5
 	mov      r1, #0xc                 ; 020E72BC 0c10a0e3
 	b        .loc_020E7288            ; 020E72C0 f0ffffea
 .loc_020E72C4:
 	cmp      r0, #0xc                 ; 020E72C4 0c0050e3
 	bne      .loc_020E72E4            ; 020E72C8 0500001a
-	bl       Sub_0209AB68             ; 020E72CC 25cefeeb
+	bl       MsgWindowIsClosed        ; 020E72CC 25cefeeb
 	cmp      r0, #0                   ; 020E72D0 000050e3
 	beq      .loc_020E8A68            ; 020E72D4 e305000a
 	ldr      r0, [sb]                 ; 020E72D8 000099e5
-	bl       Sub_02079118             ; 020E72DC 8d47feeb
+	bl       TaskDelete               ; 020E72DC 8d47feeb
 	b        .loc_020E8A68            ; 020E72E0 e00500ea
 .loc_020E72E4:
 	cmp      r0, #0x14                ; 020E72E4 140050e3
@@ -1094,8 +1069,8 @@ Sub_020E70D6::
 	mov      r0, r4                   ; 020E72EC 0400a0e1
 	mov      r7, #0x1e                ; 020E72F0 1e70a0e3
 	mov      r5, #3                   ; 020E72F4 0350a0e3
-	bl       Thunk_020EA1C4           ; 020E72F8 b10b00eb
-	bl       Sub_0209AB68             ; 020E72FC 19cefeeb
+	bl       Sub_020EA1C4             ; 020E72F8 b10b00eb
+	bl       MsgWindowIsClosed        ; 020E72FC 19cefeeb
 	cmp      r0, #0                   ; 020E7300 000050e3
 	beq      .loc_020E8A68            ; 020E7304 d705000a
 	ldr      r8, [sb]                 ; 020E7308 008099e5
@@ -1104,148 +1079,140 @@ Sub_020E70D6::
 	cmp      r0, #3                   ; 020E7314 030050e3
 	addls    pc, pc, r0, lsl #2       ; 020E7318 00f18f90
 	b        .loc_020E8A68            ; 020E731C d10500ea
-	.word    0xEA000002          ; 020E7320
-	.word    0xEA00004B          ; 020E7324
-	.word    0xEA000053          ; 020E7328
-	.word    0xEA00006A          ; 020E732C
-	.word    0xE5990004          ; 020E7330
-	.word    0xE3500000          ; 020E7334
-	.word    0x1A000041          ; 020E7338
-	.word    0xE591079C          ; 020E733C
-	.word    0xE59117A0          ; 020E7340
-	.word    0xEBFF910A          ; 020E7344
-	.word    0xE1A04000          ; 020E7348
-	.word    0xE3540004          ; 020E734C
-	.word    0x908FF104          ; 020E7350
-	.word    0xEA000030          ; 020E7354
-	.thumb
+.loc_020E7320:
+	b        .loc_020E7330            ; 020E7320 020000ea
+.loc_020E7324:
+	b        .loc_020E7458            ; 020E7324 4b0000ea
+.loc_020E7328:
+	b        .loc_020E747C            ; 020E7328 530000ea
+.loc_020E732C:
+	b        .loc_020E74DC            ; 020E732C 6a0000ea
+.loc_020E7330:
+	ldr      r0, [sb, #4]             ; 020E7330 040099e5
+	cmp      r0, #0                   ; 020E7334 000050e3
+	bne      .loc_020E7444            ; 020E7338 4100001a
+	ldr      r0, [r1, #0x79c]         ; 020E733C 9c0791e5
+	ldr      r1, [r1, #0x7a0]         ; 020E7340 a01791e5
+	bl       Sub_020CB774             ; 020E7344 0a91ffeb
+	mov      r4, r0                   ; 020E7348 0040a0e1
+	cmp      r4, #4                   ; 020E734C 040054e3
+	addls    pc, pc, r4, lsl #2       ; 020E7350 04f18f90
+	b        .loc_020E741C            ; 020E7354 300000ea
 .loc_020E7358:
-	movs     r3, r0                   ; 020E7358 0300
-	and.w    r0, r0, lr, lsr #32      ; 020E735A 00ea1e00
-	and.w    r0, r0, r0, asr #32      ; 020E735E 00ea2000
-	and.w    r0, r0, r2, asr #32      ; 020E7362 00ea2200
-	and.w    r0, r0, r4, asr #32      ; 020E7366 00ea2400
-	and.w    r0, r0, r0               ; 020E736A 00ea0000
-	b        .loc_020E6EA4            ; 020E736E 99e5
-	.word    0xE590001C          ; 020E7370
-	.word    0xE2800C01          ; 020E7374
-	.word    0xE1C076B8          ; 020E7378
-	.word    0xEB004186          ; 020E737C
-	.word    0xE5995000          ; 020E7380
-	.word    0xEBFFEEC0          ; 020E7384
-	.word    0xE595201C          ; 020E7388
-	.word    0xE582079C          ; 020E738C
-	.word    0xE58217A0          ; 020E7390
-	.word    0xE595101C          ; 020E7394
-	.word    0xE591079C          ; 020E7398
-	.word    0xE59117A0          ; 020E739C
-	.word    0xEBFF9093          ; 020E73A0
-	.word    0xE5991000          ; 020E73A4
-	.hword   0x101C              ; 020E73A8
-.loc_020E73AA:
-	b        .loc_020E6ED0            ; 020E73AA 91e5
-	.word    0xE2811C07          ; 020E73AC
-	.word    0xE1C109B8          ; 020E73B0
-	.word    0xE5990000          ; 020E73B4
-	.word    0xE590101C          ; 020E73B8
-	.word    0xE591079C          ; 020E73BC
-	.word    0xE59117A0          ; 020E73C0
-	.word    0xEBFF908A          ; 020E73C4
-	.word    0xE5991000          ; 020E73C8
-	.word    0xE591101C          ; 020E73CC
-	.word    0xE2811C07          ; 020E73D0
-	.word    0xE1C109BA          ; 020E73D4
-.loc_020E73D8:
-	movs     r7, r1                   ; 020E73D8 0f00
-	and.w    r0, r0, r0, lsl #4       ; 020E73DA 00ea0010
-	b        .loc_020E6F14            ; 020E73DE 99e5
-	.word    0xE3A00016          ; 020E73E0
-	.word    0xEA000007          ; 020E73E4
-	.word    0xE5991000          ; 020E73E8
-	.word    0xE3A00017          ; 020E73EC
-	.word    0xEA000004          ; 020E73F0
-	.word    0xE5991000          ; 020E73F4
-	.word    0xE3A00018          ; 020E73F8
-	.word    0xEA000001          ; 020E73FC
-	.word    0xE5991000          ; 020E7400
-	.word    0xE3A00019          ; 020E7404
-	.word    0xE591101C          ; 020E7408
-	.word    0xE3A02006          ; 020E740C
-	.word    0xE2811096          ; 020E7410
-	.word    0xE2811B01          ; 020E7414
-	.word    0xEBFF9055          ; 020E7418
-	.word    0xE3540000          ; 020E741C
-	.word    0x0A000590          ; 020E7420
-	.word    0xE5990000          ; 020E7424
-	.word    0xE590001C          ; 020E7428
-	.word    0xE2800096          ; 020E742C
-	.word    0xE2800B01          ; 020E7430
-.loc_020E7434:
-	stc2l    p11, c14, [sb, #0x3fc]!  ; 020E7434 e9fdffeb
-	movs     r0, r0                   ; 020E7438 0000
-	b        .loc_020E6F70            ; 020E743A 99e5
-	.word    0xE3A01015          ; 020E743C
-	.word    0xEAFFFF90          ; 020E7440
-	.word    0xE3500002          ; 020E7444
-	.word    0x02810C01          ; 020E7448
-	.word    0x03A01F4B          ; 020E744C
-	.word    0x01C016B8          ; 020E7450
-	.word    0xEA000583          ; 020E7454
-	.word    0xEBFFEE8B          ; 020E7458
-	.word    0xE598301C          ; 020E745C
-	.word    0xE3A02064          ; 020E7460
-	.word    0xE583079C          ; 020E7464
-	.word    0xE58317A0          ; 020E7468
-	.word    0xE598001C          ; 020E746C
-	.word    0xE2800C01          ; 020E7470
-	.word    0xE1C026B8          ; 020E7474
-	.word    0xEA00057A          ; 020E7478
-	.word    0xEBFFEE82          ; 020E747C
-.loc_020E7480:
-	subs     r6, r3, r1               ; 020E7480 5e1a
-	.hword   0xEBFF              ; 020E7482
-	.word    0xEBFF1A76          ; 020E7484
-	.word    0xE1A05000          ; 020E7488
-	.word    0xE1A00004          ; 020E748C
-	.word    0xEBFFEE47          ; 020E7490
-	.word    0xE5950024          ; 020E7494
-.loc_020E7498:
-	movs     r4, r1                   ; 020E7498 0c00
-	b        .loc_020E7ABE            ; 020E749A 10e3
-	.word    0x0A000002          ; 020E749C
-	.word    0xE5990000          ; 020E74A0
-	.word    0xE3A01046          ; 020E74A4
-	.word    0xEAFFFF76          ; 020E74A8
-	.word    0xE1D500FC          ; 020E74AC
-	.word    0xE3500036          ; 020E74B0
-	.word    0xE5990000          ; 020E74B4
-	.word    0xB3A0103C          ; 020E74B8
-	.hword   0x001C              ; 020E74BC
-
-
-Sub_020E74BE::
-; General logic (not yet identified)
-; thumb at 0x020E74BE, 0x270 bytes
-; calls: Sub_020E2DB4, Sub_0209AB68, MiCpuFill8, Sub_020E3178, Sub_020E30A4, Sub_020E6588, Sub_020E2DDC, Sub_020E3354 ...
-; called from 0 known site(s)
-	.thumb
-	push     {r4, r7, lr}             ; 020E74BE 90b5
-	lsrs     r1, r0, #0x10            ; 020E74C0 010c
-	uxth     r0, r0                   ; 020E74C2 80b2
-	asrs     r0, r7, #0x1a            ; 020E74C4 b816
-	cbz      r0, #0x20e74fa           ; 020E74C6 c0b1
-	movs     r4, r3                   ; 020E74C8 1c00
-	adr      r5, #0x240               ; 020E74CA 90a5
-	asrs     r2, r6, #0x20            ; 020E74CC 3210
-	adr      r3, #0x280               ; 020E74CE a0a3
-	lsrs     r1, r0, #0x10            ; 020E74D0 010c
-	adr      r2, #0x200               ; 020E74D2 80a2
-	asrs     r0, r7, #0x1a            ; 020E74D4 b816
-	adr      r1, #0x300               ; 020E74D6 c0a1
-	lsls     r2, r4, #0x15            ; 020E74D8 6205
-	and.w    r0, r0, r6               ; 020E74DA 00ea0600
-	b        .loc_020E7822            ; 020E74DE a0e1
-	.arm
+	b        .loc_020E736C            ; 020E7358 030000ea
+.loc_020E735C:
+	b        .loc_020E73DC            ; 020E735C 1e0000ea
+.loc_020E7360:
+	b        .loc_020E73E8            ; 020E7360 200000ea
+.loc_020E7364:
+	b        .loc_020E73F4            ; 020E7364 220000ea
+.loc_020E7368:
+	b        .loc_020E7400            ; 020E7368 240000ea
+.loc_020E736C:
+	ldr      r0, [sb]                 ; 020E736C 000099e5
+	ldr      r0, [r0, #0x1c]          ; 020E7370 1c0090e5
+	add      r0, r0, #0x100           ; 020E7374 010c80e2
+	strh     r7, [r0, #0x68]          ; 020E7378 b876c0e1
+	bl       Sub_020F799C             ; 020E737C 864100eb
+	ldr      r5, [sb]                 ; 020E7380 005099e5
+	bl       Sub_020E2E8C             ; 020E7384 c0eeffeb
+	ldr      r2, [r5, #0x1c]          ; 020E7388 1c2095e5
+	str      r0, [r2, #0x79c]         ; 020E738C 9c0782e5
+	str      r1, [r2, #0x7a0]         ; 020E7390 a01782e5
+	ldr      r1, [r5, #0x1c]          ; 020E7394 1c1095e5
+	ldr      r0, [r1, #0x79c]         ; 020E7398 9c0791e5
+	ldr      r1, [r1, #0x7a0]         ; 020E739C a01791e5
+	bl       Sub_020CB5F4             ; 020E73A0 9390ffeb
+	ldr      r1, [sb]                 ; 020E73A4 001099e5
+	ldr      r1, [r1, #0x1c]          ; 020E73A8 1c1091e5
+	add      r1, r1, #0x700           ; 020E73AC 071c81e2
+	strh     r0, [r1, #0x98]          ; 020E73B0 b809c1e1
+	ldr      r0, [sb]                 ; 020E73B4 000099e5
+	ldr      r1, [r0, #0x1c]          ; 020E73B8 1c1090e5
+	ldr      r0, [r1, #0x79c]         ; 020E73BC 9c0791e5
+	ldr      r1, [r1, #0x7a0]         ; 020E73C0 a01791e5
+	bl       Sub_020CB5F4             ; 020E73C4 8a90ffeb
+	ldr      r1, [sb]                 ; 020E73C8 001099e5
+	ldr      r1, [r1, #0x1c]          ; 020E73CC 1c1091e5
+	add      r1, r1, #0x700           ; 020E73D0 071c81e2
+	strh     r0, [r1, #0x9a]          ; 020E73D4 ba09c1e1
+	b        .loc_020E741C            ; 020E73D8 0f0000ea
+.loc_020E73DC:
+	ldr      r1, [sb]                 ; 020E73DC 001099e5
+	mov      r0, #0x16                ; 020E73E0 1600a0e3
+	b        .loc_020E7408            ; 020E73E4 070000ea
+.loc_020E73E8:
+	ldr      r1, [sb]                 ; 020E73E8 001099e5
+	mov      r0, #0x17                ; 020E73EC 1700a0e3
+	b        .loc_020E7408            ; 020E73F0 040000ea
+.loc_020E73F4:
+	ldr      r1, [sb]                 ; 020E73F4 001099e5
+	mov      r0, #0x18                ; 020E73F8 1800a0e3
+	b        .loc_020E7408            ; 020E73FC 010000ea
+.loc_020E7400:
+	ldr      r1, [sb]                 ; 020E7400 001099e5
+	mov      r0, #0x19                ; 020E7404 1900a0e3
+.loc_020E7408:
+	ldr      r1, [r1, #0x1c]          ; 020E7408 1c1091e5
+	mov      r2, #6                   ; 020E740C 0620a0e3
+	add      r1, r1, #0x96            ; 020E7410 961081e2
+	add      r1, r1, #0x400           ; 020E7414 011b81e2
+	bl       MsgCopyStringPack1       ; 020E7418 5590ffeb
+.loc_020E741C:
+	cmp      r4, #0                   ; 020E741C 000054e3
+	beq      .loc_020E8A68            ; 020E7420 9005000a
+	ldr      r0, [sb]                 ; 020E7424 000099e5
+	ldr      r0, [r0, #0x1c]          ; 020E7428 1c0090e5
+	add      r0, r0, #0x96            ; 020E742C 960080e2
+	add      r0, r0, #0x400           ; 020E7430 010b80e2
+	bl       Sub_020E6BE0             ; 020E7434 e9fdffeb
+	ldr      r0, [sb]                 ; 020E7438 000099e5
+	mov      r1, #0x15                ; 020E743C 1510a0e3
+	b        .loc_020E7288            ; 020E7440 90ffffea
+.loc_020E7444:
+	cmp      r0, #2                   ; 020E7444 020050e3
+	addeq    r0, r1, #0x100           ; 020E7448 010c8102
+	moveq    r1, #0x12c               ; 020E744C 4b1fa003
+	strheq   r1, [r0, #0x68]          ; 020E7450 b816c001
+	b        .loc_020E8A68            ; 020E7454 830500ea
+.loc_020E7458:
+	bl       Sub_020E2E8C             ; 020E7458 8beeffeb
+	ldr      r3, [r8, #0x1c]          ; 020E745C 1c3098e5
+	mov      r2, #0x64                ; 020E7460 6420a0e3
+	str      r0, [r3, #0x79c]         ; 020E7464 9c0783e5
+	str      r1, [r3, #0x7a0]         ; 020E7468 a01783e5
+	ldr      r0, [r8, #0x1c]          ; 020E746C 1c0098e5
+	add      r0, r0, #0x100           ; 020E7470 010c80e2
+	strh     r2, [r0, #0x68]          ; 020E7474 b826c0e1
+	b        .loc_020E8A68            ; 020E7478 7a0500ea
+.loc_020E747C:
+	bl       Sub_020E2E8C             ; 020E747C 82eeffeb
+	bl       SaveDigimonFindSlot      ; 020E7480 5e1affeb
+	bl       SaveDigimonGet           ; 020E7484 761affeb
+	mov      r5, r0                   ; 020E7488 0050a0e1
+	mov      r0, r4                   ; 020E748C 0400a0e1
+	bl       Sub_020E2DB4             ; 020E7490 47eeffeb
+	ldr      r0, [r5, #0x24]          ; 020E7494 240095e5
+	tst      r0, #0xc                 ; 020E7498 0c0010e3
+	beq      .loc_020E74AC            ; 020E749C 0200000a
+	ldr      r0, [sb]                 ; 020E74A0 000099e5
+	mov      r1, #0x46                ; 020E74A4 4610a0e3
+	b        .loc_020E7288            ; 020E74A8 76ffffea
+.loc_020E74AC:
+	ldrsh    r0, [r5, #0xc]           ; 020E74AC fc00d5e1
+	cmp      r0, #0x36                ; 020E74B0 360050e3
+	ldr      r0, [sb]                 ; 020E74B4 000099e5
+	movlt    r1, #0x3c                ; 020E74B8 3c10a0b3
+	ldrlt    r0, [r0, #0x1c]          ; 020E74BC 1c0090b5
+	addlt    r0, r0, #0x100           ; 020E74C0 010c80b2
+	strhlt   r1, [r0, #0x68]          ; 020E74C4 b816c0b1
+	ldrge    r0, [r0, #0x1c]          ; 020E74C8 1c0090a5
+	movge    r1, #0x32                ; 020E74CC 3210a0a3
+	addge    r0, r0, #0x100           ; 020E74D0 010c80a2
+	strhge   r1, [r0, #0x68]          ; 020E74D4 b816c0a1
+	b        .loc_020E8A68            ; 020E74D8 620500ea
+.loc_020E74DC:
+	mov      r0, r6                   ; 020E74DC 0600a0e1
 .loc_020E74E0:
 	bl       Sub_020E2DB4             ; 020E74E0 33eeffeb
 	ldr      r0, [sb]                 ; 020E74E4 000099e5
@@ -1257,7 +1224,7 @@ Sub_020E74BE::
 	cmp      r0, #0x15                ; 020E74F8 150050e3
 	bne      .loc_020E752C            ; 020E74FC 0a00001a
 	mov      r4, #3                   ; 020E7500 0340a0e3
-	bl       Sub_0209AB68             ; 020E7504 97cdfeeb
+	bl       MsgWindowIsClosed        ; 020E7504 97cdfeeb
 	cmp      r0, #0                   ; 020E7508 000050e3
 	beq      .loc_020E8A68            ; 020E750C 5505000a
 .loc_020E7510:
@@ -1266,6 +1233,7 @@ Sub_020E74BE::
 .loc_020E7518:
 	ldr      r0, [sb]                 ; 020E7518 000099e5
 	ldr      r0, [r0, #0x1c]          ; 020E751C 1c0090e5
+.loc_020E7520:
 	add      r0, r0, #0x100           ; 020E7520 010c80e2
 	strh     r4, [r0, #0x68]          ; 020E7524 b846c0e1
 	b        .loc_020E8A68            ; 020E7528 4e0500ea
@@ -1378,7 +1346,7 @@ Sub_020E74BE::
 	add      r0, r0, #0x700           ; 020E76BC 070c80e2
 	ldrsh    r1, [r0, #0x96]          ; 020E76C0 f619d0e1
 	strh     r1, [r0, #0x9a]          ; 020E76C4 ba19c0e1
-	bl       Thunk_020F799C           ; 020E76C8 b34000eb
+	bl       Sub_020F799C             ; 020E76C8 b34000eb
 	b        .loc_020E76E4            ; 020E76CC 040000ea
 .loc_020E76D0:
 	bl       Sub_020CB5F4             ; 020E76D0 c78fffeb
@@ -1397,98 +1365,58 @@ Sub_020E74BE::
 	cmp      r0, #0                   ; 020E76FC 000050e3
 	bne      .loc_020E77C0            ; 020E7700 2e00001a
 	mov      r0, #0                   ; 020E7704 0000a0e3
-	bl       Thunk_020EA1C4           ; 020E7708 ad0a00eb
-	bl       Thunk_020EA250           ; 020E770C cf0a00eb
+	bl       Sub_020EA1C4             ; 020E7708 ad0a00eb
+	bl       Sub_020EA250             ; 020E770C cf0a00eb
 	mov      r5, r0                   ; 020E7710 0050a0e1
 	mov      r7, #0x7f                ; 020E7714 7f70a0e3
-	bl       Sub_020AE81C             ; 020E7718 3f1cffeb
+	bl       FarmGetCount             ; 020E7718 3f1cffeb
 	cmp      r0, #1                   ; 020E771C 010050e3
 	ldrlt    r1, [pc, #0x698]         ; 020E7720 98169fb5
-	.thumb
-	strb     r1, [r0]                 ; 020E7724 0170
-	add      sp, #0x1c                ; 020E7726 07b0
-	movs     r2, r0                   ; 020E7728 0200
-	b        .loc_020E7DCE            ; 020E772A 50e3
-	.hword   0x1690              ; 020E772C
-
-
-Sub_020E772E::
-; Leaf function (calls nothing)
-; thumb at 0x020E772E, 0xC bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r0, r1, r2, r3, r4, r7, lr} ; 020E772E 9fb5
-	strb     r1, [r0]                 ; 020E7730 0170
-	add      sp, #0x1c                ; 020E7732 07b0
-	movs     r3, r0                   ; 020E7734 0300
-	b        .loc_020E7DDA            ; 020E7736 50e3
-	.hword   0x1688              ; 020E7738
-
-
-Sub_020E773A::
-; Leaf function (calls nothing)
-; thumb at 0x020E773A, 0xC bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r0, r1, r2, r3, r4, r7, lr} ; 020E773A 9fb5
-	strb     r1, [r0]                 ; 020E773C 0170
-	add      sp, #0x1c                ; 020E773E 07b0
-	movs     r4, r0                   ; 020E7740 0400
-	b        .loc_020E7DE6            ; 020E7742 50e3
-	.hword   0x0680              ; 020E7744
-
-
-Sub_020E7746::
-; Contains a loop
-; thumb at 0x020E7746, 0xBDE bytes
-; calls: Thunk_020EA1C4, Sub_020E2DDC, Sub_020E6C50, Sub_020E2E8C, Sub_020CB5F4, Sub_020E2DB4, Sub_020CB82C, Sub_020E6BE0 ...
-; called from 0 known site(s)
-	.thumb
-	push     {r0, r1, r2, r3, r4, r7, lr} ; 020E7746 9fb5
-	strb     r0, [r0]                 ; 020E7748 0070
-	add      sp, #0x1c                ; 020E774A 07b0
-	movs     r1, r0                   ; 020E774C 0100
-	b        .loc_020E7DFC            ; 020E774E 55e3
-	.word    0x1A000002          ; 020E7750
-	.word    0xE1A01007          ; 020E7754
-	.word    0xE3A00000          ; 020E7758
-	.hword   0x0003              ; 020E775C
-.loc_020E775E:
-	and.w    r0, r0, r2               ; 020E775E 00ea0200
-	b        .loc_020E7E10            ; 020E7762 55e3
-	.word    0x1A000002          ; 020E7764
-	.hword   0x1007              ; 020E7768
-.loc_020E776A:
-	b        .loc_020E7AAE            ; 020E776A a0e1
-	.word    0xE3A00001          ; 020E776C
-	.word    0xEBFFFC07          ; 020E7770
-	.hword   0x0000              ; 020E7774
-.loc_020E7776:
-	b        .loc_020E7E24            ; 020E7776 55e3
-	.word    0x0A00009A          ; 020E7778
-	.word    0xEBFEAE85          ; 020E777C
-	.word    0xE5990000          ; 020E7780
-	.word    0xE1A01004          ; 020E7784
-	.word    0xE590001C          ; 020E7788
-	.word    0xE2800C07          ; 020E778C
-.loc_020E7790:
-	lsrs     r6, r6, #7               ; 020E7790 f609
-	b        .loc_020E7B36            ; 020E7792 d0e1
-	.word    0xEBFFFB7B          ; 020E7794
-	.word    0xE5995000          ; 020E7798
-	.word    0xEBFFEDBA          ; 020E779C
-	.word    0xE595201C          ; 020E77A0
-	.word    0xE58207A4          ; 020E77A4
-	.word    0xE58217A8          ; 020E77A8
-	.word    0xE595001C          ; 020E77AC
-	.word    0xE2800C07          ; 020E77B0
-	.word    0xE1D019F6          ; 020E77B4
-	.word    0xE1C019BA          ; 020E77B8
-	.word    0xEAFFFFC8          ; 020E77BC
-	.arm
+	andlt    r7, r7, r1               ; 020E7724 017007b0
+	cmp      r0, #2                   ; 020E7728 020050e3
+	ldrlt    r1, [pc, #0x690]         ; 020E772C 90169fb5
+	andlt    r7, r7, r1               ; 020E7730 017007b0
+	cmp      r0, #3                   ; 020E7734 030050e3
+	ldrlt    r1, [pc, #0x688]         ; 020E7738 88169fb5
+	andlt    r7, r7, r1               ; 020E773C 017007b0
+	cmp      r0, #4                   ; 020E7740 040050e3
+	ldrlt    r0, [pc, #0x680]         ; 020E7744 80069fb5
+	andlt    r7, r7, r0               ; 020E7748 007007b0
+	cmp      r5, #1                   ; 020E774C 010055e3
+	bne      .loc_020E7760            ; 020E7750 0200001a
+	mov      r1, r7                   ; 020E7754 0710a0e1
+	mov      r0, #0                   ; 020E7758 0000a0e3
+	b        .loc_020E7770            ; 020E775C 030000ea
+.loc_020E7760:
+	cmp      r5, #2                   ; 020E7760 020055e3
+	bne      .loc_020E7774            ; 020E7764 0200001a
+	mov      r1, r7                   ; 020E7768 0710a0e1
+	mov      r0, #1                   ; 020E776C 0100a0e3
+.loc_020E7770:
+	bl       Sub_020E6794             ; 020E7770 07fcffeb
+.loc_020E7774:
+	cmp      r5, #0                   ; 020E7774 000055e3
+	beq      .loc_020E79E8            ; 020E7778 9a00000a
+	bl       Sub_02093198             ; 020E777C 85aefeeb
+	ldr      r0, [sb]                 ; 020E7780 000099e5
+	mov      r1, r4                   ; 020E7784 0410a0e1
+	ldr      r0, [r0, #0x1c]          ; 020E7788 1c0090e5
+	add      r0, r0, #0x700           ; 020E778C 070c80e2
+	ldrsh    r0, [r0, #0x96]          ; 020E7790 f609d0e1
+	bl       Sub_020E6588             ; 020E7794 7bfbffeb
+	ldr      r5, [sb]                 ; 020E7798 005099e5
+	bl       Sub_020E2E8C             ; 020E779C baedffeb
+	ldr      r2, [r5, #0x1c]          ; 020E77A0 1c2095e5
+	str      r0, [r2, #0x7a4]         ; 020E77A4 a40782e5
+	str      r1, [r2, #0x7a8]         ; 020E77A8 a81782e5
+	ldr      r0, [r5, #0x1c]          ; 020E77AC 1c0095e5
+	add      r0, r0, #0x700           ; 020E77B0 070c80e2
+	ldrsh    r1, [r0, #0x96]          ; 020E77B4 f619d0e1
+	strh     r1, [r0, #0x9a]          ; 020E77B8 ba19c0e1
+	b        .loc_020E76E4            ; 020E77BC c8ffffea
 .loc_020E77C0:
 	mov      r0, #1                   ; 020E77C0 0100a0e3
-	bl       Thunk_020EA1C4           ; 020E77C4 7e0a00eb
+	bl       Sub_020EA1C4             ; 020E77C4 7e0a00eb
 	b        .loc_020E79E8            ; 020E77C8 860000ea
 .loc_020E77CC:
 	add      r0, r6, #1               ; 020E77CC 010086e2
@@ -1499,7 +1427,7 @@ Sub_020E7746::
 	mov      r0, r7                   ; 020E77DC 0700a0e1
 	bl       Sub_020E2DDC             ; 020E77E0 7dedffeb
 	mov      r0, #1                   ; 020E77E4 0100a0e3
-	bl       Thunk_020EA1C4           ; 020E77E8 750a00eb
+	bl       Sub_020EA1C4             ; 020E77E8 750a00eb
 	mov      r0, r7                   ; 020E77EC 0700a0e1
 	bl       Sub_020E6C50             ; 020E77F0 16fdffeb
 	ldr      r5, [sb]                 ; 020E77F4 005099e5
@@ -1542,89 +1470,115 @@ Sub_020E7746::
 	cmp      r5, #0xf                 ; 020E7880 0f0055e3
 	addls    pc, pc, r5, lsl #2       ; 020E7884 05f18f90
 	b        .loc_020E79B8            ; 020E7888 4a0000ea
-	.word    0xEA00000E          ; 020E788C
-	.word    0xEA000019          ; 020E7890
-	.word    0xEA00001B          ; 020E7894
-	.word    0xEA00001D          ; 020E7898
-	.word    0xEA00001D          ; 020E789C
-	.word    0xEA00001F          ; 020E78A0
-	.word    0xEA000021          ; 020E78A4
-	.word    0xEA000023          ; 020E78A8
-	.word    0xEA000025          ; 020E78AC
-	.word    0xEA000027          ; 020E78B0
-	.word    0xEA000029          ; 020E78B4
-	.word    0xEA00002B          ; 020E78B8
-	.word    0xEA00002D          ; 020E78BC
-	.word    0xEA00002F          ; 020E78C0
-	.word    0xEA000031          ; 020E78C4
-	.word    0xEA000033          ; 020E78C8
-	.word    0xE3A03000          ; 020E78CC
-	.word    0xE58D3000          ; 020E78D0
-	.word    0xE3A00028          ; 020E78D4
-	.word    0xE3A01029          ; 020E78D8
-	.word    0xE3A0202A          ; 020E78DC
-	.word    0xEBFFFC66          ; 020E78E0
-	.word    0xE5990000          ; 020E78E4
-	.word    0xE3A01022          ; 020E78E8
-	.word    0xE590001C          ; 020E78EC
-	.word    0xE2800C01          ; 020E78F0
-	.word    0xE1C016B8          ; 020E78F4
-	.word    0xEA00002E          ; 020E78F8
-	.hword   0x1000              ; 020E78FC
-	.thumb
-.loc_020E78FE:
-	b        .loc_020E7434            ; 020E78FE 99e5
-	.word    0xE3A0001A          ; 020E7900
-	.word    0xEA000026          ; 020E7904
-	.word    0xE5991000          ; 020E7908
-	.word    0xE3A0001B          ; 020E790C
-	.word    0xEAFFFFFB          ; 020E7910
-	.word    0xEA000020          ; 020E7914
-	.word    0xE5991000          ; 020E7918
-	.word    0xE3A0001D          ; 020E791C
-	.word    0xEAFFFFF7          ; 020E7920
-	.word    0xE5991000          ; 020E7924
-	.word    0xE3A0001E          ; 020E7928
-	.word    0xEAFFFFF4          ; 020E792C
-	.word    0xE5991000          ; 020E7930
-	.word    0xE3A0001F          ; 020E7934
-	.word    0xEAFFFFF1          ; 020E7938
-	.word    0xE5991000          ; 020E793C
-	.word    0xE3A00020          ; 020E7940
-	.word    0xEAFFFFEE          ; 020E7944
+.loc_020E788C:
+	b        .loc_020E78CC            ; 020E788C 0e0000ea
+.loc_020E7890:
+	b        .loc_020E78FC            ; 020E7890 190000ea
+.loc_020E7894:
+	b        .loc_020E7908            ; 020E7894 1b0000ea
+.loc_020E7898:
+	b        .loc_020E7914            ; 020E7898 1d0000ea
+.loc_020E789C:
+	b        .loc_020E7918            ; 020E789C 1d0000ea
+.loc_020E78A0:
+	b        .loc_020E7924            ; 020E78A0 1f0000ea
+.loc_020E78A4:
+	b        .loc_020E7930            ; 020E78A4 210000ea
+.loc_020E78A8:
+	b        .loc_020E793C            ; 020E78A8 230000ea
+.loc_020E78AC:
+	b        .loc_020E7948            ; 020E78AC 250000ea
+.loc_020E78B0:
+	b        .loc_020E7954            ; 020E78B0 270000ea
+.loc_020E78B4:
+	b        .loc_020E7960            ; 020E78B4 290000ea
+.loc_020E78B8:
+	b        .loc_020E796C            ; 020E78B8 2b0000ea
+.loc_020E78BC:
+	b        .loc_020E7978            ; 020E78BC 2d0000ea
+.loc_020E78C0:
+	b        .loc_020E7984            ; 020E78C0 2f0000ea
+.loc_020E78C4:
+	b        .loc_020E7990            ; 020E78C4 310000ea
+.loc_020E78C8:
+	b        .loc_020E799C            ; 020E78C8 330000ea
+.loc_020E78CC:
+	mov      r3, #0                   ; 020E78CC 0030a0e3
+	str      r3, [sp]                 ; 020E78D0 00308de5
+	mov      r0, #0x28                ; 020E78D4 2800a0e3
+	mov      r1, #0x29                ; 020E78D8 2910a0e3
+	mov      r2, #0x2a                ; 020E78DC 2a20a0e3
+	bl       Sub_020E6A80             ; 020E78E0 66fcffeb
+	ldr      r0, [sb]                 ; 020E78E4 000099e5
+	mov      r1, #0x22                ; 020E78E8 2210a0e3
+	ldr      r0, [r0, #0x1c]          ; 020E78EC 1c0090e5
+	add      r0, r0, #0x100           ; 020E78F0 010c80e2
+	strh     r1, [r0, #0x68]          ; 020E78F4 b816c0e1
+	b        .loc_020E79B8            ; 020E78F8 2e0000ea
+.loc_020E78FC:
+	ldr      r1, [sb]                 ; 020E78FC 001099e5
+	mov      r0, #0x1a                ; 020E7900 1a00a0e3
+.loc_020E7904:
+	b        .loc_020E79A4            ; 020E7904 260000ea
+.loc_020E7908:
+	ldr      r1, [sb]                 ; 020E7908 001099e5
+	mov      r0, #0x1b                ; 020E790C 1b00a0e3
+	b        .loc_020E7904            ; 020E7910 fbffffea
+.loc_020E7914:
+	b        .loc_020E799C            ; 020E7914 200000ea
+.loc_020E7918:
+	ldr      r1, [sb]                 ; 020E7918 001099e5
+	mov      r0, #0x1d                ; 020E791C 1d00a0e3
+	b        .loc_020E7904            ; 020E7920 f7ffffea
+.loc_020E7924:
+	ldr      r1, [sb]                 ; 020E7924 001099e5
+	mov      r0, #0x1e                ; 020E7928 1e00a0e3
+	b        .loc_020E7904            ; 020E792C f4ffffea
+.loc_020E7930:
+	ldr      r1, [sb]                 ; 020E7930 001099e5
+	mov      r0, #0x1f                ; 020E7934 1f00a0e3
+	b        .loc_020E7904            ; 020E7938 f1ffffea
+.loc_020E793C:
+	ldr      r1, [sb]                 ; 020E793C 001099e5
+	mov      r0, #0x20                ; 020E7940 2000a0e3
+	b        .loc_020E7904            ; 020E7944 eeffffea
 .loc_020E7948:
-	asrs     r0, r0, #0x20            ; 020E7948 0010
-	b        .loc_020E7480            ; 020E794A 99e5
-	.word    0xE3A00021          ; 020E794C
-	.word    0xEAFFFFEB          ; 020E7950
-	.word    0xE5991000          ; 020E7954
-	.word    0xE3A00022          ; 020E7958
-	.word    0xEAFFFFE8          ; 020E795C
+	ldr      r1, [sb]                 ; 020E7948 001099e5
+	mov      r0, #0x21                ; 020E794C 2100a0e3
+	b        .loc_020E7904            ; 020E7950 ebffffea
+.loc_020E7954:
+	ldr      r1, [sb]                 ; 020E7954 001099e5
+	mov      r0, #0x22                ; 020E7958 2200a0e3
+	b        .loc_020E7904            ; 020E795C e8ffffea
 .loc_020E7960:
-	asrs     r0, r0, #0x20            ; 020E7960 0010
-	b        .loc_020E7498            ; 020E7962 99e5
-	.word    0xE3A00023          ; 020E7964
-	.word    0xEAFFFFE5          ; 020E7968
-	.word    0xE5991000          ; 020E796C
-	.word    0xE3A00024          ; 020E7970
-	.word    0xEAFFFFE2          ; 020E7974
-	.word    0xE5991000          ; 020E7978
-	.word    0xE3A00025          ; 020E797C
-	.word    0xEAFFFFDF          ; 020E7980
-	.word    0xE5991000          ; 020E7984
-	.word    0xE3A00026          ; 020E7988
-	.word    0xEAFFFFDC          ; 020E798C
-	.word    0xE5991000          ; 020E7990
-	.word    0xE3A00027          ; 020E7994
-	.word    0xEAFFFFD9          ; 020E7998
-	.word    0xE5991000          ; 020E799C
-	.word    0xE3A0001C          ; 020E79A0
-	.word    0xE591101C          ; 020E79A4
-	.word    0xE3A02006          ; 020E79A8
-	.word    0xE2811096          ; 020E79AC
-	.word    0xE2811B01          ; 020E79B0
-	.word    0xEBFF8EEE          ; 020E79B4
-	.arm
+	ldr      r1, [sb]                 ; 020E7960 001099e5
+	mov      r0, #0x23                ; 020E7964 2300a0e3
+	b        .loc_020E7904            ; 020E7968 e5ffffea
+.loc_020E796C:
+	ldr      r1, [sb]                 ; 020E796C 001099e5
+	mov      r0, #0x24                ; 020E7970 2400a0e3
+	b        .loc_020E7904            ; 020E7974 e2ffffea
+.loc_020E7978:
+	ldr      r1, [sb]                 ; 020E7978 001099e5
+	mov      r0, #0x25                ; 020E797C 2500a0e3
+	b        .loc_020E7904            ; 020E7980 dfffffea
+.loc_020E7984:
+	ldr      r1, [sb]                 ; 020E7984 001099e5
+	mov      r0, #0x26                ; 020E7988 2600a0e3
+	b        .loc_020E7904            ; 020E798C dcffffea
+.loc_020E7990:
+	ldr      r1, [sb]                 ; 020E7990 001099e5
+	mov      r0, #0x27                ; 020E7994 2700a0e3
+	b        .loc_020E7904            ; 020E7998 d9ffffea
+.loc_020E799C:
+	ldr      r1, [sb]                 ; 020E799C 001099e5
+	mov      r0, #0x1c                ; 020E79A0 1c00a0e3
+.loc_020E79A4:
+	ldr      r1, [r1, #0x1c]          ; 020E79A4 1c1091e5
+	mov      r2, #6                   ; 020E79A8 0620a0e3
+	add      r1, r1, #0x96            ; 020E79AC 961081e2
+	add      r1, r1, #0x400           ; 020E79B0 011b81e2
+	bl       MsgCopyStringPack1       ; 020E79B4 ee8effeb
 .loc_020E79B8:
 	cmp      r5, #0                   ; 020E79B8 000055e3
 	beq      .loc_020E79E8            ; 020E79BC 0900000a
@@ -1644,7 +1598,7 @@ Sub_020E7746::
 	ldr      r5, [pc, #0x3c0]         ; 020E79F0 c0539fe5
 	beq      .loc_020E8A68            ; 020E79F4 1b04000a
 	mov      r0, r4                   ; 020E79F8 0400a0e1
-	bl       Thunk_020EA1C4           ; 020E79FC f00900eb
+	bl       Sub_020EA1C4             ; 020E79FC f00900eb
 	mov      r3, r4                   ; 020E7A00 0430a0e1
 	mov      r0, #0x2f                ; 020E7A04 2f00a0e3
 	mov      r1, #0x30                ; 020E7A08 3010a0e3
@@ -1667,7 +1621,7 @@ Sub_020E7746::
 	bne      .loc_020E7AB0            ; 020E7A48 1800001a
 	mov      r7, #0x1f                ; 020E7A4C 1f70a0e3
 	mov      r5, #2                   ; 020E7A50 0250a0e3
-	bl       Sub_0209AB68             ; 020E7A54 43ccfeeb
+	bl       MsgWindowIsClosed        ; 020E7A54 43ccfeeb
 	cmp      r0, #0                   ; 020E7A58 000050e3
 	beq      .loc_020E8A68            ; 020E7A5C 0104000a
 	mov      r0, r6                   ; 020E7A60 0600a0e1
@@ -1694,7 +1648,7 @@ Sub_020E7746::
 	cmp      r0, #0x21                ; 020E7AB0 210050e3
 	bne      .loc_020E7ACC            ; 020E7AB4 0400001a
 	mov      r4, #0x1f                ; 020E7AB8 1f40a0e3
-	bl       Sub_0209AB68             ; 020E7ABC 29ccfeeb
+	bl       MsgWindowIsClosed        ; 020E7ABC 29ccfeeb
 	cmp      r0, #0                   ; 020E7AC0 000050e3
 	beq      .loc_020E8A68            ; 020E7AC4 e703000a
 	b        .loc_020E7510            ; 020E7AC8 90feffea
@@ -1702,7 +1656,7 @@ Sub_020E7746::
 	cmp      r0, #0x22                ; 020E7ACC 220050e3
 	bne      .loc_020E7BEC            ; 020E7AD0 4500001a
 	mov      r4, #0x1f                ; 020E7AD4 1f40a0e3
-	bl       Sub_0209AB68             ; 020E7AD8 22ccfeeb
+	bl       MsgWindowIsClosed        ; 020E7AD8 22ccfeeb
 	cmp      r0, #0                   ; 020E7ADC 000050e3
 	beq      .loc_020E8A68            ; 020E7AE0 e003000a
 	ldr      r0, [sb]                 ; 020E7AE4 000099e5
@@ -1745,33 +1699,30 @@ Sub_020E7746::
 	ldr      r0, [r0, #0x1c]          ; 020E7B70 1c0090e5
 	ldr      r1, [r0, #0x7a8]         ; 020E7B74 a81790e5
 	ldr      r0, [r0, #0x7a4]         ; 020E7B78 a40790e5
-	.thumb
-.loc_020E7B7C:
-	movs     r7, r0                   ; 020E7B7C 0700
-	b        .loc_020E7E24            ; 020E7B7E 51e1
-	.word    0x01500007          ; 020E7B80
-	.word    0x0A000008          ; 020E7B84
-	.word    0xEBFF189C          ; 020E7B88
-	.word    0xEBFF18B4          ; 020E7B8C
-	.word    0xE1D024FE          ; 020E7B90
-	.word    0xE2471001          ; 020E7B94
-	.word    0xE1520001          ; 020E7B98
-	.word    0x01D015F0          ; 020E7B9C
-	.word    0x02470001          ; 020E7BA0
-	.word    0x01510000          ; 020E7BA4
-	.word    0x13844002          ; 020E7BA8
-	.word    0xE3540000          ; 020E7BAC
-	.word    0x0A000008          ; 020E7BB0
-	.word    0xE3A0002B          ; 020E7BB4
-	.word    0xE3A0102C          ; 020E7BB8
-	.word    0xE3A0202D          ; 020E7BBC
-	.word    0xE3A03001          ; 020E7BC0
-	.word    0xE58D7000          ; 020E7BC4
-	.word    0xEBFFFBAC          ; 020E7BC8
-	.word    0xE5990000          ; 020E7BCC
-	.word    0xE3A01025          ; 020E7BD0
-	.word    0xEAFFFDAB          ; 020E7BD4
-	.arm
+	cmp      r1, r7                   ; 020E7B7C 070051e1
+	cmpeq    r0, r7                   ; 020E7B80 07005001
+	beq      .loc_020E7BAC            ; 020E7B84 0800000a
+	bl       SaveDigimonFindSlot      ; 020E7B88 9c18ffeb
+	bl       SaveDigimonGet           ; 020E7B8C b418ffeb
+	ldrsh    r2, [r0, #0x4e]          ; 020E7B90 fe24d0e1
+	sub      r1, r7, #1               ; 020E7B94 011047e2
+	cmp      r2, r1                   ; 020E7B98 010052e1
+	ldrsheq  r1, [r0, #0x50]          ; 020E7B9C f015d001
+	subeq    r0, r7, #1               ; 020E7BA0 01004702
+	cmpeq    r1, r0                   ; 020E7BA4 00005101
+	orrne    r4, r4, #2               ; 020E7BA8 02408413
+.loc_020E7BAC:
+	cmp      r4, #0                   ; 020E7BAC 000054e3
+	beq      .loc_020E7BD8            ; 020E7BB0 0800000a
+	mov      r0, #0x2b                ; 020E7BB4 2b00a0e3
+	mov      r1, #0x2c                ; 020E7BB8 2c10a0e3
+	mov      r2, #0x2d                ; 020E7BBC 2d20a0e3
+	mov      r3, #1                   ; 020E7BC0 0130a0e3
+	str      r7, [sp]                 ; 020E7BC4 00708de5
+	bl       Sub_020E6A80             ; 020E7BC8 acfbffeb
+	ldr      r0, [sb]                 ; 020E7BCC 000099e5
+	mov      r1, #0x25                ; 020E7BD0 2510a0e3
+	b        .loc_020E7288            ; 020E7BD4 abfdffea
 .loc_020E7BD8:
 	ldr      r0, [sb]                 ; 020E7BD8 000099e5
 	mov      r1, #0x23                ; 020E7BDC 2310a0e3
@@ -1846,7 +1797,7 @@ Sub_020E7746::
 	cmp      r0, #0x24                ; 020E7CD8 240050e3
 	bne      .loc_020E7D2C            ; 020E7CDC 1200001a
 	mov      r5, #2                   ; 020E7CE0 0250a0e3
-	bl       Sub_0209AB68             ; 020E7CE4 9fcbfeeb
+	bl       MsgWindowIsClosed        ; 020E7CE4 9fcbfeeb
 	cmp      r0, #0                   ; 020E7CE8 000050e3
 	beq      .loc_020E8A68            ; 020E7CEC 5d03000a
 	ldr      r0, [sb]                 ; 020E7CF0 000099e5
@@ -1868,7 +1819,7 @@ Sub_020E7746::
 	cmp      r0, #0x25                ; 020E7D2C 250050e3
 	bne      .loc_020E7D68            ; 020E7D30 0c00001a
 	mov      r4, #0x1f                ; 020E7D34 1f40a0e3
-	bl       Sub_0209AB68             ; 020E7D38 8acbfeeb
+	bl       MsgWindowIsClosed        ; 020E7D38 8acbfeeb
 	cmp      r0, #0                   ; 020E7D3C 000050e3
 	beq      .loc_020E8A68            ; 020E7D40 4803000a
 	ldr      r0, [sb]                 ; 020E7D44 000099e5
@@ -1896,58 +1847,56 @@ Sub_020E7746::
 	cmp      r5, #4                   ; 020E7D98 040055e3
 	addls    pc, pc, r5, lsl #2       ; 020E7D9C 05f18f90
 	b        .loc_020E7E44            ; 020E7DA0 270000ea
-	.word    0xEA000009          ; 020E7DA4
-	.word    0xEA000025          ; 020E7DA8
-	.word    0xEA000017          ; 020E7DAC
-	.word    0xEA000019          ; 020E7DB0
-	.word    0xEA00001B          ; 020E7DB4
+.loc_020E7DA4:
+	b        .loc_020E7DD0            ; 020E7DA4 090000ea
+.loc_020E7DA8:
+	b        .loc_020E7E44            ; 020E7DA8 250000ea
+.loc_020E7DAC:
+	b        .loc_020E7E10            ; 020E7DAC 170000ea
+.loc_020E7DB0:
+	b        .loc_020E7E1C            ; 020E7DB0 190000ea
+.loc_020E7DB4:
+	b        .loc_020E7E28            ; 020E7DB4 1b0000ea
 	.word    0x0223B42C          ; 020E7DB8
 	.word    0x021448F0          ; 020E7DBC
 	.word    0x0000FFE1          ; 020E7DC0
 	.word    0x0000FFE3          ; 020E7DC4
 	.word    0x0000FFE7          ; 020E7DC8
-	.hword   0xFFEF              ; 020E7DCC
-	.thumb
-.loc_020E7DCE:
-	movs     r0, r0                   ; 020E7DCE 0000
-	.word    0xEBFFEC2D          ; 020E7DD0
-	.word    0xEBFF1809          ; 020E7DD4
-	.word    0xEBFF1821          ; 020E7DD8
-	.word    0xE280000E          ; 020E7DDC
-	.word    0xE58D0000          ; 020E7DE0
-	.hword   0x003C              ; 020E7DE4
-.loc_020E7DE6:
-	b        .loc_020E852A            ; 020E7DE6 a0e3
-	.word    0xE3A0103D          ; 020E7DE8
-	.word    0xE3A0203E          ; 020E7DEC
-	.word    0xE3A03001          ; 020E7DF0
-	.word    0xEBFFFB21          ; 020E7DF4
-	.word    0xE5990000          ; 020E7DF8
-.loc_020E7DFC:
-	asrs     r4, r6, #0x20            ; 020E7DFC 3410
-	b        .loc_020E8542            ; 020E7DFE a0e3
-	.word    0xE590001C          ; 020E7E00
-	.word    0xE2800C01          ; 020E7E04
-	.word    0xE1C016B8          ; 020E7E08
-	.word    0xEA00000C          ; 020E7E0C
+	.word    0x0000FFEF          ; 020E7DCC
+.loc_020E7DD0:
+	bl       Sub_020E2E8C             ; 020E7DD0 2decffeb
+	bl       SaveDigimonFindSlot      ; 020E7DD4 0918ffeb
+	bl       SaveDigimonGet           ; 020E7DD8 2118ffeb
+	add      r0, r0, #0xe             ; 020E7DDC 0e0080e2
+	str      r0, [sp]                 ; 020E7DE0 00008de5
+	mov      r0, #0x3c                ; 020E7DE4 3c00a0e3
+	mov      r1, #0x3d                ; 020E7DE8 3d10a0e3
+	mov      r2, #0x3e                ; 020E7DEC 3e20a0e3
+	mov      r3, #1                   ; 020E7DF0 0130a0e3
+	bl       Sub_020E6A80             ; 020E7DF4 21fbffeb
+	ldr      r0, [sb]                 ; 020E7DF8 000099e5
+	mov      r1, #0x34                ; 020E7DFC 3410a0e3
+	ldr      r0, [r0, #0x1c]          ; 020E7E00 1c0090e5
+	add      r0, r0, #0x100           ; 020E7E04 010c80e2
+	strh     r1, [r0, #0x68]          ; 020E7E08 b816c0e1
+	b        .loc_020E7E44            ; 020E7E0C 0c0000ea
 .loc_020E7E10:
-	asrs     r0, r0, #0x20            ; 020E7E10 0010
-	b        .loc_020E7948            ; 020E7E12 99e5
-	.word    0xE3A00039          ; 020E7E14
-	.word    0xEA000004          ; 020E7E18
-	.word    0xE5991000          ; 020E7E1C
-	.word    0xE3A0003A          ; 020E7E20
-.loc_020E7E24:
-	movs     r1, r0                   ; 020E7E24 0100
-	and.w    r0, r0, r0, lsl #4       ; 020E7E26 00ea0010
-	b        .loc_020E7960            ; 020E7E2A 99e5
-	.word    0xE3A0003B          ; 020E7E2C
-	.word    0xE591101C          ; 020E7E30
-	.word    0xE3A02006          ; 020E7E34
-	.word    0xE2811096          ; 020E7E38
-	.word    0xE2811B01          ; 020E7E3C
-	.word    0xEBFF8DCB          ; 020E7E40
-	.arm
+	ldr      r1, [sb]                 ; 020E7E10 001099e5
+	mov      r0, #0x39                ; 020E7E14 3900a0e3
+	b        .loc_020E7E30            ; 020E7E18 040000ea
+.loc_020E7E1C:
+	ldr      r1, [sb]                 ; 020E7E1C 001099e5
+	mov      r0, #0x3a                ; 020E7E20 3a00a0e3
+	b        .loc_020E7E30            ; 020E7E24 010000ea
+.loc_020E7E28:
+	ldr      r1, [sb]                 ; 020E7E28 001099e5
+	mov      r0, #0x3b                ; 020E7E2C 3b00a0e3
+.loc_020E7E30:
+	ldr      r1, [r1, #0x1c]          ; 020E7E30 1c1091e5
+	mov      r2, #6                   ; 020E7E34 0620a0e3
+	add      r1, r1, #0x96            ; 020E7E38 961081e2
+	add      r1, r1, #0x400           ; 020E7E3C 011b81e2
+	bl       MsgCopyStringPack1       ; 020E7E40 cb8dffeb
 .loc_020E7E44:
 	cmp      r5, #0                   ; 020E7E44 000055e3
 	cmpne    r5, #1                   ; 020E7E48 01005513
@@ -1963,7 +1912,7 @@ Sub_020E7746::
 	mov      r8, #0xb                 ; 020E7E6C 0b80a0e3
 	mov      sl, #8                   ; 020E7E70 08a0a0e3
 	bne      .loc_020E7ED8            ; 020E7E74 1700001a
-	bl       Sub_0209AB68             ; 020E7E78 3acbfeeb
+	bl       MsgWindowIsClosed        ; 020E7E78 3acbfeeb
 	cmp      r0, #0                   ; 020E7E7C 000050e3
 	beq      .loc_020E8A68            ; 020E7E80 f802000a
 	mov      r0, r6                   ; 020E7E84 0600a0e1
@@ -1987,12 +1936,12 @@ Sub_020E7746::
 	bl       Sub_020F77D4             ; 020E7EC8 413e00eb
 	b        .loc_020E8A68            ; 020E7ECC e50200ea
 .loc_020E7ED0:
-	bl       Thunk_020F799C           ; 020E7ED0 b13e00eb
+	bl       Sub_020F799C             ; 020E7ED0 b13e00eb
 	b        .loc_020E8A68            ; 020E7ED4 e30200ea
 .loc_020E7ED8:
 	cmp      r0, #0x34                ; 020E7ED8 340050e3
 	bne      .loc_020E7F28            ; 020E7EDC 1100001a
-	bl       Sub_0209AB68             ; 020E7EE0 20cbfeeb
+	bl       MsgWindowIsClosed        ; 020E7EE0 20cbfeeb
 	cmp      r0, #0                   ; 020E7EE4 000050e3
 	beq      .loc_020E8A68            ; 020E7EE8 de02000a
 	ldr      r0, [sb]                 ; 020E7EEC 000099e5
@@ -2014,7 +1963,7 @@ Sub_020E7746::
 .loc_020E7F28:
 	cmp      r0, #0x35                ; 020E7F28 350050e3
 	bne      .loc_020E7F78            ; 020E7F2C 1100001a
-	bl       Sub_0209AB68             ; 020E7F30 0ccbfeeb
+	bl       MsgWindowIsClosed        ; 020E7F30 0ccbfeeb
 	cmp      r0, #0                   ; 020E7F34 000050e3
 	beq      .loc_020E8A68            ; 020E7F38 ca02000a
 	ldr      r0, [sb]                 ; 020E7F3C 000099e5
@@ -2037,7 +1986,7 @@ Sub_020E7746::
 	cmp      r0, #0x36                ; 020E7F78 360050e3
 	bne      .loc_020E8080            ; 020E7F7C 3f00001a
 	mov      r4, #0x33                ; 020E7F80 3340a0e3
-	bl       Sub_0209AB68             ; 020E7F84 f7cafeeb
+	bl       MsgWindowIsClosed        ; 020E7F84 f7cafeeb
 	cmp      r0, #0                   ; 020E7F88 000050e3
 	beq      .loc_020E8A68            ; 020E7F8C b502000a
 	ldr      r0, [sb]                 ; 020E7F90 000099e5
@@ -2051,10 +2000,10 @@ Sub_020E7746::
 	bl       SaveDigimonFindSlot      ; 020E7FB0 9217ffeb
 	bl       SaveDigimonGet           ; 020E7FB4 aa17ffeb
 	mov      r5, r0                   ; 020E7FB8 0050a0e1
-	bl       Sub_020A50FC             ; 020E7FBC 4ef4feeb
+	bl       Memcpy_020A50FC          ; 020E7FBC 4ef4feeb
 	mov      r0, r6                   ; 020E7FC0 0600a0e1
 	add      r1, r5, #0xe             ; 020E7FC4 0e1085e2
-	bl       Sub_020A513C             ; 020E7FC8 5bf4feeb
+	bl       MsgNameSlotSet           ; 020E7FC8 5bf4feeb
 	ldr      r1, [sb]                 ; 020E7FCC 001099e5
 	mov      r0, #0x41                ; 020E7FD0 4100a0e3
 	ldr      r1, [r1, #0x1c]          ; 020E7FD4 1c1091e5
@@ -2086,26 +2035,20 @@ Sub_020E7746::
 	mov      r0, r7                   ; 020E8038 0700a0e1
 	mov      r1, r8                   ; 020E803C 0810a0e1
 	bl       Sub_020AE11C             ; 020E8040 3518ffeb
-	.thumb
-.loc_020E8044:
-	movs     r0, r0                   ; 020E8044 0000
-	b        .loc_020E7B7C            ; 020E8046 99e5
-.loc_020E8048:
-	asrs     r0, r0, #0x20            ; 020E8048 0010
-	b        .loc_020E878E            ; 020E804A a0e3
-	.word    0xE590001C          ; 020E804C
-	.word    0xE2800C07          ; 020E8050
-	.word    0xE1D009F6          ; 020E8054
-	.word    0xEBFFF94A          ; 020E8058
-	.word    0xEBFEAC4D          ; 020E805C
-	.word    0xE5995000          ; 020E8060
-	.word    0xEBFFEB88          ; 020E8064
-	.word    0xE595201C          ; 020E8068
-	.word    0xE582079C          ; 020E806C
-	.word    0xE58217A0          ; 020E8070
-	.word    0xE595001C          ; 020E8074
-	.word    0xEAFFFD28          ; 020E8078
-	.arm
+	ldr      r0, [sb]                 ; 020E8044 000099e5
+	mov      r1, #0                   ; 020E8048 0010a0e3
+	ldr      r0, [r0, #0x1c]          ; 020E804C 1c0090e5
+	add      r0, r0, #0x700           ; 020E8050 070c80e2
+	ldrsh    r0, [r0, #0x96]          ; 020E8054 f609d0e1
+	bl       Sub_020E6588             ; 020E8058 4af9ffeb
+	bl       Sub_02093198             ; 020E805C 4dacfeeb
+	ldr      r5, [sb]                 ; 020E8060 005099e5
+	bl       Sub_020E2E8C             ; 020E8064 88ebffeb
+	ldr      r2, [r5, #0x1c]          ; 020E8068 1c2095e5
+	str      r0, [r2, #0x79c]         ; 020E806C 9c0782e5
+	str      r1, [r2, #0x7a0]         ; 020E8070 a01782e5
+	ldr      r0, [r5, #0x1c]          ; 020E8074 1c0095e5
+	b        .loc_020E7520            ; 020E8078 28fdffea
 .loc_020E807C:
 	b        .loc_020E74DC            ; 020E807C 16fdffea
 .loc_020E8080:
@@ -2123,7 +2066,7 @@ Sub_020E7746::
 .loc_020E80AC:
 	cmp      r0, #0x3d                ; 020E80AC 3d0050e3
 	bne      .loc_020E80FC            ; 020E80B0 1100001a
-	bl       Sub_0209AB68             ; 020E80B4 abcafeeb
+	bl       MsgWindowIsClosed        ; 020E80B4 abcafeeb
 	cmp      r0, #0                   ; 020E80B8 000050e3
 	beq      .loc_020E8A68            ; 020E80BC 6902000a
 	ldr      r0, [sb]                 ; 020E80C0 000099e5
@@ -2146,7 +2089,7 @@ Sub_020E7746::
 	cmp      r0, #0x3e                ; 020E80FC 3e0050e3
 	bne      .loc_020E8200            ; 020E8100 3e00001a
 	mov      r4, #0x33                ; 020E8104 3340a0e3
-	bl       Sub_0209AB68             ; 020E8108 96cafeeb
+	bl       MsgWindowIsClosed        ; 020E8108 96cafeeb
 	cmp      r0, #0                   ; 020E810C 000050e3
 	beq      .loc_020E8A68            ; 020E8110 5402000a
 	ldr      r0, [sb]                 ; 020E8114 000099e5
@@ -2160,10 +2103,10 @@ Sub_020E7746::
 	bl       SaveDigimonFindSlot      ; 020E8134 3117ffeb
 	bl       SaveDigimonGet           ; 020E8138 4917ffeb
 	mov      r8, r0                   ; 020E813C 0080a0e1
-	bl       Sub_020A50FC             ; 020E8140 edf3feeb
+	bl       Memcpy_020A50FC          ; 020E8140 edf3feeb
 	add      r1, r8, #0xe             ; 020E8144 0e1088e2
 	mov      r0, r6                   ; 020E8148 0600a0e1
-	bl       Sub_020A513C             ; 020E814C faf3feeb
+	bl       MsgNameSlotSet           ; 020E814C faf3feeb
 	ldr      r1, [sb]                 ; 020E8150 001099e5
 	mov      r0, #0x38                ; 020E8154 3800a0e3
 	ldr      r1, [r1, #0x1c]          ; 020E8158 1c1091e5
@@ -2205,7 +2148,7 @@ Sub_020E7746::
 	cmp      r1, r6                   ; 020E81E8 060051e1
 	cmpeq    r0, r6                   ; 020E81EC 06005001
 	bne      .loc_020E81F8            ; 020E81F0 0000001a
-	bl       Thunk_020F799C           ; 020E81F4 e83d00eb
+	bl       Sub_020F799C             ; 020E81F4 e83d00eb
 .loc_020E81F8:
 	b        .loc_020E7518            ; 020E81F8 c6fcffea
 .loc_020E81FC:
@@ -2224,7 +2167,7 @@ Sub_020E7746::
 .loc_020E8224:
 	cmp      r0, #0x47                ; 020E8224 470050e3
 	bne      .loc_020E8274            ; 020E8228 1100001a
-	bl       Sub_0209AB68             ; 020E822C 4dcafeeb
+	bl       MsgWindowIsClosed        ; 020E822C 4dcafeeb
 	cmp      r0, #0                   ; 020E8230 000050e3
 	beq      .loc_020E8A68            ; 020E8234 0b02000a
 	ldr      r0, [sb]                 ; 020E8238 000099e5
@@ -2246,7 +2189,7 @@ Sub_020E7746::
 .loc_020E8274:
 	cmp      r0, #0x48                ; 020E8274 480050e3
 	bne      .loc_020E82C4            ; 020E8278 1100001a
-	bl       Sub_0209AB68             ; 020E827C 39cafeeb
+	bl       MsgWindowIsClosed        ; 020E827C 39cafeeb
 	cmp      r0, #0                   ; 020E8280 000050e3
 	beq      .loc_020E8A68            ; 020E8284 f701000a
 	ldr      r0, [sb]                 ; 020E8288 000099e5
@@ -2269,7 +2212,7 @@ Sub_020E7746::
 	cmp      r0, #0x49                ; 020E82C4 490050e3
 	bne      .loc_020E8398            ; 020E82C8 3200001a
 	mov      r4, #0x33                ; 020E82CC 3340a0e3
-	bl       Sub_0209AB68             ; 020E82D0 24cafeeb
+	bl       MsgWindowIsClosed        ; 020E82D0 24cafeeb
 	cmp      r0, #0                   ; 020E82D4 000050e3
 	beq      .loc_020E8A68            ; 020E82D8 e201000a
 	ldr      r0, [sb]                 ; 020E82DC 000099e5
@@ -2290,14 +2233,7 @@ Sub_020E7746::
 	add      r0, r0, #0x96            ; 020E8318 960080e2
 	add      r0, r0, #0x400           ; 020E831C 010b80e2
 	bl       Sub_020E6BE0             ; 020E8320 2efaffeb
-
-
-Sub_020E8324::
-; Contains a loop
-; arm at 0x020E8324, 0x3C0 bytes
-; calls: SaveDigimonGet, DigimonUidValid, Sub_020AE11C, Sub_020E8324, Sub_02093198, Sub_020E6588, Sub_0209310C, ScreenEffectStart ...
-; called from 1 known site(s)
-	.arm
+.loc_020E8324:
 	mov      r0, r6                   ; 020E8324 0600a0e1
 	bl       SaveDigimonGet           ; 020E8328 cd16ffeb
 	mov      r5, r0                   ; 020E832C 0050a0e1
@@ -2318,7 +2254,7 @@ Sub_020E8324::
 	lsl      r0, r0, #0x10            ; 020E8364 0008a0e1
 	asr      r6, r0, #0x10            ; 020E8368 4068a0e1
 	cmp      r6, #0x28                ; 020E836C 280056e3
-	blt      Sub_020E8324             ; 020E8370 ebffffba
+	blt      .loc_020E8324            ; 020E8370 ebffffba
 	bl       Sub_02093198             ; 020E8374 87abfeeb
 	ldr      r0, [sb]                 ; 020E8378 000099e5
 	mov      r1, #0                   ; 020E837C 0010a0e3
@@ -2433,35 +2369,28 @@ Sub_020E8324::
 	str      r4, [sp, #0xd0]          ; 020E8518 d0408de5
 	str      r4, [sp, #0xd4]          ; 020E851C d4408de5
 	str      r3, [sp, #0xe4]          ; 020E8520 e4308de5
-	.thumb
-.loc_020E8524:
-	movs     r0, #0xe8                ; 020E8524 e820
-	b        .loc_020E8044            ; 020E8526 8de5
-	.hword   0x10EC              ; 020E8528
-.loc_020E852A:
-	b        .loc_020E8048            ; 020E852A 8de5
-	.word    0xE58D00F0          ; 020E852C
-	.word    0xE58D5100          ; 020E8530
-	.word    0xE3A04006          ; 020E8534
-	.word    0xE8B8000F          ; 020E8538
-	.word    0xE8A7000F          ; 020E853C
-	.hword   0x4001              ; 020E8540
-.loc_020E8542:
-	b        .loc_020E89EE            ; 020E8542 54e2
-	.word    0x1AFFFFFB          ; 020E8544
-	.word    0xE8980007          ; 020E8548
-	.word    0xE8870007          ; 020E854C
-	.word    0xE3A00001          ; 020E8550
-	.word    0xE899000E          ; 020E8554
-	.word    0xEBFF495C          ; 020E8558
-	.word    0xEBFF4945          ; 020E855C
-	.word    0xE5960000          ; 020E8560
-	.word    0xE590001C          ; 020E8564
-	.word    0xE2800C01          ; 020E8568
-	.word    0xE1D016F8          ; 020E856C
-	.word    0xE2811001          ; 020E8570
-	.word    0xEAFFFB45          ; 020E8574
-	.arm
+	str      r2, [sp, #0xe8]          ; 020E8524 e8208de5
+	str      r1, [sp, #0xec]          ; 020E8528 ec108de5
+	str      r0, [sp, #0xf0]          ; 020E852C f0008de5
+	str      r5, [sp, #0x100]         ; 020E8530 00518de5
+	mov      r4, #6                   ; 020E8534 0640a0e3
+.loc_020E8538:
+	ldm      r8!, {r0, r1, r2, r3}    ; 020E8538 0f00b8e8
+	stm      r7!, {r0, r1, r2, r3}    ; 020E853C 0f00a7e8
+	subs     r4, r4, #1               ; 020E8540 014054e2
+	bne      .loc_020E8538            ; 020E8544 fbffff1a
+	ldm      r8, {r0, r1, r2}         ; 020E8548 070098e8
+	stm      r7, {r0, r1, r2}         ; 020E854C 070087e8
+	mov      r0, #1                   ; 020E8550 0100a0e3
+	ldm      sb, {r1, r2, r3}         ; 020E8554 0e0099e8
+	bl       Sub_020BAAD0             ; 020E8558 5c49ffeb
+	bl       Sub_020BAA78             ; 020E855C 4549ffeb
+	ldr      r0, [r6]                 ; 020E8560 000096e5
+	ldr      r0, [r0, #0x1c]          ; 020E8564 1c0090e5
+	add      r0, r0, #0x100           ; 020E8568 010c80e2
+	ldrsh    r1, [r0, #0x68]          ; 020E856C f816d0e1
+	add      r1, r1, #1               ; 020E8570 011081e2
+	b        .loc_020E7290            ; 020E8574 45fbffea
 .loc_020E8578:
 	cmp      r0, #0x68                ; 020E8578 680050e3
 	bne      .loc_020E8590            ; 020E857C 0300001a
@@ -2481,7 +2410,7 @@ Sub_020E8324::
 	mov      r0, r6                   ; 020E85AC 0600a0e1
 	ldr      r2, [r1, #0x1c]          ; 020E85B0 1c2091e5
 	mov      r1, sl                   ; 020E85B4 0a10a0e1
-	bl       Sub_020CA784             ; 020E85B8 7188ffeb
+	bl       Memset_020CA784          ; 020E85B8 7188ffeb
 	bl       Sub_020E6C74             ; 020E85BC acf9ffeb
 	b        .loc_020E8640            ; 020E85C0 1e0000ea
 .loc_020E85C4:
@@ -2505,19 +2434,16 @@ Sub_020E8324::
 	bl       SaveDigimonGet           ; 020E8608 1516ffeb
 	ldr      r1, [sb, #4]             ; 020E860C 041099e5
 	cmp      r1, #1                   ; 020E8610 010051e3
-	.thumb
-.loc_020E8614:
-	movs     r1, r0                   ; 020E8614 0100
-	subs     r0, r0, r0               ; 020E8616 001a
-	subs     r4, #0x90                ; 020E8618 903c
-	add.w    r0, r0, r2               ; 020E861A 00eb0200
-.loc_020E861E:
-	and.w    ip, r0, fp, asr #13      ; 020E861E 00ea6b3c
-	add.w    r0, r0, r0               ; 020E8622 00eb0000
-	and.w    ip, r0, fp, lsr #15      ; 020E8626 00eadb3c
-	add.w    r0, r0, r0, lsl #4       ; 020E862A 00eb0010
-	b        .loc_020E8D72            ; 020E862E a0e3
-	.arm
+	bne      .loc_020E8620            ; 020E8614 0100001a
+	bl       Sub_020F7860             ; 020E8618 903c00eb
+	b        .loc_020E862C            ; 020E861C 020000ea
+.loc_020E8620:
+	bl       Sub_020F77D4             ; 020E8620 6b3c00eb
+	b        .loc_020E862C            ; 020E8624 000000ea
+.loc_020E8628:
+	bl       Sub_020F799C             ; 020E8628 db3c00eb
+.loc_020E862C:
+	mov      r1, #0                   ; 020E862C 0010a0e3
 	mov      r2, r1                   ; 020E8630 0120a0e1
 	mov      r0, #3                   ; 020E8634 0300a0e3
 	mov      r3, #0x1e                ; 020E8638 1e30a0e3
@@ -2542,9 +2468,9 @@ Sub_020E8324::
 	bl       SaveDigimonFindSlot      ; 020E8674 e115ffeb
 	bl       SaveDigimonGet           ; 020E8678 f915ffeb
 	mov      r5, r0                   ; 020E867C 0050a0e1
-	bl       Sub_020AE148             ; 020E8680 b016ffeb
+	bl       StorageCount             ; 020E8680 b016ffeb
 	cmp      r0, #0x28                ; 020E8684 280050e3
-	blt      Sub_020E86E4             ; 020E8688 150000ba
+	blt      .loc_020E86E4            ; 020E8688 150000ba
 	ldr      r1, [sb]                 ; 020E868C 001099e5
 	mov      r0, #0x3a                ; 020E8690 3a00a0e3
 .loc_020E8694:
@@ -2568,14 +2494,7 @@ Sub_020E8324::
 	ldr      r0, [r0, #0x1c]          ; 020E86D8 1c0090e5
 	add      r0, r0, #0x100           ; 020E86DC 010c80e2
 	b        .loc_020E8654            ; 020E86E0 dbffffea
-
-
-Sub_020E86E4::
-; General logic (not yet identified)
-; arm at 0x020E86E4, 0xA4 bytes
-; calls: Sub_020A50FC, Sub_020A513C
-; called from 1 known site(s)
-	.arm
+.loc_020E86E4:
 	ldrsh    r0, [r5, #0xc]           ; 020E86E4 fc00d5e1
 	cmp      r0, #0x36                ; 020E86E8 360050e3
 	bge      .loc_020E86FC            ; 020E86EC 020000aa
@@ -2611,23 +2530,16 @@ Sub_020E86E4::
 	add      r0, r0, #0x164           ; 020E8758 590f80e2
 	str      r0, [sp, #0x9c]          ; 020E875C 9c008de5
 	str      r4, [sp, #0xa0]          ; 020E8760 a0408de5
-	bl       Sub_020A50FC             ; 020E8764 64f2feeb
+	bl       Memcpy_020A50FC          ; 020E8764 64f2feeb
 	bl       #0x223d1dc               ; 020E8768 9b5205eb
 	mov      r1, r0                   ; 020E876C 0010a0e1
 	mov      r0, r4                   ; 020E8770 0400a0e1
-	bl       Sub_020A513C             ; 020E8774 70f2feeb
+	bl       MsgNameSlotSet           ; 020E8774 70f2feeb
 	add      r1, r5, #0xe             ; 020E8778 0e1085e2
 	mov      r0, #2                   ; 020E877C 0200a0e3
-	bl       Sub_020A513C             ; 020E8780 6df2feeb
+	bl       MsgNameSlotSet           ; 020E8780 6df2feeb
 	mov      r4, #0x80                ; 020E8784 8040a0e3
-
-
-Sub_020E8788::
-; General logic (not yet identified)
-; arm at 0x020E8788, 0x310 bytes
-; calls: MiCpuFill8, Sub_020E8788, MsgCopyStringPack1, MsgExpandEscapes, Sub_02098EC0, Sub_0209AB68, Sub_020E6C50, Sub_0209310C ...
-; called from 1 known site(s)
-	.arm
+.loc_020E8788:
 	ldr      r0, [sb]                 ; 020E8788 000099e5
 	mov      r1, r7                   ; 020E878C 0710a0e1
 	ldr      r0, [r0, #0x1c]          ; 020E8790 1c0090e5
@@ -2640,7 +2552,7 @@ Sub_020E8788::
 	lsl      r0, r0, #0x10            ; 020E87AC 0008a0e1
 	asr      r6, r0, #0x10            ; 020E87B0 4068a0e1
 	cmp      r6, #6                   ; 020E87B4 060056e3
-	blt      Sub_020E8788             ; 020E87B8 f2ffffba
+	blt      .loc_020E8788            ; 020E87B8 f2ffffba
 	ldr      r0, [sb]                 ; 020E87BC 000099e5
 	mov      r2, r8                   ; 020E87C0 0820a0e1
 	ldr      r0, [r0, #0x1c]          ; 020E87C4 1c0090e5
@@ -2684,12 +2596,12 @@ Sub_020E8788::
 	ldr      r1, [r3, #0x1c]          ; 020E885C 1c1093e5
 	add      r1, r1, #0x6e            ; 020E8860 6e1081e2
 	add      r1, r1, #0x100           ; 020E8864 011c81e2
-	bl       Sub_02098EC0             ; 020E8868 94c1feeb
+	bl       MsgWindowOpen            ; 020E8868 94c1feeb
 	b        .loc_020E6F38            ; 020E886C b1f9ffea
 .loc_020E8870:
 	cmp      r0, #0xc9                ; 020E8870 c90050e3
 	bne      .loc_020E88D8            ; 020E8874 1700001a
-	bl       Sub_0209AB68             ; 020E8878 bac8feeb
+	bl       MsgWindowIsClosed        ; 020E8878 bac8feeb
 	cmp      r0, #0                   ; 020E887C 000050e3
 	beq      .loc_020E8A68            ; 020E8880 7800000a
 	ldr      r4, [sb]                 ; 020E8884 004099e5
@@ -2717,7 +2629,7 @@ Sub_020E8788::
 .loc_020E88D8:
 	cmp      r0, #0xca                ; 020E88D8 ca0050e3
 	bne      .loc_020E88F0            ; 020E88DC 0300001a
-	bl       Sub_0209AB68             ; 020E88E0 a0c8feeb
+	bl       MsgWindowIsClosed        ; 020E88E0 a0c8feeb
 	cmp      r0, #0                   ; 020E88E4 000050e3
 	beq      .loc_020E8A68            ; 020E88E8 5e00000a
 	b        .loc_020E74DC            ; 020E88EC fafaffea
@@ -2746,8 +2658,8 @@ Sub_020E8788::
 	beq      .loc_020E8A68            ; 020E8940 4800000a
 .loc_020E8944:
 	bl       Sub_020E2D64             ; 020E8944 06e9ffeb
-	bl       Thunk_020EA1A4           ; 020E8948 150600eb
-	bl       Thunk_020F799C           ; 020E894C 123c00eb
+	bl       Sub_020EA1A4             ; 020E8948 150600eb
+	bl       Sub_020F799C             ; 020E894C 123c00eb
 	ldr      r1, [sb]                 ; 020E8950 001099e5
 	mov      r0, r6                   ; 020E8954 0600a0e1
 	ldr      r2, [r1, #0x1c]          ; 020E8958 1c2091e5
@@ -2814,7 +2726,7 @@ Sub_020E8788::
 	bl       Sub_020F77D4             ; 020E8A30 673b00eb
 	b        .loc_020E8A3C            ; 020E8A34 000000ea
 .loc_020E8A38:
-	bl       Thunk_020F799C           ; 020E8A38 d73b00eb
+	bl       Sub_020F799C             ; 020E8A38 d73b00eb
 .loc_020E8A3C:
 	b        .loc_020E862C            ; 020E8A3C fafeffea
 .loc_020E8A40:
@@ -2838,1060 +2750,990 @@ Sub_020E8788::
 	cmp      r0, #0                   ; 020E8A7C 000050e3
 	addeq    sp, sp, #0x130           ; 020E8A80 13de8d02
 	popeq    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020E8A84 f88fbd08
-	bl       Memcpy_020E8AC8          ; 020E8A88 0e0000eb
+	bl       Sub_020E8AC8             ; 020E8A88 0e0000eb
 	add      sp, sp, #0x130           ; 020E8A8C 13de8de2
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020E8A90 f88fbde8
 	.word    0x0223B43C          ; 020E8A94
+	.word    0x0223B518          ; 020E8A98
+	.word    0x0223B528          ; 020E8A9C
+	.word    0x0223B520          ; 020E8AA0
+	.word    0x0223B524          ; 020E8AA4
+	.word    0x0223B52C          ; 020E8AA8
+	.word    0x0223B51C          ; 020E8AAC
+	.word    0x0223B52A          ; 020E8AB0
+	.word    0x0223B522          ; 020E8AB4
+	.word    0x0223B526          ; 020E8AB8
+	.word    0x0223B52E          ; 020E8ABC
+	.word    0x0223B434          ; 020E8AC0
+	.word    0x0000012D          ; 020E8AC4
 
 
-Sub_020E8A98::
-; General logic (not yet identified)
-; thumb at 0x020E8A98, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r3, r4, lr}             ; 020E8A98 18b5
-	lsls     r3, r4, #8               ; 020E8A9A 2302
-
-
-Sub_020E8A9C::
-; General logic (not yet identified)
-; thumb at 0x020E8A9C, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r3, r5, lr}             ; 020E8A9C 28b5
-	lsls     r3, r4, #8               ; 020E8A9E 2302
-
-
-Sub_020E8AA0::
-; General logic (not yet identified)
-; thumb at 0x020E8AA0, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r5, lr}                 ; 020E8AA0 20b5
-	lsls     r3, r4, #8               ; 020E8AA2 2302
-
-
-Sub_020E8AA4::
-; General logic (not yet identified)
-; thumb at 0x020E8AA4, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r2, r5, lr}             ; 020E8AA4 24b5
-	lsls     r3, r4, #8               ; 020E8AA6 2302
-
-
-Sub_020E8AA8::
-; General logic (not yet identified)
-; thumb at 0x020E8AA8, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r2, r3, r5, lr}         ; 020E8AA8 2cb5
-	lsls     r3, r4, #8               ; 020E8AAA 2302
-
-
-Sub_020E8AAC::
-; General logic (not yet identified)
-; thumb at 0x020E8AAC, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r2, r3, r4, lr}         ; 020E8AAC 1cb5
-	lsls     r3, r4, #8               ; 020E8AAE 2302
-
-
-Sub_020E8AB0::
-; General logic (not yet identified)
-; thumb at 0x020E8AB0, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r1, r3, r5, lr}         ; 020E8AB0 2ab5
-	lsls     r3, r4, #8               ; 020E8AB2 2302
-
-
-Sub_020E8AB4::
-; General logic (not yet identified)
-; thumb at 0x020E8AB4, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r1, r5, lr}             ; 020E8AB4 22b5
-	lsls     r3, r4, #8               ; 020E8AB6 2302
-
-
-Sub_020E8AB8::
-; General logic (not yet identified)
-; thumb at 0x020E8AB8, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r1, r2, r5, lr}         ; 020E8AB8 26b5
-	lsls     r3, r4, #8               ; 020E8ABA 2302
-
-
-Sub_020E8ABC::
-; Leaf function (calls nothing)
-; thumb at 0x020E8ABC, 0xC bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r1, r2, r3, r5, lr}     ; 020E8ABC 2eb5
-	lsls     r3, r4, #8               ; 020E8ABE 2302
-	push     {r2, r4, r5}             ; 020E8AC0 34b4
-	lsls     r3, r4, #8               ; 020E8AC2 2302
-	lsls     r5, r5, #4               ; 020E8AC4 2d01
-	movs     r0, r0                   ; 020E8AC6 0000
-
-
-Memcpy_020E8AC8::
-; Small leaf loop that loads and stores memory (memcpy/copy-style)
-; Leaf function (calls nothing)
+Sub_020E8AC8::
+; Uses multiply instructions
 ; Contains a loop
-; thumb at 0x020E8AC8, 0xE70 bytes, class: memcpy
+; arm at 0x020E8AC8, 0xE70 bytes
+; calls: GfxDrawClipped, ImageLoad, Sub_02087A48, Sub_020881FC, FarmGetCount, Sub_020AEB70, Sub_020CA7D4, SaveDigimonFindSlot ...
 ; called from 1 known site(s)
-	.thumb
-	ldr      r7, [pc, #0x3e0]         ; 020E8AC8 f84f
-	.hword   0xE92D              ; 020E8ACA
-	.word    0xE24DD090          ; 020E8ACC
-	.hword   0x6E50              ; 020E8AD0
-.loc_020E8AD2:
-	b        .loc_020E8614            ; 020E8AD2 9fe5
-	.word    0xE28D5018          ; 020E8AD4
-	.word    0xE8B6000F          ; 020E8AD8
-	.word    0xE1A04005          ; 020E8ADC
-	.word    0xE8A5000F          ; 020E8AE0
-	.word    0xE8B6000F          ; 020E8AE4
-	.word    0xE8A5000F          ; 020E8AE8
-.loc_020E8AEC:
-	asrs     r0, r0, #0x20            ; 020E8AEC 0010
-	b        .loc_020E861E            ; 020E8AEE 96e5
-	.word    0xE59F7E34          ; 020E8AF0
-	.word    0xE5851000          ; 020E8AF4
-	.word    0xE5970000          ; 020E8AF8
-	.word    0xE3A06000          ; 020E8AFC
-	.word    0xE590001C          ; 020E8B00
-	.word    0xE2800C01          ; 020E8B04
-	.word    0xE1D016FA          ; 020E8B08
-	.word    0xE3510001          ; 020E8B0C
-	.word    0x1A00003E          ; 020E8B10
-	.word    0xE3A09020          ; 020E8B14
-	.word    0xE58D9000          ; 020E8B18
-	.word    0xE1A05006          ; 020E8B1C
-	.word    0xE3A07018          ; 020E8B20
-	.word    0xE58D7004          ; 020E8B24
-	.word    0xE3A08001          ; 020E8B28
-	.word    0xE1A00008          ; 020E8B2C
-	.word    0xE1A02005          ; 020E8B30
-	.word    0xE1A03005          ; 020E8B34
-	.word    0xE58D5008          ; 020E8B38
-	.word    0xE3A01002          ; 020E8B3C
-	.word    0xE59F6DE4          ; 020E8B40
-	.word    0xEBFE526A          ; 020E8B44
-	.word    0xE58D9000          ; 020E8B48
-	.word    0xE58D7004          ; 020E8B4C
-	.word    0xE1A00008          ; 020E8B50
-	.word    0xE1A01008          ; 020E8B54
-	.word    0xE1A02005          ; 020E8B58
-	.word    0xE1A03005          ; 020E8B5C
-	.word    0xE58D5008          ; 020E8B60
-	.word    0xEBFE5262          ; 020E8B64
-	.word    0xE58D9000          ; 020E8B68
-	.word    0xE58D7004          ; 020E8B6C
-	.word    0xE1A00008          ; 020E8B70
-	.word    0xE1A01005          ; 020E8B74
-	.word    0xE1A02005          ; 020E8B78
-	.word    0xE1A03005          ; 020E8B7C
-	.word    0xE58D5008          ; 020E8B80
-	.word    0xEBFE525A          ; 020E8B84
-	.word    0xE3A070CB          ; 020E8B88
-	.word    0xE1A00007          ; 020E8B8C
-	.word    0xEBFE7D64          ; 020E8B90
-	.word    0xE58D5000          ; 020E8B94
-	.word    0xE58D5004          ; 020E8B98
-	.word    0xE1A00008          ; 020E8B9C
-	.word    0xE3A01003          ; 020E8BA0
-	.word    0xE1A02007          ; 020E8BA4
-	.word    0xE1A03005          ; 020E8BA8
-	.word    0xE58D5008          ; 020E8BAC
-	.word    0xEBFE7BA4          ; 020E8BB0
-	.word    0xE1A00007          ; 020E8BB4
-	.word    0xEBFE7D8F          ; 020E8BB8
-	.word    0xEBFF1716          ; 020E8BBC
-	.word    0xE1A08000          ; 020E8BC0
-	.word    0xE3580000          ; 020E8BC4
-	.word    0xDA000008          ; 020E8BC8
-	.word    0xE59F7D5C          ; 020E8BCC
-	.word    0xE1A00005          ; 020E8BD0
-	.word    0xEBFF17E5          ; 020E8BD4
-	.word    0xE0871105          ; 020E8BD8
-	.word    0xE7940100          ; 020E8BDC
-	.word    0xE2855001          ; 020E8BE0
-	.word    0xE5810004          ; 020E8BE4
-	.word    0xE1550008          ; 020E8BE8
-	.word    0xBAFFFFF7          ; 020E8BEC
-	.word    0xE5960000          ; 020E8BF0
-	.word    0xE28DD090          ; 020E8BF4
-	.word    0xE590001C          ; 020E8BF8
-	.word    0xE2800C01          ; 020E8BFC
-	.word    0xE1D016FA          ; 020E8C00
-	.word    0xE2811001          ; 020E8C04
-	.word    0xE1C016BA          ; 020E8C08
-	.word    0xE8BD8FF8          ; 020E8C0C
-	.word    0xE3510002          ; 020E8C10
-	.word    0x1A000149          ; 020E8C14
-	.word    0xE3A0006E          ; 020E8C18
-	.word    0xEBFE7D41          ; 020E8C1C
-	.word    0xE3A05002          ; 020E8C20
-	.word    0xE3A0000C          ; 020E8C24
-	.word    0xE1CD01B4          ; 020E8C28
-	.word    0xE3A00008          ; 020E8C2C
-	.word    0xE1CD01B6          ; 020E8C30
-	.word    0xE3A00007          ; 020E8C34
-	.word    0xE1CD00BE          ; 020E8C38
-	.word    0xE1CD61B0          ; 020E8C3C
-	.word    0xE1CD61B2          ; 020E8C40
-	.word    0xE1CD50BC          ; 020E8C44
-	.word    0xE3A04004          ; 020E8C48
-	.word    0xE58D4000          ; 020E8C4C
-	.word    0xE28D9010          ; 020E8C50
-	.word    0xE28D800C          ; 020E8C54
-	.word    0xE58D9004          ; 020E8C58
-	.word    0xE3A00001          ; 020E8C5C
-	.word    0xE1A01005          ; 020E8C60
-	.word    0xE3A0206E          ; 020E8C64
-	.word    0xE1A03006          ; 020E8C68
-	.word    0xE58D8008          ; 020E8C6C
-	.word    0xEBFE7B74          ; 020E8C70
-	.word    0xE3A00007          ; 020E8C74
-	.word    0xE1CD00BE          ; 020E8C78
-	.word    0xE3A00012          ; 020E8C7C
-	.word    0xE1CD00BC          ; 020E8C80
-	.word    0xE88D0210          ; 020E8C84
-	.word    0xE3A00001          ; 020E8C88
-	.word    0xE1A01005          ; 020E8C8C
-	.word    0xE3A0206E          ; 020E8C90
-	.word    0xE1A03006          ; 020E8C94
-	.word    0xE58D8008          ; 020E8C98
-	.word    0xEBFE7B69          ; 020E8C9C
-	.word    0xE3A00008          ; 020E8CA0
-	.word    0xE1CD01B2          ; 020E8CA4
-	.word    0xE3A00001          ; 020E8CA8
-	.word    0xE3A0A00E          ; 020E8CAC
-	.word    0xE1CD61B0          ; 020E8CB0
-	.word    0xE1CD41B6          ; 020E8CB4
-	.word    0xE1CD00BC          ; 020E8CB8
-	.word    0xE1CD40BE          ; 020E8CBC
-	.word    0xE1CDA1B4          ; 020E8CC0
-	.word    0xE88D0210          ; 020E8CC4
-	.word    0xE1A01000          ; 020E8CC8
-	.word    0xE3A0206E          ; 020E8CCC
-	.word    0xE1A03006          ; 020E8CD0
-	.word    0xE58D8008          ; 020E8CD4
-	.word    0xEBFE7B5A          ; 020E8CD8
-	.word    0xE3A00011          ; 020E8CDC
-	.word    0xE1CD00BC          ; 020E8CE0
-	.word    0xE1CD40BE          ; 020E8CE4
-	.word    0xE88D0210          ; 020E8CE8
-	.word    0xE3A00001          ; 020E8CEC
-	.word    0xE1A01000          ; 020E8CF0
-	.word    0xE3A0206E          ; 020E8CF4
-	.word    0xE1A03006          ; 020E8CF8
-	.word    0xE58D8008          ; 020E8CFC
-	.word    0xEBFE7B50          ; 020E8D00
-	.word    0xE3A00006          ; 020E8D04
-	.word    0xE1CD01B6          ; 020E8D08
-	.word    0xE3A0B00D          ; 020E8D0C
-	.word    0xE3A0000F          ; 020E8D10
-	.word    0xE1CD00BE          ; 020E8D14
-	.word    0xE3A00001          ; 020E8D18
-	.word    0xE1CD61B2          ; 020E8D1C
-	.word    0xE1CDA1B4          ; 020E8D20
-	.word    0xE1CD50BC          ; 020E8D24
-	.word    0xE1CDB1B0          ; 020E8D28
-	.word    0xE88D0210          ; 020E8D2C
-	.word    0xE1A01000          ; 020E8D30
-	.word    0xE3A0206E          ; 020E8D34
-	.word    0xE1A03006          ; 020E8D38
-	.word    0xE58D8008          ; 020E8D3C
-	.word    0xEBFE7B40          ; 020E8D40
-	.word    0xE3A00012          ; 020E8D44
-	.word    0xE1CD00BC          ; 020E8D48
-	.word    0xE3A00006          ; 020E8D4C
-	.word    0xE1CD01B6          ; 020E8D50
-	.word    0xE3A0000F          ; 020E8D54
-	.word    0xE1CD00BE          ; 020E8D58
-	.word    0xE3A00001          ; 020E8D5C
-	.word    0xE1CDB1B0          ; 020E8D60
-	.word    0xE1CD61B2          ; 020E8D64
-	.word    0xE1CDA1B4          ; 020E8D68
-	.word    0xE88D0210          ; 020E8D6C
-	.hword   0x1000              ; 020E8D70
-.loc_020E8D72:
-	b        .loc_020E90B6            ; 020E8D72 a0e1
-	.word    0xE3A0206E          ; 020E8D74
-	.word    0xE1A03006          ; 020E8D78
-	.word    0xE58D8008          ; 020E8D7C
-	.word    0xEBFE7B30          ; 020E8D80
-	.word    0xE3A00020          ; 020E8D84
-	.word    0xE1CD01B4          ; 020E8D88
-	.word    0xE3A00014          ; 020E8D8C
-	.word    0xE1CD00BE          ; 020E8D90
-	.word    0xE1CD61B0          ; 020E8D94
-	.word    0xE1CDB1B2          ; 020E8D98
-	.word    0xE1CD41B6          ; 020E8D9C
-.loc_020E8DA0:
-	str      r4, [r7, #8]             ; 020E8DA0 bc60
-	b        .loc_020E9140            ; 020E8DA2 cde1
-	.word    0xE88D0210          ; 020E8DA4
-	.word    0xE3A00001          ; 020E8DA8
-	.word    0xE1A01005          ; 020E8DAC
-	.word    0xE3A0206E          ; 020E8DB0
-	.word    0xE1A03006          ; 020E8DB4
-	.word    0xE58D8008          ; 020E8DB8
-	.word    0xEBFE7B21          ; 020E8DBC
-	.word    0xE3A0006E          ; 020E8DC0
-	.word    0xEBFE7D0C          ; 020E8DC4
-	.word    0xE3A00065          ; 020E8DC8
-	.word    0xE58D003C          ; 020E8DCC
-	.word    0xE3A00010          ; 020E8DD0
-	.word    0xE5CD0054          ; 020E8DD4
-	.word    0xE58D0040          ; 020E8DD8
-	.word    0xE3A00038          ; 020E8DDC
-	.word    0xE58D0044          ; 020E8DE0
-	.word    0xE5970000          ; 020E8DE4
-	.word    0xE5CD6055          ; 020E8DE8
-	.word    0xE58D604C          ; 020E8DEC
-	.word    0xE590101C          ; 020E8DF0
-	.word    0xE28D903C          ; 020E8DF4
-	.word    0xE2810004          ; 020E8DF8
-	.word    0xE88D0240          ; 020E8DFC
-	.word    0xE2811C07          ; 020E8E00
-	.word    0xE1D119F8          ; 020E8E04
-	.word    0xE59F8B20          ; 020E8E08
-	.word    0xE3A02001          ; 020E8E0C
-	.word    0xE7981101          ; 020E8E10
-	.word    0xE1A03006          ; 020E8E14
-	.word    0xEBFF866D          ; 020E8E18
-	.word    0xE3A00038          ; 020E8E1C
-	.word    0xE58D0044          ; 020E8E20
-	.word    0xE3A00090          ; 020E8E24
-	.word    0xE58D0040          ; 020E8E28
-	.word    0xE5970000          ; 020E8E2C
-	.word    0xE58D604C          ; 020E8E30
-	.word    0xE590101C          ; 020E8E34
-	.word    0xE3A02001          ; 020E8E38
-	.word    0xE2810008          ; 020E8E3C
-	.word    0xE88D0240          ; 020E8E40
-	.word    0xE2811C07          ; 020E8E44
-	.word    0xE1D119FA          ; 020E8E48
-	.word    0xE1A03002          ; 020E8E4C
-	.word    0xE7981101          ; 020E8E50
-	.word    0xEBFF865E          ; 020E8E54
-	.word    0xE3A0000B          ; 020E8E58
-	.word    0xE58D004C          ; 020E8E5C
-	.word    0xE3A00080          ; 020E8E60
-	.word    0xE58D0040          ; 020E8E64
-	.word    0xE3A00098          ; 020E8E68
-	.word    0xE58D0044          ; 020E8E6C
-	.word    0xE5970000          ; 020E8E70
-	.word    0xE590101C          ; 020E8E74
-	.word    0xE591079C          ; 020E8E78
-	.word    0xE59117A0          ; 020E8E7C
-	.word    0xEBFF13DE          ; 020E8E80
-	.word    0xEBFF13F6          ; 020E8E84
-	.word    0xE1D000FC          ; 020E8E88
-	.word    0xEBFF0E51          ; 020E8E8C
-	.word    0xE88D0240          ; 020E8E90
-	.word    0xE1A08000          ; 020E8E94
-	.word    0xE5981004          ; 020E8E98
-	.word    0xE5970000          ; 020E8E9C
-	.word    0xE1D110F0          ; 020E8EA0
-	.word    0xE590001C          ; 020E8EA4
-	.word    0xE3A02001          ; 020E8EA8
-	.word    0xE1A03005          ; 020E8EAC
-	.word    0xEBFF8647          ; 020E8EB0
-	.word    0xE3A00006          ; 020E8EB4
-	.word    0xE2601D2F          ; 020E8EB8
-	.word    0xE3A00070          ; 020E8EBC
-	.word    0xE58D0040          ; 020E8EC0
-	.word    0xE3A00050          ; 020E8EC4
-	.word    0xE58D604C          ; 020E8EC8
-	.word    0xE58D0044          ; 020E8ECC
-	.word    0xE88D0240          ; 020E8ED0
-	.word    0xE5970000          ; 020E8ED4
-	.word    0xE3A0300C          ; 020E8ED8
-	.word    0xE590001C          ; 020E8EDC
-	.word    0xE3A02001          ; 020E8EE0
-	.word    0xE2800018          ; 020E8EE4
-	.word    0xEBFF8639          ; 020E8EE8
-	.word    0xE5981000          ; 020E8EEC
-	.word    0xE3A00078          ; 020E8EF0
-	.word    0xE1D110D2          ; 020E8EF4
-	.word    0xE3A02001          ; 020E8EF8
-	.word    0xE3A0300A          ; 020E8EFC
-	.word    0xE58D0040          ; 020E8F00
-	.word    0xE2810018          ; 020E8F04
-	.word    0xE58D004C          ; 020E8F08
-	.word    0xE3A000B8          ; 020E8F0C
-	.word    0xE58D0044          ; 020E8F10
-	.word    0xE88D0240          ; 020E8F14
-	.word    0xE5970000          ; 020E8F18
-	.word    0xE3A01037          ; 020E8F1C
-	.word    0xE590001C          ; 020E8F20
-	.word    0xE280000C          ; 020E8F24
-	.word    0xEBFF8629          ; 020E8F28
-	.word    0xE5980000          ; 020E8F2C
-	.word    0xE3A08088          ; 020E8F30
-	.word    0xE1D000D3          ; 020E8F34
-	.word    0xE3A01037          ; 020E8F38
-	.word    0xE3A0300A          ; 020E8F3C
-	.word    0xE58D004C          ; 020E8F40
-	.word    0xE3A000B8          ; 020E8F44
-	.word    0xE58D8040          ; 020E8F48
-	.word    0xE58D0044          ; 020E8F4C
-	.word    0xE88D0240          ; 020E8F50
-	.word    0xE5970000          ; 020E8F54
-	.word    0xE3A02001          ; 020E8F58
-	.word    0xE590001C          ; 020E8F5C
-	.word    0xE2800010          ; 020E8F60
-	.word    0xEBFF861A          ; 020E8F64
-	.word    0xE3A000B8          ; 020E8F68
-	.word    0xE58D8040          ; 020E8F6C
-	.word    0xE58D0044          ; 020E8F70
-	.word    0xE58D604C          ; 020E8F74
-	.word    0xE88D0240          ; 020E8F78
-	.word    0xE5970000          ; 020E8F7C
-	.word    0xE3A0300B          ; 020E8F80
-	.word    0xE590001C          ; 020E8F84
-	.word    0xE3A0102D          ; 020E8F88
-	.word    0xE3A02001          ; 020E8F8C
-	.word    0xE2800014          ; 020E8F90
-	.word    0xEBFF860E          ; 020E8F94
-	.word    0xE3A00001          ; 020E8F98
-	.word    0xE3A0801C          ; 020E8F9C
-	.word    0xE58D0060          ; 020E8FA0
-	.word    0xE58D006C          ; 020E8FA4
-	.word    0xE58D007C          ; 020E8FA8
-	.word    0xE1CD48B2          ; 020E8FAC
-	.word    0xE1CD48B6          ; 020E8FB0
-	.word    0xE3A04003          ; 020E8FB4
-.loc_020E8FB8:
-	movs     r0, r0                   ; 020E8FB8 0000
-	b        .loc_020E8AEC            ; 020E8FBA 97e5
-	.word    0xE58D6064          ; 020E8FBC
-	.word    0xE58D6068          ; 020E8FC0
-	.word    0xE58DB070          ; 020E8FC4
-	.word    0xE58D6078          ; 020E8FC8
-	.word    0xE1CD58B4          ; 020E8FCC
-	.word    0xE1CD68B8          ; 020E8FD0
-	.word    0xE58D4074          ; 020E8FD4
-	.word    0xE1CD88B0          ; 020E8FD8
-	.word    0xE590001C          ; 020E8FDC
-	.word    0xE28D1060          ; 020E8FE0
-	.word    0xE2800024          ; 020E8FE4
-	.word    0xEBFE7F9B          ; 020E8FE8
-	.word    0xE1DD38F0          ; 020E8FEC
-	.word    0xE3A0000F          ; 020E8FF0
-	.word    0xE1CD08B6          ; 020E8FF4
-	.word    0xE3A00001          ; 020E8FF8
-	.word    0xE1DD28F2          ; 020E8FFC
-	.word    0xE3A01005          ; 020E9000
-	.word    0xE58D0060          ; 020E9004
-	.word    0xE1090283          ; 020E9008
-	.word    0xE58D006C          ; 020E900C
-	.word    0xE1CD18B2          ; 020E9010
-	.word    0xE5970000          ; 020E9014
-	.word    0xE58DB070          ; 020E9018
-	.word    0xE58D6064          ; 020E901C
-	.word    0xE58D6068          ; 020E9020
-	.word    0xE58D4074          ; 020E9024
-	.word    0xE58D6078          ; 020E9028
-	.word    0xE1CD58B4          ; 020E902C
-	.word    0xE1CD68B8          ; 020E9030
-	.word    0xE1CD88B0          ; 020E9034
-	.word    0xE58D907C          ; 020E9038
-	.word    0xE590001C          ; 020E903C
-	.word    0xE28D1060          ; 020E9040
-	.word    0xE2800074          ; 020E9044
-	.word    0xEBFE7F83          ; 020E9048
-	.word    0xE1DD18F2          ; 020E904C
-	.word    0xE1DD28F0          ; 020E9050
-	.word    0xE3A00007          ; 020E9054
-	.word    0xE1CD08B4          ; 020E9058
-	.word    0xE1099182          ; 020E905C
-	.word    0xE3A00001          ; 020E9060
-	.word    0xE58D0060          ; 020E9064
-	.word    0xE3A00008          ; 020E9068
-	.word    0xE3A08015          ; 020E906C
-	.word    0xE1CD08B0          ; 020E9070
-	.word    0xE5970000          ; 020E9074
-	.word    0xE58D6064          ; 020E9078
-	.word    0xE58D4068          ; 020E907C
-	.word    0xE58D506C          ; 020E9080
-	.word    0xE58DA070          ; 020E9084
-	.word    0xE58D4074          ; 020E9088
-	.word    0xE58D6078          ; 020E908C
-	.word    0xE1CD68B8          ; 020E9090
-	.word    0xE58D907C          ; 020E9094
-	.word    0xE1CD58B2          ; 020E9098
-	.word    0xE1CD88B6          ; 020E909C
-	.word    0xE590001C          ; 020E90A0
-	.word    0xE28D1060          ; 020E90A4
-	.word    0xE28000C4          ; 020E90A8
-	.word    0xEBFE7F6A          ; 020E90AC
-	.word    0xE1DD38F0          ; 020E90B0
-	.hword   0x28F2              ; 020E90B4
-.loc_020E90B6:
-	b        .loc_020E9474            ; 020E90B6 dde1
-	.word    0xE3A00014          ; 020E90B8
-	.word    0xE1CD08B4          ; 020E90BC
-	.word    0xE3A00001          ; 020E90C0
-	.word    0xE1029283          ; 020E90C4
-	.word    0xE58D0060          ; 020E90C8
-	.word    0xE58D0068          ; 020E90CC
-	.word    0xE5970000          ; 020E90D0
-	.word    0xE58D4074          ; 020E90D4
-	.word    0xE1CD88B6          ; 020E90D8
-	.word    0xE58D6064          ; 020E90DC
-	.word    0xE58D506C          ; 020E90E0
-	.word    0xE58DA070          ; 020E90E4
-	.word    0xE58D6078          ; 020E90E8
-	.word    0xE1CD68B8          ; 020E90EC
-	.word    0xE1CDA8B0          ; 020E90F0
-	.word    0xE58D207C          ; 020E90F4
-	.word    0xE1CD58B2          ; 020E90F8
-	.word    0xE590001C          ; 020E90FC
-	.word    0xE28D1060          ; 020E9100
-	.word    0xE2800F45          ; 020E9104
-	.word    0xEBFE7F53          ; 020E9108
-	.word    0xE5970000          ; 020E910C
-	.word    0xE28DD090          ; 020E9110
-	.word    0xE590001C          ; 020E9114
-	.word    0xE2800C01          ; 020E9118
-	.word    0xE1D016FA          ; 020E911C
-	.word    0xE2811001          ; 020E9120
-	.word    0xE1C016BA          ; 020E9124
-	.word    0xE5970000          ; 020E9128
-	.word    0xE590001C          ; 020E912C
-	.word    0xE2801C01          ; 020E9130
-	.word    0xE3A00001          ; 020E9134
-	.word    0xE1C106BC          ; 020E9138
-	.word    0xE8BD8FF8          ; 020E913C
+	.arm
+	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020E8AC8 f84f2de9
+	sub      sp, sp, #0x90            ; 020E8ACC 90d04de2
+	; ptr 0x02144900
+	ldr      r6, [pc, #0xe50]         ; 020E8AD0 506e9fe5
+	add      r5, sp, #0x18            ; 020E8AD4 18508de2
+	ldm      r6!, {r0, r1, r2, r3}    ; 020E8AD8 0f00b6e8
+	mov      r4, r5                   ; 020E8ADC 0540a0e1
+	stm      r5!, {r0, r1, r2, r3}    ; 020E8AE0 0f00a5e8
+	ldm      r6!, {r0, r1, r2, r3}    ; 020E8AE4 0f00b6e8
+	stm      r5!, {r0, r1, r2, r3}    ; 020E8AE8 0f00a5e8
+	ldr      r1, [r6]                 ; 020E8AEC 001096e5
+	ldr      r7, [pc, #0xe34]         ; 020E8AF0 347e9fe5
+	str      r1, [r5]                 ; 020E8AF4 001085e5
+	ldr      r0, [r7]                 ; 020E8AF8 000097e5
+	mov      r6, #0                   ; 020E8AFC 0060a0e3
+	ldr      r0, [r0, #0x1c]          ; 020E8B00 1c0090e5
+	add      r0, r0, #0x100           ; 020E8B04 010c80e2
+	ldrsh    r1, [r0, #0x6a]          ; 020E8B08 fa16d0e1
+	cmp      r1, #1                   ; 020E8B0C 010051e3
+	bne      .loc_020E8C10            ; 020E8B10 3e00001a
+	mov      sb, #0x20                ; 020E8B14 2090a0e3
+	str      sb, [sp]                 ; 020E8B18 00908de5
+	mov      r5, r6                   ; 020E8B1C 0650a0e1
+	mov      r7, #0x18                ; 020E8B20 1870a0e3
+	str      r7, [sp, #4]             ; 020E8B24 04708de5
+	mov      r8, #1                   ; 020E8B28 0180a0e3
+	mov      r0, r8                   ; 020E8B2C 0800a0e1
+	mov      r2, r5                   ; 020E8B30 0520a0e1
+	mov      r3, r5                   ; 020E8B34 0530a0e1
+	str      r5, [sp, #8]             ; 020E8B38 08508de5
+	mov      r1, #2                   ; 020E8B3C 0210a0e3
+	ldr      r6, [pc, #0xde4]         ; 020E8B40 e46d9fe5
+	bl       GfxDrawClipped           ; 020E8B44 6a52feeb
+	str      sb, [sp]                 ; 020E8B48 00908de5
+	str      r7, [sp, #4]             ; 020E8B4C 04708de5
+	mov      r0, r8                   ; 020E8B50 0800a0e1
+	mov      r1, r8                   ; 020E8B54 0810a0e1
+	mov      r2, r5                   ; 020E8B58 0520a0e1
+	mov      r3, r5                   ; 020E8B5C 0530a0e1
+	str      r5, [sp, #8]             ; 020E8B60 08508de5
+	bl       GfxDrawClipped           ; 020E8B64 6252feeb
+	str      sb, [sp]                 ; 020E8B68 00908de5
+	str      r7, [sp, #4]             ; 020E8B6C 04708de5
+	mov      r0, r8                   ; 020E8B70 0800a0e1
+	mov      r1, r5                   ; 020E8B74 0510a0e1
+	mov      r2, r5                   ; 020E8B78 0520a0e1
+	mov      r3, r5                   ; 020E8B7C 0530a0e1
+	str      r5, [sp, #8]             ; 020E8B80 08508de5
+	bl       GfxDrawClipped           ; 020E8B84 5a52feeb
+	mov      r7, #0xcb                ; 020E8B88 cb70a0e3
+	mov      r0, r7                   ; 020E8B8C 0700a0e1
+	bl       ImageLoad                ; 020E8B90 647dfeeb
+	str      r5, [sp]                 ; 020E8B94 00508de5
+	str      r5, [sp, #4]             ; 020E8B98 04508de5
+	mov      r0, r8                   ; 020E8B9C 0800a0e1
+	mov      r1, #3                   ; 020E8BA0 0310a0e3
+	mov      r2, r7                   ; 020E8BA4 0720a0e1
+	mov      r3, r5                   ; 020E8BA8 0530a0e1
+	str      r5, [sp, #8]             ; 020E8BAC 08508de5
+	bl       Sub_02087A48             ; 020E8BB0 a47bfeeb
+	mov      r0, r7                   ; 020E8BB4 0700a0e1
+	bl       Sub_020881FC             ; 020E8BB8 8f7dfeeb
+	bl       FarmGetCount             ; 020E8BBC 1617ffeb
+	mov      r8, r0                   ; 020E8BC0 0080a0e1
+	cmp      r8, #0                   ; 020E8BC4 000058e3
+	ble      .loc_020E8BF0            ; 020E8BC8 080000da
+	; ptr 0x0215AF30
+	ldr      r7, [pc, #0xd5c]         ; 020E8BCC 5c7d9fe5
+.loc_020E8BD0:
+	mov      r0, r5                   ; 020E8BD0 0500a0e1
+	bl       Sub_020AEB70             ; 020E8BD4 e517ffeb
+	add      r1, r7, r5, lsl #2       ; 020E8BD8 051187e0
+	ldr      r0, [r4, r0, lsl #2]     ; 020E8BDC 000194e7
+	add      r5, r5, #1               ; 020E8BE0 015085e2
+	str      r0, [r1, #4]             ; 020E8BE4 040081e5
+	cmp      r5, r8                   ; 020E8BE8 080055e1
+	blt      .loc_020E8BD0            ; 020E8BEC f7ffffba
+.loc_020E8BF0:
+	ldr      r0, [r6]                 ; 020E8BF0 000096e5
+	add      sp, sp, #0x90            ; 020E8BF4 90d08de2
+	ldr      r0, [r0, #0x1c]          ; 020E8BF8 1c0090e5
+	add      r0, r0, #0x100           ; 020E8BFC 010c80e2
+	ldrsh    r1, [r0, #0x6a]          ; 020E8C00 fa16d0e1
+	add      r1, r1, #1               ; 020E8C04 011081e2
+	strh     r1, [r0, #0x6a]          ; 020E8C08 ba16c0e1
+	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020E8C0C f88fbde8
+.loc_020E8C10:
+	cmp      r1, #2                   ; 020E8C10 020051e3
+	bne      .loc_020E9140            ; 020E8C14 4901001a
+	mov      r0, #0x6e                ; 020E8C18 6e00a0e3
+	bl       ImageLoad                ; 020E8C1C 417dfeeb
+	mov      r5, #2                   ; 020E8C20 0250a0e3
+	mov      r0, #0xc                 ; 020E8C24 0c00a0e3
+	strh     r0, [sp, #0x14]          ; 020E8C28 b401cde1
+	mov      r0, #8                   ; 020E8C2C 0800a0e3
+	strh     r0, [sp, #0x16]          ; 020E8C30 b601cde1
+	mov      r0, #7                   ; 020E8C34 0700a0e3
+	strh     r0, [sp, #0xe]           ; 020E8C38 be00cde1
+	strh     r6, [sp, #0x10]          ; 020E8C3C b061cde1
+	strh     r6, [sp, #0x12]          ; 020E8C40 b261cde1
+	strh     r5, [sp, #0xc]           ; 020E8C44 bc50cde1
+	mov      r4, #4                   ; 020E8C48 0440a0e3
+	str      r4, [sp]                 ; 020E8C4C 00408de5
+	add      sb, sp, #0x10            ; 020E8C50 10908de2
+	add      r8, sp, #0xc             ; 020E8C54 0c808de2
+	str      sb, [sp, #4]             ; 020E8C58 04908de5
+	mov      r0, #1                   ; 020E8C5C 0100a0e3
+	mov      r1, r5                   ; 020E8C60 0510a0e1
+	mov      r2, #0x6e                ; 020E8C64 6e20a0e3
+	mov      r3, r6                   ; 020E8C68 0630a0e1
+	str      r8, [sp, #8]             ; 020E8C6C 08808de5
+	bl       Sub_02087A48             ; 020E8C70 747bfeeb
+	mov      r0, #7                   ; 020E8C74 0700a0e3
+	strh     r0, [sp, #0xe]           ; 020E8C78 be00cde1
+	mov      r0, #0x12                ; 020E8C7C 1200a0e3
+	strh     r0, [sp, #0xc]           ; 020E8C80 bc00cde1
+	stm      sp, {r4, sb}             ; 020E8C84 10028de8
+	mov      r0, #1                   ; 020E8C88 0100a0e3
+	mov      r1, r5                   ; 020E8C8C 0510a0e1
+	mov      r2, #0x6e                ; 020E8C90 6e20a0e3
+	mov      r3, r6                   ; 020E8C94 0630a0e1
+	str      r8, [sp, #8]             ; 020E8C98 08808de5
+	bl       Sub_02087A48             ; 020E8C9C 697bfeeb
+	mov      r0, #8                   ; 020E8CA0 0800a0e3
+	strh     r0, [sp, #0x12]          ; 020E8CA4 b201cde1
+	mov      r0, #1                   ; 020E8CA8 0100a0e3
+	mov      sl, #0xe                 ; 020E8CAC 0ea0a0e3
+	strh     r6, [sp, #0x10]          ; 020E8CB0 b061cde1
+	strh     r4, [sp, #0x16]          ; 020E8CB4 b641cde1
+	strh     r0, [sp, #0xc]           ; 020E8CB8 bc00cde1
+	strh     r4, [sp, #0xe]           ; 020E8CBC be40cde1
+	strh     sl, [sp, #0x14]          ; 020E8CC0 b4a1cde1
+	stm      sp, {r4, sb}             ; 020E8CC4 10028de8
+	mov      r1, r0                   ; 020E8CC8 0010a0e1
+	mov      r2, #0x6e                ; 020E8CCC 6e20a0e3
+	mov      r3, r6                   ; 020E8CD0 0630a0e1
+	str      r8, [sp, #8]             ; 020E8CD4 08808de5
+	bl       Sub_02087A48             ; 020E8CD8 5a7bfeeb
+	mov      r0, #0x11                ; 020E8CDC 1100a0e3
+	strh     r0, [sp, #0xc]           ; 020E8CE0 bc00cde1
+	strh     r4, [sp, #0xe]           ; 020E8CE4 be40cde1
+	stm      sp, {r4, sb}             ; 020E8CE8 10028de8
+	mov      r0, #1                   ; 020E8CEC 0100a0e3
+	mov      r1, r0                   ; 020E8CF0 0010a0e1
+	mov      r2, #0x6e                ; 020E8CF4 6e20a0e3
+	mov      r3, r6                   ; 020E8CF8 0630a0e1
+	str      r8, [sp, #8]             ; 020E8CFC 08808de5
+	bl       Sub_02087A48             ; 020E8D00 507bfeeb
+	mov      r0, #6                   ; 020E8D04 0600a0e3
+	strh     r0, [sp, #0x16]          ; 020E8D08 b601cde1
+	mov      fp, #0xd                 ; 020E8D0C 0db0a0e3
+	mov      r0, #0xf                 ; 020E8D10 0f00a0e3
+	strh     r0, [sp, #0xe]           ; 020E8D14 be00cde1
+	mov      r0, #1                   ; 020E8D18 0100a0e3
+	strh     r6, [sp, #0x12]          ; 020E8D1C b261cde1
+	strh     sl, [sp, #0x14]          ; 020E8D20 b4a1cde1
+	strh     r5, [sp, #0xc]           ; 020E8D24 bc50cde1
+	strh     fp, [sp, #0x10]          ; 020E8D28 b0b1cde1
+	stm      sp, {r4, sb}             ; 020E8D2C 10028de8
+	mov      r1, r0                   ; 020E8D30 0010a0e1
+	mov      r2, #0x6e                ; 020E8D34 6e20a0e3
+	mov      r3, r6                   ; 020E8D38 0630a0e1
+	str      r8, [sp, #8]             ; 020E8D3C 08808de5
+	bl       Sub_02087A48             ; 020E8D40 407bfeeb
+	mov      r0, #0x12                ; 020E8D44 1200a0e3
+	strh     r0, [sp, #0xc]           ; 020E8D48 bc00cde1
+	mov      r0, #6                   ; 020E8D4C 0600a0e3
+	strh     r0, [sp, #0x16]          ; 020E8D50 b601cde1
+	mov      r0, #0xf                 ; 020E8D54 0f00a0e3
+	strh     r0, [sp, #0xe]           ; 020E8D58 be00cde1
+	mov      r0, #1                   ; 020E8D5C 0100a0e3
+	strh     fp, [sp, #0x10]          ; 020E8D60 b0b1cde1
+	strh     r6, [sp, #0x12]          ; 020E8D64 b261cde1
+	strh     sl, [sp, #0x14]          ; 020E8D68 b4a1cde1
+	stm      sp, {r4, sb}             ; 020E8D6C 10028de8
+	mov      r1, r0                   ; 020E8D70 0010a0e1
+	mov      r2, #0x6e                ; 020E8D74 6e20a0e3
+	mov      r3, r6                   ; 020E8D78 0630a0e1
+	str      r8, [sp, #8]             ; 020E8D7C 08808de5
+	bl       Sub_02087A48             ; 020E8D80 307bfeeb
+	mov      r0, #0x20                ; 020E8D84 2000a0e3
+	strh     r0, [sp, #0x14]          ; 020E8D88 b401cde1
+	mov      r0, #0x14                ; 020E8D8C 1400a0e3
+	strh     r0, [sp, #0xe]           ; 020E8D90 be00cde1
+	strh     r6, [sp, #0x10]          ; 020E8D94 b061cde1
+	strh     fp, [sp, #0x12]          ; 020E8D98 b2b1cde1
+	strh     r4, [sp, #0x16]          ; 020E8D9C b641cde1
+	strh     r6, [sp, #0xc]           ; 020E8DA0 bc60cde1
+	stm      sp, {r4, sb}             ; 020E8DA4 10028de8
+	mov      r0, #1                   ; 020E8DA8 0100a0e3
+	mov      r1, r5                   ; 020E8DAC 0510a0e1
+	mov      r2, #0x6e                ; 020E8DB0 6e20a0e3
+	mov      r3, r6                   ; 020E8DB4 0630a0e1
+	str      r8, [sp, #8]             ; 020E8DB8 08808de5
+	bl       Sub_02087A48             ; 020E8DBC 217bfeeb
+	mov      r0, #0x6e                ; 020E8DC0 6e00a0e3
+	bl       Sub_020881FC             ; 020E8DC4 0c7dfeeb
+	mov      r0, #0x65                ; 020E8DC8 6500a0e3
+	str      r0, [sp, #0x3c]          ; 020E8DCC 3c008de5
+	mov      r0, #0x10                ; 020E8DD0 1000a0e3
+	strb     r0, [sp, #0x54]          ; 020E8DD4 5400cde5
+	str      r0, [sp, #0x40]          ; 020E8DD8 40008de5
+	mov      r0, #0x38                ; 020E8DDC 3800a0e3
+	str      r0, [sp, #0x44]          ; 020E8DE0 44008de5
+	ldr      r0, [r7]                 ; 020E8DE4 000097e5
+	strb     r6, [sp, #0x55]          ; 020E8DE8 5560cde5
+	str      r6, [sp, #0x4c]          ; 020E8DEC 4c608de5
+	ldr      r1, [r0, #0x1c]          ; 020E8DF0 1c1090e5
+	add      sb, sp, #0x3c            ; 020E8DF4 3c908de2
+	add      r0, r1, #4               ; 020E8DF8 040081e2
+	stm      sp, {r6, sb}             ; 020E8DFC 40028de8
+	add      r1, r1, #0x700           ; 020E8E00 071c81e2
+	ldrsh    r1, [r1, #0x98]          ; 020E8E04 f819d1e1
+	; ptr 0x0215AF30
+	ldr      r8, [pc, #0xb20]         ; 020E8E08 208b9fe5
+	mov      r2, #1                   ; 020E8E0C 0120a0e3
+	ldr      r1, [r8, r1, lsl #2]     ; 020E8E10 011198e7
+	mov      r3, r6                   ; 020E8E14 0630a0e1
+	bl       Sub_020CA7D4             ; 020E8E18 6d86ffeb
+	mov      r0, #0x38                ; 020E8E1C 3800a0e3
+	str      r0, [sp, #0x44]          ; 020E8E20 44008de5
+	mov      r0, #0x90                ; 020E8E24 9000a0e3
+	str      r0, [sp, #0x40]          ; 020E8E28 40008de5
+	ldr      r0, [r7]                 ; 020E8E2C 000097e5
+	str      r6, [sp, #0x4c]          ; 020E8E30 4c608de5
+	ldr      r1, [r0, #0x1c]          ; 020E8E34 1c1090e5
+	mov      r2, #1                   ; 020E8E38 0120a0e3
+	add      r0, r1, #8               ; 020E8E3C 080081e2
+	stm      sp, {r6, sb}             ; 020E8E40 40028de8
+	add      r1, r1, #0x700           ; 020E8E44 071c81e2
+	ldrsh    r1, [r1, #0x9a]          ; 020E8E48 fa19d1e1
+	mov      r3, r2                   ; 020E8E4C 0230a0e1
+	ldr      r1, [r8, r1, lsl #2]     ; 020E8E50 011198e7
+	bl       Sub_020CA7D4             ; 020E8E54 5e86ffeb
+	mov      r0, #0xb                 ; 020E8E58 0b00a0e3
+	str      r0, [sp, #0x4c]          ; 020E8E5C 4c008de5
+	mov      r0, #0x80                ; 020E8E60 8000a0e3
+	str      r0, [sp, #0x40]          ; 020E8E64 40008de5
+	mov      r0, #0x98                ; 020E8E68 9800a0e3
+	str      r0, [sp, #0x44]          ; 020E8E6C 44008de5
+	ldr      r0, [r7]                 ; 020E8E70 000097e5
+	ldr      r1, [r0, #0x1c]          ; 020E8E74 1c1090e5
+	ldr      r0, [r1, #0x79c]         ; 020E8E78 9c0791e5
+	ldr      r1, [r1, #0x7a0]         ; 020E8E7C a01791e5
+	bl       SaveDigimonFindSlot      ; 020E8E80 de13ffeb
+	bl       SaveDigimonGet           ; 020E8E84 f613ffeb
+	ldrsh    r0, [r0, #0xc]           ; 020E8E88 fc00d0e1
+	bl       SpeciesGetInfo           ; 020E8E8C 510effeb
+	stm      sp, {r6, sb}             ; 020E8E90 40028de8
+	mov      r8, r0                   ; 020E8E94 0080a0e1
+	ldr      r1, [r8, #4]             ; 020E8E98 041098e5
+	ldr      r0, [r7]                 ; 020E8E9C 000097e5
+	ldrsh    r1, [r1]                 ; 020E8EA0 f010d1e1
+	ldr      r0, [r0, #0x1c]          ; 020E8EA4 1c0090e5
+	mov      r2, #1                   ; 020E8EA8 0120a0e3
+	mov      r3, r5                   ; 020E8EAC 0530a0e1
+	bl       Sub_020CA7D4             ; 020E8EB0 4786ffeb
+	mov      r0, #6                   ; 020E8EB4 0600a0e3
+	rsb      r1, r0, #0xbc0           ; 020E8EB8 2f1d60e2
+	mov      r0, #0x70                ; 020E8EBC 7000a0e3
+	str      r0, [sp, #0x40]          ; 020E8EC0 40008de5
+	mov      r0, #0x50                ; 020E8EC4 5000a0e3
+	str      r6, [sp, #0x4c]          ; 020E8EC8 4c608de5
+	str      r0, [sp, #0x44]          ; 020E8ECC 44008de5
+	stm      sp, {r6, sb}             ; 020E8ED0 40028de8
+	ldr      r0, [r7]                 ; 020E8ED4 000097e5
+	mov      r3, #0xc                 ; 020E8ED8 0c30a0e3
+	ldr      r0, [r0, #0x1c]          ; 020E8EDC 1c0090e5
+	mov      r2, #1                   ; 020E8EE0 0120a0e3
+	add      r0, r0, #0x18            ; 020E8EE4 180080e2
+	bl       Sub_020CA7D4             ; 020E8EE8 3986ffeb
+	ldr      r1, [r8]                 ; 020E8EEC 001098e5
+	mov      r0, #0x78                ; 020E8EF0 7800a0e3
+	ldrsb    r1, [r1, #2]             ; 020E8EF4 d210d1e1
+	mov      r2, #1                   ; 020E8EF8 0120a0e3
+	mov      r3, #0xa                 ; 020E8EFC 0a30a0e3
+	str      r0, [sp, #0x40]          ; 020E8F00 40008de5
+	add      r0, r1, #0x18            ; 020E8F04 180081e2
+	str      r0, [sp, #0x4c]          ; 020E8F08 4c008de5
+	mov      r0, #0xb8                ; 020E8F0C b800a0e3
+	str      r0, [sp, #0x44]          ; 020E8F10 44008de5
+	stm      sp, {r6, sb}             ; 020E8F14 40028de8
+	ldr      r0, [r7]                 ; 020E8F18 000097e5
+	mov      r1, #0x37                ; 020E8F1C 3710a0e3
+	ldr      r0, [r0, #0x1c]          ; 020E8F20 1c0090e5
+	add      r0, r0, #0xc             ; 020E8F24 0c0080e2
+	bl       Sub_020CA7D4             ; 020E8F28 2986ffeb
+	ldr      r0, [r8]                 ; 020E8F2C 000098e5
+	mov      r8, #0x88                ; 020E8F30 8880a0e3
+	ldrsb    r0, [r0, #3]             ; 020E8F34 d300d0e1
+	mov      r1, #0x37                ; 020E8F38 3710a0e3
+	mov      r3, #0xa                 ; 020E8F3C 0a30a0e3
+	str      r0, [sp, #0x4c]          ; 020E8F40 4c008de5
+	mov      r0, #0xb8                ; 020E8F44 b800a0e3
+	str      r8, [sp, #0x40]          ; 020E8F48 40808de5
+	str      r0, [sp, #0x44]          ; 020E8F4C 44008de5
+	stm      sp, {r6, sb}             ; 020E8F50 40028de8
+	ldr      r0, [r7]                 ; 020E8F54 000097e5
+	mov      r2, #1                   ; 020E8F58 0120a0e3
+	ldr      r0, [r0, #0x1c]          ; 020E8F5C 1c0090e5
+	add      r0, r0, #0x10            ; 020E8F60 100080e2
+	bl       Sub_020CA7D4             ; 020E8F64 1a86ffeb
+	mov      r0, #0xb8                ; 020E8F68 b800a0e3
+	str      r8, [sp, #0x40]          ; 020E8F6C 40808de5
+	str      r0, [sp, #0x44]          ; 020E8F70 44008de5
+	str      r6, [sp, #0x4c]          ; 020E8F74 4c608de5
+	stm      sp, {r6, sb}             ; 020E8F78 40028de8
+	ldr      r0, [r7]                 ; 020E8F7C 000097e5
+	mov      r3, #0xb                 ; 020E8F80 0b30a0e3
+	ldr      r0, [r0, #0x1c]          ; 020E8F84 1c0090e5
+	mov      r1, #0x2d                ; 020E8F88 2d10a0e3
+	mov      r2, #1                   ; 020E8F8C 0120a0e3
+	add      r0, r0, #0x14            ; 020E8F90 140080e2
+	bl       Sub_020CA7D4             ; 020E8F94 0e86ffeb
+	mov      r0, #1                   ; 020E8F98 0100a0e3
+	mov      r8, #0x1c                ; 020E8F9C 1c80a0e3
+	str      r0, [sp, #0x60]          ; 020E8FA0 60008de5
+	str      r0, [sp, #0x6c]          ; 020E8FA4 6c008de5
+	str      r0, [sp, #0x7c]          ; 020E8FA8 7c008de5
+	strh     r4, [sp, #0x82]          ; 020E8FAC b248cde1
+	strh     r4, [sp, #0x86]          ; 020E8FB0 b648cde1
+	mov      r4, #3                   ; 020E8FB4 0340a0e3
+	ldr      r0, [r7]                 ; 020E8FB8 000097e5
+	str      r6, [sp, #0x64]          ; 020E8FBC 64608de5
+	str      r6, [sp, #0x68]          ; 020E8FC0 68608de5
+	str      fp, [sp, #0x70]          ; 020E8FC4 70b08de5
+	str      r6, [sp, #0x78]          ; 020E8FC8 78608de5
+	strh     r5, [sp, #0x84]          ; 020E8FCC b458cde1
+	strh     r6, [sp, #0x88]          ; 020E8FD0 b868cde1
+	str      r4, [sp, #0x74]          ; 020E8FD4 74408de5
+	strh     r8, [sp, #0x80]          ; 020E8FD8 b088cde1
+	ldr      r0, [r0, #0x1c]          ; 020E8FDC 1c0090e5
+	add      r1, sp, #0x60            ; 020E8FE0 60108de2
+	add      r0, r0, #0x24            ; 020E8FE4 240080e2
+	bl       Thunk_02088E5C           ; 020E8FE8 9b7ffeeb
+	ldrsh    r3, [sp, #0x80]          ; 020E8FEC f038dde1
+	mov      r0, #0xf                 ; 020E8FF0 0f00a0e3
+	strh     r0, [sp, #0x86]          ; 020E8FF4 b608cde1
+	mov      r0, #1                   ; 020E8FF8 0100a0e3
+	ldrsh    r2, [sp, #0x82]          ; 020E8FFC f228dde1
+	mov      r1, #5                   ; 020E9000 0510a0e3
+	str      r0, [sp, #0x60]          ; 020E9004 60008de5
+	smlabb   sb, r3, r2, r0           ; 020E9008 830209e1
+	str      r0, [sp, #0x6c]          ; 020E900C 6c008de5
+	strh     r1, [sp, #0x82]          ; 020E9010 b218cde1
+	ldr      r0, [r7]                 ; 020E9014 000097e5
+	str      fp, [sp, #0x70]          ; 020E9018 70b08de5
+	str      r6, [sp, #0x64]          ; 020E901C 64608de5
+	str      r6, [sp, #0x68]          ; 020E9020 68608de5
+	str      r4, [sp, #0x74]          ; 020E9024 74408de5
+	str      r6, [sp, #0x78]          ; 020E9028 78608de5
+	strh     r5, [sp, #0x84]          ; 020E902C b458cde1
+	strh     r6, [sp, #0x88]          ; 020E9030 b868cde1
+	strh     r8, [sp, #0x80]          ; 020E9034 b088cde1
+	str      sb, [sp, #0x7c]          ; 020E9038 7c908de5
+	ldr      r0, [r0, #0x1c]          ; 020E903C 1c0090e5
+	add      r1, sp, #0x60            ; 020E9040 60108de2
+	add      r0, r0, #0x74            ; 020E9044 740080e2
+	bl       Thunk_02088E5C           ; 020E9048 837ffeeb
+	ldrsh    r1, [sp, #0x82]          ; 020E904C f218dde1
+	ldrsh    r2, [sp, #0x80]          ; 020E9050 f028dde1
+	mov      r0, #7                   ; 020E9054 0700a0e3
+	strh     r0, [sp, #0x84]          ; 020E9058 b408cde1
+	smlabb   sb, r2, r1, sb           ; 020E905C 829109e1
+	mov      r0, #1                   ; 020E9060 0100a0e3
+	str      r0, [sp, #0x60]          ; 020E9064 60008de5
+	mov      r0, #8                   ; 020E9068 0800a0e3
+	mov      r8, #0x15                ; 020E906C 1580a0e3
+	strh     r0, [sp, #0x80]          ; 020E9070 b008cde1
+	ldr      r0, [r7]                 ; 020E9074 000097e5
+	str      r6, [sp, #0x64]          ; 020E9078 64608de5
+	str      r4, [sp, #0x68]          ; 020E907C 68408de5
+	str      r5, [sp, #0x6c]          ; 020E9080 6c508de5
+	str      sl, [sp, #0x70]          ; 020E9084 70a08de5
+	str      r4, [sp, #0x74]          ; 020E9088 74408de5
+	str      r6, [sp, #0x78]          ; 020E908C 78608de5
+	strh     r6, [sp, #0x88]          ; 020E9090 b868cde1
+	str      sb, [sp, #0x7c]          ; 020E9094 7c908de5
+	strh     r5, [sp, #0x82]          ; 020E9098 b258cde1
+	strh     r8, [sp, #0x86]          ; 020E909C b688cde1
+	ldr      r0, [r0, #0x1c]          ; 020E90A0 1c0090e5
+	add      r1, sp, #0x60            ; 020E90A4 60108de2
+	add      r0, r0, #0xc4            ; 020E90A8 c40080e2
+	bl       Thunk_02088E5C           ; 020E90AC 6a7ffeeb
+	ldrsh    r3, [sp, #0x80]          ; 020E90B0 f038dde1
+	ldrsh    r2, [sp, #0x82]          ; 020E90B4 f228dde1
+	mov      r0, #0x14                ; 020E90B8 1400a0e3
+	strh     r0, [sp, #0x84]          ; 020E90BC b408cde1
+	mov      r0, #1                   ; 020E90C0 0100a0e3
+	smlabb   r2, r3, r2, sb           ; 020E90C4 839202e1
+	str      r0, [sp, #0x60]          ; 020E90C8 60008de5
+	str      r0, [sp, #0x68]          ; 020E90CC 68008de5
+	ldr      r0, [r7]                 ; 020E90D0 000097e5
+	str      r4, [sp, #0x74]          ; 020E90D4 74408de5
+	strh     r8, [sp, #0x86]          ; 020E90D8 b688cde1
+	str      r6, [sp, #0x64]          ; 020E90DC 64608de5
+	str      r5, [sp, #0x6c]          ; 020E90E0 6c508de5
+	str      sl, [sp, #0x70]          ; 020E90E4 70a08de5
+	str      r6, [sp, #0x78]          ; 020E90E8 78608de5
+	strh     r6, [sp, #0x88]          ; 020E90EC b868cde1
+	strh     sl, [sp, #0x80]          ; 020E90F0 b0a8cde1
+	str      r2, [sp, #0x7c]          ; 020E90F4 7c208de5
+	strh     r5, [sp, #0x82]          ; 020E90F8 b258cde1
+	ldr      r0, [r0, #0x1c]          ; 020E90FC 1c0090e5
+	add      r1, sp, #0x60            ; 020E9100 60108de2
+	add      r0, r0, #0x114           ; 020E9104 450f80e2
+	bl       Thunk_02088E5C           ; 020E9108 537ffeeb
+	ldr      r0, [r7]                 ; 020E910C 000097e5
+	add      sp, sp, #0x90            ; 020E9110 90d08de2
+	ldr      r0, [r0, #0x1c]          ; 020E9114 1c0090e5
+	add      r0, r0, #0x100           ; 020E9118 010c80e2
+	ldrsh    r1, [r0, #0x6a]          ; 020E911C fa16d0e1
+	add      r1, r1, #1               ; 020E9120 011081e2
+	strh     r1, [r0, #0x6a]          ; 020E9124 ba16c0e1
+	ldr      r0, [r7]                 ; 020E9128 000097e5
+	ldr      r0, [r0, #0x1c]          ; 020E912C 1c0090e5
+	add      r1, r0, #0x100           ; 020E9130 011c80e2
+	mov      r0, #1                   ; 020E9134 0100a0e3
+	strh     r0, [r1, #0x6c]          ; 020E9138 bc06c1e1
+	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020E913C f88fbde8
 .loc_020E9140:
-	movs     r3, r0                   ; 020E9140 0300
-	b        .loc_020E97E8            ; 020E9142 51e3
-	.word    0x128DD090          ; 020E9144
-	.word    0x18BD8FF8          ; 020E9148
-	.word    0xE1D016FC          ; 020E914C
-	.word    0xE3510001          ; 020E9150
-	.word    0x1A0001BC          ; 020E9154
-	.word    0xE1A04006          ; 020E9158
-	.word    0xE1C046BC          ; 020E915C
-	.word    0xE3A05050          ; 020E9160
-	.word    0xE5970000          ; 020E9164
-	.word    0xE590001C          ; 020E9168
-	.word    0xE2800024          ; 020E916C
-	.word    0xE0200594          ; 020E9170
-	.word    0xEBFE8055          ; 020E9174
-	.word    0xE2844001          ; 020E9178
-	.word    0xE3540004          ; 020E917C
-	.word    0xBAFFFFF7          ; 020E9180
-	.word    0xE5970000          ; 020E9184
-	.word    0xE590101C          ; 020E9188
-	.word    0xE2810C07          ; 020E918C
-	.word    0xE1D009F8          ; 020E9190
-	.word    0xE2811096          ; 020E9194
-	.word    0xE2811C05          ; 020E9198
-	.word    0xEBFF893A          ; 020E919C
-	.word    0xE5970000          ; 020E91A0
-	.word    0xE590001C          ; 020E91A4
-	.word    0xE2800096          ; 020E91A8
-	.word    0xE2800C05          ; 020E91AC
-	.word    0xEBFCC6F8          ; 020E91B0
-	.word    0xE5971000          ; 020E91B4
-	.word    0xE3A05004          ; 020E91B8
-	.word    0xE591401C          ; 020E91BC
-	.word    0xE1A01080          ; 020E91C0
-	.word    0xE2840096          ; 020E91C4
-	.word    0xE3E08000          ; 020E91C8
-	.word    0xE2800C05          ; 020E91CC
-	.word    0xE58D8000          ; 020E91D0
-	.word    0xE58D0004          ; 020E91D4
-	.word    0xE2611030          ; 020E91D8
-	.word    0xE2840024          ; 020E91DC
-	.word    0xE1A02005          ; 020E91E0
-	.word    0xE1A03006          ; 020E91E4
-	.word    0xEBFE8023          ; 020E91E8
-	.word    0xE2840024          ; 020E91EC
-	.word    0xEBFE802B          ; 020E91F0
-	.word    0xE5970000          ; 020E91F4
-	.word    0xE590101C          ; 020E91F8
-	.word    0xE2810C07          ; 020E91FC
-	.word    0xE2811096          ; 020E9200
-	.word    0xE1D009FA          ; 020E9204
-	.word    0xE2811C05          ; 020E9208
-	.word    0xEBFF891E          ; 020E920C
-	.word    0xE5970000          ; 020E9210
-	.word    0xE590001C          ; 020E9214
-	.word    0xE2800096          ; 020E9218
-	.word    0xE2800C05          ; 020E921C
-	.word    0xEBFCC6DC          ; 020E9220
-	.word    0xE1A00080          ; 020E9224
-	.word    0xE26010B0          ; 020E9228
-	.word    0xE5970000          ; 020E922C
-	.word    0xE1A02005          ; 020E9230
-	.word    0xE590401C          ; 020E9234
-	.word    0xE1A03006          ; 020E9238
-	.word    0xE2840096          ; 020E923C
-	.word    0xE58D8000          ; 020E9240
-	.word    0xE2800C05          ; 020E9244
-	.word    0xE58D0004          ; 020E9248
-	.word    0xE2840024          ; 020E924C
-	.word    0xEBFE8009          ; 020E9250
-	.word    0xE2840024          ; 020E9254
-	.word    0xEBFE8011          ; 020E9258
-	.word    0xE5971000          ; 020E925C
-	.word    0xE3A0004A          ; 020E9260
-	.word    0xE591101C          ; 020E9264
-	.hword   0x2006              ; 020E9268
-.loc_020E926A:
-	b        .loc_020E99AE            ; 020E926A a0e3
-	.word    0xE2811096          ; 020E926C
-	.word    0xE2811C05          ; 020E9270
-	.word    0xEBFF88BE          ; 020E9274
-	.word    0xE5970000          ; 020E9278
-	.word    0xE1A02005          ; 020E927C
-	.word    0xE590401C          ; 020E9280
-	.word    0xE3A01008          ; 020E9284
-	.word    0xE2840096          ; 020E9288
-	.word    0xE58D8000          ; 020E928C
-	.word    0xE2800C05          ; 020E9290
-	.word    0xE58D0004          ; 020E9294
-	.word    0xE1A03006          ; 020E9298
-	.word    0xE2840074          ; 020E929C
-	.word    0xEBFE7FF5          ; 020E92A0
-	.word    0xE2840074          ; 020E92A4
-	.word    0xEBFE7FFD          ; 020E92A8
-	.word    0xE5970000          ; 020E92AC
-	.word    0xE590101C          ; 020E92B0
-	.word    0xE2810C07          ; 020E92B4
-	.word    0xE1D009F8          ; 020E92B8
-	.word    0xE3500006          ; 020E92BC
-	.word    0x908FF100          ; 020E92C0
-	.word    0xEA00006A          ; 020E92C4
-	.word    0xEA000005          ; 020E92C8
-	.word    0xEA000009          ; 020E92CC
-	.word    0xEA000008          ; 020E92D0
-	.word    0xEA000007          ; 020E92D4
-	.word    0xEA000006          ; 020E92D8
-	.word    0xEA00005A          ; 020E92DC
-	.word    0xEA00005E          ; 020E92E0
-	.word    0xE2810096          ; 020E92E4
-	.word    0xE2801C05          ; 020E92E8
-	.word    0xE3A02006          ; 020E92EC
-	.word    0xE3A0004B          ; 020E92F0
-	.word    0xEA00005D          ; 020E92F4
-	.word    0xE591079C          ; 020E92F8
-	.word    0xE59117A0          ; 020E92FC
-	.word    0xEBFF12BE          ; 020E9300
-	.word    0xEBFF12D6          ; 020E9304
-	.word    0xE1D000FC          ; 020E9308
-	.word    0xEBFF0D31          ; 020E930C
-	.word    0xE5901000          ; 020E9310
-	.word    0xE5970000          ; 020E9314
-	.word    0xE1D190D3          ; 020E9318
-	.word    0xE590001C          ; 020E931C
-	.word    0xE2800C07          ; 020E9320
-	.word    0xE1D009F8          ; 020E9324
-	.word    0xE2400001          ; 020E9328
-	.word    0xEBFF160F          ; 020E932C
-	.word    0xE5971000          ; 020E9330
-	.word    0xE1A08000          ; 020E9334
-	.word    0xE591201C          ; 020E9338
-	.word    0xE1A00C08          ; 020E933C
-	.word    0xE1A01C40          ; 020E9340
-	.word    0xE2820C07          ; 020E9344
-	.word    0xE1D009F8          ; 020E9348
-	.word    0xE2400001          ; 020E934C
-	.word    0xEBFF160F          ; 020E9350
-	.word    0xE1A05000          ; 020E9354
-	.word    0xE5970000          ; 020E9358
-	.word    0xE590001C          ; 020E935C
-	.word    0xE2800C07          ; 020E9360
-	.word    0xE1D009F8          ; 020E9364
-	.word    0xE2400001          ; 020E9368
-	.word    0xEBFF161C          ; 020E936C
-	.word    0xE5971000          ; 020E9370
-	.word    0xE1A04000          ; 020E9374
-	.word    0xE591201C          ; 020E9378
-	.word    0xE1A00C04          ; 020E937C
-	.word    0xE1A01C40          ; 020E9380
-	.word    0xE2820C07          ; 020E9384
-	.word    0xE1D009F8          ; 020E9388
-	.word    0xE2400001          ; 020E938C
-	.word    0xEBFF161C          ; 020E9390
-	.word    0xE2451001          ; 020E9394
-	.word    0xE1A01801          ; 020E9398
-	.word    0xE1A05000          ; 020E939C
-	.word    0xE1A01841          ; 020E93A0
-	.word    0xE1A00008          ; 020E93A4
-	.word    0xE1A02009          ; 020E93A8
-	.word    0xEBFF8A01          ; 020E93AC
-	.word    0xE2451001          ; 020E93B0
-	.word    0xE1A01801          ; 020E93B4
-	.word    0xE1A05000          ; 020E93B8
-	.word    0xE1A01841          ; 020E93BC
-	.word    0xE1A02009          ; 020E93C0
-	.word    0xE1A00004          ; 020E93C4
-	.word    0xEBFF8A05          ; 020E93C8
-	.word    0xE58D6000          ; 020E93CC
-	.word    0xE5973000          ; 020E93D0
-	.word    0xE0850000          ; 020E93D4
-	.word    0xE593301C          ; 020E93D8
-	.word    0xE1A01FC0          ; 020E93DC
-	.word    0xE2833016          ; 020E93E0
-	.word    0xE3A02005          ; 020E93E4
-	.word    0xE2833C05          ; 020E93E8
-	.word    0xEBFEEF71          ; 020E93EC
-	.word    0xEBFEEF41          ; 020E93F0
-	.word    0xE5971000          ; 020E93F4
-.loc_020E93F8:
-	movs     r6, r0                   ; 020E93F8 0600
-	b        .loc_020E973E            ; 020E93FA a0e1
-	.word    0xE591101C          ; 020E93FC
-	.word    0xE2811016          ; 020E9400
-	.word    0xE2811C05          ; 020E9404
-	.word    0xEBFEEF4B          ; 020E9408
-	.word    0xE5971000          ; 020E940C
-	.word    0xE3A02006          ; 020E9410
-	.word    0xE591101C          ; 020E9414
-	.word    0xE3A0004C          ; 020E9418
-	.word    0xE2811016          ; 020E941C
-	.word    0xE2811C05          ; 020E9420
-	.word    0xEBFF8852          ; 020E9424
-	.word    0xE5970000          ; 020E9428
-	.word    0xE3A02040          ; 020E942C
-	.word    0xE590101C          ; 020E9430
-	.word    0xE2810016          ; 020E9434
-	.word    0xE2811096          ; 020E9438
-	.word    0xE2800C05          ; 020E943C
-	.word    0xE2811C05          ; 020E9440
-	.word    0xEBFEED3D          ; 020E9444
-	.word    0xEA000009          ; 020E9448
-	.word    0xE2810096          ; 020E944C
-	.word    0xE2801C05          ; 020E9450
-	.word    0xE3A02006          ; 020E9454
-	.word    0xE3A0004D          ; 020E9458
-	.word    0xEA000003          ; 020E945C
-	.word    0xE2810096          ; 020E9460
-	.word    0xE2801C05          ; 020E9464
-	.word    0xE3A02006          ; 020E9468
-	.word    0xE3A0004E          ; 020E946C
-	.word    0xEBFF883F          ; 020E9470
+	cmp      r1, #3                   ; 020E9140 030051e3
+	addne    sp, sp, #0x90            ; 020E9144 90d08d12
+	popne    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020E9148 f88fbd18
+	ldrsh    r1, [r0, #0x6c]          ; 020E914C fc16d0e1
+	cmp      r1, #1                   ; 020E9150 010051e3
+	bne      .loc_020E984C            ; 020E9154 bc01001a
+	mov      r4, r6                   ; 020E9158 0640a0e1
+	strh     r4, [r0, #0x6c]          ; 020E915C bc46c0e1
+	mov      r5, #0x50                ; 020E9160 5050a0e3
+.loc_020E9164:
+	ldr      r0, [r7]                 ; 020E9164 000097e5
+	ldr      r0, [r0, #0x1c]          ; 020E9168 1c0090e5
+	add      r0, r0, #0x24            ; 020E916C 240080e2
+	mla      r0, r4, r5, r0           ; 020E9170 940520e0
+	bl       CanvasClear              ; 020E9174 5580feeb
+	add      r4, r4, #1               ; 020E9178 014084e2
+	cmp      r4, #4                   ; 020E917C 040054e3
+	blt      .loc_020E9164            ; 020E9180 f7ffffba
+	ldr      r0, [r7]                 ; 020E9184 000097e5
+	ldr      r1, [r0, #0x1c]          ; 020E9188 1c1090e5
+	add      r0, r1, #0x700           ; 020E918C 070c81e2
+	ldrsh    r0, [r0, #0x98]          ; 020E9190 f809d0e1
+	add      r1, r1, #0x96            ; 020E9194 961081e2
+	add      r1, r1, #0x500           ; 020E9198 051c81e2
+	bl       Sub_020CB68C             ; 020E919C 3a89ffeb
+	ldr      r0, [r7]                 ; 020E91A0 000097e5
+	ldr      r0, [r0, #0x1c]          ; 020E91A4 1c0090e5
+	add      r0, r0, #0x96            ; 020E91A8 960080e2
+	add      r0, r0, #0x500           ; 020E91AC 050c80e2
+	bl       Memcpy_0201AD98          ; 020E91B0 f8c6fceb
+	ldr      r1, [r7]                 ; 020E91B4 001097e5
+	mov      r5, #4                   ; 020E91B8 0450a0e3
+	ldr      r4, [r1, #0x1c]          ; 020E91BC 1c4091e5
+	lsl      r1, r0, #1               ; 020E91C0 8010a0e1
+	add      r0, r4, #0x96            ; 020E91C4 960084e2
+	mvn      r8, #0                   ; 020E91C8 0080e0e3
+	add      r0, r0, #0x500           ; 020E91CC 050c80e2
+	str      r8, [sp]                 ; 020E91D0 00808de5
+	str      r0, [sp, #4]             ; 020E91D4 04008de5
+	rsb      r1, r1, #0x30            ; 020E91D8 301061e2
+	add      r0, r4, #0x24            ; 020E91DC 240084e2
+	mov      r2, r5                   ; 020E91E0 0520a0e1
+	mov      r3, r6                   ; 020E91E4 0630a0e1
+	bl       CanvasDrawText           ; 020E91E8 2380feeb
+	add      r0, r4, #0x24            ; 020E91EC 240084e2
+	bl       CanvasUpload             ; 020E91F0 2b80feeb
+	ldr      r0, [r7]                 ; 020E91F4 000097e5
+	ldr      r1, [r0, #0x1c]          ; 020E91F8 1c1090e5
+	add      r0, r1, #0x700           ; 020E91FC 070c81e2
+	add      r1, r1, #0x96            ; 020E9200 961081e2
+	ldrsh    r0, [r0, #0x9a]          ; 020E9204 fa09d0e1
+	add      r1, r1, #0x500           ; 020E9208 051c81e2
+	bl       Sub_020CB68C             ; 020E920C 1e89ffeb
+	ldr      r0, [r7]                 ; 020E9210 000097e5
+	ldr      r0, [r0, #0x1c]          ; 020E9214 1c0090e5
+	add      r0, r0, #0x96            ; 020E9218 960080e2
+	add      r0, r0, #0x500           ; 020E921C 050c80e2
+	bl       Memcpy_0201AD98          ; 020E9220 dcc6fceb
+	lsl      r0, r0, #1               ; 020E9224 8000a0e1
+	rsb      r1, r0, #0xb0            ; 020E9228 b01060e2
+	ldr      r0, [r7]                 ; 020E922C 000097e5
+	mov      r2, r5                   ; 020E9230 0520a0e1
+	ldr      r4, [r0, #0x1c]          ; 020E9234 1c4090e5
+	mov      r3, r6                   ; 020E9238 0630a0e1
+	add      r0, r4, #0x96            ; 020E923C 960084e2
+	str      r8, [sp]                 ; 020E9240 00808de5
+	add      r0, r0, #0x500           ; 020E9244 050c80e2
+	str      r0, [sp, #4]             ; 020E9248 04008de5
+	add      r0, r4, #0x24            ; 020E924C 240084e2
+	bl       CanvasDrawText           ; 020E9250 0980feeb
+	add      r0, r4, #0x24            ; 020E9254 240084e2
+	bl       CanvasUpload             ; 020E9258 1180feeb
+	ldr      r1, [r7]                 ; 020E925C 001097e5
+	mov      r0, #0x4a                ; 020E9260 4a00a0e3
+	ldr      r1, [r1, #0x1c]          ; 020E9264 1c1091e5
+	mov      r2, #6                   ; 020E9268 0620a0e3
+	add      r1, r1, #0x96            ; 020E926C 961081e2
+	add      r1, r1, #0x500           ; 020E9270 051c81e2
+	bl       MsgCopyStringPack1       ; 020E9274 be88ffeb
+	ldr      r0, [r7]                 ; 020E9278 000097e5
+	mov      r2, r5                   ; 020E927C 0520a0e1
+	ldr      r4, [r0, #0x1c]          ; 020E9280 1c4090e5
+	mov      r1, #8                   ; 020E9284 0810a0e3
+	add      r0, r4, #0x96            ; 020E9288 960084e2
+	str      r8, [sp]                 ; 020E928C 00808de5
+	add      r0, r0, #0x500           ; 020E9290 050c80e2
+	str      r0, [sp, #4]             ; 020E9294 04008de5
+	mov      r3, r6                   ; 020E9298 0630a0e1
+	add      r0, r4, #0x74            ; 020E929C 740084e2
+	bl       CanvasDrawText           ; 020E92A0 f57ffeeb
+	add      r0, r4, #0x74            ; 020E92A4 740084e2
+	bl       CanvasUpload             ; 020E92A8 fd7ffeeb
+	ldr      r0, [r7]                 ; 020E92AC 000097e5
+	ldr      r1, [r0, #0x1c]          ; 020E92B0 1c1090e5
+	add      r0, r1, #0x700           ; 020E92B4 070c81e2
+	ldrsh    r0, [r0, #0x98]          ; 020E92B8 f809d0e1
+	cmp      r0, #6                   ; 020E92BC 060050e3
+	addls    pc, pc, r0, lsl #2       ; 020E92C0 00f18f90
+	b        .loc_020E9474            ; 020E92C4 6a0000ea
+.loc_020E92C8:
+	b        .loc_020E92E4            ; 020E92C8 050000ea
+.loc_020E92CC:
+	b        .loc_020E92F8            ; 020E92CC 090000ea
+.loc_020E92D0:
+	b        .loc_020E92F8            ; 020E92D0 080000ea
+.loc_020E92D4:
+	b        .loc_020E92F8            ; 020E92D4 070000ea
+.loc_020E92D8:
+	b        .loc_020E92F8            ; 020E92D8 060000ea
+.loc_020E92DC:
+	b        .loc_020E944C            ; 020E92DC 5a0000ea
+.loc_020E92E0:
+	b        .loc_020E9460            ; 020E92E0 5e0000ea
+.loc_020E92E4:
+	add      r0, r1, #0x96            ; 020E92E4 960081e2
+	add      r1, r0, #0x500           ; 020E92E8 051c80e2
+	mov      r2, #6                   ; 020E92EC 0620a0e3
+	mov      r0, #0x4b                ; 020E92F0 4b00a0e3
+	b        .loc_020E9470            ; 020E92F4 5d0000ea
+.loc_020E92F8:
+	ldr      r0, [r1, #0x79c]         ; 020E92F8 9c0791e5
+	ldr      r1, [r1, #0x7a0]         ; 020E92FC a01791e5
+	bl       SaveDigimonFindSlot      ; 020E9300 be12ffeb
+	bl       SaveDigimonGet           ; 020E9304 d612ffeb
+	ldrsh    r0, [r0, #0xc]           ; 020E9308 fc00d0e1
+	bl       SpeciesGetInfo           ; 020E930C 310dffeb
+	ldr      r1, [r0]                 ; 020E9310 001090e5
+	ldr      r0, [r7]                 ; 020E9314 000097e5
+	ldrsb    sb, [r1, #3]             ; 020E9318 d390d1e1
+	ldr      r0, [r0, #0x1c]          ; 020E931C 1c0090e5
+	add      r0, r0, #0x700           ; 020E9320 070c80e2
+	ldrsh    r0, [r0, #0x98]          ; 020E9324 f809d0e1
+	sub      r0, r0, #1               ; 020E9328 010040e2
+	bl       Sub_020AEB70             ; 020E932C 0f16ffeb
+	ldr      r1, [r7]                 ; 020E9330 001097e5
+	mov      r8, r0                   ; 020E9334 0080a0e1
+	ldr      r2, [r1, #0x1c]          ; 020E9338 1c2091e5
+	lsl      r0, r8, #0x18            ; 020E933C 080ca0e1
+	asr      r1, r0, #0x18            ; 020E9340 401ca0e1
+	add      r0, r2, #0x700           ; 020E9344 070c82e2
+	ldrsh    r0, [r0, #0x98]          ; 020E9348 f809d0e1
+	sub      r0, r0, #1               ; 020E934C 010040e2
+	bl       Sub_020AEB94             ; 020E9350 0f16ffeb
+	mov      r5, r0                   ; 020E9354 0050a0e1
+	ldr      r0, [r7]                 ; 020E9358 000097e5
+	ldr      r0, [r0, #0x1c]          ; 020E935C 1c0090e5
+	add      r0, r0, #0x700           ; 020E9360 070c80e2
+	ldrsh    r0, [r0, #0x98]          ; 020E9364 f809d0e1
+	sub      r0, r0, #1               ; 020E9368 010040e2
+	bl       Sub_020AEBE4             ; 020E936C 1c16ffeb
+	ldr      r1, [r7]                 ; 020E9370 001097e5
+	mov      r4, r0                   ; 020E9374 0040a0e1
+	ldr      r2, [r1, #0x1c]          ; 020E9378 1c2091e5
+	lsl      r0, r4, #0x18            ; 020E937C 040ca0e1
+	asr      r1, r0, #0x18            ; 020E9380 401ca0e1
+	add      r0, r2, #0x700           ; 020E9384 070c82e2
+	ldrsh    r0, [r0, #0x98]          ; 020E9388 f809d0e1
+	sub      r0, r0, #1               ; 020E938C 010040e2
+	bl       Sub_020AEC08             ; 020E9390 1c16ffeb
+	sub      r1, r5, #1               ; 020E9394 011045e2
+	lsl      r1, r1, #0x10            ; 020E9398 0118a0e1
+	mov      r5, r0                   ; 020E939C 0050a0e1
+	asr      r1, r1, #0x10            ; 020E93A0 4118a0e1
+	mov      r0, r8                   ; 020E93A4 0800a0e1
+	mov      r2, sb                   ; 020E93A8 0920a0e1
+	bl       Sub_020CBBB8             ; 020E93AC 018affeb
+	sub      r1, r5, #1               ; 020E93B0 011045e2
+	lsl      r1, r1, #0x10            ; 020E93B4 0118a0e1
+	mov      r5, r0                   ; 020E93B8 0050a0e1
+	asr      r1, r1, #0x10            ; 020E93BC 4118a0e1
+	mov      r2, sb                   ; 020E93C0 0920a0e1
+	mov      r0, r4                   ; 020E93C4 0400a0e1
+	bl       Sub_020CBBE4             ; 020E93C8 058affeb
+	str      r6, [sp]                 ; 020E93CC 00608de5
+	ldr      r3, [r7]                 ; 020E93D0 003097e5
+	add      r0, r5, r0               ; 020E93D4 000085e0
+	ldr      r3, [r3, #0x1c]          ; 020E93D8 1c3093e5
+	asr      r1, r0, #0x1f            ; 020E93DC c01fa0e1
+	add      r3, r3, #0x16            ; 020E93E0 163083e2
+	mov      r2, #5                   ; 020E93E4 0520a0e3
+	add      r3, r3, #0x500           ; 020E93E8 053c83e2
+	bl       NumberToText             ; 020E93EC 71effeeb
+	bl       Memcpy_020A50FC          ; 020E93F0 41effeeb
+	ldr      r1, [r7]                 ; 020E93F4 001097e5
+	mov      r0, r6                   ; 020E93F8 0600a0e1
+	ldr      r1, [r1, #0x1c]          ; 020E93FC 1c1091e5
+	add      r1, r1, #0x16            ; 020E9400 161081e2
+	add      r1, r1, #0x500           ; 020E9404 051c81e2
+	bl       MsgNameSlotSet           ; 020E9408 4beffeeb
+	ldr      r1, [r7]                 ; 020E940C 001097e5
+	mov      r2, #6                   ; 020E9410 0620a0e3
+	ldr      r1, [r1, #0x1c]          ; 020E9414 1c1091e5
+	mov      r0, #0x4c                ; 020E9418 4c00a0e3
+	add      r1, r1, #0x16            ; 020E941C 161081e2
+	add      r1, r1, #0x500           ; 020E9420 051c81e2
+	bl       MsgCopyStringPack1       ; 020E9424 5288ffeb
+	ldr      r0, [r7]                 ; 020E9428 000097e5
+	mov      r2, #0x40                ; 020E942C 4020a0e3
+	ldr      r1, [r0, #0x1c]          ; 020E9430 1c1090e5
+	add      r0, r1, #0x16            ; 020E9434 160081e2
+	add      r1, r1, #0x96            ; 020E9438 961081e2
+	add      r0, r0, #0x500           ; 020E943C 050c80e2
+	add      r1, r1, #0x500           ; 020E9440 051c81e2
+	bl       MsgExpandEscapes         ; 020E9444 3dedfeeb
+	b        .loc_020E9474            ; 020E9448 090000ea
+.loc_020E944C:
+	add      r0, r1, #0x96            ; 020E944C 960081e2
+	add      r1, r0, #0x500           ; 020E9450 051c80e2
+	mov      r2, #6                   ; 020E9454 0620a0e3
+	mov      r0, #0x4d                ; 020E9458 4d00a0e3
+	b        .loc_020E9470            ; 020E945C 030000ea
+.loc_020E9460:
+	add      r0, r1, #0x96            ; 020E9460 960081e2
+	add      r1, r0, #0x500           ; 020E9464 051c80e2
+	mov      r2, #6                   ; 020E9468 0620a0e3
+	mov      r0, #0x4e                ; 020E946C 4e00a0e3
+.loc_020E9470:
+	bl       MsgCopyStringPack1       ; 020E9470 3f88ffeb
 .loc_020E9474:
-	str      r0, [r6, #0x48]          ; 020E9474 b064
-	b        .loc_020E8FB8            ; 020E9476 9fe5
-	.word    0xE3A05000          ; 020E9478
-	.word    0xE5960000          ; 020E947C
-	.word    0xE3E08000          ; 020E9480
-	.word    0xE590701C          ; 020E9484
-	.word    0xE1A03005          ; 020E9488
-	.word    0xE2870096          ; 020E948C
-	.word    0xE2804C05          ; 020E9490
-	.word    0xE58D8000          ; 020E9494
-	.word    0xE2870074          ; 020E9498
-	.word    0xE3A01008          ; 020E949C
-	.word    0xE3A02014          ; 020E94A0
-	.word    0xE58D4004          ; 020E94A4
-	.word    0xEBFE7F73          ; 020E94A8
-	.word    0xE2870074          ; 020E94AC
-	.word    0xEBFE7F7B          ; 020E94B0
-	.word    0xE5960000          ; 020E94B4
-	.word    0xE3A04006          ; 020E94B8
-	.word    0xE590001C          ; 020E94BC
-	.word    0xE1A02004          ; 020E94C0
-	.word    0xE2800096          ; 020E94C4
-	.word    0xE2801C05          ; 020E94C8
-	.word    0xE3A0004A          ; 020E94CC
-	.word    0xEBFF8827          ; 020E94D0
-	.word    0xE5960000          ; 020E94D4
-	.word    0xE3A01088          ; 020E94D8
-	.word    0xE590701C          ; 020E94DC
-	.word    0xE3A02004          ; 020E94E0
-	.word    0xE2870096          ; 020E94E4
-	.word    0xE58D8000          ; 020E94E8
-	.word    0xE2800C05          ; 020E94EC
-	.word    0xE58D0004          ; 020E94F0
-	.word    0xE2870074          ; 020E94F4
-	.word    0xE1A03005          ; 020E94F8
-	.word    0xEBFE7F5E          ; 020E94FC
-	.word    0xE2870074          ; 020E9500
-	.word    0xEBFE7F66          ; 020E9504
-	.word    0xE5960000          ; 020E9508
-	.word    0xE590101C          ; 020E950C
-	.word    0xE2810C07          ; 020E9510
-	.word    0xE1D009FA          ; 020E9514
-	.word    0xE3500006          ; 020E9518
-	.word    0x908FF100          ; 020E951C
-	.word    0xEA00006A          ; 020E9520
-	.word    0xEA000005          ; 020E9524
-	.word    0xEA000009          ; 020E9528
-	.word    0xEA000008          ; 020E952C
-	.word    0xEA000007          ; 020E9530
-	.word    0xEA000006          ; 020E9534
-	.word    0xEA00005A          ; 020E9538
-	.word    0xEA00005E          ; 020E953C
-	.word    0xE2810096          ; 020E9540
-	.word    0xE1A02004          ; 020E9544
-	.word    0xE2801C05          ; 020E9548
-	.word    0xE3A0004B          ; 020E954C
-	.word    0xEA000062          ; 020E9550
-	.word    0xE591079C          ; 020E9554
-	.word    0xE59117A0          ; 020E9558
-	.word    0xEBFF1227          ; 020E955C
-	.word    0xEBFF123F          ; 020E9560
-	.word    0xE1D000FC          ; 020E9564
-	.word    0xEBFF0C9A          ; 020E9568
-	.word    0xE5901000          ; 020E956C
-	.word    0xE5960000          ; 020E9570
-	.word    0xE1D1A0D3          ; 020E9574
-	.word    0xE590001C          ; 020E9578
-	.word    0xE2800C07          ; 020E957C
-	.word    0xE1D009FA          ; 020E9580
-	.word    0xE2400001          ; 020E9584
-	.word    0xEBFF1578          ; 020E9588
-	.word    0xE1A09000          ; 020E958C
-	.word    0xE5961000          ; 020E9590
-	.word    0xE1A00C09          ; 020E9594
-	.word    0xE591201C          ; 020E9598
-	.word    0xE1A01C40          ; 020E959C
-	.word    0xE2820C07          ; 020E95A0
-	.word    0xE1D009FA          ; 020E95A4
-	.word    0xE2400001          ; 020E95A8
-	.word    0xEBFF1578          ; 020E95AC
-	.word    0xE1A08000          ; 020E95B0
-	.word    0xE5960000          ; 020E95B4
-	.word    0xE590001C          ; 020E95B8
-	.word    0xE2800C07          ; 020E95BC
-	.word    0xE1D009FA          ; 020E95C0
-	.word    0xE2400001          ; 020E95C4
-	.word    0xEBFF1585          ; 020E95C8
-	.word    0xE1A07000          ; 020E95CC
-	.word    0xE5961000          ; 020E95D0
-	.word    0xE1A00C07          ; 020E95D4
-	.word    0xE591201C          ; 020E95D8
-	.word    0xE1A01C40          ; 020E95DC
-	.word    0xE2820C07          ; 020E95E0
-	.word    0xE1D009FA          ; 020E95E4
-	.word    0xE2400001          ; 020E95E8
-	.word    0xEBFF1585          ; 020E95EC
-	.word    0xE2481001          ; 020E95F0
-	.word    0xE1A01801          ; 020E95F4
-	.word    0xE1A01841          ; 020E95F8
-	.word    0xE1A08000          ; 020E95FC
-	.word    0xE1A00009          ; 020E9600
-	.word    0xE1A0200A          ; 020E9604
-	.word    0xEBFF896A          ; 020E9608
-	.word    0xE2481001          ; 020E960C
-	.word    0xE1A01801          ; 020E9610
-	.word    0xE1A01841          ; 020E9614
-	.word    0xE1A0200A          ; 020E9618
-	.word    0xE1A08000          ; 020E961C
-	.word    0xE1A00007          ; 020E9620
-	.word    0xEBFF896E          ; 020E9624
-	.word    0xE0880000          ; 020E9628
-	.word    0xE58D5000          ; 020E962C
-	.word    0xE1A01FC0          ; 020E9630
-	.word    0xE3A02005          ; 020E9634
-	.word    0xE5963000          ; 020E9638
-	.word    0xE593301C          ; 020E963C
-	.word    0xE2833016          ; 020E9640
-	.word    0xE2833C05          ; 020E9644
-	.word    0xEBFEEEDA          ; 020E9648
-	.word    0xEBFEEEAA          ; 020E964C
-	.word    0xE1A00005          ; 020E9650
-	.word    0xE5961000          ; 020E9654
-	.word    0xE591101C          ; 020E9658
-	.word    0xE2811016          ; 020E965C
-	.word    0xE2811C05          ; 020E9660
-	.word    0xEBFEEEB4          ; 020E9664
-	.word    0xE1A02004          ; 020E9668
-	.word    0xE3A0004C          ; 020E966C
-	.word    0xE5961000          ; 020E9670
-	.word    0xE591101C          ; 020E9674
-	.word    0xE2811016          ; 020E9678
-	.word    0xE2811C05          ; 020E967C
-	.word    0xEBFF87BB          ; 020E9680
-	.word    0xE5960000          ; 020E9684
-	.word    0xE3A02040          ; 020E9688
-	.word    0xE590101C          ; 020E968C
-	.word    0xE2810016          ; 020E9690
-	.word    0xE2811096          ; 020E9694
-	.word    0xE2800C05          ; 020E9698
-	.word    0xE2811C05          ; 020E969C
-	.word    0xEBFEECA6          ; 020E96A0
-	.word    0xEA00000E          ; 020E96A4
-	.word    0xE2810096          ; 020E96A8
-	.word    0xE1A02004          ; 020E96AC
-	.word    0xE2801C05          ; 020E96B0
-	.word    0xE3A0004D          ; 020E96B4
-	.word    0xEA000008          ; 020E96B8
-	.word    0xE2810096          ; 020E96BC
-	.word    0xE1A02004          ; 020E96C0
-	.word    0xE2801C05          ; 020E96C4
-	.word    0xE3A0004E          ; 020E96C8
-	.word    0xEA000003          ; 020E96CC
-	.word    0xE2810096          ; 020E96D0
-	.word    0xE2801C05          ; 020E96D4
-	.word    0xE3A0004E          ; 020E96D8
-	.word    0xE3A02006          ; 020E96DC
-	.word    0xEBFF87A3          ; 020E96E0
-	.word    0xE59F4240          ; 020E96E4
-	.word    0xE3E07000          ; 020E96E8
-	.word    0xE5940000          ; 020E96EC
-	.word    0xE1A03005          ; 020E96F0
-	.word    0xE590801C          ; 020E96F4
-	.word    0xE3A01088          ; 020E96F8
-	.word    0xE2880096          ; 020E96FC
-	.word    0xE2806C05          ; 020E9700
-	.word    0xE58D7000          ; 020E9704
-	.word    0xE2880074          ; 020E9708
-	.word    0xE3A02014          ; 020E970C
-	.word    0xE58D6004          ; 020E9710
-	.word    0xEBFE7ED8          ; 020E9714
-	.word    0xE2880074          ; 020E9718
-	.word    0xEBFE7EE0          ; 020E971C
-	.word    0xE5940000          ; 020E9720
-	.word    0xE590101C          ; 020E9724
-	.word    0xE591079C          ; 020E9728
-	.word    0xE59117A0          ; 020E972C
-	.word    0xEBFF11B2          ; 020E9730
-	.word    0xEBFF11CA          ; 020E9734
-	.word    0xE1A06000          ; 020E9738
-	.hword   0x0000              ; 020E973C
-.loc_020E973E:
-	b        .loc_020E926A            ; 020E973E 94e5
-	.word    0xE286100E          ; 020E9740
-	.word    0xE590001C          ; 020E9744
-	.word    0xE2800096          ; 020E9748
-	.word    0xE2800C05          ; 020E974C
-	.word    0xEBFCC539          ; 020E9750
-	.word    0xE5940000          ; 020E9754
-	.word    0xE1A01005          ; 020E9758
-	.word    0xE590801C          ; 020E975C
-	.word    0xE1A02005          ; 020E9760
-	.word    0xE2880096          ; 020E9764
-	.word    0xE58D7000          ; 020E9768
-	.word    0xE2800C05          ; 020E976C
-	.word    0xE58D0004          ; 020E9770
-	.word    0xE28800C4          ; 020E9774
-	.word    0xE1A03005          ; 020E9778
-	.word    0xEBFE7EBE          ; 020E977C
-	.word    0xE28800C4          ; 020E9780
-	.word    0xEBFE7EC6          ; 020E9784
-	.word    0xE5940000          ; 020E9788
-	.word    0xE1D623DC          ; 020E978C
-	.word    0xE590001C          ; 020E9790
-	.word    0xE59F1198          ; 020E9794
-	.word    0xE2800096          ; 020E9798
-	.word    0xE2800C05          ; 020E979C
-	.word    0xEBFCD401          ; 020E97A0
-	.word    0xE5940000          ; 020E97A4
-	.word    0xE1A01005          ; 020E97A8
-	.word    0xE590601C          ; 020E97AC
-	.word    0xE3A02008          ; 020E97B0
-	.word    0xE2860096          ; 020E97B4
-	.word    0xE58D7000          ; 020E97B8
-	.word    0xE2800C05          ; 020E97BC
-	.word    0xE58D0004          ; 020E97C0
-	.word    0xE2860F45          ; 020E97C4
-	.word    0xE1A03005          ; 020E97C8
-	.word    0xEBFE7EAA          ; 020E97CC
-	.word    0xE2860F45          ; 020E97D0
-	.word    0xEBFE7EB2          ; 020E97D4
-	.word    0xE5940000          ; 020E97D8
-	.word    0xE590001C          ; 020E97DC
-	.word    0xE2800008          ; 020E97E0
-	.word    0xEBFF8437          ; 020E97E4
-.loc_020E97E8:
-	asrs     r5, r4, #1               ; 020E97E8 6510
-	b        .loc_020E9F2E            ; 020E97EA a0e3
-	.word    0xE58D103C          ; 020E97EC
-	.word    0xE3A01010          ; 020E97F0
-	.word    0xE5CD1054          ; 020E97F4
-	.word    0xE3A01090          ; 020E97F8
-	.word    0xE58D1040          ; 020E97FC
-	.word    0xE3A01038          ; 020E9800
-	.word    0xE5940000          ; 020E9804
-	.word    0xE5CD5055          ; 020E9808
-	.word    0xE58D504C          ; 020E980C
-	.word    0xE58D1044          ; 020E9810
-	.word    0xE590101C          ; 020E9814
-	.word    0xE28D003C          ; 020E9818
-	.word    0xE58D5000          ; 020E981C
-	.word    0xE58D0004          ; 020E9820
-	.word    0xE2810008          ; 020E9824
-	.word    0xE2811C07          ; 020E9828
-	.word    0xE1D139FA          ; 020E982C
-	.word    0xE59F10F8          ; 020E9830
-	.word    0xE3A02001          ; 020E9834
-	.word    0xE7911103          ; 020E9838
-	.word    0xE1A03002          ; 020E983C
-	.word    0xEBFF83E3          ; 020E9840
-	.word    0xE28DD090          ; 020E9844
-	.word    0xE8BD8FF8          ; 020E9848
-	.word    0xE3510002          ; 020E984C
-	.word    0x128DD090          ; 020E9850
-	.word    0x18BD8FF8          ; 020E9854
-	.word    0xE1A05006          ; 020E9858
-	.word    0xE1C056BC          ; 020E985C
-	.word    0xE5971000          ; 020E9860
-	.word    0xE1A00005          ; 020E9864
-	.word    0xE591201C          ; 020E9868
-	.word    0xE3A01006          ; 020E986C
-	.word    0xEBFF8404          ; 020E9870
-	.word    0xE3A08050          ; 020E9874
-	.word    0xE0040895          ; 020E9878
-	.word    0xE5970000          ; 020E987C
-	.word    0xE590001C          ; 020E9880
-	.word    0xE2800024          ; 020E9884
-	.word    0xE0800004          ; 020E9888
-	.word    0xEBFE7E8F          ; 020E988C
-	.word    0xE5970000          ; 020E9890
-	.word    0xE590001C          ; 020E9894
-	.word    0xE2800024          ; 020E9898
-	.word    0xE0800004          ; 020E989C
-	.word    0xEBFE7E5C          ; 020E98A0
-	.word    0xE2855001          ; 020E98A4
-	.word    0xE3550004          ; 020E98A8
-	.word    0xBAFFFFF1          ; 020E98AC
-	.word    0xE3A08020          ; 020E98B0
-	.word    0xE58D8000          ; 020E98B4
-	.word    0xE3A05018          ; 020E98B8
-	.word    0xE3A04001          ; 020E98BC
-	.word    0xE98D0060          ; 020E98C0
-	.word    0xE1A00004          ; 020E98C4
-	.word    0xE1A02006          ; 020E98C8
-	.word    0xE1A03006          ; 020E98CC
-	.word    0xE3A01002          ; 020E98D0
-	.word    0xEBFE4F06          ; 020E98D4
-.loc_020E98D8:
-	strh     r0, [r0]                 ; 020E98D8 0080
-	b        .loc_020E93F8            ; 020E98DA 8de5
-	.word    0xE98D0060          ; 020E98DC
-	.word    0xE1A00004          ; 020E98E0
-	.word    0xE1A01004          ; 020E98E4
-	.word    0xE1A02006          ; 020E98E8
-	.word    0xE1A03006          ; 020E98EC
-	.word    0xEBFE4EFF          ; 020E98F0
-	.word    0xE58D8000          ; 020E98F4
-	.word    0xE98D0060          ; 020E98F8
-	.word    0xE1A00004          ; 020E98FC
-	.word    0xE1A01006          ; 020E9900
-	.word    0xE1A02006          ; 020E9904
-	.word    0xE1A03006          ; 020E9908
-	.word    0xEBFE4EF8          ; 020E990C
-	.word    0xE5970000          ; 020E9910
-	.word    0xE590001C          ; 020E9914
-	.word    0xE2800C01          ; 020E9918
-	.word    0xE1C066BA          ; 020E991C
-	.word    0xE28DD090          ; 020E9920
-	.word    0xE8BD8FF8          ; 020E9924
+	ldr      r6, [pc, #0x4b0]         ; 020E9474 b0649fe5
+	mov      r5, #0                   ; 020E9478 0050a0e3
+	ldr      r0, [r6]                 ; 020E947C 000096e5
+	mvn      r8, #0                   ; 020E9480 0080e0e3
+	ldr      r7, [r0, #0x1c]          ; 020E9484 1c7090e5
+	mov      r3, r5                   ; 020E9488 0530a0e1
+	add      r0, r7, #0x96            ; 020E948C 960087e2
+	add      r4, r0, #0x500           ; 020E9490 054c80e2
+	str      r8, [sp]                 ; 020E9494 00808de5
+	add      r0, r7, #0x74            ; 020E9498 740087e2
+	mov      r1, #8                   ; 020E949C 0810a0e3
+	mov      r2, #0x14                ; 020E94A0 1420a0e3
+	str      r4, [sp, #4]             ; 020E94A4 04408de5
+	bl       CanvasDrawText           ; 020E94A8 737ffeeb
+	add      r0, r7, #0x74            ; 020E94AC 740087e2
+	bl       CanvasUpload             ; 020E94B0 7b7ffeeb
+	ldr      r0, [r6]                 ; 020E94B4 000096e5
+	mov      r4, #6                   ; 020E94B8 0640a0e3
+	ldr      r0, [r0, #0x1c]          ; 020E94BC 1c0090e5
+	mov      r2, r4                   ; 020E94C0 0420a0e1
+	add      r0, r0, #0x96            ; 020E94C4 960080e2
+	add      r1, r0, #0x500           ; 020E94C8 051c80e2
+	mov      r0, #0x4a                ; 020E94CC 4a00a0e3
+	bl       MsgCopyStringPack1       ; 020E94D0 2788ffeb
+	ldr      r0, [r6]                 ; 020E94D4 000096e5
+	mov      r1, #0x88                ; 020E94D8 8810a0e3
+	ldr      r7, [r0, #0x1c]          ; 020E94DC 1c7090e5
+	mov      r2, #4                   ; 020E94E0 0420a0e3
+	add      r0, r7, #0x96            ; 020E94E4 960087e2
+	str      r8, [sp]                 ; 020E94E8 00808de5
+	add      r0, r0, #0x500           ; 020E94EC 050c80e2
+	str      r0, [sp, #4]             ; 020E94F0 04008de5
+	add      r0, r7, #0x74            ; 020E94F4 740087e2
+	mov      r3, r5                   ; 020E94F8 0530a0e1
+	bl       CanvasDrawText           ; 020E94FC 5e7ffeeb
+	add      r0, r7, #0x74            ; 020E9500 740087e2
+	bl       CanvasUpload             ; 020E9504 667ffeeb
+	ldr      r0, [r6]                 ; 020E9508 000096e5
+	ldr      r1, [r0, #0x1c]          ; 020E950C 1c1090e5
+	add      r0, r1, #0x700           ; 020E9510 070c81e2
+	ldrsh    r0, [r0, #0x9a]          ; 020E9514 fa09d0e1
+	cmp      r0, #6                   ; 020E9518 060050e3
+	addls    pc, pc, r0, lsl #2       ; 020E951C 00f18f90
+	b        .loc_020E96D0            ; 020E9520 6a0000ea
+.loc_020E9524:
+	b        .loc_020E9540            ; 020E9524 050000ea
+.loc_020E9528:
+	b        .loc_020E9554            ; 020E9528 090000ea
+.loc_020E952C:
+	b        .loc_020E9554            ; 020E952C 080000ea
+.loc_020E9530:
+	b        .loc_020E9554            ; 020E9530 070000ea
+.loc_020E9534:
+	b        .loc_020E9554            ; 020E9534 060000ea
+.loc_020E9538:
+	b        .loc_020E96A8            ; 020E9538 5a0000ea
+.loc_020E953C:
+	b        .loc_020E96BC            ; 020E953C 5e0000ea
+.loc_020E9540:
+	add      r0, r1, #0x96            ; 020E9540 960081e2
+	mov      r2, r4                   ; 020E9544 0420a0e1
+	add      r1, r0, #0x500           ; 020E9548 051c80e2
+	mov      r0, #0x4b                ; 020E954C 4b00a0e3
+	b        .loc_020E96E0            ; 020E9550 620000ea
+.loc_020E9554:
+	ldr      r0, [r1, #0x79c]         ; 020E9554 9c0791e5
+	ldr      r1, [r1, #0x7a0]         ; 020E9558 a01791e5
+	bl       SaveDigimonFindSlot      ; 020E955C 2712ffeb
+	bl       SaveDigimonGet           ; 020E9560 3f12ffeb
+	ldrsh    r0, [r0, #0xc]           ; 020E9564 fc00d0e1
+	bl       SpeciesGetInfo           ; 020E9568 9a0cffeb
+	ldr      r1, [r0]                 ; 020E956C 001090e5
+	ldr      r0, [r6]                 ; 020E9570 000096e5
+	ldrsb    sl, [r1, #3]             ; 020E9574 d3a0d1e1
+	ldr      r0, [r0, #0x1c]          ; 020E9578 1c0090e5
+	add      r0, r0, #0x700           ; 020E957C 070c80e2
+	ldrsh    r0, [r0, #0x9a]          ; 020E9580 fa09d0e1
+	sub      r0, r0, #1               ; 020E9584 010040e2
+	bl       Sub_020AEB70             ; 020E9588 7815ffeb
+	mov      sb, r0                   ; 020E958C 0090a0e1
+	ldr      r1, [r6]                 ; 020E9590 001096e5
+	lsl      r0, sb, #0x18            ; 020E9594 090ca0e1
+	ldr      r2, [r1, #0x1c]          ; 020E9598 1c2091e5
+	asr      r1, r0, #0x18            ; 020E959C 401ca0e1
+	add      r0, r2, #0x700           ; 020E95A0 070c82e2
+	ldrsh    r0, [r0, #0x9a]          ; 020E95A4 fa09d0e1
+	sub      r0, r0, #1               ; 020E95A8 010040e2
+	bl       Sub_020AEB94             ; 020E95AC 7815ffeb
+	mov      r8, r0                   ; 020E95B0 0080a0e1
+	ldr      r0, [r6]                 ; 020E95B4 000096e5
+	ldr      r0, [r0, #0x1c]          ; 020E95B8 1c0090e5
+	add      r0, r0, #0x700           ; 020E95BC 070c80e2
+	ldrsh    r0, [r0, #0x9a]          ; 020E95C0 fa09d0e1
+	sub      r0, r0, #1               ; 020E95C4 010040e2
+	bl       Sub_020AEBE4             ; 020E95C8 8515ffeb
+	mov      r7, r0                   ; 020E95CC 0070a0e1
+	ldr      r1, [r6]                 ; 020E95D0 001096e5
+	lsl      r0, r7, #0x18            ; 020E95D4 070ca0e1
+	ldr      r2, [r1, #0x1c]          ; 020E95D8 1c2091e5
+	asr      r1, r0, #0x18            ; 020E95DC 401ca0e1
+	add      r0, r2, #0x700           ; 020E95E0 070c82e2
+	ldrsh    r0, [r0, #0x9a]          ; 020E95E4 fa09d0e1
+	sub      r0, r0, #1               ; 020E95E8 010040e2
+	bl       Sub_020AEC08             ; 020E95EC 8515ffeb
+	sub      r1, r8, #1               ; 020E95F0 011048e2
+	lsl      r1, r1, #0x10            ; 020E95F4 0118a0e1
+	asr      r1, r1, #0x10            ; 020E95F8 4118a0e1
+	mov      r8, r0                   ; 020E95FC 0080a0e1
+	mov      r0, sb                   ; 020E9600 0900a0e1
+	mov      r2, sl                   ; 020E9604 0a20a0e1
+	bl       Sub_020CBBB8             ; 020E9608 6a89ffeb
+	sub      r1, r8, #1               ; 020E960C 011048e2
+	lsl      r1, r1, #0x10            ; 020E9610 0118a0e1
+	asr      r1, r1, #0x10            ; 020E9614 4118a0e1
+	mov      r2, sl                   ; 020E9618 0a20a0e1
+	mov      r8, r0                   ; 020E961C 0080a0e1
+	mov      r0, r7                   ; 020E9620 0700a0e1
+	bl       Sub_020CBBE4             ; 020E9624 6e89ffeb
+	add      r0, r8, r0               ; 020E9628 000088e0
+	str      r5, [sp]                 ; 020E962C 00508de5
+	asr      r1, r0, #0x1f            ; 020E9630 c01fa0e1
+	mov      r2, #5                   ; 020E9634 0520a0e3
+	ldr      r3, [r6]                 ; 020E9638 003096e5
+	ldr      r3, [r3, #0x1c]          ; 020E963C 1c3093e5
+	add      r3, r3, #0x16            ; 020E9640 163083e2
+	add      r3, r3, #0x500           ; 020E9644 053c83e2
+	bl       NumberToText             ; 020E9648 daeefeeb
+	bl       Memcpy_020A50FC          ; 020E964C aaeefeeb
+	mov      r0, r5                   ; 020E9650 0500a0e1
+	ldr      r1, [r6]                 ; 020E9654 001096e5
+	ldr      r1, [r1, #0x1c]          ; 020E9658 1c1091e5
+	add      r1, r1, #0x16            ; 020E965C 161081e2
+	add      r1, r1, #0x500           ; 020E9660 051c81e2
+	bl       MsgNameSlotSet           ; 020E9664 b4eefeeb
+	mov      r2, r4                   ; 020E9668 0420a0e1
+	mov      r0, #0x4c                ; 020E966C 4c00a0e3
+	ldr      r1, [r6]                 ; 020E9670 001096e5
+	ldr      r1, [r1, #0x1c]          ; 020E9674 1c1091e5
+	add      r1, r1, #0x16            ; 020E9678 161081e2
+	add      r1, r1, #0x500           ; 020E967C 051c81e2
+	bl       MsgCopyStringPack1       ; 020E9680 bb87ffeb
+	ldr      r0, [r6]                 ; 020E9684 000096e5
+	mov      r2, #0x40                ; 020E9688 4020a0e3
+	ldr      r1, [r0, #0x1c]          ; 020E968C 1c1090e5
+	add      r0, r1, #0x16            ; 020E9690 160081e2
+	add      r1, r1, #0x96            ; 020E9694 961081e2
+	add      r0, r0, #0x500           ; 020E9698 050c80e2
+	add      r1, r1, #0x500           ; 020E969C 051c81e2
+	bl       MsgExpandEscapes         ; 020E96A0 a6ecfeeb
+	b        .loc_020E96E4            ; 020E96A4 0e0000ea
+.loc_020E96A8:
+	add      r0, r1, #0x96            ; 020E96A8 960081e2
+	mov      r2, r4                   ; 020E96AC 0420a0e1
+	add      r1, r0, #0x500           ; 020E96B0 051c80e2
+	mov      r0, #0x4d                ; 020E96B4 4d00a0e3
+	b        .loc_020E96E0            ; 020E96B8 080000ea
+.loc_020E96BC:
+	add      r0, r1, #0x96            ; 020E96BC 960081e2
+	mov      r2, r4                   ; 020E96C0 0420a0e1
+	add      r1, r0, #0x500           ; 020E96C4 051c80e2
+	mov      r0, #0x4e                ; 020E96C8 4e00a0e3
+	b        .loc_020E96E0            ; 020E96CC 030000ea
+.loc_020E96D0:
+	add      r0, r1, #0x96            ; 020E96D0 960081e2
+	add      r1, r0, #0x500           ; 020E96D4 051c80e2
+	mov      r0, #0x4e                ; 020E96D8 4e00a0e3
+	mov      r2, #6                   ; 020E96DC 0620a0e3
+.loc_020E96E0:
+	bl       MsgCopyStringPack1       ; 020E96E0 a387ffeb
+.loc_020E96E4:
+	ldr      r4, [pc, #0x240]         ; 020E96E4 40429fe5
+	mvn      r7, #0                   ; 020E96E8 0070e0e3
+	ldr      r0, [r4]                 ; 020E96EC 000094e5
+	mov      r3, r5                   ; 020E96F0 0530a0e1
+	ldr      r8, [r0, #0x1c]          ; 020E96F4 1c8090e5
+	mov      r1, #0x88                ; 020E96F8 8810a0e3
+	add      r0, r8, #0x96            ; 020E96FC 960088e2
+	add      r6, r0, #0x500           ; 020E9700 056c80e2
+	str      r7, [sp]                 ; 020E9704 00708de5
+	add      r0, r8, #0x74            ; 020E9708 740088e2
+	mov      r2, #0x14                ; 020E970C 1420a0e3
+	str      r6, [sp, #4]             ; 020E9710 04608de5
+	bl       CanvasDrawText           ; 020E9714 d87efeeb
+	add      r0, r8, #0x74            ; 020E9718 740088e2
+	bl       CanvasUpload             ; 020E971C e07efeeb
+	ldr      r0, [r4]                 ; 020E9720 000094e5
+	ldr      r1, [r0, #0x1c]          ; 020E9724 1c1090e5
+	ldr      r0, [r1, #0x79c]         ; 020E9728 9c0791e5
+	ldr      r1, [r1, #0x7a0]         ; 020E972C a01791e5
+	bl       SaveDigimonFindSlot      ; 020E9730 b211ffeb
+	bl       SaveDigimonGet           ; 020E9734 ca11ffeb
+	mov      r6, r0                   ; 020E9738 0060a0e1
+	ldr      r0, [r4]                 ; 020E973C 000094e5
+	add      r1, r6, #0xe             ; 020E9740 0e1086e2
+	ldr      r0, [r0, #0x1c]          ; 020E9744 1c0090e5
+	add      r0, r0, #0x96            ; 020E9748 960080e2
+	add      r0, r0, #0x500           ; 020E974C 050c80e2
+	bl       Strcpy                   ; 020E9750 39c5fceb
+	ldr      r0, [r4]                 ; 020E9754 000094e5
+	mov      r1, r5                   ; 020E9758 0510a0e1
+	ldr      r8, [r0, #0x1c]          ; 020E975C 1c8090e5
+	mov      r2, r5                   ; 020E9760 0520a0e1
+	add      r0, r8, #0x96            ; 020E9764 960088e2
+	str      r7, [sp]                 ; 020E9768 00708de5
+	add      r0, r0, #0x500           ; 020E976C 050c80e2
+	str      r0, [sp, #4]             ; 020E9770 04008de5
+	add      r0, r8, #0xc4            ; 020E9774 c40088e2
+	mov      r3, r5                   ; 020E9778 0530a0e1
+	bl       CanvasDrawText           ; 020E977C be7efeeb
+	add      r0, r8, #0xc4            ; 020E9780 c40088e2
+	bl       CanvasUpload             ; 020E9784 c67efeeb
+	ldr      r0, [r4]                 ; 020E9788 000094e5
+	ldrsb    r2, [r6, #0x3c]          ; 020E978C dc23d6e1
+	ldr      r0, [r0, #0x1c]          ; 020E9790 1c0090e5
+	; ptr 0x0215AF74
+	ldr      r1, [pc, #0x198]         ; 020E9794 98119fe5
+	add      r0, r0, #0x96            ; 020E9798 960080e2
+	add      r0, r0, #0x500           ; 020E979C 050c80e2
+	bl       Sprintf                  ; 020E97A0 01d4fceb
+	ldr      r0, [r4]                 ; 020E97A4 000094e5
+	mov      r1, r5                   ; 020E97A8 0510a0e1
+	ldr      r6, [r0, #0x1c]          ; 020E97AC 1c6090e5
+	mov      r2, #8                   ; 020E97B0 0820a0e3
+	add      r0, r6, #0x96            ; 020E97B4 960086e2
+	str      r7, [sp]                 ; 020E97B8 00708de5
+	add      r0, r0, #0x500           ; 020E97BC 050c80e2
+	str      r0, [sp, #4]             ; 020E97C0 04008de5
+	add      r0, r6, #0x114           ; 020E97C4 450f86e2
+	mov      r3, r5                   ; 020E97C8 0530a0e1
+	bl       CanvasDrawText           ; 020E97CC aa7efeeb
+	add      r0, r6, #0x114           ; 020E97D0 450f86e2
+	bl       CanvasUpload             ; 020E97D4 b27efeeb
+	ldr      r0, [r4]                 ; 020E97D8 000094e5
+	ldr      r0, [r0, #0x1c]          ; 020E97DC 1c0090e5
+	add      r0, r0, #8               ; 020E97E0 080080e2
+	bl       Sub_020CA8C8             ; 020E97E4 3784ffeb
+	mov      r1, #0x65                ; 020E97E8 6510a0e3
+	str      r1, [sp, #0x3c]          ; 020E97EC 3c108de5
+	mov      r1, #0x10                ; 020E97F0 1010a0e3
+	strb     r1, [sp, #0x54]          ; 020E97F4 5410cde5
+	mov      r1, #0x90                ; 020E97F8 9010a0e3
+	str      r1, [sp, #0x40]          ; 020E97FC 40108de5
+	mov      r1, #0x38                ; 020E9800 3810a0e3
+	ldr      r0, [r4]                 ; 020E9804 000094e5
+	strb     r5, [sp, #0x55]          ; 020E9808 5550cde5
+	str      r5, [sp, #0x4c]          ; 020E980C 4c508de5
+	str      r1, [sp, #0x44]          ; 020E9810 44108de5
+	ldr      r1, [r0, #0x1c]          ; 020E9814 1c1090e5
+	add      r0, sp, #0x3c            ; 020E9818 3c008de2
+	str      r5, [sp]                 ; 020E981C 00508de5
+	str      r0, [sp, #4]             ; 020E9820 04008de5
+	add      r0, r1, #8               ; 020E9824 080081e2
+	add      r1, r1, #0x700           ; 020E9828 071c81e2
+	ldrsh    r3, [r1, #0x9a]          ; 020E982C fa39d1e1
+	; ptr 0x0215AF30
+	ldr      r1, [pc, #0xf8]          ; 020E9830 f8109fe5
+	mov      r2, #1                   ; 020E9834 0120a0e3
+	ldr      r1, [r1, r3, lsl #2]     ; 020E9838 031191e7
+	mov      r3, r2                   ; 020E983C 0230a0e1
+	bl       Sub_020CA7D4             ; 020E9840 e383ffeb
+	add      sp, sp, #0x90            ; 020E9844 90d08de2
+	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020E9848 f88fbde8
+.loc_020E984C:
+	cmp      r1, #2                   ; 020E984C 020051e3
+	addne    sp, sp, #0x90            ; 020E9850 90d08d12
+	popne    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020E9854 f88fbd18
+	mov      r5, r6                   ; 020E9858 0650a0e1
+	strh     r5, [r0, #0x6c]          ; 020E985C bc56c0e1
+	ldr      r1, [r7]                 ; 020E9860 001097e5
+	mov      r0, r5                   ; 020E9864 0500a0e1
+	ldr      r2, [r1, #0x1c]          ; 020E9868 1c2091e5
+	mov      r1, #6                   ; 020E986C 0610a0e3
+	bl       Sub_020CA888             ; 020E9870 0484ffeb
+	mov      r8, #0x50                ; 020E9874 5080a0e3
+.loc_020E9878:
+	mul      r4, r5, r8               ; 020E9878 950804e0
+	ldr      r0, [r7]                 ; 020E987C 000097e5
+	ldr      r0, [r0, #0x1c]          ; 020E9880 1c0090e5
+	add      r0, r0, #0x24            ; 020E9884 240080e2
+	add      r0, r0, r4               ; 020E9888 040080e0
+	bl       CanvasClear              ; 020E988C 8f7efeeb
+	ldr      r0, [r7]                 ; 020E9890 000097e5
+	ldr      r0, [r0, #0x1c]          ; 020E9894 1c0090e5
+	add      r0, r0, #0x24            ; 020E9898 240080e2
+	add      r0, r0, r4               ; 020E989C 040080e0
+	bl       GfxResourceFree          ; 020E98A0 5c7efeeb
+	add      r5, r5, #1               ; 020E98A4 015085e2
+	cmp      r5, #4                   ; 020E98A8 040055e3
+	blt      .loc_020E9878            ; 020E98AC f1ffffba
+	mov      r8, #0x20                ; 020E98B0 2080a0e3
+	str      r8, [sp]                 ; 020E98B4 00808de5
+	mov      r5, #0x18                ; 020E98B8 1850a0e3
+	mov      r4, #1                   ; 020E98BC 0140a0e3
+	stmib    sp, {r5, r6}             ; 020E98C0 60008de9
+	mov      r0, r4                   ; 020E98C4 0400a0e1
+	mov      r2, r6                   ; 020E98C8 0620a0e1
+	mov      r3, r6                   ; 020E98CC 0630a0e1
+	mov      r1, #2                   ; 020E98D0 0210a0e3
+	bl       GfxDrawClipped           ; 020E98D4 064ffeeb
+	str      r8, [sp]                 ; 020E98D8 00808de5
+	stmib    sp, {r5, r6}             ; 020E98DC 60008de9
+	mov      r0, r4                   ; 020E98E0 0400a0e1
+	mov      r1, r4                   ; 020E98E4 0410a0e1
+	mov      r2, r6                   ; 020E98E8 0620a0e1
+	mov      r3, r6                   ; 020E98EC 0630a0e1
+	bl       GfxDrawClipped           ; 020E98F0 ff4efeeb
+	str      r8, [sp]                 ; 020E98F4 00808de5
+	stmib    sp, {r5, r6}             ; 020E98F8 60008de9
+	mov      r0, r4                   ; 020E98FC 0400a0e1
+	mov      r1, r6                   ; 020E9900 0610a0e1
+	mov      r2, r6                   ; 020E9904 0620a0e1
+	mov      r3, r6                   ; 020E9908 0630a0e1
+	bl       GfxDrawClipped           ; 020E990C f84efeeb
+	ldr      r0, [r7]                 ; 020E9910 000097e5
+	ldr      r0, [r0, #0x1c]          ; 020E9914 1c0090e5
+	add      r0, r0, #0x100           ; 020E9918 010c80e2
+	strh     r6, [r0, #0x6a]          ; 020E991C ba66c0e1
+	add      sp, sp, #0x90            ; 020E9920 90d08de2
+	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020E9924 f88fbde8
 	.word    0x02144900          ; 020E9928
 	.word    0x0223B42C          ; 020E992C
 	.word    0x0215AF30          ; 020E9930
@@ -3901,8 +3743,8 @@ Memcpy_020E8AC8::
 Sub_020E9938::
 ; General logic (not yet identified)
 ; arm at 0x020E9938, 0x1B8 bytes
-; calls: Strcpy, Thunk_02088128, Sub_02087A48, Sub_020881FC, Thunk_02088E5C, Sub_0208927C, Sub_020892A4, Sub_020892D0
-; called from 0 known site(s)
+; calls: Strcpy, ImageLoad, Sub_02087A48, Sub_020881FC, Thunk_02088E5C, CanvasDrawText, CanvasUpload, CanvasClear
+; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 020E9938 f0412de9
 	sub      sp, sp, #0x48            ; 020E993C 48d04de2
@@ -3931,7 +3773,7 @@ Sub_020E9938::
 	strh     r2, [sp, #0x16]          ; 020E9998 b621cde1
 	strh     r6, [sp, #0xc]           ; 020E999C bc60cde1
 	strh     r1, [sp, #0xe]           ; 020E99A0 be10cde1
-	bl       Thunk_02088128           ; 020E99A4 df79feeb
+	bl       ImageLoad                ; 020E99A4 df79feeb
 	mov      r7, #1                   ; 020E99A8 0170a0e3
 	add      r0, sp, #0x10            ; 020E99AC 10008de2
 	str      r7, [sp]                 ; 020E99B0 00708de5
@@ -3983,9 +3825,9 @@ Sub_020E9938::
 	str      r0, [sp, #4]             ; 020E9A68 04008de5
 	add      r0, r5, #0x800           ; 020E9A6C 020b85e2
 	mov      r2, #8                   ; 020E9A70 0820a0e3
-	bl       Sub_0208927C             ; 020E9A74 007efeeb
+	bl       CanvasDrawText           ; 020E9A74 007efeeb
 	add      r0, r5, #0x800           ; 020E9A78 020b85e2
-	bl       Sub_020892A4             ; 020E9A7C 087efeeb
+	bl       CanvasUpload             ; 020E9A7C 087efeeb
 	ldr      r0, [r4]                 ; 020E9A80 000094e5
 	add      sp, sp, #0x48            ; 020E9A84 48d08de2
 	ldr      r1, [r0, #0x1c]          ; 020E9A88 1c1090e5
@@ -3996,7 +3838,7 @@ Sub_020E9938::
 .loc_020E9A9C:
 	add      r0, r1, #0xf8            ; 020E9A9C f80081e2
 	add      r0, r0, #0x800           ; 020E9AA0 020b80e2
-	bl       Sub_020892D0             ; 020E9AA4 097efeeb
+	bl       CanvasClear              ; 020E9AA4 097efeeb
 	ldr      r0, [r4]                 ; 020E9AA8 000094e5
 	mov      r1, #0                   ; 020E9AAC 0010a0e3
 	ldr      r0, [r0, #0x1c]          ; 020E9AB0 1c0090e5
@@ -4009,9 +3851,9 @@ Sub_020E9938::
 	add      r0, r4, #0x800           ; 020E9ACC 020b84e2
 	mov      r2, #8                   ; 020E9AD0 0820a0e3
 	str      r5, [sp, #4]             ; 020E9AD4 04508de5
-	bl       Sub_0208927C             ; 020E9AD8 e77dfeeb
+	bl       CanvasDrawText           ; 020E9AD8 e77dfeeb
 	add      r0, r4, #0x800           ; 020E9ADC 020b84e2
-	bl       Sub_020892A4             ; 020E9AE0 ef7dfeeb
+	bl       CanvasUpload             ; 020E9AE0 ef7dfeeb
 	add      sp, sp, #0x48            ; 020E9AE4 48d08de2
 	pop      {r4, r5, r6, r7, r8, pc} ; 020E9AE8 f081bde8
 	.word    0x0223B42C          ; 020E9AEC
@@ -4020,7 +3862,7 @@ Sub_020E9938::
 Sub_020E9AF0::
 ; General logic (not yet identified)
 ; arm at 0x020E9AF0, 0x84 bytes
-; calls: Sub_020892D0, GfxResourceFree, GfxDrawClipped
+; calls: CanvasClear, GfxResourceFree, GfxDrawClipped
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, lr}             ; 020E9AF0 18402de9
@@ -4034,7 +3876,7 @@ Sub_020E9AF0::
 	popeq    {r3, r4, pc}             ; 020E9B10 1880bd08
 	add      r0, r1, #0xf8            ; 020E9B14 f80081e2
 	add      r0, r0, #0x800           ; 020E9B18 020b80e2
-	bl       Sub_020892D0             ; 020E9B1C eb7dfeeb
+	bl       CanvasClear              ; 020E9B1C eb7dfeeb
 	ldr      r0, [r4]                 ; 020E9B20 000094e5
 	ldr      r0, [r0, #0x1c]          ; 020E9B24 1c0090e5
 	add      r0, r0, #0xf8            ; 020E9B28 f80080e2
@@ -4061,15 +3903,15 @@ Sub_020E9AF0::
 Sub_020E9B74::
 ; General logic (not yet identified)
 ; arm at 0x020E9B74, 0x4 bytes
-; called from 6 known site(s)
+; called from 11 known site(s)
 	.arm
 	push     {r0, r1, r2, r3}         ; 020E9B74 0f002de9
 
 
 Sub_020E9B78::
-; General logic (not yet identified)
-; arm at 0x020E9B78, 0x3C bytes
-; calls: MiCpuFill8, TextNextChar
+; Contains a loop
+; arm at 0x020E9B78, 0x134 bytes
+; calls: MiCpuFill8, TextNextChar, Sub_020E9D68
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 020E9B78 f0472de9
@@ -4087,14 +3929,7 @@ Sub_020E9B78::
 	and      r6, sb, #1               ; 020E9BA8 016009e2
 	sub      sl, r7, #1               ; 020E9BAC 01a047e2
 	b        .loc_020E9C14            ; 020E9BB0 170000ea
-
-
-Sub_020E9BB4::
-; General logic (not yet identified)
-; arm at 0x020E9BB4, 0xF8 bytes
-; calls: Sub_020E9D68, TextNextChar, Sub_020E9BB4
-; called from 1 known site(s)
-	.arm
+.loc_020E9BB4:
 	cmp      r0, #0xa                 ; 020E9BB4 0a0050e3
 	strbeq   r0, [r8, r5]             ; 020E9BB8 0500c807
 	addeq    r5, r5, #1               ; 020E9BBC 01508502
@@ -4126,7 +3961,7 @@ Sub_020E9BB4::
 	cmp      r0, #0                   ; 020E9C14 000050e3
 	beq      .loc_020E9C24            ; 020E9C18 0100000a
 	cmp      r5, sl                   ; 020E9C1C 0a0055e1
-	blt      Sub_020E9BB4             ; 020E9C20 e3ffffba
+	blt      .loc_020E9BB4            ; 020E9C20 e3ffffba
 .loc_020E9C24:
 	tst      sb, #0xe                 ; 020E9C24 0e0019e3
 	beq      .loc_020E9C90            ; 020E9C28 1800000a
@@ -4135,19 +3970,14 @@ Sub_020E9BB4::
 	bne      .loc_020E9C60            ; 020E9C34 0900001a
 	tst      sb, #4                   ; 020E9C38 040019e3
 	ldrne    r3, [pc, #0x60]          ; 020E9C3C 60309f15
-	.thumb
-.loc_020E9C40:
-	movs     r6, r0                   ; 020E9C40 0600
-	subs     r0, r0, r0               ; 020E9C42 001a
-	movs     r0, r1                   ; 020E9C44 0800
-	b        Sub_020EA27C             ; 020E9C46 19e3
-	.word    0x159F3058          ; 020E9C48
-	.word    0x1A000003          ; 020E9C4C
-	.word    0xE1A00005          ; 020E9C50
-	.word    0xE8BD47F0          ; 020E9C54
-	.word    0xE28DD010          ; 020E9C58
-	.word    0xE12FFF1E          ; 020E9C5C
-	.arm
+	bne      .loc_020E9C60            ; 020E9C40 0600001a
+	tst      sb, #8                   ; 020E9C44 080019e3
+	ldrne    r3, [pc, #0x58]          ; 020E9C48 58309f15
+	bne      .loc_020E9C60            ; 020E9C4C 0300001a
+	mov      r0, r5                   ; 020E9C50 0500a0e1
+	pop      {r4, r5, r6, r7, r8, sb, sl, lr} ; 020E9C54 f047bde8
+	add      sp, sp, #0x10            ; 020E9C58 10d08de2
+	bx       lr                       ; 020E9C5C 1eff2fe1
 .loc_020E9C60:
 	cmp      r3, #0                   ; 020E9C60 000053e3
 	beq      .loc_020E9C90            ; 020E9C64 0900000a
@@ -4174,15 +4004,15 @@ Sub_020E9BB4::
 Sub_020E9CAC::
 ; General logic (not yet identified)
 ; arm at 0x020E9CAC, 0x4 bytes
-; called from 3 known site(s)
+; called from 5 known site(s)
 	.arm
 	push     {r0, r1, r2, r3}         ; 020E9CAC 0f002de9
 
 
 Sub_020E9CB0::
-; General logic (not yet identified)
+; Contains a loop
 ; arm at 0x020E9CB0, 0xB8 bytes
-; calls: MiCpuFill8
+; calls: MiCpuFill8, TextNextChar, Sub_020CAB18
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, lr} ; 020E9CB0 f8412de9
@@ -4200,106 +4030,102 @@ Sub_020E9CB0::
 	bl       MiCpuFill8               ; 020E9CE0 a878fceb
 	ldr      r0, [sp, #0x20]          ; 020E9CE4 20009de5
 	cmp      r0, #0                   ; 020E9CE8 000050e3
-	.thumb
-.loc_020E9CEC:
-	beq      .loc_020E9CF8            ; 020E9CEC 04d0
-	lsls     r5, r1, #0xa             ; 020E9CEE 8d02
-	rors     r0, r7                   ; 020E9CF0 f841
-	lsrs     r5, r7, #2               ; 020E9CF2 bd08
-	beq      .loc_020E9D18            ; 020E9CF4 10d0
-	lsls     r5, r1, #0xa             ; 020E9CF6 8d02
-.loc_020E9CF8:
-	vrhadd.u16 d0, d14, d31             ; 020E9CF8 1eff2f01
-	strb     r0, [r4]                 ; 020E9CFC 2070
-	b        .loc_020EA21C            ; 020E9CFE 8de2
-	.word    0xE1A00007          ; 020E9D00
-	.word    0xEBFD1349          ; 020E9D04
-.loc_020E9D08:
-	str      r1, [r0, r0]             ; 020E9D08 0150
-	b        .loc_020EA198            ; 020E9D0A 45e2
-	.word    0xEA00000A          ; 020E9D0C
-	.word    0xE350000A          ; 020E9D10
-	.word    0x0A000006          ; 020E9D14
-.loc_020E9D18:
-	asrs     r0, r0, #0x11            ; 020E9D18 4014
-	b        .loc_020EA05E            ; 020E9D1A a0e1
-	.word    0xE5CD0001          ; 020E9D1C
-	.word    0xE1A00006          ; 020E9D20
-	.word    0xE5CD1000          ; 020E9D24
-	.word    0xEBFF837A          ; 020E9D28
-	.word    0xE7C40008          ; 020E9D2C
-	.word    0xE2888001          ; 020E9D30
-	.word    0xE1A00007          ; 020E9D34
-	.word    0xEBFD133C          ; 020E9D38
-	.word    0xE3500000          ; 020E9D3C
-	.word    0x028DD004          ; 020E9D40
-	.hword   0x41F8              ; 020E9D44
-.loc_020E9D46:
-	lsrs     r5, r7, #2               ; 020E9D46 bd08
-	beq      .loc_020E9D6C            ; 020E9D48 10d0
-	lsls     r5, r1, #0xa             ; 020E9D4A 8d02
-	vrhadd.u16 d0, d14, d31             ; 020E9D4C 1eff2f01
-	movs     r5, r0                   ; 020E9D50 0500
-	b        .loc_020EA006            ; 020E9D52 58e1
-	.word    0x3AFFFFED          ; 020E9D54
-	.word    0xE28DD004          ; 020E9D58
-	.word    0xE8BD41F8          ; 020E9D5C
-	.word    0xE28DD010          ; 020E9D60
-	.word    0xE12FFF1E          ; 020E9D64
+	addeq    sp, sp, #4               ; 020E9CEC 04d08d02
+	popeq    {r3, r4, r5, r6, r7, r8, lr} ; 020E9CF0 f841bd08
+	addeq    sp, sp, #0x10            ; 020E9CF4 10d08d02
+	bxeq     lr                       ; 020E9CF8 1eff2f01
+	add      r7, sp, #0x20            ; 020E9CFC 20708de2
+	mov      r0, r7                   ; 020E9D00 0700a0e1
+	bl       TextNextChar             ; 020E9D04 4913fdeb
+	sub      r5, r5, #1               ; 020E9D08 015045e2
+	b        .loc_020E9D3C            ; 020E9D0C 0a0000ea
+.loc_020E9D10:
+	cmp      r0, #0xa                 ; 020E9D10 0a0050e3
+	beq      .loc_020E9D34            ; 020E9D14 0600000a
+	asr      r1, r0, #8               ; 020E9D18 4014a0e1
+	strb     r0, [sp, #1]             ; 020E9D1C 0100cde5
+	mov      r0, r6                   ; 020E9D20 0600a0e1
+	strb     r1, [sp]                 ; 020E9D24 0010cde5
+	bl       Sub_020CAB18             ; 020E9D28 7a83ffeb
+	strb     r0, [r4, r8]             ; 020E9D2C 0800c4e7
+	add      r8, r8, #1               ; 020E9D30 018088e2
+.loc_020E9D34:
+	mov      r0, r7                   ; 020E9D34 0700a0e1
+	bl       TextNextChar             ; 020E9D38 3c13fdeb
+.loc_020E9D3C:
+	cmp      r0, #0                   ; 020E9D3C 000050e3
+	addeq    sp, sp, #4               ; 020E9D40 04d08d02
+	popeq    {r3, r4, r5, r6, r7, r8, lr} ; 020E9D44 f841bd08
+	addeq    sp, sp, #0x10            ; 020E9D48 10d08d02
+	bxeq     lr                       ; 020E9D4C 1eff2f01
+	cmp      r8, r5                   ; 020E9D50 050058e1
+	blo      .loc_020E9D10            ; 020E9D54 edffff3a
+	add      sp, sp, #4               ; 020E9D58 04d08de2
+	pop      {r3, r4, r5, r6, r7, r8, lr} ; 020E9D5C f841bde8
+	add      sp, sp, #0x10            ; 020E9D60 10d08de2
+	bx       lr                       ; 020E9D64 1eff2fe1
 
 
 Sub_020E9D68::
-; Leaf function (calls nothing)
-; arm at 0x020E9D68, 0xC4 bytes
+; References strings: " abcdefghijklmnopqrstuvwxyz" | " ABCDEFGHIJKLMNOPQRSTUVWXYZ" | " 0123456789/:%-+"
+; arm at 0x020E9D68, 0xC0 bytes
+; calls: Strlen_0201AD74
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020E9D68 10402de9
-	.thumb
-.loc_020E9D6C:
-	asrs     r0, r0, #0x20            ; 020E9D6C 0010
-	b        .loc_020EA0B2            ; 020E9D6E a0e1
-	.word    0xE3510061          ; 020E9D70
-	.word    0x3A000009          ; 020E9D74
-	.word    0xE351007A          ; 020E9D78
-	.word    0x8A000007          ; 020E9D7C
-	.word    0xE59F4088          ; 020E9D80
-	.word    0xE1A00004          ; 020E9D84
-	.word    0xEBFCC3F9          ; 020E9D88
-	.word    0xE3500000          ; 020E9D8C
-	.word    0x01A00004          ; 020E9D90
-.loc_020E9D94:
-	asrs     r4, r6, #1               ; 020E9D94 7410
-	b        .loc_020E98D8            ; 020E9D96 9fe5
-	.word    0xE59F2074          ; 020E9D98
-	.word    0xEA000012          ; 020E9D9C
-	.word    0xE3510041          ; 020E9DA0
-	.word    0x3A000009          ; 020E9DA4
-	.word    0xE351005A          ; 020E9DA8
-	.word    0x8A000007          ; 020E9DAC
-	.word    0xE59F4060          ; 020E9DB0
-	.word    0xE1A00004          ; 020E9DB4
-	.word    0xEBFCC3ED          ; 020E9DB8
-	.word    0xE3500000          ; 020E9DBC
-	.word    0x01A00004          ; 020E9DC0
-	.word    0xE59F104C          ; 020E9DC4
-	.word    0xE59F204C          ; 020E9DC8
-	.word    0xEA000006          ; 020E9DCC
-	.word    0xE59F4048          ; 020E9DD0
-	.word    0xE1A00004          ; 020E9DD4
-	.word    0xEBFCC3E5          ; 020E9DD8
-	.word    0xE3500000          ; 020E9DDC
-	.word    0xE59F1038          ; 020E9DE0
-	.word    0xE59F2038          ; 020E9DE4
-	.word    0x01A00004          ; 020E9DE8
-	.word    0xE0400001          ; 020E9DEC
-	.word    0xE0821080          ; 020E9DF0
-	.word    0xE5D10000          ; 020E9DF4
-	.word    0xE5D11001          ; 020E9DF8
-	.word    0xE1A00800          ; 020E9DFC
-	.word    0xE1810420          ; 020E9E00
-	.word    0xE1A00800          ; 020E9E04
-	.word    0xE1A00820          ; 020E9E08
-	.word    0xE8BD8010          ; 020E9E0C
+	mov      r1, r0                   ; 020E9D6C 0010a0e1
+	cmp      r1, #0x61                ; 020E9D70 610051e3
+	blo      .loc_020E9DA0            ; 020E9D74 0900003a
+	cmp      r1, #0x7a                ; 020E9D78 7a0051e3
+	bhi      .loc_020E9DA0            ; 020E9D7C 0700008a
+	; string " abcdefghijklmnopqrstuvwxyz"
+	ldr      r4, [pc, #0x88]          ; 020E9D80 88409fe5
+	mov      r0, r4                   ; 020E9D84 0400a0e1
+	bl       Strlen_0201AD74          ; 020E9D88 f9c3fceb
+	cmp      r0, #0                   ; 020E9D8C 000050e3
+	moveq    r0, r4                   ; 020E9D90 0400a001
+	; string " abcdefghijklmnopqrstuvwxyz"
+	ldr      r1, [pc, #0x74]          ; 020E9D94 74109fe5
+	; ptr 0x02144995
+	ldr      r2, [pc, #0x74]          ; 020E9D98 74209fe5
+	b        .loc_020E9DEC            ; 020E9D9C 120000ea
+.loc_020E9DA0:
+	cmp      r1, #0x41                ; 020E9DA0 410051e3
+	blo      .loc_020E9DD0            ; 020E9DA4 0900003a
+	cmp      r1, #0x5a                ; 020E9DA8 5a0051e3
+	bhi      .loc_020E9DD0            ; 020E9DAC 0700008a
+	; string " ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+	ldr      r4, [pc, #0x60]          ; 020E9DB0 60409fe5
+	mov      r0, r4                   ; 020E9DB4 0400a0e1
+	bl       Strlen_0201AD74          ; 020E9DB8 edc3fceb
+	cmp      r0, #0                   ; 020E9DBC 000050e3
+	moveq    r0, r4                   ; 020E9DC0 0400a001
+	; string " ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+	ldr      r1, [pc, #0x4c]          ; 020E9DC4 4c109fe5
+	; ptr 0x021449CC
+	ldr      r2, [pc, #0x4c]          ; 020E9DC8 4c209fe5
+	b        .loc_020E9DEC            ; 020E9DCC 060000ea
+.loc_020E9DD0:
+	; string " 0123456789/:%-+"
+	ldr      r4, [pc, #0x48]          ; 020E9DD0 48409fe5
+	mov      r0, r4                   ; 020E9DD4 0400a0e1
+	bl       Strlen_0201AD74          ; 020E9DD8 e5c3fceb
+	cmp      r0, #0                   ; 020E9DDC 000050e3
+	; string " 0123456789/:%-+"
+	ldr      r1, [pc, #0x38]          ; 020E9DE0 38109fe5
+	; ptr 0x02144974
+	ldr      r2, [pc, #0x38]          ; 020E9DE4 38209fe5
+	moveq    r0, r4                   ; 020E9DE8 0400a001
+.loc_020E9DEC:
+	sub      r0, r0, r1               ; 020E9DEC 010040e0
+	add      r1, r2, r0, lsl #1       ; 020E9DF0 801082e0
+	ldrb     r0, [r1]                 ; 020E9DF4 0000d1e5
+	ldrb     r1, [r1, #1]             ; 020E9DF8 0110d1e5
+	lsl      r0, r0, #0x10            ; 020E9DFC 0008a0e1
+	orr      r0, r1, r0, lsr #8       ; 020E9E00 200481e1
+	lsl      r0, r0, #0x10            ; 020E9E04 0008a0e1
+	lsr      r0, r0, #0x10            ; 020E9E08 2008a0e1
+	pop      {r4, pc}                 ; 020E9E0C 1080bde8
 	; ptr to string " abcdefghijklmnopqrstuvwxyz"
 	.word    0x0214493C          ; 020E9E10
 	.word    0x02144995          ; 020E9E14
@@ -4309,12 +4135,19 @@ Sub_020E9D68::
 	; ptr to string " 0123456789/:%-+"
 	.word    0x0214492B          ; 020E9E20
 	.word    0x02144974          ; 020E9E24
-	.word    0xE92D000F          ; 020E9E28
+
+
+Sub_020E9E28::
+; General logic (not yet identified)
+; arm at 0x020E9E28, 0x4 bytes
+; called from 1 known site(s)
+	.arm
+	push     {r0, r1, r2, r3}         ; 020E9E28 0f002de9
 
 
 Sub_020E9E2C::
 ; Contains a loop
-; arm at 0x020E9E2C, 0x48 bytes
+; arm at 0x020E9E2C, 0x44 bytes
 ; calls: TextNextChar
 ; called from 0 known site(s)
 	.arm
@@ -4337,13 +4170,20 @@ Sub_020E9E2C::
 	pop      {r3, r4, r5, lr}         ; 020E9E64 3840bde8
 	add      sp, sp, #0x10            ; 020E9E68 10d08de2
 	bx       lr                       ; 020E9E6C 1eff2fe1
-	.word    0xE92D000F          ; 020E9E70
+
+
+Sub_020E9E70::
+; General logic (not yet identified)
+; arm at 0x020E9E70, 0x4 bytes
+; called from 1 known site(s)
+	.arm
+	push     {r0, r1, r2, r3}         ; 020E9E70 0f002de9
 
 
 Sub_020E9E74::
-; General logic (not yet identified)
+; Contains a loop
 ; arm at 0x020E9E74, 0x154 bytes
-; calls: HeapAlloc, AllocCountInc, TextNextChar, MiCpuFill8
+; calls: HeapAlloc, AllocCountInc, TextNextChar, MiCpuFill8, Sub_020A55A4, AllocCountDec, HeapFree
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020E9E74 f84f2de9
@@ -4369,75 +4209,76 @@ Sub_020E9E74::
 	mov      r2, r5                   ; 020E9EC0 0520a0e1
 	bl       MiCpuFill8               ; 020E9EC4 2f78fceb
 	cmp      sb, #0                   ; 020E9EC8 000059e3
-	.thumb
-.loc_020E9ECC:
-	movs     r6, r4                   ; 020E9ECC 2600
-	lsrs     r0, r0, #8               ; 020E9ECE 000a
-	ands     r1, r0                   ; 020E9ED0 0140
-	b        .loc_020EA360            ; 020E9ED2 45e2
-	.word    0xE1A0B008          ; 020E9ED4
-	.word    0xE359000A          ; 020E9ED8
-	.word    0x1A00000A          ; 020E9EDC
-	.word    0xE1A0000A          ; 020E9EE0
-	.word    0xE1A01006          ; 020E9EE4
-	.word    0xE1A02007          ; 020E9EE8
-	.word    0xEBFEEDAC          ; 020E9EEC
-	.word    0xE1A00007          ; 020E9EF0
-	.word    0xE1A0100B          ; 020E9EF4
-	.word    0xE1A02005          ; 020E9EF8
-	.word    0xEBFC7821          ; 020E9EFC
-	.word    0xE1A0800B          ; 020E9F00
-	.word    0xE2866001          ; 020E9F04
-	.word    0xEA000013          ; 020E9F08
-	.word    0xE2190CFF          ; 020E9F0C
-	.word    0x0A00000F          ; 020E9F10
-	.word    0xE1A00440          ; 020E9F14
-	.word    0xE7C70008          ; 020E9F18
-	.word    0xE2888001          ; 020E9F1C
-	.word    0xE1580004          ; 020E9F20
-	.word    0x3A00000A          ; 020E9F24
-	.word    0xE3570000          ; 020E9F28
-	.hword   0x0000              ; 020E9F2C
-.loc_020E9F2E:
-	lsrs     r0, r0, #8               ; 020E9F2E 000a
-	eors     r6, r7                   ; 020E9F30 7e40
-	.hword   0xEBFE              ; 020E9F32
-	.word    0xE59F0088          ; 020E9F34
-	.word    0xE1A01007          ; 020E9F38
-	.word    0xE5900000          ; 020E9F3C
-	.word    0xEBFCF9ED          ; 020E9F40
-	.word    0xE3A00000          ; 020E9F44
-	.word    0xE8BD4FF8          ; 020E9F48
-	.word    0xE28DD010          ; 020E9F4C
-	.word    0xE12FFF1E          ; 020E9F50
-	.word    0xE7C79008          ; 020E9F54
-	.word    0xE2888001          ; 020E9F58
-	.word    0xE28D002C          ; 020E9F5C
-	.word    0xEBFD12B2          ; 020E9F60
-	.word    0xE1B09000          ; 020E9F64
-	.word    0x1AFFFFDA          ; 020E9F68
-	.word    0xE1D700D0          ; 020E9F6C
-	.word    0xE3500000          ; 020E9F70
-	.word    0x0A000004          ; 020E9F74
-	.word    0xE1A0000A          ; 020E9F78
-	.word    0xE1A01006          ; 020E9F7C
-	.word    0xE1A02007          ; 020E9F80
-	.word    0xEBFEED86          ; 020E9F84
-	.word    0xE2866001          ; 020E9F88
-	.word    0xE3570000          ; 020E9F8C
-	.word    0x0A000000          ; 020E9F90
-	.word    0xEBFE4065          ; 020E9F94
-	.word    0xE59F0024          ; 020E9F98
-	.word    0xE1A01007          ; 020E9F9C
-	.word    0xE5900000          ; 020E9FA0
-	.word    0xEBFCF9D4          ; 020E9FA4
-	.word    0xE59D0000          ; 020E9FA8
-	.word    0xE1560000          ; 020E9FAC
-	.word    0x03A00001          ; 020E9FB0
-	.word    0x13A00000          ; 020E9FB4
-	.word    0xE8BD4FF8          ; 020E9FB8
-	.word    0xE28DD010          ; 020E9FBC
-	.word    0xE12FFF1E          ; 020E9FC0
+	beq      .loc_020E9F6C            ; 020E9ECC 2600000a
+	sub      r4, r5, #1               ; 020E9ED0 014045e2
+	mov      fp, r8                   ; 020E9ED4 08b0a0e1
+.loc_020E9ED8:
+	cmp      sb, #0xa                 ; 020E9ED8 0a0059e3
+	bne      .loc_020E9F0C            ; 020E9EDC 0a00001a
+	mov      r0, sl                   ; 020E9EE0 0a00a0e1
+	mov      r1, r6                   ; 020E9EE4 0610a0e1
+	mov      r2, r7                   ; 020E9EE8 0720a0e1
+	bl       Sub_020A55A4             ; 020E9EEC acedfeeb
+	mov      r0, r7                   ; 020E9EF0 0700a0e1
+	mov      r1, fp                   ; 020E9EF4 0b10a0e1
+	mov      r2, r5                   ; 020E9EF8 0520a0e1
+	bl       MiCpuFill8               ; 020E9EFC 2178fceb
+	mov      r8, fp                   ; 020E9F00 0b80a0e1
+	add      r6, r6, #1               ; 020E9F04 016086e2
+	b        .loc_020E9F5C            ; 020E9F08 130000ea
+.loc_020E9F0C:
+	ands     r0, sb, #0xff00          ; 020E9F0C ff0c19e2
+	beq      .loc_020E9F54            ; 020E9F10 0f00000a
+	asr      r0, r0, #8               ; 020E9F14 4004a0e1
+	strb     r0, [r7, r8]             ; 020E9F18 0800c7e7
+	add      r8, r8, #1               ; 020E9F1C 018088e2
+	cmp      r8, r4                   ; 020E9F20 040058e1
+	blo      .loc_020E9F54            ; 020E9F24 0a00003a
+	cmp      r7, #0                   ; 020E9F28 000057e3
+	beq      .loc_020E9F34            ; 020E9F2C 0000000a
+	bl       AllocCountDec            ; 020E9F30 7e40feeb
+.loc_020E9F34:
+	ldr      r0, [pc, #0x88]          ; 020E9F34 88009fe5
+	mov      r1, r7                   ; 020E9F38 0710a0e1
+	ldr      r0, [r0]                 ; 020E9F3C 000090e5
+	bl       HeapFree                 ; 020E9F40 edf9fceb
+	mov      r0, #0                   ; 020E9F44 0000a0e3
+	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020E9F48 f84fbde8
+	add      sp, sp, #0x10            ; 020E9F4C 10d08de2
+	bx       lr                       ; 020E9F50 1eff2fe1
+.loc_020E9F54:
+	strb     sb, [r7, r8]             ; 020E9F54 0890c7e7
+	add      r8, r8, #1               ; 020E9F58 018088e2
+.loc_020E9F5C:
+	add      r0, sp, #0x2c            ; 020E9F5C 2c008de2
+	bl       TextNextChar             ; 020E9F60 b212fdeb
+	movs     sb, r0                   ; 020E9F64 0090b0e1
+	bne      .loc_020E9ED8            ; 020E9F68 daffff1a
+.loc_020E9F6C:
+	ldrsb    r0, [r7]                 ; 020E9F6C d000d7e1
+	cmp      r0, #0                   ; 020E9F70 000050e3
+	beq      .loc_020E9F8C            ; 020E9F74 0400000a
+	mov      r0, sl                   ; 020E9F78 0a00a0e1
+	mov      r1, r6                   ; 020E9F7C 0610a0e1
+	mov      r2, r7                   ; 020E9F80 0720a0e1
+	bl       Sub_020A55A4             ; 020E9F84 86edfeeb
+	add      r6, r6, #1               ; 020E9F88 016086e2
+.loc_020E9F8C:
+	cmp      r7, #0                   ; 020E9F8C 000057e3
+	beq      .loc_020E9F98            ; 020E9F90 0000000a
+	bl       AllocCountDec            ; 020E9F94 6540feeb
+.loc_020E9F98:
+	ldr      r0, [pc, #0x24]          ; 020E9F98 24009fe5
+	mov      r1, r7                   ; 020E9F9C 0710a0e1
+	ldr      r0, [r0]                 ; 020E9FA0 000090e5
+	bl       HeapFree                 ; 020E9FA4 d4f9fceb
+	ldr      r0, [sp]                 ; 020E9FA8 00009de5
+	cmp      r6, r0                   ; 020E9FAC 000056e1
+	moveq    r0, #1                   ; 020E9FB0 0100a003
+	movne    r0, #0                   ; 020E9FB4 0000a013
+	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020E9FB8 f84fbde8
+	add      sp, sp, #0x10            ; 020E9FBC 10d08de2
+	bx       lr                       ; 020E9FC0 1eff2fe1
 	.word    0x02173614          ; 020E9FC4
 
 
@@ -4565,8 +4406,8 @@ Sub_020EA0D8::
 
 Sub_020EA104::
 ; General logic (not yet identified)
-; arm at 0x020EA104, 0x90 bytes
-; calls: TaskCreate
+; arm at 0x020EA104, 0xA0 bytes
+; calls: TaskCreate, HeapAlloc, AllocCountInc, MiCpuFill8, MiCpuCopy8, CacheMpu_020EA280
 ; called from 3 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020EA104 70402de9
@@ -4582,548 +4423,474 @@ Sub_020EA104::
 	bl       TaskCreate               ; 020EA128 bf3bfeeb
 	; func pointer
 	ldr      r2, [pc, #0x68]          ; 020EA12C 68209fe5
-	.thumb
-.loc_020EA130:
-	movs     r0, r0                   ; 020EA130 0000
-	b        .loc_020E9C40            ; 020EA132 85e5
-	.word    0xE5802010          ; 020EA134
-	.word    0xE59F1060          ; 020EA138
-	.word    0xE3A02004          ; 020EA13C
-	.word    0xE5910000          ; 020EA140
-	.word    0xE3A01094          ; 020EA144
-	.word    0xEBFCF95F          ; 020EA148
-	.word    0xE1B06000          ; 020EA14C
-	.word    0x0A000000          ; 020EA150
-	.word    0xEBFE3FEF          ; 020EA154
-	.word    0xE59F5034          ; 020EA158
-	.word    0xE3A01000          ; 020EA15C
-	.word    0xE5950000          ; 020EA160
-	.word    0xE3A02094          ; 020EA164
-	.word    0xE580601C          ; 020EA168
-	.word    0xE5950000          ; 020EA16C
-	.word    0xE590001C          ; 020EA170
-	.word    0xEBFC7783          ; 020EA174
-	.word    0xE5951000          ; 020EA178
-	.word    0xE1A00004          ; 020EA17C
-	.word    0xE591101C          ; 020EA180
-	.word    0xE3A02018          ; 020EA184
-	.word    0xEBFC77DC          ; 020EA188
-	.word    0xEB00003B          ; 020EA18C
-	.word    0xE8BD8070          ; 020EA190
+	str      r0, [r5]                 ; 020EA130 000085e5
+	str      r2, [r0, #0x10]          ; 020EA134 102080e5
+	ldr      r1, [pc, #0x60]          ; 020EA138 60109fe5
+	mov      r2, #4                   ; 020EA13C 0420a0e3
+	ldr      r0, [r1]                 ; 020EA140 000091e5
+	mov      r1, #0x94                ; 020EA144 9410a0e3
+	bl       HeapAlloc                ; 020EA148 5ff9fceb
+	movs     r6, r0                   ; 020EA14C 0060b0e1
+	beq      .loc_020EA158            ; 020EA150 0000000a
+	bl       AllocCountInc            ; 020EA154 ef3ffeeb
+.loc_020EA158:
+	ldr      r5, [pc, #0x34]          ; 020EA158 34509fe5
+	mov      r1, #0                   ; 020EA15C 0010a0e3
+	ldr      r0, [r5]                 ; 020EA160 000095e5
+	mov      r2, #0x94                ; 020EA164 9420a0e3
+	str      r6, [r0, #0x1c]          ; 020EA168 1c6080e5
+	ldr      r0, [r5]                 ; 020EA16C 000095e5
+	ldr      r0, [r0, #0x1c]          ; 020EA170 1c0090e5
+	bl       MiCpuFill8               ; 020EA174 8377fceb
+	ldr      r1, [r5]                 ; 020EA178 001095e5
+	mov      r0, r4                   ; 020EA17C 0400a0e1
+	ldr      r1, [r1, #0x1c]          ; 020EA180 1c1091e5
+	mov      r2, #0x18                ; 020EA184 1820a0e3
+	bl       MiCpuCopy8               ; 020EA188 dc77fceb
+	bl       CacheMpu_020EA280        ; 020EA18C 3b0000eb
+	pop      {r4, r5, r6, pc}         ; 020EA190 7080bde8
+	.word    0x0223B530          ; 020EA194
+	; func pointer -> Sub_020EA380
+	.word    0x020EA380          ; 020EA198
+	; func pointer -> Sub_020EA2C8
+	.word    0x020EA2C8          ; 020EA19C
+	.word    0x02173614          ; 020EA1A0
 
 
-Sub_020EA194::
+Sub_020EA1A4::
+; General logic (not yet identified)
+; arm at 0x020EA1A4, 0x20 bytes
+; calls: TaskDelete
+; called from 3 known site(s)
+	.arm
+	push     {r3, lr}                 ; 020EA1A4 08402de9
+	ldr      r0, [pc, #0x10]          ; 020EA1A8 10009fe5
+	ldr      r0, [r0]                 ; 020EA1AC 000090e5
+	cmp      r0, #0                   ; 020EA1B0 000050e3
+	popeq    {r3, pc}                 ; 020EA1B4 0880bd08
+	bl       TaskDelete               ; 020EA1B8 d63bfeeb
+	pop      {r3, pc}                 ; 020EA1BC 0880bde8
+	.word    0x0223B530          ; 020EA1C0
+
+
+Sub_020EA1C4::
 ; Leaf function (calls nothing)
-; thumb at 0x020EA194, 0x10 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r4, r5, lr}             ; 020EA194 30b5
-	lsls     r3, r4, #8               ; 020EA196 2302
-.loc_020EA198:
-	adr      r3, #0x200               ; 020EA198 80a3
-	lsls     r6, r1, #8               ; 020EA19A 0e02
-	adr      r2, #0x320               ; 020EA19C c8a2
-	lsls     r6, r1, #8               ; 020EA19E 0e02
-	adds     r6, #0x14                ; 020EA1A0 1436
-	lsls     r7, r2, #8               ; 020EA1A2 1702
+; arm at 0x020EA1C4, 0x1C bytes
+; called from 3 known site(s)
+	.arm
+	ldr      r1, [pc, #0x10]          ; 020EA1C4 10109fe5
+	ldr      r1, [r1]                 ; 020EA1C8 001091e5
+	cmp      r1, #0                   ; 020EA1CC 000051e3
+	ldrne    r1, [r1, #0x1c]          ; 020EA1D0 1c109115
+	strhne   r0, [r1, #0x90]          ; 020EA1D4 b009c111
+	bx       lr                       ; 020EA1D8 1eff2fe1
+	.word    0x0223B530          ; 020EA1DC
 
 
-Thunk_020EA1A4::
-; Thunk/veneer: forwards control to another routine
-; thumb at 0x020EA1A4, 0x1C bytes
-; called from 4 known site(s)
-	.thumb
-	ands     r0, r1                   ; 020EA1A4 0840
-	stmdb    sp!, {r4}                ; 020EA1A6 2de91000
-	b        .loc_020E9CEC            ; 020EA1AA 9fe5
-	.word    0xE5900000          ; 020EA1AC
-	.word    0xE3500000          ; 020EA1B0
-	.word    0x08BD8008          ; 020EA1B4
-	.word    0xEBFE3BD6          ; 020EA1B8
-	.word    0xE8BD8008          ; 020EA1BC
-
-
-Sub_020EA1C0::
+Sub_020EA1E0::
 ; General logic (not yet identified)
-; thumb at 0x020EA1C0, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r4, r5, lr}             ; 020EA1C0 30b5
-	lsls     r3, r4, #8               ; 020EA1C2 2302
+; arm at 0x020EA1E0, 0x70 bytes
+; calls: Strcpy, CanvasClear, CanvasDrawText, CanvasUpload
+; called from 3 known site(s)
+	.arm
+	push     {r4, lr}                 ; 020EA1E0 10402de9
+	sub      sp, sp, #8               ; 020EA1E4 08d04de2
+	ldr      r4, [pc, #0x5c]          ; 020EA1E8 5c409fe5
+	mov      r1, r0                   ; 020EA1EC 0010a0e1
+	ldr      r0, [r4]                 ; 020EA1F0 000094e5
+	ldr      r0, [r0, #0x1c]          ; 020EA1F4 1c0090e5
+	add      r0, r0, #0x70            ; 020EA1F8 700080e2
+	bl       Strcpy                   ; 020EA1FC 8ec2fceb
+	ldr      r0, [r4]                 ; 020EA200 000094e5
+	ldr      r0, [r0, #0x1c]          ; 020EA204 1c0090e5
+	add      r0, r0, #0x20            ; 020EA208 200080e2
+	bl       CanvasClear              ; 020EA20C 2f7cfeeb
+	mov      r1, #0                   ; 020EA210 0010a0e3
+	ldr      r2, [r4]                 ; 020EA214 002094e5
+	mvn      r0, #0                   ; 020EA218 0000e0e3
+	ldr      r4, [r2, #0x1c]          ; 020EA21C 1c4092e5
+	mov      r2, r1                   ; 020EA220 0120a0e1
+	mov      r3, r1                   ; 020EA224 0130a0e1
+	str      r0, [sp]                 ; 020EA228 00008de5
+	add      r0, r4, #0x70            ; 020EA22C 700084e2
+	str      r0, [sp, #4]             ; 020EA230 04008de5
+	add      r0, r4, #0x20            ; 020EA234 200084e2
+	bl       CanvasDrawText           ; 020EA238 0f7cfeeb
+	add      r0, r4, #0x20            ; 020EA23C 200084e2
+	bl       CanvasUpload             ; 020EA240 177cfeeb
+	add      sp, sp, #8               ; 020EA244 08d08de2
+	pop      {r4, pc}                 ; 020EA248 1080bde8
+	.word    0x0223B530          ; 020EA24C
 
 
-Thunk_020EA1C4::
-; Thunk/veneer: forwards control to another routine
-; thumb at 0x020EA1C4, 0x18 bytes
-; called from 8 known site(s)
-	.thumb
-	asrs     r0, r2, #0x20            ; 020EA1C4 1010
-	b        .loc_020E9D08            ; 020EA1C6 9fe5
-	.word    0xE5911000          ; 020EA1C8
-	.word    0xE3510000          ; 020EA1CC
-	.word    0x1591101C          ; 020EA1D0
-	.word    0x11C109B0          ; 020EA1D4
-	.word    0xE12FFF1E          ; 020EA1D8
+Sub_020EA250::
+; Leaf function (calls nothing)
+; arm at 0x020EA250, 0x30 bytes
+; called from 3 known site(s)
+	.arm
+	ldr      r0, [pc, #0x24]          ; 020EA250 24009fe5
+	ldr      r0, [r0]                 ; 020EA254 000090e5
+	ldr      r0, [r0, #0x1c]          ; 020EA258 1c0090e5
+	ldrsh    r0, [r0, #0x8a]          ; 020EA25C fa08d0e1
+	tst      r0, #1                   ; 020EA260 010010e3
+	movne    r0, #1                   ; 020EA264 0100a013
+	bxne     lr                       ; 020EA268 1eff2f11
+	tst      r0, #2                   ; 020EA26C 020010e3
+	movne    r0, #2                   ; 020EA270 0200a013
+	moveq    r0, #0                   ; 020EA274 0000a003
+	bx       lr                       ; 020EA278 1eff2fe1
+	.word    0x0223B530          ; 020EA27C
 
 
-Sub_020EA1DC::
+CacheMpu_020EA280::
 ; General logic (not yet identified)
-; thumb at 0x020EA1DC, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r4, r5, lr}             ; 020EA1DC 30b5
-	lsls     r3, r4, #8               ; 020EA1DE 2302
-
-
-Thunk_020EA1E0::
-; Thunk/veneer: forwards control to another routine
-; thumb at 0x020EA1E0, 0x6C bytes
-; called from 0 known site(s)
-	.thumb
-	ands     r0, r2                   ; 020EA1E0 1040
-	.hword   0xE92D              ; 020EA1E2
-	.word    0xE24DD008          ; 020EA1E4
-	.word    0xE59F405C          ; 020EA1E8
-	.word    0xE1A01000          ; 020EA1EC
-	.word    0xE5940000          ; 020EA1F0
-	.word    0xE590001C          ; 020EA1F4
-	.word    0xE2800070          ; 020EA1F8
-	.word    0xEBFCC28E          ; 020EA1FC
-	.word    0xE5940000          ; 020EA200
-	.word    0xE590001C          ; 020EA204
-	.word    0xE2800020          ; 020EA208
-	.word    0xEBFE7C2F          ; 020EA20C
-	.word    0xE3A01000          ; 020EA210
-	.word    0xE5942000          ; 020EA214
-	.word    0xE3E00000          ; 020EA218
-.loc_020EA21C:
-	ands     r4, r3                   ; 020EA21C 1c40
-	b        .loc_020E9D46            ; 020EA21E 92e5
-	.word    0xE1A02001          ; 020EA220
-	.word    0xE1A03001          ; 020EA224
-	.word    0xE58D0000          ; 020EA228
-	.word    0xE2840070          ; 020EA22C
-	.word    0xE58D0004          ; 020EA230
-	.word    0xE2840020          ; 020EA234
-	.word    0xEBFE7C0F          ; 020EA238
-	.word    0xE2840020          ; 020EA23C
-	.word    0xEBFE7C17          ; 020EA240
-	.word    0xE28DD008          ; 020EA244
-	.word    0xE8BD8010          ; 020EA248
-
-
-Sub_020EA24C::
-; General logic (not yet identified)
-; thumb at 0x020EA24C, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r4, r5, lr}             ; 020EA24C 30b5
-	lsls     r3, r4, #8               ; 020EA24E 2302
-
-
-Thunk_020EA250::
-; Thunk/veneer: forwards control to another routine
-; thumb at 0x020EA250, 0x2C bytes
-; called from 5 known site(s)
-	.thumb
-	movs     r4, r4                   ; 020EA250 2400
-	b        .loc_020E9D94            ; 020EA252 9fe5
-	.word    0xE5900000          ; 020EA254
-	.word    0xE590001C          ; 020EA258
-	.hword   0x08FA              ; 020EA25C
-.loc_020EA25E:
-	b        .loc_020EA602            ; 020EA25E d0e1
-	.word    0xE3100001          ; 020EA260
-	.word    0x13A00001          ; 020EA264
-	.word    0x112FFF1E          ; 020EA268
-	.word    0xE3100002          ; 020EA26C
-	.word    0x13A00002          ; 020EA270
-	.word    0x03A00000          ; 020EA274
-	.word    0xE12FFF1E          ; 020EA278
-
-
-Sub_020EA27C::
-; General logic (not yet identified)
-; thumb at 0x020EA27C, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r4, r5, lr}             ; 020EA27C 30b5
-	lsls     r3, r4, #8               ; 020EA27E 2302
-
-
-Thunk_020EA280::
-; Thunk/veneer: forwards control to another routine
-; thumb at 0x020EA280, 0x44 bytes
-; called from 0 known site(s)
-	.thumb
-	ands     r0, r7                   ; 020EA280 3840
-	push.w   {ip, lr}                 ; 020EA282 2de90050
-	b        .loc_020EA9CA            ; 020EA286 a0e3
-	.word    0xE1A00005          ; 020EA288
-	.word    0xEBFE7AA6          ; 020EA28C
-	.word    0xE59F402C          ; 020EA290
-	.word    0xE1A00005          ; 020EA294
-	.word    0xE5942000          ; 020EA298
-	.word    0xE3A01001          ; 020EA29C
-	.word    0xE592201C          ; 020EA2A0
-	.word    0xE2822018          ; 020EA2A4
-	.word    0xEBFF8135          ; 020EA2A8
-	.word    0xE5940000          ; 020EA2AC
-	.word    0xE590001C          ; 020EA2B0
-	.word    0xE5901014          ; 020EA2B4
-	.word    0xE2800070          ; 020EA2B8
-	.word    0xEBFCC25E          ; 020EA2BC
-	.word    0xE8BD8038          ; 020EA2C0
-
-
-Sub_020EA2C4::
-; General logic (not yet identified)
-; thumb at 0x020EA2C4, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r4, r5, lr}             ; 020EA2C4 30b5
-	lsls     r3, r4, #8               ; 020EA2C6 2302
+; arm at 0x020EA280, 0x48 bytes, class: cache_mpu
+; calls: ResourceRefAcquire, Memset_020CA784, Strcpy
+; called from 1 known site(s)
+	.arm
+	push     {r3, r4, r5, lr}         ; 020EA280 38402de9
+	mov      r5, #0                   ; 020EA284 0050a0e3
+	mov      r0, r5                   ; 020EA288 0500a0e1
+	bl       ResourceRefAcquire       ; 020EA28C a67afeeb
+	ldr      r4, [pc, #0x2c]          ; 020EA290 2c409fe5
+	mov      r0, r5                   ; 020EA294 0500a0e1
+	ldr      r2, [r4]                 ; 020EA298 002094e5
+	mov      r1, #1                   ; 020EA29C 0110a0e3
+	ldr      r2, [r2, #0x1c]          ; 020EA2A0 1c2092e5
+	add      r2, r2, #0x18            ; 020EA2A4 182082e2
+	bl       Memset_020CA784          ; 020EA2A8 3581ffeb
+	ldr      r0, [r4]                 ; 020EA2AC 000094e5
+	ldr      r0, [r0, #0x1c]          ; 020EA2B0 1c0090e5
+	ldr      r1, [r0, #0x14]          ; 020EA2B4 141090e5
+	add      r0, r0, #0x70            ; 020EA2B8 700080e2
+	bl       Strcpy                   ; 020EA2BC 5ec2fceb
+	pop      {r3, r4, r5, pc}         ; 020EA2C0 3880bde8
+	.word    0x0223B530          ; 020EA2C4
 
 
 Sub_020EA2C8::
-; Leaf function (calls nothing)
-; thumb at 0x020EA2C8, 0xB8 bytes
+; General logic (not yet identified)
+; arm at 0x020EA2C8, 0xB8 bytes
+; calls: Sub_020CA888, CanvasClear, GfxResourceFree, ResourceRefRelease, GfxDrawClipped, AllocCountDec, HeapFree
 ; called from 0 known site(s)
-	.thumb
-	ands     r0, r6                   ; 020EA2C8 3040
-	.hword   0xE92D              ; 020EA2CA
-	.word    0xE24DD00C          ; 020EA2CC
-	.word    0xE59F50A0          ; 020EA2D0
-	.word    0xE3A04000          ; 020EA2D4
-	.word    0xE5951000          ; 020EA2D8
-	.word    0xE1A00004          ; 020EA2DC
-	.word    0xE591201C          ; 020EA2E0
-	.word    0xE3A01001          ; 020EA2E4
-	.word    0xE2822018          ; 020EA2E8
-	.word    0xEBFF8165          ; 020EA2EC
-	.word    0xE5950000          ; 020EA2F0
-	.word    0xE590001C          ; 020EA2F4
-	.word    0xE2800020          ; 020EA2F8
-	.word    0xEBFE7BF3          ; 020EA2FC
-	.word    0xE5950000          ; 020EA300
-	.word    0xE590001C          ; 020EA304
-	.word    0xE2800020          ; 020EA308
-	.word    0xEBFE7BC1          ; 020EA30C
-	.word    0xE1A00004          ; 020EA310
-	.word    0xEBFE7AA2          ; 020EA314
-	.word    0xE5950000          ; 020EA318
-	.word    0xE3A01020          ; 020EA31C
-	.word    0xE590301C          ; 020EA320
-	.word    0xE3A00004          ; 020EA324
-	.word    0xE58D1000          ; 020EA328
-	.word    0xE98D0011          ; 020EA32C
-	.word    0xE8930003          ; 020EA330
-	.word    0xE1D331F0          ; 020EA334
-	.hword   0x2004              ; 020EA338
-.loc_020EA33A:
-	b        .loc_020EA67E            ; 020EA33A a0e1
-	.word    0xEBFE4C6C          ; 020EA33C
-	.word    0xE5950000          ; 020EA340
-	.word    0xE590401C          ; 020EA344
-	.word    0xE3540000          ; 020EA348
-	.word    0x0A000000          ; 020EA34C
-	.word    0xEBFE3F76          ; 020EA350
-	.word    0xE59F0020          ; 020EA354
-	.word    0xE1A01004          ; 020EA358
-	.word    0xE5900000          ; 020EA35C
-.loc_020EA360:
-	.word    0xEBFCF8E5          ; 020EA360
-	.word    0xE59F000C          ; 020EA364
-	.word    0xE3A01000          ; 020EA368
-	.word    0xE5801000          ; 020EA36C
-	.word    0xE28DD00C          ; 020EA370
-	.hword   0x8030              ; 020EA374
-.loc_020EA376:
-	pop.w    {r4, r5, r8, sl, ip, sp, pc} ; 020EA376 bde830b5
-	lsls     r3, r4, #8               ; 020EA37A 2302
-	adds     r6, #0x14                ; 020EA37C 1436
-	lsls     r7, r2, #8               ; 020EA37E 1702
+	.arm
+	push     {r4, r5, lr}             ; 020EA2C8 30402de9
+	sub      sp, sp, #0xc             ; 020EA2CC 0cd04de2
+	ldr      r5, [pc, #0xa0]          ; 020EA2D0 a0509fe5
+	mov      r4, #0                   ; 020EA2D4 0040a0e3
+	ldr      r1, [r5]                 ; 020EA2D8 001095e5
+	mov      r0, r4                   ; 020EA2DC 0400a0e1
+	ldr      r2, [r1, #0x1c]          ; 020EA2E0 1c2091e5
+	mov      r1, #1                   ; 020EA2E4 0110a0e3
+	add      r2, r2, #0x18            ; 020EA2E8 182082e2
+	bl       Sub_020CA888             ; 020EA2EC 6581ffeb
+	ldr      r0, [r5]                 ; 020EA2F0 000095e5
+	ldr      r0, [r0, #0x1c]          ; 020EA2F4 1c0090e5
+	add      r0, r0, #0x20            ; 020EA2F8 200080e2
+	bl       CanvasClear              ; 020EA2FC f37bfeeb
+	ldr      r0, [r5]                 ; 020EA300 000095e5
+	ldr      r0, [r0, #0x1c]          ; 020EA304 1c0090e5
+	add      r0, r0, #0x20            ; 020EA308 200080e2
+	bl       GfxResourceFree          ; 020EA30C c17bfeeb
+	mov      r0, r4                   ; 020EA310 0400a0e1
+	bl       ResourceRefRelease       ; 020EA314 a27afeeb
+	ldr      r0, [r5]                 ; 020EA318 000095e5
+	mov      r1, #0x20                ; 020EA31C 2010a0e3
+	ldr      r3, [r0, #0x1c]          ; 020EA320 1c3090e5
+	mov      r0, #4                   ; 020EA324 0400a0e3
+	str      r1, [sp]                 ; 020EA328 00108de5
+	stmib    sp, {r0, r4}             ; 020EA32C 11008de9
+	ldm      r3, {r0, r1}             ; 020EA330 030093e8
+	ldrsh    r3, [r3, #0x10]          ; 020EA334 f031d3e1
+	mov      r2, r4                   ; 020EA338 0420a0e1
+	bl       GfxDrawClipped           ; 020EA33C 6c4cfeeb
+	ldr      r0, [r5]                 ; 020EA340 000095e5
+	ldr      r4, [r0, #0x1c]          ; 020EA344 1c4090e5
+	cmp      r4, #0                   ; 020EA348 000054e3
+	beq      .loc_020EA354            ; 020EA34C 0000000a
+	bl       AllocCountDec            ; 020EA350 763ffeeb
+.loc_020EA354:
+	ldr      r0, [pc, #0x20]          ; 020EA354 20009fe5
+	mov      r1, r4                   ; 020EA358 0410a0e1
+	ldr      r0, [r0]                 ; 020EA35C 000090e5
+	bl       HeapFree                 ; 020EA360 e5f8fceb
+	ldr      r0, [pc, #0xc]           ; 020EA364 0c009fe5
+	mov      r1, #0                   ; 020EA368 0010a0e3
+	str      r1, [r0]                 ; 020EA36C 001080e5
+	add      sp, sp, #0xc             ; 020EA370 0cd08de2
+	pop      {r4, r5, pc}             ; 020EA374 3080bde8
+	.word    0x0223B530          ; 020EA378
+	.word    0x02173614          ; 020EA37C
 
 
 Sub_020EA380::
-; Leaf function (calls nothing)
-; thumb at 0x020EA380, 0x3C8 bytes
+; Contains a loop
+; arm at 0x020EA380, 0x3D0 bytes
+; calls: ImageLoad, Sub_02087A48, Sub_020881FC, Thunk_02088E5C, CanvasDrawText, CanvasUpload, Sub_020CA7D4, Sub_020CA930 ...
 ; called from 0 known site(s)
-	.thumb
-	rors     r0, r7                   ; 020EA380 f841
-	.hword   0xE92D              ; 020EA382
-	.word    0xE24DD084          ; 020EA384
-	.word    0xE59F53B8          ; 020EA388
-	.word    0xE59F43B8          ; 020EA38C
-	.word    0xE28D3018          ; 020EA390
-	.word    0xE3A02006          ; 020EA394
-	.word    0xE1D400B2          ; 020EA398
-	.word    0xE0D410B4          ; 020EA39C
-	.hword   0x2001              ; 020EA3A0
-.loc_020EA3A2:
-	b        .loc_020EA84A            ; 020EA3A2 52e2
-	.word    0xE1C300B2          ; 020EA3A4
-	.word    0xE0C310B4          ; 020EA3A8
-	.word    0x1AFFFFF9          ; 020EA3AC
-	.word    0xE5952000          ; 020EA3B0
-	.word    0xE3A04000          ; 020EA3B4
-	.word    0xE592101C          ; 020EA3B8
-	.word    0xE1A08004          ; 020EA3BC
-	.word    0xE1D108F8          ; 020EA3C0
-	.word    0xE3500000          ; 020EA3C4
-	.word    0x1A000088          ; 020EA3C8
-	.word    0xE3A00004          ; 020EA3CC
-	.word    0xE3A07001          ; 020EA3D0
-	.word    0xE3A0101E          ; 020EA3D4
-	.word    0xE1CD41B0          ; 020EA3D8
-	.word    0xE1CD41B2          ; 020EA3DC
-	.word    0xE1CD01B6          ; 020EA3E0
-	.word    0xE3A0606C          ; 020EA3E4
-	.word    0xE1CD70BC          ; 020EA3E8
-	.word    0xE1CD11B4          ; 020EA3EC
-	.word    0xE592101C          ; 020EA3F0
-	.hword   0x0006              ; 020EA3F4
-.loc_020EA3F6:
-	b        .loc_020EA73A            ; 020EA3F6 a0e1
-	.word    0xE1D111F0          ; 020EA3F8
-	.hword   0x10BE              ; 020EA3FC
-.loc_020EA3FE:
-	b        .loc_020EA79C            ; 020EA3FE cde1
-	.word    0xEBFE7748          ; 020EA400
-	.word    0xE5950000          ; 020EA404
-	.word    0xE28D1010          ; 020EA408
-	.word    0xE590801C          ; 020EA40C
-	.word    0xE28D000C          ; 020EA410
-	.word    0xE1D830F8          ; 020EA414
-	.word    0xE1A02006          ; 020EA418
-	.word    0xE20330FF          ; 020EA41C
-	.word    0xE58D3000          ; 020EA420
-	.word    0xE58D1004          ; 020EA424
-	.word    0xE58D0008          ; 020EA428
-	.word    0xE1D830FE          ; 020EA42C
-	.word    0xE8980003          ; 020EA430
-	.word    0xEBFE7583          ; 020EA434
-	.word    0xE1A00006          ; 020EA438
-	.word    0xEBFE776E          ; 020EA43C
-	.word    0xE5950000          ; 020EA440
-	.word    0xE246606D          ; 020EA444
-	.word    0xE590101C          ; 020EA448
-	.word    0xE3A0C00C          ; 020EA44C
-	.word    0xE5911000          ; 020EA450
-	.word    0xE3A0200A          ; 020EA454
-	.word    0xE58D1054          ; 020EA458
-	.word    0xE590301C          ; 020EA45C
-	.word    0xE5938004          ; 020EA460
-	.word    0xE28D1054          ; 020EA464
-	.word    0xE58D405C          ; 020EA468
-	.word    0xE58D6060          ; 020EA46C
-	.word    0xE58D8058          ; 020EA470
-	.word    0xE1D380F8          ; 020EA474
-	.word    0xE20880FF          ; 020EA478
-	.word    0xE58D7068          ; 020EA47C
-	.word    0xE58DC06C          ; 020EA480
-	.word    0xE58D8064          ; 020EA484
-	.word    0xE1D380FE          ; 020EA488
-	.word    0xE1CD27B4          ; 020EA48C
-	.word    0xE2882016          ; 020EA490
-	.word    0xE3A0C00B          ; 020EA494
-	.word    0xE1CDC7B8          ; 020EA498
-	.word    0xE3A03002          ; 020EA49C
-	.word    0xE3A0C00C          ; 020EA4A0
-	.word    0xE1CD37B6          ; 020EA4A4
-	.word    0xE58D2070          ; 020EA4A8
-	.word    0xE590201C          ; 020EA4AC
-	.word    0xE1D221F0          ; 020EA4B0
-	.word    0xE2822001          ; 020EA4B4
-	.word    0xE1CD37BC          ; 020EA4B8
-	.word    0xE1CD27BA          ; 020EA4BC
-	.word    0xE590001C          ; 020EA4C0
-	.word    0xE2800020          ; 020EA4C4
-	.word    0xEBFE7A63          ; 020EA4C8
-	.word    0xE5950000          ; 020EA4CC
-	.hword   0x1004              ; 020EA4D0
-.loc_020EA4D2:
-	b        .loc_020EA816            ; 020EA4D2 a0e1
-	.word    0xE590801C          ; 020EA4D4
-	.word    0xE1A02004          ; 020EA4D8
-	.word    0xE58D6000          ; 020EA4DC
-	.word    0xE2880070          ; 020EA4E0
-	.word    0xE58D0004          ; 020EA4E4
-	.word    0xE2880020          ; 020EA4E8
-	.word    0xE1A03004          ; 020EA4EC
-	.word    0xEBFE7B61          ; 020EA4F0
-	.word    0xE2880020          ; 020EA4F4
-	.word    0xEBFE7B69          ; 020EA4F8
-	.word    0xE5950000          ; 020EA4FC
-	.word    0xE3A01061          ; 020EA500
-	.word    0xE590001C          ; 020EA504
-	.word    0xE3A08000          ; 020EA508
-	.word    0xE5900000          ; 020EA50C
-	.word    0xE3A060BA          ; 020EA510
-	.word    0xE3500001          ; 020EA514
-	.word    0xE3A00020          ; 020EA518
-	.word    0xE58D1030          ; 020EA51C
-	.word    0xE5CD0048          ; 020EA520
-	.word    0xE5950000          ; 020EA524
-	.word    0x01A04007          ; 020EA528
-	.word    0xE590201C          ; 020EA52C
-	.word    0xE3A0104E          ; 020EA530
-	.word    0xE1D220FC          ; 020EA534
-	.word    0xE28D7030          ; 020EA538
-	.word    0xE58D1034          ; 020EA53C
-	.word    0xE5CD2049          ; 020EA540
-	.word    0xE590201C          ; 020EA544
-	.word    0xE1A01006          ; 020EA548
-	.word    0xE1D231F0          ; 020EA54C
-	.word    0xE1A02004          ; 020EA550
-	.word    0xE1A03183          ; 020EA554
-	.word    0xE2833010          ; 020EA558
-	.word    0xE58D3038          ; 020EA55C
-	.word    0xE590001C          ; 020EA560
-	.word    0xE58D8000          ; 020EA564
-	.word    0xE58D7004          ; 020EA568
-	.word    0xE1D030FA          ; 020EA56C
-	.word    0xE2800018          ; 020EA570
-	.word    0xE20330FF          ; 020EA574
-	.word    0xEBFF8095          ; 020EA578
-	.word    0xE3A000B2          ; 020EA57C
-	.word    0xE58D0034          ; 020EA580
-	.word    0xE5953000          ; 020EA584
-	.word    0xE1A01006          ; 020EA588
-	.word    0xE593001C          ; 020EA58C
-	.word    0xE1A02004          ; 020EA590
-	.word    0xE1D001F0          ; 020EA594
-	.word    0xE1A00180          ; 020EA598
-	.word    0xE2800010          ; 020EA59C
-	.word    0xE58D0038          ; 020EA5A0
-	.word    0xE593001C          ; 020EA5A4
-	.word    0xE58D8000          ; 020EA5A8
-	.word    0xE58D7004          ; 020EA5AC
-	.word    0xE1D030FA          ; 020EA5B0
-	.word    0xE280001C          ; 020EA5B4
-	.word    0xE20330FF          ; 020EA5B8
-	.word    0xEBFF8084          ; 020EA5BC
-	.word    0xE5950000          ; 020EA5C0
-	.word    0xE3A01001          ; 020EA5C4
-	.word    0xE590001C          ; 020EA5C8
-	.word    0xE280001C          ; 020EA5CC
-	.word    0xEBFF80D6          ; 020EA5D0
-	.word    0xE5950000          ; 020EA5D4
-	.word    0xE28DD084          ; 020EA5D8
-	.word    0xE590101C          ; 020EA5DC
-	.word    0xE1D108F8          ; 020EA5E0
-	.word    0xE2800001          ; 020EA5E4
-	.word    0xE1C108B8          ; 020EA5E8
-	.word    0xE8BD81F8          ; 020EA5EC
-	.word    0xE3500001          ; 020EA5F0
-	.word    0x128DD084          ; 020EA5F4
-	.word    0x18BD81F8          ; 020EA5F8
-	.word    0xE1C148BA          ; 020EA5FC
-	.hword   0x0000              ; 020EA600
-.loc_020EA602:
-	b        .loc_020EA130            ; 020EA602 95e5
-	.word    0xE1A07004          ; 020EA604
-	.word    0xE590001C          ; 020EA608
-	.word    0xE1D009F0          ; 020EA60C
-	.word    0xE3500000          ; 020EA610
-	.word    0x1A000043          ; 020EA614
-	.word    0xE3A06001          ; 020EA618
-	.word    0xE28D0018          ; 020EA61C
-	.word    0xE1A01006          ; 020EA620
-	.word    0xEBFF7FA4          ; 020EA624
-	.word    0xE2461002          ; 020EA628
-	.word    0xE1500001          ; 020EA62C
-	.word    0x0A000014          ; 020EA630
-	.word    0xE3500000          ; 020EA634
-	.word    0x0A000002          ; 020EA638
-	.word    0xE3500001          ; 020EA63C
-	.word    0x0A000008          ; 020EA640
-	.word    0xEA00000F          ; 020EA644
-	.word    0xE5951000          ; 020EA648
-	.word    0xE2840001          ; 020EA64C
-	.word    0xE1A00800          ; 020EA650
-	.word    0xE591101C          ; 020EA654
-	.word    0xE1A07840          ; 020EA658
-	.word    0xE1A08007          ; 020EA65C
-	.word    0xE1C168BA          ; 020EA660
-	.word    0xEA000007          ; 020EA664
-	.word    0xE5951000          ; 020EA668
-	.word    0xE2840001          ; 020EA66C
-	.word    0xE1A00800          ; 020EA670
-	.word    0xE1A07840          ; 020EA674
-	.word    0xE591001C          ; 020EA678
-	.hword   0x1002              ; 020EA67C
-.loc_020EA67E:
-	b        .loc_020EADC2            ; 020EA67E a0e3
-	.word    0xE1A04007          ; 020EA680
-	.word    0xE1C018BA          ; 020EA684
-	.word    0xE3570000          ; 020EA688
-	.word    0x1A000014          ; 020EA68C
-	.word    0xEBFE3F4A          ; 020EA690
-	.word    0xE3100C02          ; 020EA694
-	.word    0x0A000007          ; 020EA698
-	.word    0xE5951000          ; 020EA69C
-	.word    0xE2880001          ; 020EA6A0
-	.word    0xE591101C          ; 020EA6A4
-	.word    0xE1A00800          ; 020EA6A8
-	.word    0xE3A02001          ; 020EA6AC
-	.word    0xE1C128BA          ; 020EA6B0
-	.word    0xE1A08840          ; 020EA6B4
-	.word    0xEA000009          ; 020EA6B8
-	.word    0xEBFE3F3F          ; 020EA6BC
-	.word    0xE3100C01          ; 020EA6C0
-	.word    0x0A000006          ; 020EA6C4
-	.word    0xE5951000          ; 020EA6C8
-	.word    0xE2840001          ; 020EA6CC
-	.word    0xE591101C          ; 020EA6D0
-	.word    0xE1A00800          ; 020EA6D4
-	.word    0xE3A02002          ; 020EA6D8
-	.word    0xE1C128BA          ; 020EA6DC
-	.word    0xE1A04840          ; 020EA6E0
-	.word    0xE3580000          ; 020EA6E4
-	.word    0x0A000005          ; 020EA6E8
-	.word    0xE5950000          ; 020EA6EC
-	.word    0xE590001C          ; 020EA6F0
-	.word    0xE1D008FC          ; 020EA6F4
-	.word    0xE3500000          ; 020EA6F8
-	.word    0x1A000000          ; 020EA6FC
-	.word    0xEA000006          ; 020EA700
-	.word    0xE3540000          ; 020EA704
-	.word    0x0A000006          ; 020EA708
-	.word    0xE5950000          ; 020EA70C
-	.word    0xE590001C          ; 020EA710
-	.word    0xE1D008FE          ; 020EA714
-	.word    0xE3500000          ; 020EA718
-	.word    0x1A000001          ; 020EA71C
-	.word    0xE3A00008          ; 020EA720
-	.word    0xEBFE86AA          ; 020EA724
-	.word    0xE5950000          ; 020EA728
-	.word    0xE590001C          ; 020EA72C
-	.word    0xE1C088BC          ; 020EA730
-	.word    0xE5950000          ; 020EA734
-	.hword   0x001C              ; 020EA738
-.loc_020EA73A:
-	b        .loc_020EA25E            ; 020EA73A 90e5
-	.word    0xE1C048BE          ; 020EA73C
-	.word    0xE28DD084          ; 020EA740
-	.word    0xE8BD81F8          ; 020EA744
+	.arm
+	push     {r3, r4, r5, r6, r7, r8, lr} ; 020EA380 f8412de9
+	sub      sp, sp, #0x84            ; 020EA384 84d04de2
+	ldr      r5, [pc, #0x3b8]         ; 020EA388 b8539fe5
+	; ptr 0x02144A04
+	ldr      r4, [pc, #0x3b8]         ; 020EA38C b8439fe5
+	add      r3, sp, #0x18            ; 020EA390 18308de2
+	mov      r2, #6                   ; 020EA394 0620a0e3
+.loc_020EA398:
+	ldrh     r0, [r4, #2]             ; 020EA398 b200d4e1
+	ldrh     r1, [r4], #4             ; 020EA39C b410d4e0
+	subs     r2, r2, #1               ; 020EA3A0 012052e2
+	strh     r0, [r3, #2]             ; 020EA3A4 b200c3e1
+	strh     r1, [r3], #4             ; 020EA3A8 b410c3e0
+	bne      .loc_020EA398            ; 020EA3AC f9ffff1a
+	ldr      r2, [r5]                 ; 020EA3B0 002095e5
+	mov      r4, #0                   ; 020EA3B4 0040a0e3
+	ldr      r1, [r2, #0x1c]          ; 020EA3B8 1c1092e5
+	mov      r8, r4                   ; 020EA3BC 0480a0e1
+	ldrsh    r0, [r1, #0x88]          ; 020EA3C0 f808d1e1
+	cmp      r0, #0                   ; 020EA3C4 000050e3
+	bne      .loc_020EA5F0            ; 020EA3C8 8800001a
+	mov      r0, #4                   ; 020EA3CC 0400a0e3
+	mov      r7, #1                   ; 020EA3D0 0170a0e3
+	mov      r1, #0x1e                ; 020EA3D4 1e10a0e3
+	strh     r4, [sp, #0x10]          ; 020EA3D8 b041cde1
+	strh     r4, [sp, #0x12]          ; 020EA3DC b241cde1
+	strh     r0, [sp, #0x16]          ; 020EA3E0 b601cde1
+	mov      r6, #0x6c                ; 020EA3E4 6c60a0e3
+	strh     r7, [sp, #0xc]           ; 020EA3E8 bc70cde1
+	strh     r1, [sp, #0x14]          ; 020EA3EC b411cde1
+	ldr      r1, [r2, #0x1c]          ; 020EA3F0 1c1092e5
+	mov      r0, r6                   ; 020EA3F4 0600a0e1
+	ldrsh    r1, [r1, #0x10]          ; 020EA3F8 f011d1e1
+	strh     r1, [sp, #0xe]           ; 020EA3FC be10cde1
+	bl       ImageLoad                ; 020EA400 4877feeb
+	ldr      r0, [r5]                 ; 020EA404 000095e5
+	add      r1, sp, #0x10            ; 020EA408 10108de2
+	ldr      r8, [r0, #0x1c]          ; 020EA40C 1c8090e5
+	add      r0, sp, #0xc             ; 020EA410 0c008de2
+	ldrsh    r3, [r8, #8]             ; 020EA414 f830d8e1
+	mov      r2, r6                   ; 020EA418 0620a0e1
+	and      r3, r3, #0xff            ; 020EA41C ff3003e2
+	str      r3, [sp]                 ; 020EA420 00308de5
+	str      r1, [sp, #4]             ; 020EA424 04108de5
+	str      r0, [sp, #8]             ; 020EA428 08008de5
+	ldrsh    r3, [r8, #0xe]           ; 020EA42C fe30d8e1
+	ldm      r8, {r0, r1}             ; 020EA430 030098e8
+	bl       Sub_02087A48             ; 020EA434 8375feeb
+	mov      r0, r6                   ; 020EA438 0600a0e1
+	bl       Sub_020881FC             ; 020EA43C 6e77feeb
+	ldr      r0, [r5]                 ; 020EA440 000095e5
+	sub      r6, r6, #0x6d            ; 020EA444 6d6046e2
+	ldr      r1, [r0, #0x1c]          ; 020EA448 1c1090e5
+	mov      ip, #0xc                 ; 020EA44C 0cc0a0e3
+	ldr      r1, [r1]                 ; 020EA450 001091e5
+	mov      r2, #0xa                 ; 020EA454 0a20a0e3
+	str      r1, [sp, #0x54]          ; 020EA458 54108de5
+	ldr      r3, [r0, #0x1c]          ; 020EA45C 1c3090e5
+	ldr      r8, [r3, #4]             ; 020EA460 048093e5
+	add      r1, sp, #0x54            ; 020EA464 54108de2
+	str      r4, [sp, #0x5c]          ; 020EA468 5c408de5
+	str      r6, [sp, #0x60]          ; 020EA46C 60608de5
+	str      r8, [sp, #0x58]          ; 020EA470 58808de5
+	ldrsh    r8, [r3, #8]             ; 020EA474 f880d3e1
+	and      r8, r8, #0xff            ; 020EA478 ff8008e2
+	str      r7, [sp, #0x68]          ; 020EA47C 68708de5
+	str      ip, [sp, #0x6c]          ; 020EA480 6cc08de5
+	str      r8, [sp, #0x64]          ; 020EA484 64808de5
+	ldrsh    r8, [r3, #0xe]           ; 020EA488 fe80d3e1
+	strh     r2, [sp, #0x74]          ; 020EA48C b427cde1
+	add      r2, r8, #0x16            ; 020EA490 162088e2
+	mov      ip, #0xb                 ; 020EA494 0bc0a0e3
+	strh     ip, [sp, #0x78]          ; 020EA498 b8c7cde1
+	mov      r3, #2                   ; 020EA49C 0230a0e3
+	mov      ip, #0xc                 ; 020EA4A0 0cc0a0e3
+	strh     r3, [sp, #0x76]          ; 020EA4A4 b637cde1
+	str      r2, [sp, #0x70]          ; 020EA4A8 70208de5
+	ldr      r2, [r0, #0x1c]          ; 020EA4AC 1c2090e5
+	ldrsh    r2, [r2, #0x10]          ; 020EA4B0 f021d2e1
+	add      r2, r2, #1               ; 020EA4B4 012082e2
+	strh     r3, [sp, #0x7c]          ; 020EA4B8 bc37cde1
+	strh     r2, [sp, #0x7a]          ; 020EA4BC ba27cde1
+	ldr      r0, [r0, #0x1c]          ; 020EA4C0 1c0090e5
+	add      r0, r0, #0x20            ; 020EA4C4 200080e2
+	bl       Thunk_02088E5C           ; 020EA4C8 637afeeb
+	ldr      r0, [r5]                 ; 020EA4CC 000095e5
+	mov      r1, r4                   ; 020EA4D0 0410a0e1
+	ldr      r8, [r0, #0x1c]          ; 020EA4D4 1c8090e5
+	mov      r2, r4                   ; 020EA4D8 0420a0e1
+	str      r6, [sp]                 ; 020EA4DC 00608de5
+	add      r0, r8, #0x70            ; 020EA4E0 700088e2
+	str      r0, [sp, #4]             ; 020EA4E4 04008de5
+	add      r0, r8, #0x20            ; 020EA4E8 200088e2
+	mov      r3, r4                   ; 020EA4EC 0430a0e1
+	bl       CanvasDrawText           ; 020EA4F0 617bfeeb
+	add      r0, r8, #0x20            ; 020EA4F4 200088e2
+	bl       CanvasUpload             ; 020EA4F8 697bfeeb
+	ldr      r0, [r5]                 ; 020EA4FC 000095e5
+	mov      r1, #0x61                ; 020EA500 6110a0e3
+	ldr      r0, [r0, #0x1c]          ; 020EA504 1c0090e5
+	mov      r8, #0                   ; 020EA508 0080a0e3
+	ldr      r0, [r0]                 ; 020EA50C 000090e5
+	mov      r6, #0xba                ; 020EA510 ba60a0e3
+	cmp      r0, #1                   ; 020EA514 010050e3
+	mov      r0, #0x20                ; 020EA518 2000a0e3
+	str      r1, [sp, #0x30]          ; 020EA51C 30108de5
+	strb     r0, [sp, #0x48]          ; 020EA520 4800cde5
+	ldr      r0, [r5]                 ; 020EA524 000095e5
+	moveq    r4, r7                   ; 020EA528 0740a001
+	ldr      r2, [r0, #0x1c]          ; 020EA52C 1c2090e5
+	mov      r1, #0x4e                ; 020EA530 4e10a0e3
+	ldrsh    r2, [r2, #0xc]           ; 020EA534 fc20d2e1
+	add      r7, sp, #0x30            ; 020EA538 30708de2
+	str      r1, [sp, #0x34]          ; 020EA53C 34108de5
+	strb     r2, [sp, #0x49]          ; 020EA540 4920cde5
+	ldr      r2, [r0, #0x1c]          ; 020EA544 1c2090e5
+	mov      r1, r6                   ; 020EA548 0610a0e1
+	ldrsh    r3, [r2, #0x10]          ; 020EA54C f031d2e1
+	mov      r2, r4                   ; 020EA550 0420a0e1
+	lsl      r3, r3, #3               ; 020EA554 8331a0e1
+	add      r3, r3, #0x10            ; 020EA558 103083e2
+	str      r3, [sp, #0x38]          ; 020EA55C 38308de5
+	ldr      r0, [r0, #0x1c]          ; 020EA560 1c0090e5
+	str      r8, [sp]                 ; 020EA564 00808de5
+	str      r7, [sp, #4]             ; 020EA568 04708de5
+	ldrsh    r3, [r0, #0xa]           ; 020EA56C fa30d0e1
+	add      r0, r0, #0x18            ; 020EA570 180080e2
+	and      r3, r3, #0xff            ; 020EA574 ff3003e2
+	bl       Sub_020CA7D4             ; 020EA578 9580ffeb
+	mov      r0, #0xb2                ; 020EA57C b200a0e3
+	str      r0, [sp, #0x34]          ; 020EA580 34008de5
+	ldr      r3, [r5]                 ; 020EA584 003095e5
+	mov      r1, r6                   ; 020EA588 0610a0e1
+	ldr      r0, [r3, #0x1c]          ; 020EA58C 1c0093e5
+	mov      r2, r4                   ; 020EA590 0420a0e1
+	ldrsh    r0, [r0, #0x10]          ; 020EA594 f001d0e1
+	lsl      r0, r0, #3               ; 020EA598 8001a0e1
+	add      r0, r0, #0x10            ; 020EA59C 100080e2
+	str      r0, [sp, #0x38]          ; 020EA5A0 38008de5
+	ldr      r0, [r3, #0x1c]          ; 020EA5A4 1c0093e5
+	str      r8, [sp]                 ; 020EA5A8 00808de5
+	str      r7, [sp, #4]             ; 020EA5AC 04708de5
+	ldrsh    r3, [r0, #0xa]           ; 020EA5B0 fa30d0e1
+	add      r0, r0, #0x1c            ; 020EA5B4 1c0080e2
+	and      r3, r3, #0xff            ; 020EA5B8 ff3003e2
+	bl       Sub_020CA7D4             ; 020EA5BC 8480ffeb
+	ldr      r0, [r5]                 ; 020EA5C0 000095e5
+	mov      r1, #1                   ; 020EA5C4 0110a0e3
+	ldr      r0, [r0, #0x1c]          ; 020EA5C8 1c0090e5
+	add      r0, r0, #0x1c            ; 020EA5CC 1c0080e2
+	bl       Sub_020CA930             ; 020EA5D0 d680ffeb
+	ldr      r0, [r5]                 ; 020EA5D4 000095e5
+	add      sp, sp, #0x84            ; 020EA5D8 84d08de2
+	ldr      r1, [r0, #0x1c]          ; 020EA5DC 1c1090e5
+	ldrsh    r0, [r1, #0x88]          ; 020EA5E0 f808d1e1
+	add      r0, r0, #1               ; 020EA5E4 010080e2
+	strh     r0, [r1, #0x88]          ; 020EA5E8 b808c1e1
+	pop      {r3, r4, r5, r6, r7, r8, pc} ; 020EA5EC f881bde8
+.loc_020EA5F0:
+	cmp      r0, #1                   ; 020EA5F0 010050e3
+	addne    sp, sp, #0x84            ; 020EA5F4 84d08d12
+	popne    {r3, r4, r5, r6, r7, r8, pc} ; 020EA5F8 f881bd18
+	strh     r4, [r1, #0x8a]          ; 020EA5FC ba48c1e1
+	ldr      r0, [r5]                 ; 020EA600 000095e5
+	mov      r7, r4                   ; 020EA604 0470a0e1
+	ldr      r0, [r0, #0x1c]          ; 020EA608 1c0090e5
+	ldrsh    r0, [r0, #0x90]          ; 020EA60C f009d0e1
+	cmp      r0, #0                   ; 020EA610 000050e3
+	bne      .loc_020EA728            ; 020EA614 4300001a
+	mov      r6, #1                   ; 020EA618 0160a0e3
+	add      r0, sp, #0x18            ; 020EA61C 18008de2
+	mov      r1, r6                   ; 020EA620 0610a0e1
+	bl       Sub_020CA4BC             ; 020EA624 a47fffeb
+	sub      r1, r6, #2               ; 020EA628 021046e2
+	cmp      r0, r1                   ; 020EA62C 010050e1
+	beq      .loc_020EA688            ; 020EA630 1400000a
+	cmp      r0, #0                   ; 020EA634 000050e3
+	beq      .loc_020EA648            ; 020EA638 0200000a
+	cmp      r0, #1                   ; 020EA63C 010050e3
+	beq      .loc_020EA668            ; 020EA640 0800000a
+	b        .loc_020EA688            ; 020EA644 0f0000ea
+.loc_020EA648:
+	ldr      r1, [r5]                 ; 020EA648 001095e5
+	add      r0, r4, #1               ; 020EA64C 010084e2
+	lsl      r0, r0, #0x10            ; 020EA650 0008a0e1
+	ldr      r1, [r1, #0x1c]          ; 020EA654 1c1091e5
+	asr      r7, r0, #0x10            ; 020EA658 4078a0e1
+	mov      r8, r7                   ; 020EA65C 0780a0e1
+	strh     r6, [r1, #0x8a]          ; 020EA660 ba68c1e1
+	b        .loc_020EA688            ; 020EA664 070000ea
+.loc_020EA668:
+	ldr      r1, [r5]                 ; 020EA668 001095e5
+	add      r0, r4, #1               ; 020EA66C 010084e2
+	lsl      r0, r0, #0x10            ; 020EA670 0008a0e1
+	asr      r7, r0, #0x10            ; 020EA674 4078a0e1
+	ldr      r0, [r1, #0x1c]          ; 020EA678 1c0091e5
+	mov      r1, #2                   ; 020EA67C 0210a0e3
+	mov      r4, r7                   ; 020EA680 0740a0e1
+	strh     r1, [r0, #0x8a]          ; 020EA684 ba18c0e1
+.loc_020EA688:
+	cmp      r7, #0                   ; 020EA688 000057e3
+	bne      .loc_020EA6E4            ; 020EA68C 1400001a
+	bl       PadGetPressed            ; 020EA690 4a3ffeeb
+	tst      r0, #0x200               ; 020EA694 020c10e3
+	beq      .loc_020EA6BC            ; 020EA698 0700000a
+	ldr      r1, [r5]                 ; 020EA69C 001095e5
+	add      r0, r8, #1               ; 020EA6A0 010088e2
+	ldr      r1, [r1, #0x1c]          ; 020EA6A4 1c1091e5
+	lsl      r0, r0, #0x10            ; 020EA6A8 0008a0e1
+	mov      r2, #1                   ; 020EA6AC 0120a0e3
+	strh     r2, [r1, #0x8a]          ; 020EA6B0 ba28c1e1
+	asr      r8, r0, #0x10            ; 020EA6B4 4088a0e1
+	b        .loc_020EA6E4            ; 020EA6B8 090000ea
+.loc_020EA6BC:
+	bl       PadGetPressed            ; 020EA6BC 3f3ffeeb
+	tst      r0, #0x100               ; 020EA6C0 010c10e3
+	beq      .loc_020EA6E4            ; 020EA6C4 0600000a
+	ldr      r1, [r5]                 ; 020EA6C8 001095e5
+	add      r0, r4, #1               ; 020EA6CC 010084e2
+	ldr      r1, [r1, #0x1c]          ; 020EA6D0 1c1091e5
+	lsl      r0, r0, #0x10            ; 020EA6D4 0008a0e1
+	mov      r2, #2                   ; 020EA6D8 0220a0e3
+	strh     r2, [r1, #0x8a]          ; 020EA6DC ba28c1e1
+	asr      r4, r0, #0x10            ; 020EA6E0 4048a0e1
+.loc_020EA6E4:
+	cmp      r8, #0                   ; 020EA6E4 000058e3
+	beq      .loc_020EA704            ; 020EA6E8 0500000a
+	ldr      r0, [r5]                 ; 020EA6EC 000095e5
+	ldr      r0, [r0, #0x1c]          ; 020EA6F0 1c0090e5
+	ldrsh    r0, [r0, #0x8c]          ; 020EA6F4 fc08d0e1
+	cmp      r0, #0                   ; 020EA6F8 000050e3
+	bne      .loc_020EA704            ; 020EA6FC 0000001a
+	b        .loc_020EA720            ; 020EA700 060000ea
+.loc_020EA704:
+	cmp      r4, #0                   ; 020EA704 000054e3
+	beq      .loc_020EA728            ; 020EA708 0600000a
+	ldr      r0, [r5]                 ; 020EA70C 000095e5
+	ldr      r0, [r0, #0x1c]          ; 020EA710 1c0090e5
+	ldrsh    r0, [r0, #0x8e]          ; 020EA714 fe08d0e1
+	cmp      r0, #0                   ; 020EA718 000050e3
+	bne      .loc_020EA728            ; 020EA71C 0100001a
+.loc_020EA720:
+	mov      r0, #8                   ; 020EA720 0800a0e3
+	bl       SoundEffectPlay          ; 020EA724 aa86feeb
+.loc_020EA728:
+	ldr      r0, [r5]                 ; 020EA728 000095e5
+	ldr      r0, [r0, #0x1c]          ; 020EA72C 1c0090e5
+	strh     r8, [r0, #0x8c]          ; 020EA730 bc88c0e1
+	ldr      r0, [r5]                 ; 020EA734 000095e5
+	ldr      r0, [r0, #0x1c]          ; 020EA738 1c0090e5
+	strh     r4, [r0, #0x8e]          ; 020EA73C be48c0e1
+	add      sp, sp, #0x84            ; 020EA740 84d08de2
+	pop      {r3, r4, r5, r6, r7, r8, pc} ; 020EA744 f881bde8
+	.word    0x0223B530          ; 020EA748
+	.word    0x02144A04          ; 020EA74C
 
 
-Sub_020EA748::
-; Leaf function (calls nothing)
-; thumb at 0x020EA748, 0x8 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r4, r5, lr}             ; 020EA748 30b5
-	lsls     r3, r4, #8               ; 020EA74A 2302
-	ldr      r2, [pc, #0x10]          ; 020EA74C 044a
-	lsls     r4, r2, #8               ; 020EA74E 1402
-
-
-Sub_020EA750::
-; General logic (not yet identified)
-; arm at 0x020EA750, 0x2C bytes
-; calls: Sub_020EB2D0
+FarmInit::
+; Uses multiply instructions
+; Contains a loop
+; arm at 0x020EA750, 0xC4 bytes
+; calls: NewSub_020EB2D0, NewSub_020EABD4
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 020EA750 f0472de9
@@ -5135,97 +4902,67 @@ Sub_020EA750::
 	mov      r8, r6                   ; 020EA768 0680a0e1
 	mov      sl, r6                   ; 020EA76C 06a0a0e1
 	mov      r5, r6                   ; 020EA770 0650a0e1
-	bl       Sub_020EB2D0             ; 020EA774 d50200eb
+	bl       NewSub_020EB2D0          ; 020EA774 d50200eb
 	mvn      r0, #0                   ; 020EA778 0000e0e3
-
-
-Sub_020EA77C::
-; Uses multiply instructions
-; Leaf function (calls nothing)
-; arm at 0x020EA77C, 0x10 bytes
-; called from 1 known site(s)
-	.arm
+.loc_020EA77C:
 	mov      r1, #0xd0                ; 020EA77C d010a0e3
 	mla      r1, r6, r1, r7           ; 020EA780 967121e0
 	mov      r3, r5                   ; 020EA784 0530a0e1
 	str      r5, [r1, #4]             ; 020EA788 045081e5
-
-
-Sub_020EA78C::
-; General logic (not yet identified)
-; arm at 0x020EA78C, 0x20 bytes
-; calls: Sub_020EA78C
-; called from 1 known site(s)
-	.arm
+.loc_020EA78C:
 	add      r2, r1, r3, lsl #3       ; 020EA78C 832181e0
 	str      r4, [r2, #0x1c]          ; 020EA790 1c4082e5
 	add      r3, r3, #1               ; 020EA794 013083e2
 	str      r4, [r2, #0x20]          ; 020EA798 204082e5
-.loc_020EA79C:
 	cmp      r3, #8                   ; 020EA79C 080053e3
-	blt      Sub_020EA78C             ; 020EA7A0 f9ffffba
+	blt      .loc_020EA78C            ; 020EA7A0 f9ffffba
 	mov      ip, r4                   ; 020EA7A4 04c0a0e1
 	mov      r2, #0xc                 ; 020EA7A8 0c20a0e3
-
-
-Sub_020EA7AC::
-; Uses multiply instructions
-; arm at 0x020EA7AC, 0x1C bytes
-; calls: Sub_020EA7AC
-; called from 1 known site(s)
-	.arm
+.loc_020EA7AC:
 	mla      r3, ip, r2, r1           ; 020EA7AC 9c1223e0
 	add      ip, ip, #1               ; 020EA7B0 01c08ce2
 	strh     r0, [r3, #0x5e]          ; 020EA7B4 be05c3e1
 	cmp      ip, #6                   ; 020EA7B8 06005ce3
-	blt      Sub_020EA7AC             ; 020EA7BC faffffba
+	blt      .loc_020EA7AC            ; 020EA7BC faffffba
 	mov      r3, sl                   ; 020EA7C0 0a30a0e1
 	strb     r0, [r1, #0xa4]          ; 020EA7C4 a400c1e5
-
-
-Sub_020EA7C8::
-; General logic (not yet identified)
-; arm at 0x020EA7C8, 0x1C bytes
-; calls: Sub_020EA7C8
-; called from 1 known site(s)
-	.arm
+.loc_020EA7C8:
 	add      r2, r1, r3               ; 020EA7C8 032081e0
 	add      r3, r3, #1               ; 020EA7CC 013083e2
 	strb     sb, [r2, #0xa6]          ; 020EA7D0 a690c2e5
 	cmp      r3, #9                   ; 020EA7D4 090053e3
-	blt      Sub_020EA7C8             ; 020EA7D8 faffffba
+	blt      .loc_020EA7C8            ; 020EA7D8 faffffba
 	mov      r3, sb                   ; 020EA7DC 0930a0e1
 	strb     r0, [r1, #0xa5]          ; 020EA7E0 a500c1e5
-
-
-Sub_020EA7E4::
-; General logic (not yet identified)
-; arm at 0x020EA7E4, 0x38 bytes
-; calls: Sub_020EA7E4, Sub_020EA77C, Sub_020EABD4
-; called from 1 known site(s)
-	.arm
+.loc_020EA7E4:
 	add      r2, r1, r3               ; 020EA7E4 032081e0
 	add      r3, r3, #1               ; 020EA7E8 013083e2
 	strb     r8, [r2, #0xaf]          ; 020EA7EC af80c2e5
 	cmp      r3, #9                   ; 020EA7F0 090053e3
-	blt      Sub_020EA7E4             ; 020EA7F4 faffffba
+	blt      .loc_020EA7E4            ; 020EA7F4 faffffba
 	add      r6, r6, #1               ; 020EA7F8 016086e2
 	cmp      r6, #4                   ; 020EA7FC 040056e3
-	blt      Sub_020EA77C             ; 020EA800 ddffffba
+	blt      .loc_020EA77C            ; 020EA800 ddffffba
 	mov      r0, r7                   ; 020EA804 0700a0e1
-	bl       Sub_020EABD4             ; 020EA808 f10000eb
+	bl       NewSub_020EABD4          ; 020EA808 f10000eb
 	mov      r0, #1                   ; 020EA80C 0100a0e3
 	pop      {r4, r5, r6, r7, r8, sb, sl, pc} ; 020EA810 f087bde8
-	.hword   0x0000              ; 020EA814
-	.thumb
-.loc_020EA816:
-	b        .loc_020EA33A            ; 020EA816 90e5
-	.word    0xE12FFF1E          ; 020EA818
+
+
+Thunk_020EA814::
+; Thunk/veneer: forwards control to another routine
+; arm at 0x020EA814, 0x8 bytes
+; called from 0 known site(s)
+	.arm
+	ldr      r0, [r0]                 ; 020EA814 000090e5
+	bx       lr                       ; 020EA818 1eff2fe1
 
 
 Sub_020EA81C::
-; Leaf function (calls nothing)
-; arm at 0x020EA81C, 0x2C bytes
+; Uses multiply instructions
+; Contains a loop
+; arm at 0x020EA81C, 0xDC bytes
+; calls: Sub_0201B7F0, Sub_020E9B74
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 020EA81C f8402de9
@@ -5239,14 +4976,7 @@ Sub_020EA81C::
 	mov      r3, #0                   ; 020EA83C 0030a0e3
 	mov      r6, r3                   ; 020EA840 0360a0e1
 	mov      r0, #0xd0                ; 020EA844 d000a0e3
-
-
-Sub_020EA848::
-; Uses multiply instructions
-; arm at 0x020EA848, 0xB0 bytes
-; calls: Sub_020EA848, Sub_0201B7F0, Sub_020E9B74
-; called from 1 known site(s)
-	.arm
+.loc_020EA848:
 	ldr      r2, [r4]                 ; 020EA848 002094e5
 	mla      r1, r2, r0, r4           ; 020EA84C 924021e0
 	add      r1, r1, r3, lsl #3       ; 020EA850 831181e0
@@ -5254,7 +4984,7 @@ Sub_020EA848::
 	add      r3, r3, #1               ; 020EA858 013083e2
 	str      r6, [r1, #0x20]          ; 020EA85C 206081e5
 	cmp      r3, #8                   ; 020EA860 080053e3
-	blt      Sub_020EA848             ; 020EA864 f7ffffba
+	blt      .loc_020EA848            ; 020EA864 f7ffffba
 	ldr      r1, [r4]                 ; 020EA868 001094e5
 	mov      r5, #0xd0                ; 020EA86C d050a0e3
 	mla      r0, r1, r5, r4           ; 020EA870 914520e0
@@ -5282,98 +5012,64 @@ Sub_020EA848::
 	mov      r1, r7                   ; 020EA8C4 0710a0e1
 	mov      r3, #0x12                ; 020EA8C8 1230a0e3
 	bl       Sub_020E9B74             ; 020EA8CC a8fcffeb
-	.thumb
-.loc_020EA8D0:
-	asrs     r0, r0, #0x20            ; 020EA8D0 0010
-	b        .loc_020EA3FE            ; 020EA8D2 94e5
-	.word    0xE0204591          ; 020EA8D4
-	.word    0xE5806004          ; 020EA8D8
-	.word    0xE5940000          ; 020EA8DC
-	.word    0xE2800001          ; 020EA8E0
-	.word    0xE5840000          ; 020EA8E4
-	.word    0xE2400001          ; 020EA8E8
-	.word    0xE28DD020          ; 020EA8EC
-	.word    0xE8BD80F8          ; 020EA8F0
+	ldr      r1, [r4]                 ; 020EA8D0 001094e5
+	mla      r0, r1, r5, r4           ; 020EA8D4 914520e0
+	str      r6, [r0, #4]             ; 020EA8D8 046080e5
+	ldr      r0, [r4]                 ; 020EA8DC 000094e5
+	add      r0, r0, #1               ; 020EA8E0 010080e2
+	str      r0, [r4]                 ; 020EA8E4 000084e5
+	sub      r0, r0, #1               ; 020EA8E8 010040e2
+	add      sp, sp, #0x20            ; 020EA8EC 20d08de2
+	pop      {r3, r4, r5, r6, r7, pc} ; 020EA8F0 f880bde8
 	.word    0x0215AF78          ; 020EA8F4
 
 
 Sub_020EA8F8::
-; General logic (not yet identified)
-; arm at 0x020EA8F8, 0x18 bytes
-; calls: Thunk_020EA910, Sub_020EA918
+; Uses multiply instructions
+; Leaf function (calls nothing)
+; arm at 0x020EA8F8, 0x30 bytes
 ; called from 1 known site(s)
 	.arm
 	cmp      r1, #0                   ; 020EA8F8 000051e3
-	blt      Thunk_020EA910           ; 020EA8FC 030000ba
+	blt      .loc_020EA910            ; 020EA8FC 030000ba
 	cmp      r1, #4                   ; 020EA900 040051e3
 	ldrle    r2, [r0]                 ; 020EA904 002090d5
 	cmple    r1, r2                   ; 020EA908 020051d1
-	blt      Sub_020EA918             ; 020EA90C 010000ba
-
-
-Thunk_020EA910::
-; Thunk/veneer: forwards control to another routine
-; arm at 0x020EA910, 0x8 bytes
-; called from 1 known site(s)
-	.arm
+	blt      .loc_020EA918            ; 020EA90C 010000ba
+.loc_020EA910:
 	mov      r0, #0                   ; 020EA910 0000a0e3
 	bx       lr                       ; 020EA914 1eff2fe1
-
-
-Sub_020EA918::
-; Uses multiply instructions
-; Leaf function (calls nothing)
-; arm at 0x020EA918, 0x10 bytes
-; called from 1 known site(s)
-	.arm
+.loc_020EA918:
 	add      r2, r0, #8               ; 020EA918 082080e2
 	mov      r0, #0xd0                ; 020EA91C d000a0e3
 	mla      r0, r1, r0, r2           ; 020EA920 912020e0
 	bx       lr                       ; 020EA924 1eff2fe1
 
 
-Sub_020EA928::
-; General logic (not yet identified)
-; arm at 0x020EA928, 0x1C bytes
-; calls: Sub_020EA944, Sub_020EA94C
+FarmSub_020EA928::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
+; Uses multiply instructions
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x020EA928, 0x6C bytes, class: memcpy
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020EA928 10402de9
 	cmp      r1, #0                   ; 020EA92C 000051e3
-	blt      Sub_020EA944             ; 020EA930 030000ba
+	blt      .loc_020EA944            ; 020EA930 030000ba
 	cmp      r1, #4                   ; 020EA934 040051e3
 	ldrle    ip, [r0]                 ; 020EA938 00c090d5
 	cmple    r1, ip                   ; 020EA93C 0c0051d1
-	blt      Sub_020EA94C             ; 020EA940 010000ba
-
-
-Sub_020EA944::
-; General logic (not yet identified)
-; arm at 0x020EA944, 0x8 bytes
-; called from 1 known site(s)
-	.arm
+	blt      .loc_020EA94C            ; 020EA940 010000ba
+.loc_020EA944:
 	mov      r0, #0                   ; 020EA944 0000a0e3
 	pop      {r4, pc}                 ; 020EA948 1080bde8
-
-
-Sub_020EA94C::
-; Uses multiply instructions
-; Leaf function (calls nothing)
-; arm at 0x020EA94C, 0x10 bytes
-; called from 1 known site(s)
-	.arm
+.loc_020EA94C:
 	add      ip, r0, #4               ; 020EA94C 04c080e2
 	mov      r0, #0xd0                ; 020EA950 d000a0e3
 	mla      lr, r1, r0, ip           ; 020EA954 91c02ee0
 	mov      r4, #0                   ; 020EA958 0040a0e3
-
-
-Sub_020EA95C::
-; General logic (not yet identified)
-; arm at 0x020EA95C, 0x38 bytes
-; calls: Sub_020EA95C
-; called from 1 known site(s)
-	.arm
+.loc_020EA95C:
 	add      r1, lr, r4, lsl #3       ; 020EA95C 84118ee0
 	ldr      r0, [r1, #0x1c]          ; 020EA960 1c0091e5
 	ldr      ip, [r1, #0x18]          ; 020EA964 18c091e5
@@ -5385,92 +5081,104 @@ Sub_020EA95C::
 	popeq    {r4, pc}                 ; 020EA97C 1080bd08
 	add      r4, r4, #1               ; 020EA980 014084e2
 	cmp      r4, #8                   ; 020EA984 080054e3
-	blt      Sub_020EA95C             ; 020EA988 f3ffffba
+	blt      .loc_020EA95C            ; 020EA988 f3ffffba
 	mov      r0, #0                   ; 020EA98C 0000a0e3
 	pop      {r4, pc}                 ; 020EA990 1080bde8
 
 
 Sub_020EA994::
+; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x020EA994, 0x148 bytes
+; Contains a loop
+; arm at 0x020EA994, 0xC8 bytes
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 020EA994 f8432de9
 	mov      r5, #0                   ; 020EA998 0050a0e3
 	cmp      r1, #0                   ; 020EA99C 000051e3
 	ldrlt    r8, [r0]                 ; 020EA9A0 008090b5
-	.thumb
-	asrs     r5, r0, #0x20            ; 020EA9A4 0510
-	cbz      r0, #0x20ea9d2           ; 020EA9A6 a0b1
-	movs     r5, r0                   ; 020EA9A8 0500
-	rev      r0, r0                   ; 020EA9AA 00ba
-	ands     r0, r0                   ; 020EA9AC 0040
-	b        .loc_020EA4D2            ; 020EA9AE 90e5
-	.word    0xE1510004          ; 020EA9B0
-	.word    0xB2818001          ; 020EA9B4
-	.word    0xBA000001          ; 020EA9B8
-	.word    0xE1A00005          ; 020EA9BC
-	.word    0xE8BD83F8          ; 020EA9C0
-	.word    0xE1510008          ; 020EA9C4
-	.hword   0x0021              ; 020EA9C8
-.loc_020EA9CA:
-	add      r2, sp, #0               ; 020EA9CA 00aa
-	str      r4, [r0]                 ; 020EA9CC 0460
-	b        .loc_020EAED2            ; 020EA9CE 80e2
-	.word    0xE3A000D0          ; 020EA9D0
-	.word    0xE0276091          ; 020EA9D4
-	.word    0xE1A09005          ; 020EA9D8
-	.word    0xE0874189          ; 020EA9DC
-	.word    0xE594C01C          ; 020EA9E0
-	.word    0xE594E018          ; 020EA9E4
-	.word    0xE153000C          ; 020EA9E8
-	.word    0x0152000E          ; 020EA9EC
-	.word    0x1A000011          ; 020EA9F0
-	.word    0xE3A0E000          ; 020EA9F4
-	.word    0xE584E018          ; 020EA9F8
-	.word    0xE2895001          ; 020EA9FC
-	.word    0xE584E01C          ; 020EAA00
-	.word    0xE3550008          ; 020EAA04
-	.word    0xAA000009          ; 020EAA08
-	.word    0xE087C185          ; 020EAA0C
-	.word    0xE28C1018          ; 020EAA10
-	.word    0xE28C0010          ; 020EAA14
-	.word    0xE891000C          ; 020EAA18
-	.word    0xE880000C          ; 020EAA1C
-	.word    0xE58CE018          ; 020EAA20
-	.word    0xE2855001          ; 020EAA24
-	.word    0xE58CE01C          ; 020EAA28
-	.word    0xE3550008          ; 020EAA2C
-	.word    0xBAFFFFF5          ; 020EAA30
-	.word    0xE3A00001          ; 020EAA34
-	.word    0xE8BD83F8          ; 020EAA38
-	.word    0xE2899001          ; 020EAA3C
-	.word    0xE3590008          ; 020EAA40
-	.word    0xBAFFFFE4          ; 020EAA44
-	.word    0xE2811001          ; 020EAA48
-	.word    0xE1510008          ; 020EAA4C
-	.word    0xBAFFFFDF          ; 020EAA50
-	.word    0xE3A00000          ; 020EAA54
-	.word    0xE8BD83F8          ; 020EAA58
-	.word    0xE3510000          ; 020EAA5C
-	.word    0xBA000003          ; 020EAA60
-	.word    0xE3510004          ; 020EAA64
-	.word    0xD5903000          ; 020EAA68
-	.word    0xD1510003          ; 020EAA6C
-	.word    0xBA000002          ; 020EAA70
-	.word    0xE3A00000          ; 020EAA74
-	.word    0xE1A01000          ; 020EAA78
-	.word    0xE12FFF1E          ; 020EAA7C
-	.word    0xE2803004          ; 020EAA80
-	.word    0xE3A000D0          ; 020EAA84
-	.word    0xE0203091          ; 020EAA88
-	.word    0xE3520008          ; 020EAA8C
-	.word    0x23A00000          ; 020EAA90
-	.word    0x21A01000          ; 020EAA94
-	.word    0x30801182          ; 020EAA98
-	.word    0x35910018          ; 020EAA9C
-	.word    0x3591101C          ; 020EAAA0
-	.word    0xE12FFF1E          ; 020EAAA4
+	movlt    r1, r5                   ; 020EA9A4 0510a0b1
+	blt      .loc_020EA9C4            ; 020EA9A8 050000ba
+	ldr      r4, [r0]                 ; 020EA9AC 004090e5
+	cmp      r1, r4                   ; 020EA9B0 040051e1
+	addlt    r8, r1, #1               ; 020EA9B4 018081b2
+	blt      .loc_020EA9C4            ; 020EA9B8 010000ba
+	mov      r0, r5                   ; 020EA9BC 0500a0e1
+	pop      {r3, r4, r5, r6, r7, r8, sb, pc} ; 020EA9C0 f883bde8
+.loc_020EA9C4:
+	cmp      r1, r8                   ; 020EA9C4 080051e1
+	bge      .loc_020EAA54            ; 020EA9C8 210000aa
+	add      r6, r0, #4               ; 020EA9CC 046080e2
+	mov      r0, #0xd0                ; 020EA9D0 d000a0e3
+.loc_020EA9D4:
+	mla      r7, r1, r0, r6           ; 020EA9D4 916027e0
+	mov      sb, r5                   ; 020EA9D8 0590a0e1
+.loc_020EA9DC:
+	add      r4, r7, sb, lsl #3       ; 020EA9DC 894187e0
+	ldr      ip, [r4, #0x1c]          ; 020EA9E0 1cc094e5
+	ldr      lr, [r4, #0x18]          ; 020EA9E4 18e094e5
+	cmp      r3, ip                   ; 020EA9E8 0c0053e1
+	cmpeq    r2, lr                   ; 020EA9EC 0e005201
+	bne      .loc_020EAA3C            ; 020EA9F0 1100001a
+	mov      lr, #0                   ; 020EA9F4 00e0a0e3
+	str      lr, [r4, #0x18]          ; 020EA9F8 18e084e5
+	add      r5, sb, #1               ; 020EA9FC 015089e2
+	str      lr, [r4, #0x1c]          ; 020EAA00 1ce084e5
+	cmp      r5, #8                   ; 020EAA04 080055e3
+	bge      .loc_020EAA34            ; 020EAA08 090000aa
+.loc_020EAA0C:
+	add      ip, r7, r5, lsl #3       ; 020EAA0C 85c187e0
+	add      r1, ip, #0x18            ; 020EAA10 18108ce2
+	add      r0, ip, #0x10            ; 020EAA14 10008ce2
+	ldm      r1, {r2, r3}             ; 020EAA18 0c0091e8
+	stm      r0, {r2, r3}             ; 020EAA1C 0c0080e8
+	str      lr, [ip, #0x18]          ; 020EAA20 18e08ce5
+	add      r5, r5, #1               ; 020EAA24 015085e2
+	str      lr, [ip, #0x1c]          ; 020EAA28 1ce08ce5
+	cmp      r5, #8                   ; 020EAA2C 080055e3
+	blt      .loc_020EAA0C            ; 020EAA30 f5ffffba
+.loc_020EAA34:
+	mov      r0, #1                   ; 020EAA34 0100a0e3
+	pop      {r3, r4, r5, r6, r7, r8, sb, pc} ; 020EAA38 f883bde8
+.loc_020EAA3C:
+	add      sb, sb, #1               ; 020EAA3C 019089e2
+	cmp      sb, #8                   ; 020EAA40 080059e3
+	blt      .loc_020EA9DC            ; 020EAA44 e4ffffba
+	add      r1, r1, #1               ; 020EAA48 011081e2
+	cmp      r1, r8                   ; 020EAA4C 080051e1
+	blt      .loc_020EA9D4            ; 020EAA50 dfffffba
+.loc_020EAA54:
+	mov      r0, #0                   ; 020EAA54 0000a0e3
+	pop      {r3, r4, r5, r6, r7, r8, sb, pc} ; 020EAA58 f883bde8
+
+
+Sub_020EAA5C::
+; Uses multiply instructions
+; Leaf function (calls nothing)
+; arm at 0x020EAA5C, 0x80 bytes
+; called from 0 known site(s)
+	.arm
+	cmp      r1, #0                   ; 020EAA5C 000051e3
+	blt      .loc_020EAA74            ; 020EAA60 030000ba
+	cmp      r1, #4                   ; 020EAA64 040051e3
+	ldrle    r3, [r0]                 ; 020EAA68 003090d5
+	cmple    r1, r3                   ; 020EAA6C 030051d1
+	blt      .loc_020EAA80            ; 020EAA70 020000ba
+.loc_020EAA74:
+	mov      r0, #0                   ; 020EAA74 0000a0e3
+	mov      r1, r0                   ; 020EAA78 0010a0e1
+	bx       lr                       ; 020EAA7C 1eff2fe1
+.loc_020EAA80:
+	add      r3, r0, #4               ; 020EAA80 043080e2
+	mov      r0, #0xd0                ; 020EAA84 d000a0e3
+	mla      r0, r1, r0, r3           ; 020EAA88 913020e0
+	cmp      r2, #8                   ; 020EAA8C 080052e3
+	movhs    r0, #0                   ; 020EAA90 0000a023
+	movhs    r1, r0                   ; 020EAA94 0010a021
+	addlo    r1, r0, r2, lsl #3       ; 020EAA98 82118030
+	ldrlo    r0, [r1, #0x18]          ; 020EAA9C 18009135
+	ldrlo    r1, [r1, #0x1c]          ; 020EAAA0 1c109135
+	bx       lr                       ; 020EAAA4 1eff2fe1
 	.word    0xE3510008          ; 020EAAA8
 	.word    0x23A00000          ; 020EAAAC
 	.word    0x21A01000          ; 020EAAB0
@@ -5518,7 +5226,7 @@ Sub_020EAADC::
 Sub_020EAB30::
 ; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x020EAB30, 0x28 bytes
+; arm at 0x020EAB30, 0x14 bytes
 ; called from 1 known site(s)
 	.arm
 	mov      ip, #0xd0                ; 020EAB30 d0c0a0e3
@@ -5526,11 +5234,19 @@ Sub_020EAB30::
 	add      r0, r0, r2               ; 020EAB38 020080e0
 	strb     r3, [r0, #0xa6]          ; 020EAB3C a630c0e5
 	bx       lr                       ; 020EAB40 1eff2fe1
-	.word    0xE3A030D0          ; 020EAB44
-	.word    0xE0200391          ; 020EAB48
-	.word    0xE0800002          ; 020EAB4C
-	.word    0xE1D00AD6          ; 020EAB50
-	.word    0xE12FFF1E          ; 020EAB54
+
+
+Sub_020EAB44::
+; Uses multiply instructions
+; Leaf function (calls nothing)
+; arm at 0x020EAB44, 0x14 bytes
+; called from 0 known site(s)
+	.arm
+	mov      r3, #0xd0                ; 020EAB44 d030a0e3
+	mla      r0, r1, r3, r0           ; 020EAB48 910320e0
+	add      r0, r0, r2               ; 020EAB4C 020080e0
+	ldrsb    r0, [r0, #0xa6]          ; 020EAB50 d60ad0e1
+	bx       lr                       ; 020EAB54 1eff2fe1
 
 
 Sub_020EAB58::
@@ -5565,7 +5281,7 @@ Sub_020EAB58::
 Sub_020EABAC::
 ; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x020EABAC, 0x28 bytes
+; arm at 0x020EABAC, 0x14 bytes
 ; called from 1 known site(s)
 	.arm
 	mov      ip, #0xd0                ; 020EABAC d0c0a0e3
@@ -5573,16 +5289,27 @@ Sub_020EABAC::
 	add      r0, r0, r2               ; 020EABB4 020080e0
 	strb     r3, [r0, #0xaf]          ; 020EABB8 af30c0e5
 	bx       lr                       ; 020EABBC 1eff2fe1
-	.word    0xE3A030D0          ; 020EABC0
-	.word    0xE0200391          ; 020EABC4
-	.word    0xE0800002          ; 020EABC8
-	.word    0xE1D00ADF          ; 020EABCC
-	.word    0xE12FFF1E          ; 020EABD0
 
 
-Sub_020EABD4::
+Sub_020EABC0::
+; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x020EABD4, 0x14 bytes
+; arm at 0x020EABC0, 0x14 bytes
+; called from 0 known site(s)
+	.arm
+	mov      r3, #0xd0                ; 020EABC0 d030a0e3
+	mla      r0, r1, r3, r0           ; 020EABC4 910320e0
+	add      r0, r0, r2               ; 020EABC8 020080e0
+	ldrsb    r0, [r0, #0xaf]          ; 020EABCC df0ad0e1
+	bx       lr                       ; 020EABD0 1eff2fe1
+
+
+NewSub_020EABD4::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
+; Uses multiply instructions
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x020EABD4, 0x34 bytes, class: memcpy
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020EABD4 08402de9
@@ -5590,28 +5317,21 @@ Sub_020EABD4::
 	mvn      r3, #0                   ; 020EABDC 0030e0e3
 	mov      r2, lr                   ; 020EABE0 0e20a0e1
 	mov      r1, #0xc                 ; 020EABE4 0c10a0e3
-
-
-Sub_020EABE8::
-; Uses multiply instructions
-; arm at 0x020EABE8, 0x20 bytes
-; calls: Sub_020EABE8
-; called from 1 known site(s)
-	.arm
+.loc_020EABE8:
 	mla      ip, lr, r1, r0           ; 020EABE8 9e012ce0
 	strb     r3, [ip, #0x34e]         ; 020EABEC 4e33cce5
 	str      r2, [ip, #0x344]         ; 020EABF0 44238ce5
 	add      lr, lr, #1               ; 020EABF4 01e08ee2
 	str      r2, [ip, #0x348]         ; 020EABF8 48238ce5
 	cmp      lr, #8                   ; 020EABFC 08005ee3
-	blt      Sub_020EABE8             ; 020EAC00 f8ffffba
+	blt      .loc_020EABE8            ; 020EAC00 f8ffffba
 	pop      {r3, pc}                 ; 020EAC04 0880bde8
 
 
 Sub_020EAC08::
 ; Uses multiply instructions
 ; arm at 0x020EAC08, 0x4C bytes
-; calls: Sub_020EAC54
+; calls: Strlen_020EAC54
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 020EAC08 f8402de9
@@ -5619,7 +5339,7 @@ Sub_020EAC08::
 	mov      r6, r1                   ; 020EAC10 0160a0e1
 	mov      r5, r2                   ; 020EAC14 0250a0e1
 	mov      r4, r3                   ; 020EAC18 0340a0e1
-	bl       Sub_020EAC54             ; 020EAC1C 0c0000eb
+	bl       Strlen_020EAC54          ; 020EAC1C 0c0000eb
 	cmn      r0, #1                   ; 020EAC20 010070e3
 	popeq    {r3, r4, r5, r6, r7, pc} ; 020EAC24 f880bd08
 	mov      r1, #0xc                 ; 020EAC28 0c10a0e3
@@ -5635,22 +5355,18 @@ Sub_020EAC08::
 	pop      {r3, r4, r5, r6, r7, pc} ; 020EAC50 f880bde8
 
 
-Sub_020EAC54::
-; General logic (not yet identified)
-; arm at 0x020EAC54, 0xC bytes
+Strlen_020EAC54::
+; Small leaf loop that only reads memory (strlen/compare/scan-style)
+; Uses multiply instructions
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x020EAC54, 0x50 bytes, class: strlen
 ; called from 1 known site(s)
 	.arm
 	mov      ip, #0                   ; 020EAC54 00c0a0e3
 	mov      r1, #0xc                 ; 020EAC58 0c10a0e3
 	mvn      r3, #0                   ; 020EAC5C 0030e0e3
-
-
-Sub_020EAC60::
-; Uses multiply instructions
-; arm at 0x020EAC60, 0x44 bytes
-; calls: Sub_020EAC60
-; called from 1 known site(s)
-	.arm
+.loc_020EAC60:
 	mla      r2, ip, r1, r0           ; 020EAC60 9c0122e0
 	add      r2, r2, #0x300           ; 020EAC64 032c82e2
 	ldrsb    r2, [r2, #0x4e]          ; 020EAC68 de24d2e1
@@ -5659,7 +5375,7 @@ Sub_020EAC60::
 	bxeq     lr                       ; 020EAC74 1eff2f01
 	add      ip, ip, #1               ; 020EAC78 01c08ce2
 	cmp      ip, #8                   ; 020EAC7C 08005ce3
-	blt      Sub_020EAC60             ; 020EAC80 f6ffffba
+	blt      .loc_020EAC60            ; 020EAC80 f6ffffba
 	mvn      r0, #0                   ; 020EAC84 0000e0e3
 	bx       lr                       ; 020EAC88 1eff2fe1
 	.word    0xE3510008          ; 020EAC8C
@@ -5671,8 +5387,10 @@ Sub_020EAC60::
 
 
 Sub_020EACA4::
+; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x020EACA4, 0x20 bytes
+; Contains a loop
+; arm at 0x020EACA4, 0xBC bytes
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020EACA4 f84f2de9
@@ -5683,14 +5401,7 @@ Sub_020EACA4::
 	mov      r4, r6                   ; 020EACB8 0640a0e1
 	mvn      lr, #0                   ; 020EACBC 00e0e0e3
 	mov      ip, r6                   ; 020EACC0 06c0a0e1
-
-
-Sub_020EACC4::
-; Uses multiply instructions
-; Leaf function (calls nothing)
-; arm at 0x020EACC4, 0x58 bytes
-; called from 1 known site(s)
-	.arm
+.loc_020EACC4:
 	mov      r1, #0xc                 ; 020EACC4 0c10a0e3
 	mla      r0, r4, r1, sb           ; 020EACC8 949120e0
 	add      r2, r0, #0x300           ; 020EACCC 032c80e2
@@ -5713,14 +5424,7 @@ Sub_020EACC4::
 	cmp      r5, #8                   ; 020EAD10 080055e3
 	bge      .loc_020EAD48            ; 020EAD14 0b0000aa
 	mov      sl, #0xc                 ; 020EAD18 0ca0a0e3
-
-
-Sub_020EAD1C::
-; Uses multiply instructions
-; arm at 0x020EAD1C, 0x44 bytes
-; calls: Sub_020EAD1C, Sub_020EACC4
-; called from 1 known site(s)
-	.arm
+.loc_020EAD1C:
 	mla      r3, r5, sl, sb           ; 020EAD1C 959a23e0
 	add      r0, r3, #0x344           ; 020EAD20 d10f83e2
 	add      fp, r3, #0x338           ; 020EAD24 cebf83e2
@@ -5731,21 +5435,23 @@ Sub_020EAD1C::
 	add      r5, r5, #1               ; 020EAD38 015085e2
 	str      ip, [r3, #0x348]         ; 020EAD3C 48c383e5
 	cmp      r5, #8                   ; 020EAD40 080055e3
-	blt      Sub_020EAD1C             ; 020EAD44 f4ffffba
+	blt      .loc_020EAD1C            ; 020EAD44 f4ffffba
 .loc_020EAD48:
 	sub      r4, r4, #1               ; 020EAD48 014044e2
 .loc_020EAD4C:
 	add      r4, r4, #1               ; 020EAD4C 014084e2
 	cmp      r4, #8                   ; 020EAD50 080054e3
-	blt      Sub_020EACC4             ; 020EAD54 daffffba
+	blt      .loc_020EACC4            ; 020EAD54 daffffba
 	mov      r0, r6                   ; 020EAD58 0600a0e1
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020EAD5C f88fbde8
 
 
-Sub_020EAD60::
+Memcpy_020EAD60::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x020EAD60, 0x1C bytes
+; Contains a loop
+; arm at 0x020EAD60, 0x9C bytes, class: memcpy
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020EAD60 70402de9
@@ -5755,14 +5461,7 @@ Sub_020EAD60::
 	mov      ip, #0                   ; 020EAD70 00c0a0e3
 	mov      r1, #0xc                 ; 020EAD74 0c10a0e3
 	mvn      r4, #0                   ; 020EAD78 0040e0e3
-
-
-Sub_020EAD7C::
-; Uses multiply instructions
-; arm at 0x020EAD7C, 0x80 bytes
-; calls: Sub_020EAD7C
-; called from 1 known site(s)
-	.arm
+.loc_020EAD7C:
 	mul      r3, ip, r1               ; 020EAD7C 9c0103e0
 	add      r5, r6, r3               ; 020EAD80 035086e0
 	ldrsh    r5, [r5, #0x5e]          ; 020EAD84 fe55d5e1
@@ -5793,15 +5492,17 @@ Sub_020EAD7C::
 .loc_020EADE8:
 	add      ip, ip, #1               ; 020EADE8 01c08ce2
 	cmp      ip, #6                   ; 020EADEC 06005ce3
-	blt      Sub_020EAD7C             ; 020EADF0 e1ffffba
+	blt      .loc_020EAD7C            ; 020EADF0 e1ffffba
 	mvn      r0, #0                   ; 020EADF4 0000e0e3
 	pop      {r4, r5, r6, pc}         ; 020EADF8 7080bde8
 
 
-Sub_020EADFC::
+Memcpy_020EADFC::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x020EADFC, 0x18 bytes
+; Contains a loop
+; arm at 0x020EADFC, 0x84 bytes, class: memcpy
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020EADFC 38402de9
@@ -5810,14 +5511,7 @@ Sub_020EADFC::
 	add      r4, r0, r5               ; 020EAE08 054080e0
 	mov      lr, #0                   ; 020EAE0C 00e0a0e3
 	mov      r3, #0xc                 ; 020EAE10 0c30a0e3
-
-
-Sub_020EAE14::
-; Uses multiply instructions
-; arm at 0x020EAE14, 0x6C bytes
-; calls: Sub_020EAE14
-; called from 1 known site(s)
-	.arm
+.loc_020EAE14:
 	mul      r1, lr, r3               ; 020EAE14 9e0301e0
 	add      ip, r4, r1               ; 020EAE18 01c084e0
 	ldrsh    ip, [ip, #0x5e]          ; 020EAE1C fec5dce1
@@ -5843,15 +5537,17 @@ Sub_020EAE14::
 .loc_020EAE6C:
 	add      lr, lr, #1               ; 020EAE6C 01e08ee2
 	cmp      lr, #6                   ; 020EAE70 06005ee3
-	blt      Sub_020EAE14             ; 020EAE74 e6ffffba
+	blt      .loc_020EAE14            ; 020EAE74 e6ffffba
 	mvn      r0, #0                   ; 020EAE78 0000e0e3
 	pop      {r3, r4, r5, pc}         ; 020EAE7C 3880bde8
 
 
-Sub_020EAE80::
+Memcpy_020EAE80::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x020EAE80, 0x1C bytes
+; Contains a loop
+; arm at 0x020EAE80, 0x3C bytes, class: memcpy
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020EAE80 08402de9
@@ -5861,27 +5557,23 @@ Sub_020EAE80::
 	mov      ip, r0                   ; 020EAE90 00c0a0e1
 	mov      r1, #0xc                 ; 020EAE94 0c10a0e3
 	mvn      r2, #0                   ; 020EAE98 0020e0e3
-
-
-Sub_020EAE9C::
-; Uses multiply instructions
-; arm at 0x020EAE9C, 0x20 bytes
-; calls: Sub_020EAE9C
-; called from 1 known site(s)
-	.arm
+.loc_020EAE9C:
 	mla      r3, ip, r1, lr           ; 020EAE9C 9ce123e0
 	ldrsh    r3, [r3, #0x5e]          ; 020EAEA0 fe35d3e1
 	add      ip, ip, #1               ; 020EAEA4 01c08ce2
 	cmp      r3, r2                   ; 020EAEA8 020053e1
 	addne    r0, r0, #1               ; 020EAEAC 01008012
 	cmp      ip, #6                   ; 020EAEB0 06005ce3
-	blt      Sub_020EAE9C             ; 020EAEB4 f8ffffba
+	blt      .loc_020EAE9C            ; 020EAEB4 f8ffffba
 	pop      {r3, pc}                 ; 020EAEB8 0880bde8
 
 
-Sub_020EAEBC::
+Memcpy_020EAEBC::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
+; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x020EAEBC, 0x14 bytes
+; Contains a loop
+; arm at 0x020EAEBC, 0x38 bytes, class: memcpy
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020EAEBC 08402de9
@@ -5889,29 +5581,24 @@ Sub_020EAEBC::
 	mov      ip, lr                   ; 020EAEC4 0ec0a0e1
 	mov      r1, #0xc                 ; 020EAEC8 0c10a0e3
 	mvn      r2, #0                   ; 020EAECC 0020e0e3
-
-
-Sub_020EAED0::
-; Uses multiply instructions
-; arm at 0x020EAED0, 0x24 bytes
-; calls: Sub_020EAED0
-; called from 1 known site(s)
-	.arm
+.loc_020EAED0:
 	mla      r3, ip, r1, r0           ; 020EAED0 9c0123e0
 	ldrsh    r3, [r3, #0x5a]          ; 020EAED4 fa35d3e1
 	add      ip, ip, #1               ; 020EAED8 01c08ce2
 	cmp      r3, r2                   ; 020EAEDC 020053e1
 	addne    lr, lr, #1               ; 020EAEE0 01e08e12
 	cmp      ip, #6                   ; 020EAEE4 06005ce3
-	blt      Sub_020EAED0             ; 020EAEE8 f8ffffba
+	blt      .loc_020EAED0            ; 020EAEE8 f8ffffba
 	mov      r0, lr                   ; 020EAEEC 0e00a0e1
 	pop      {r3, pc}                 ; 020EAEF0 0880bde8
 
 
-Sub_020EAEF4::
+Memcpy_020EAEF4::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Uses multiply instructions
-; arm at 0x020EAEF4, 0x54 bytes
-; calls: Sub_020EAF48
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x020EAEF4, 0x5C bytes, class: memcpy
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 020EAEF4 f0412de9
@@ -5919,86 +5606,91 @@ Sub_020EAEF4::
 	mov      r6, #0                   ; 020EAEFC 0060a0e3
 	mov      r5, r6                   ; 020EAF00 0650a0e1
 	cmp      r8, #0                   ; 020EAF04 000058e3
-	ble      Sub_020EAF48             ; 020EAF08 0e0000da
+	ble      .loc_020EAF48            ; 020EAF08 0e0000da
 	mov      lr, r6                   ; 020EAF0C 06e0a0e1
 	mov      r2, #0xc                 ; 020EAF10 0c20a0e3
 	mov      r3, #0xd0                ; 020EAF14 d030a0e3
+.loc_020EAF18:
 	mla      r7, r5, r3, r0           ; 020EAF18 950327e0
-	.thumb
-.loc_020EAF1C:
-	ands     r6, r1                   ; 020EAF1C 0e40
-	b        .loc_020EB262            ; 020EAF1E a0e1
-	.word    0xE02C7294          ; 020EAF20
-	.word    0xE1DCC5FE          ; 020EAF24
-	.word    0xE2844001          ; 020EAF28
-	.word    0xE151000C          ; 020EAF2C
-	.word    0x02866001          ; 020EAF30
-	.word    0xE3540006          ; 020EAF34
-	.word    0xBAFFFFF8          ; 020EAF38
-	.word    0xE2855001          ; 020EAF3C
-	.word    0xE1550008          ; 020EAF40
-	.word    0xBAFFFFF3          ; 020EAF44
-
-
-Sub_020EAF48::
-; General logic (not yet identified)
-; arm at 0x020EAF48, 0x18 bytes
-; called from 1 known site(s)
-	.arm
+	mov      r4, lr                   ; 020EAF1C 0e40a0e1
+.loc_020EAF20:
+	mla      ip, r4, r2, r7           ; 020EAF20 94722ce0
+	ldrsh    ip, [ip, #0x5e]          ; 020EAF24 fec5dce1
+	add      r4, r4, #1               ; 020EAF28 014084e2
+	cmp      r1, ip                   ; 020EAF2C 0c0051e1
+	addeq    r6, r6, #1               ; 020EAF30 01608602
+	cmp      r4, #6                   ; 020EAF34 060054e3
+	blt      .loc_020EAF20            ; 020EAF38 f8ffffba
+	add      r5, r5, #1               ; 020EAF3C 015085e2
+	cmp      r5, r8                   ; 020EAF40 080055e1
+	blt      .loc_020EAF18            ; 020EAF44 f3ffffba
+.loc_020EAF48:
 	mov      r0, r6                   ; 020EAF48 0600a0e1
 	pop      {r4, r5, r6, r7, r8, pc} ; 020EAF4C f081bde8
-	.word    0xE3A0200C          ; 020EAF50
-	.word    0xE0200291          ; 020EAF54
-	.word    0xE1D005FA          ; 020EAF58
-	.word    0xE12FFF1E          ; 020EAF5C
 
 
-Sub_020EAF60::
+Sub_020EAF50::
 ; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x020EAF60, 0x10 bytes
+; arm at 0x020EAF50, 0x10 bytes
+; called from 0 known site(s)
+	.arm
+	mov      r2, #0xc                 ; 020EAF50 0c20a0e3
+	mla      r0, r1, r2, r0           ; 020EAF54 910220e0
+	ldrsh    r0, [r0, #0x5a]          ; 020EAF58 fa05d0e1
+	bx       lr                       ; 020EAF5C 1eff2fe1
+
+
+Strlen_020EAF60::
+; Small leaf loop that only reads memory (strlen/compare/scan-style)
+; Uses multiply instructions
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x020EAF60, 0x34 bytes, class: strlen
 ; called from 1 known site(s)
 	.arm
 	mov      r3, #0xd0                ; 020EAF60 d030a0e3
 	mla      ip, r1, r3, r0           ; 020EAF64 91032ce0
 	mov      r0, #0                   ; 020EAF68 0000a0e3
 	mov      r1, #0xc                 ; 020EAF6C 0c10a0e3
-
-
-Sub_020EAF70::
-; Uses multiply instructions
-; arm at 0x020EAF70, 0x3C bytes
-; calls: Sub_020EAF70
-; called from 1 known site(s)
-	.arm
+.loc_020EAF70:
 	mla      r3, r0, r1, ip           ; 020EAF70 90c123e0
 	ldrsh    r3, [r3, #0x5e]          ; 020EAF74 fe35d3e1
 	cmp      r2, r3                   ; 020EAF78 030052e1
 	bxeq     lr                       ; 020EAF7C 1eff2f01
 	add      r0, r0, #1               ; 020EAF80 010080e2
 	cmp      r0, #6                   ; 020EAF84 060050e3
-	blt      Sub_020EAF70             ; 020EAF88 f8ffffba
+	blt      .loc_020EAF70            ; 020EAF88 f8ffffba
 	mvn      r0, #0                   ; 020EAF8C 0000e0e3
 	bx       lr                       ; 020EAF90 1eff2fe1
-	.word    0xE3A030D0          ; 020EAF94
-	.word    0xE0230391          ; 020EAF98
-	.word    0xE3A0000C          ; 020EAF9C
-	.word    0xE0203092          ; 020EAFA0
-	.word    0xE1D005FE          ; 020EAFA4
-	.word    0xE12FFF1E          ; 020EAFA8
+
+
+Sub_020EAF94::
+; Uses multiply instructions
+; Leaf function (calls nothing)
+; arm at 0x020EAF94, 0x18 bytes
+; called from 0 known site(s)
+	.arm
+	mov      r3, #0xd0                ; 020EAF94 d030a0e3
+	mla      r3, r1, r3, r0           ; 020EAF98 910323e0
+	mov      r0, #0xc                 ; 020EAF9C 0c00a0e3
+	mla      r0, r2, r0, r3           ; 020EAFA0 923020e0
+	ldrsh    r0, [r0, #0x5e]          ; 020EAFA4 fe05d0e1
+	bx       lr                       ; 020EAFA8 1eff2fe1
 
 
 Sub_020EAFAC::
 ; Uses multiply instructions
+; Contains a loop
 ; arm at 0x020EAFAC, 0xA0 bytes
-; calls: Sub_020EAF60
+; calls: Strlen_020EAF60
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 020EAFAC f8402de9
 	mov      r5, r0                   ; 020EAFB0 0050a0e1
 	mov      r7, r1                   ; 020EAFB4 0170a0e1
 	mov      r4, r2                   ; 020EAFB8 0240a0e1
-	bl       Sub_020EAF60             ; 020EAFBC e7ffffeb
+	bl       Strlen_020EAF60          ; 020EAFBC e7ffffeb
 	mvn      r3, #0                   ; 020EAFC0 0030e0e3
 	cmp      r0, r3                   ; 020EAFC4 030050e1
 	beq      .loc_020EB044            ; 020EAFC8 1d00000a
@@ -6008,46 +5700,43 @@ Sub_020EAFAC::
 	mov      r1, #0xc                 ; 020EAFD8 0c10a0e3
 	mla      r1, r0, r1, r2           ; 020EAFDC 902121e0
 	strh     r3, [r1, #0x5e]          ; 020EAFE0 be35c1e1
-	.thumb
-.loc_020EAFE4:
-	movs     r0, #0                   ; 020EAFE4 0020
-	b        .loc_020EB72A            ; 020EAFE6 a0e3
-	.word    0xE5812060          ; 020EAFE8
-	.word    0xE5812064          ; 020EAFEC
-	.word    0xE28520B8          ; 020EAFF0
-	.word    0xE19210F6          ; 020EAFF4
-	.word    0xE280E001          ; 020EAFF8
-	.word    0xE1540001          ; 020EAFFC
-.loc_020EB000:
-	adds     r0, #0xb6                ; 020EB000 b630
-	lsls     r2, r0, #6               ; 020EB002 8201
-	movs     r6, r0                   ; 020EB004 0600
-	b        .loc_020EB6C6            ; 020EB006 5ee3
-	.word    0xAA00000B          ; 020EB008
-	.word    0xE0856006          ; 020EB00C
-	.word    0xE3E04000          ; 020EB010
-	.word    0xE3A0300C          ; 020EB014
-	.word    0xE02C639E          ; 020EB018
-	.word    0xE28C005C          ; 020EB01C
-	.word    0xE28C5050          ; 020EB020
-	.word    0xE8900007          ; 020EB024
-	.word    0xE8850007          ; 020EB028
-	.word    0xE28EE001          ; 020EB02C
-	.word    0xE1CC45BE          ; 020EB030
-	.word    0xE35E0006          ; 020EB034
-	.word    0xBAFFFFF6          ; 020EB038
-	.word    0xE3A00001          ; 020EB03C
-	.word    0xE8BD80F8          ; 020EB040
-	.arm
+	mov      r2, #0                   ; 020EAFE4 0020a0e3
+	str      r2, [r1, #0x60]          ; 020EAFE8 602081e5
+	str      r2, [r1, #0x64]          ; 020EAFEC 642081e5
+	add      r2, r5, #0xb8            ; 020EAFF0 b82085e2
+	ldrsh    r1, [r2, r6]             ; 020EAFF4 f61092e1
+	add      lr, r0, #1               ; 020EAFF8 01e080e2
+	cmp      r4, r1                   ; 020EAFFC 010054e1
+	strheq   r3, [r2, r6]             ; 020EB000 b6308201
+	cmp      lr, #6                   ; 020EB004 06005ee3
+	bge      .loc_020EB03C            ; 020EB008 0b0000aa
+	add      r6, r5, r6               ; 020EB00C 066085e0
+	mvn      r4, #0                   ; 020EB010 0040e0e3
+	mov      r3, #0xc                 ; 020EB014 0c30a0e3
+.loc_020EB018:
+	mla      ip, lr, r3, r6           ; 020EB018 9e632ce0
+	add      r0, ip, #0x5c            ; 020EB01C 5c008ce2
+	add      r5, ip, #0x50            ; 020EB020 50508ce2
+	ldm      r0, {r0, r1, r2}         ; 020EB024 070090e8
+	stm      r5, {r0, r1, r2}         ; 020EB028 070085e8
+	add      lr, lr, #1               ; 020EB02C 01e08ee2
+	strh     r4, [ip, #0x5e]          ; 020EB030 be45cce1
+	cmp      lr, #6                   ; 020EB034 06005ee3
+	blt      .loc_020EB018            ; 020EB038 f6ffffba
+.loc_020EB03C:
+	mov      r0, #1                   ; 020EB03C 0100a0e3
+	pop      {r3, r4, r5, r6, r7, pc} ; 020EB040 f880bde8
 .loc_020EB044:
 	mov      r0, #0                   ; 020EB044 0000a0e3
 	pop      {r3, r4, r5, r6, r7, pc} ; 020EB048 f880bde8
 
 
-Sub_020EB04C::
+Memcpy_020EB04C::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x020EB04C, 0x60 bytes
+; Contains a loop
+; arm at 0x020EB04C, 0x8C bytes, class: memcpy
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020EB04C 70402de9
@@ -6074,14 +5763,7 @@ Sub_020EB04C::
 	bge      .loc_020EB0D0            ; 020EB0A0 0a0000aa
 	add      r5, r0, r3               ; 020EB0A4 035080e0
 	mov      r3, #0xc                 ; 020EB0A8 0c30a0e3
-
-
-Sub_020EB0AC::
-; Uses multiply instructions
-; arm at 0x020EB0AC, 0x2C bytes
-; calls: Sub_020EB0AC
-; called from 1 known site(s)
-	.arm
+.loc_020EB0AC:
 	mla      lr, r6, r3, r5           ; 020EB0AC 96532ee0
 	add      r0, lr, #0x5c            ; 020EB0B0 5c008ee2
 	add      ip, lr, #0x50            ; 020EB0B4 50c08ee2
@@ -6090,21 +5772,24 @@ Sub_020EB0AC::
 	add      r6, r6, #1               ; 020EB0C0 016086e2
 	strh     r4, [lr, #0x5e]          ; 020EB0C4 be45cee1
 	cmp      r6, #6                   ; 020EB0C8 060056e3
-	blt      Sub_020EB0AC             ; 020EB0CC f6ffffba
+	blt      .loc_020EB0AC            ; 020EB0CC f6ffffba
 .loc_020EB0D0:
 	mov      r0, #1                   ; 020EB0D0 0100a0e3
 	pop      {r4, r5, r6, pc}         ; 020EB0D4 7080bde8
 
 
-Sub_020EB0D8::
+Memcpy_020EB0D8::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x020EB0D8, 0x3C bytes
+; Contains a loop
+; arm at 0x020EB0D8, 0x3C bytes, class: memcpy
 ; called from 4 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020EB0D8 08402de9
 	mov      lr, #0                   ; 020EB0DC 00e0a0e3
 	mov      r2, #0xc                 ; 020EB0E0 0c20a0e3
+.loc_020EB0E4:
 	mul      ip, lr, r2               ; 020EB0E4 9e020ce0
 	add      r3, r0, ip               ; 020EB0E8 0c3080e0
 	ldrsh    r3, [r3, #0x5a]          ; 020EB0EC fa35d3e1
@@ -6113,19 +5798,18 @@ Sub_020EB0D8::
 	addeq    r0, r0, ip               ; 020EB0F8 0c008000
 	popeq    {r3, pc}                 ; 020EB0FC 0880bd08
 	add      lr, lr, #1               ; 020EB100 01e08ee2
-	.thumb
-.loc_020EB104:
-	movs     r6, r0                   ; 020EB104 0600
-	b        .loc_020EB7C6            ; 020EB106 5ee3
-	.word    0xBAFFFFF5          ; 020EB108
-	.word    0xE3A00000          ; 020EB10C
-	.word    0xE8BD8008          ; 020EB110
+	cmp      lr, #6                   ; 020EB104 06005ee3
+	blt      .loc_020EB0E4            ; 020EB108 f5ffffba
+	mov      r0, #0                   ; 020EB10C 0000a0e3
+	pop      {r3, pc}                 ; 020EB110 0880bde8
 
 
-Sub_020EB114::
+Memcpy_020EB114::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x020EB114, 0x18 bytes
+; Contains a loop
+; arm at 0x020EB114, 0x4C bytes, class: memcpy
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020EB114 38402de9
@@ -6134,14 +5818,7 @@ Sub_020EB114::
 	add      r4, r0, r5               ; 020EB120 054080e0
 	mov      lr, #0                   ; 020EB124 00e0a0e3
 	mov      r1, #0xc                 ; 020EB128 0c10a0e3
-
-
-Sub_020EB12C::
-; Uses multiply instructions
-; arm at 0x020EB12C, 0x34 bytes
-; calls: Sub_020EB12C
-; called from 1 known site(s)
-	.arm
+.loc_020EB12C:
 	mul      ip, lr, r1               ; 020EB12C 9e010ce0
 	add      r3, r4, ip               ; 020EB130 0c3084e0
 	ldrsh    r3, [r3, #0x5e]          ; 020EB134 fe35d3e1
@@ -6152,7 +5829,7 @@ Sub_020EB12C::
 	popeq    {r3, r4, r5, pc}         ; 020EB148 3880bd08
 	add      lr, lr, #1               ; 020EB14C 01e08ee2
 	cmp      lr, #6                   ; 020EB150 06005ee3
-	blt      Sub_020EB12C             ; 020EB154 f4ffffba
+	blt      .loc_020EB12C            ; 020EB154 f4ffffba
 	mov      r0, #0                   ; 020EB158 0000a0e3
 	pop      {r3, r4, r5, pc}         ; 020EB15C 3880bde8
 
@@ -6171,9 +5848,12 @@ Sub_020EB160::
 	bx       lr                       ; 020EB174 1eff2fe1
 
 
-Sub_020EB178::
+Memcpy_020EB178::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
+; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x020EB178, 0x14 bytes
+; Contains a loop
+; arm at 0x020EB178, 0x48 bytes, class: memcpy
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020EB178 70402de9
@@ -6181,14 +5861,7 @@ Sub_020EB178::
 	add      r5, r0, #0x58            ; 020EB180 585080e2
 	mov      r3, #0xc                 ; 020EB184 0c30a0e3
 	mvn      ip, #0                   ; 020EB188 00c0e0e3
-
-
-Sub_020EB18C::
-; Uses multiply instructions
-; arm at 0x020EB18C, 0x34 bytes
-; calls: Sub_020EB18C
-; called from 1 known site(s)
-	.arm
+.loc_020EB18C:
 	mla      r0, r6, r3, r5           ; 020EB18C 965320e0
 	ldrsh    r4, [r0, #2]             ; 020EB190 f240d0e1
 	cmp      r4, ip                   ; 020EB194 0c0054e1
@@ -6200,7 +5873,7 @@ Sub_020EB18C::
 .loc_020EB1AC:
 	add      r6, r6, #1               ; 020EB1AC 016086e2
 	cmp      r6, #6                   ; 020EB1B0 060056e3
-	blt      Sub_020EB18C             ; 020EB1B4 f4ffffba
+	blt      .loc_020EB18C            ; 020EB1B4 f4ffffba
 	mov      r0, #0                   ; 020EB1B8 0000a0e3
 	pop      {r4, r5, r6, pc}         ; 020EB1BC 7080bde8
 
@@ -6208,13 +5881,13 @@ Sub_020EB18C::
 Sub_020EB1C0::
 ; General logic (not yet identified)
 ; arm at 0x020EB1C0, 0x64 bytes
-; calls: Sub_020EB0D8
+; calls: Memcpy_020EB0D8
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020EB1C0 38402de9
 	mov      r4, r2                   ; 020EB1C4 0240a0e1
 	mov      r5, r3                   ; 020EB1C8 0350a0e1
-	bl       Sub_020EB0D8             ; 020EB1CC c1ffffeb
+	bl       Memcpy_020EB0D8          ; 020EB1CC c1ffffeb
 	cmp      r0, #0                   ; 020EB1D0 000050e3
 	beq      .loc_020EB21C            ; 020EB1D4 1000000a
 	ldr      r1, [r0, #8]             ; 020EB1D8 081090e5
@@ -6243,11 +5916,11 @@ Sub_020EB1C0::
 Sub_020EB224::
 ; General logic (not yet identified)
 ; arm at 0x020EB224, 0x64 bytes
-; calls: Sub_020EB0D8
+; calls: Memcpy_020EB0D8
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020EB224 08402de9
-	bl       Sub_020EB0D8             ; 020EB228 aaffffeb
+	bl       Memcpy_020EB0D8          ; 020EB228 aaffffeb
 	cmp      r0, #0                   ; 020EB22C 000050e3
 	beq      .loc_020EB280            ; 020EB230 1200000a
 	ldr      r1, [r0, #8]             ; 020EB234 081090e5
@@ -6265,12 +5938,8 @@ Sub_020EB224::
 	ldrsh    r1, [r0]                 ; 020EB264 f010d0e1
 	bic      r1, r1, #0x200           ; 020EB268 021cc1e3
 	strh     r1, [r0]                 ; 020EB26C b010c0e1
-	.thumb
-.loc_020EB270:
-	movs     r0, #4                   ; 020EB270 0420
-	b        .loc_020EAD76            ; 020EB272 80e5
-	.word    0xE5802008          ; 020EB274
-	.arm
+	str      r2, [r0, #4]             ; 020EB270 042080e5
+	str      r2, [r0, #8]             ; 020EB274 082080e5
 .loc_020EB278:
 	mov      r0, #1                   ; 020EB278 0100a0e3
 	pop      {r3, pc}                 ; 020EB27C 0880bde8
@@ -6282,11 +5951,11 @@ Sub_020EB224::
 Sub_020EB288::
 ; General logic (not yet identified)
 ; arm at 0x020EB288, 0x24 bytes
-; calls: Sub_020EB0D8
+; calls: Memcpy_020EB0D8
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020EB288 08402de9
-	bl       Sub_020EB0D8             ; 020EB28C 91ffffeb
+	bl       Memcpy_020EB0D8          ; 020EB28C 91ffffeb
 	cmp      r0, #0                   ; 020EB290 000050e3
 	ldrne    r2, [r0, #4]             ; 020EB294 04209015
 	ldrne    r1, [r0, #8]             ; 020EB298 08109015
@@ -6299,11 +5968,11 @@ Sub_020EB288::
 Sub_020EB2AC::
 ; General logic (not yet identified)
 ; arm at 0x020EB2AC, 0x24 bytes
-; calls: Sub_020EB114
+; calls: Memcpy_020EB114
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020EB2AC 08402de9
-	bl       Sub_020EB114             ; 020EB2B0 97ffffeb
+	bl       Memcpy_020EB114          ; 020EB2B0 97ffffeb
 	cmp      r0, #0                   ; 020EB2B4 000050e3
 	ldrne    r2, [r0, #4]             ; 020EB2B8 04209015
 	ldrne    r1, [r0, #8]             ; 020EB2BC 08109015
@@ -6313,9 +5982,9 @@ Sub_020EB2AC::
 	pop      {r3, pc}                 ; 020EB2CC 0880bde8
 
 
-Sub_020EB2D0::
+NewSub_020EB2D0::
 ; Leaf function (calls nothing)
-; arm at 0x020EB2D0, 0x84 bytes
+; arm at 0x020EB2D0, 0x18 bytes
 ; called from 1 known site(s)
 	.arm
 	ldr      r2, [pc, #0xc]           ; 020EB2D0 0c209fe5
@@ -6324,23 +5993,31 @@ Sub_020EB2D0::
 	str      r1, [r0, #0x3a8]         ; 020EB2DC a81380e5
 	bx       lr                       ; 020EB2E0 1eff2fe1
 	.word    0x00001194          ; 020EB2E4
-	.word    0xE59013A4          ; 020EB2E8
-	.word    0xE3510000          ; 020EB2EC
-	.word    0x12411001          ; 020EB2F0
-	.word    0x158013A4          ; 020EB2F4
-	.word    0x1A000009          ; 020EB2F8
-	.word    0xE59013A8          ; 020EB2FC
-	.word    0xE3510000          ; 020EB300
-	.word    0x0A000006          ; 020EB304
-	.word    0xE2411001          ; 020EB308
-	.word    0xE58013A8          ; 020EB30C
-	.word    0xE3510000          ; 020EB310
-	.word    0xC59F1010          ; 020EB314
-	.word    0xC58013A4          ; 020EB318
-	.word    0xE3A00001          ; 020EB31C
-	.word    0xE12FFF1E          ; 020EB320
-	.word    0xE3A00000          ; 020EB324
-	.word    0xE12FFF1E          ; 020EB328
+
+
+Sub_020EB2E8::
+; Leaf function (calls nothing)
+; arm at 0x020EB2E8, 0x6C bytes
+; called from 0 known site(s)
+	.arm
+	ldr      r1, [r0, #0x3a4]         ; 020EB2E8 a41390e5
+	cmp      r1, #0                   ; 020EB2EC 000051e3
+	subne    r1, r1, #1               ; 020EB2F0 01104112
+	strne    r1, [r0, #0x3a4]         ; 020EB2F4 a4138015
+	bne      .loc_020EB324            ; 020EB2F8 0900001a
+	ldr      r1, [r0, #0x3a8]         ; 020EB2FC a81390e5
+	cmp      r1, #0                   ; 020EB300 000051e3
+	beq      .loc_020EB324            ; 020EB304 0600000a
+	sub      r1, r1, #1               ; 020EB308 011041e2
+	str      r1, [r0, #0x3a8]         ; 020EB30C a81380e5
+	cmp      r1, #0                   ; 020EB310 000051e3
+	ldrgt    r1, [pc, #0x10]          ; 020EB314 10109fc5
+	strgt    r1, [r0, #0x3a4]         ; 020EB318 a41380c5
+	mov      r0, #1                   ; 020EB31C 0100a0e3
+	bx       lr                       ; 020EB320 1eff2fe1
+.loc_020EB324:
+	mov      r0, #0                   ; 020EB324 0000a0e3
+	bx       lr                       ; 020EB328 1eff2fe1
 	.word    0x00001194          ; 020EB32C
 	.word    0xE59013A8          ; 020EB330
 	.word    0xE3510000          ; 020EB334
@@ -6353,22 +6030,17 @@ Sub_020EB2D0::
 	.word    0xE12FFF1E          ; 020EB350
 
 
-Sub_020EB354::
-; General logic (not yet identified)
-; arm at 0x020EB354, 0xC bytes
+EggGalleryInit::
+; Small leaf loop that only stores memory (memset/fill-style)
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x020EB354, 0x38 bytes, class: memset
 ; called from 1 known site(s)
 	.arm
 	mov      ip, #0                   ; 020EB354 00c0a0e3
 	mov      r2, ip                   ; 020EB358 0c20a0e1
 	mvn      r1, #0                   ; 020EB35C 0010e0e3
-
-
-Sub_020EB360::
-; General logic (not yet identified)
-; arm at 0x020EB360, 0x2C bytes
-; calls: Sub_020EB360
-; called from 1 known site(s)
-	.arm
+.loc_020EB360:
 	strb     r2, [r0, ip, lsl #3]     ; 020EB360 8c21c0e7
 	add      r3, r0, ip, lsl #3       ; 020EB364 8c3180e0
 	strb     r2, [r3, #1]             ; 020EB368 0120c3e5
@@ -6377,12 +6049,12 @@ Sub_020EB360::
 	add      ip, ip, #1               ; 020EB374 01c08ce2
 	strh     r2, [r3, #6]             ; 020EB378 b620c3e1
 	cmp      ip, #0x36                ; 020EB37C 36005ce3
-	blt      Sub_020EB360             ; 020EB380 f6ffffba
+	blt      .loc_020EB360            ; 020EB380 f6ffffba
 	mov      r0, #1                   ; 020EB384 0100a0e3
 	bx       lr                       ; 020EB388 1eff2fe1
 
 
-Sub_020EB38C::
+EggGalleryGet::
 ; General logic (not yet identified)
 ; arm at 0x020EB38C, 0x20 bytes
 ; calls: Thunk_020EB3AC
@@ -6408,75 +6080,61 @@ Thunk_020EB3AC::
 	bx       lr                       ; 020EB3B4 1eff2fe1
 
 
-Sub_020EB3B8::
-; General logic (not yet identified)
-; arm at 0x020EB3B8, 0x8 bytes
+DigibankInit::
+; Small leaf loop that only stores memory (memset/fill-style)
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x020EB3B8, 0x28 bytes, class: memset
 ; called from 1 known site(s)
 	.arm
 	mov      r3, #0                   ; 020EB3B8 0030a0e3
 	mov      r2, r3                   ; 020EB3BC 0320a0e1
-
-
-Sub_020EB3C0::
-; General logic (not yet identified)
-; arm at 0x020EB3C0, 0x20 bytes
-; calls: Sub_020EB3C0
-; called from 1 known site(s)
-	.arm
+.loc_020EB3C0:
 	add      r1, r0, r3, lsl #3       ; 020EB3C0 831180e0
 	str      r2, [r1]                 ; 020EB3C4 002081e5
 	add      r3, r3, #1               ; 020EB3C8 013083e2
 	str      r2, [r1, #4]             ; 020EB3CC 042081e5
 	cmp      r3, #8                   ; 020EB3D0 080053e3
-	blt      Sub_020EB3C0             ; 020EB3D4 f9ffffba
+	blt      .loc_020EB3C0            ; 020EB3D4 f9ffffba
 	mov      r0, #1                   ; 020EB3D8 0100a0e3
 	bx       lr                       ; 020EB3DC 1eff2fe1
 
 
-Sub_020EB3E0::
+DigibankAdd::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Leaf function (calls nothing)
-; arm at 0x020EB3E0, 0x3C bytes
+; Contains a loop
+; arm at 0x020EB3E0, 0x3C bytes, class: memcpy
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020EB3E0 10402de9
 	mov      r4, #0                   ; 020EB3E4 0040a0e3
+.loc_020EB3E8:
 	add      r3, r0, r4, lsl #3       ; 020EB3E8 843180e0
 	ldr      ip, [r3, #4]             ; 020EB3EC 04c093e5
 	ldr      lr, [r3]                 ; 020EB3F0 00e093e5
 	cmp      ip, #0                   ; 020EB3F4 00005ce3
-	.thumb
-.loc_020EB3F8:
-	movs     r0, r0                   ; 020EB3F8 0000
-	lsls     r6, r3, #0xd             ; 020EB3FA 5e03
-	movs     r6, r0                   ; 020EB3FC 0600
-	lsrs     r3, r0, #2               ; 020EB3FE 8308
-	movs     r1, r0                   ; 020EB400 0100
-	lsls     r0, r4, #0xe             ; 020EB402 a003
-	strh     r0, [r2]                 ; 020EB404 1080
-	lsrs     r5, r7, #2               ; 020EB406 bd08
-	ands     r1, r0                   ; 020EB408 0140
-	b        .loc_020EB916            ; 020EB40A 84e2
-	.word    0xE3540008          ; 020EB40C
-	.word    0xBAFFFFF4          ; 020EB410
-	.word    0xE3A00000          ; 020EB414
-	.word    0xE8BD8010          ; 020EB418
+	cmpeq    lr, #0                   ; 020EB3F8 00005e03
+	stmeq    r3, {r1, r2}             ; 020EB3FC 06008308
+	moveq    r0, #1                   ; 020EB400 0100a003
+	popeq    {r4, pc}                 ; 020EB404 1080bd08
+	add      r4, r4, #1               ; 020EB408 014084e2
+	cmp      r4, #8                   ; 020EB40C 080054e3
+	blt      .loc_020EB3E8            ; 020EB410 f4ffffba
+	mov      r0, #0                   ; 020EB414 0000a0e3
+	pop      {r4, pc}                 ; 020EB418 1080bde8
 
 
-Sub_020EB41C::
-; General logic (not yet identified)
-; arm at 0x020EB41C, 0x8 bytes
+DigibankRemove::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x020EB41C, 0x5C bytes, class: memcpy
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020EB41C 10402de9
 	mov      r4, #0                   ; 020EB420 0040a0e3
-
-
-Sub_020EB424::
-; General logic (not yet identified)
-; arm at 0x020EB424, 0x54 bytes
-; calls: Sub_020EB424
-; called from 1 known site(s)
-	.arm
+.loc_020EB424:
 	add      r3, r0, r4, lsl #3       ; 020EB424 843180e0
 	ldr      ip, [r3, #4]             ; 020EB428 04c093e5
 	ldr      lr, [r3]                 ; 020EB42C 00e093e5
@@ -6489,7 +6147,7 @@ Sub_020EB424::
 	popeq    {r4, pc}                 ; 020EB448 1080bd08
 	add      r4, r4, #1               ; 020EB44C 014084e2
 	cmp      r4, #8                   ; 020EB450 080054e3
-	blt      Sub_020EB424             ; 020EB454 f2ffffba
+	blt      .loc_020EB424            ; 020EB454 f2ffffba
 	mov      r0, #0                   ; 020EB458 0000a0e3
 	pop      {r4, pc}                 ; 020EB45C 1080bde8
 	.word    0xE3510008          ; 020EB460
@@ -6502,7 +6160,7 @@ Sub_020EB424::
 
 Sub_020EB478::
 ; General logic (not yet identified)
-; arm at 0x020EB478, 0x20 bytes
+; arm at 0x020EB478, 0x24 bytes
 ; calls: TaskFindById
 ; called from 2 known site(s)
 	.arm
@@ -6514,63 +6172,40 @@ Sub_020EB478::
 	popeq    {r3, pc}                 ; 020EB48C 0880bd08
 	bl       TaskFindById             ; 020EB490 3137feeb
 	pop      {r3, pc}                 ; 020EB494 0880bde8
+	.word    0x0223B534          ; 020EB498
 
 
-Sub_020EB498::
+CacheMpu_020EB49C::
 ; General logic (not yet identified)
-; thumb at 0x020EB498, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r2, r4, r5, lr}         ; 020EB498 34b5
-	lsls     r3, r4, #8               ; 020EB49A 2302
-
-
-Sub_020EB49C::
-; Leaf function (calls nothing)
-; thumb at 0x020EB49C, 0x4C bytes
-; called from 0 known site(s)
-	.thumb
-	eors     r0, r6                   ; 020EB49C 7040
-	push.w   {r6, lr}                 ; 020EB49E 2de94040
-	b        .loc_020EAFE4            ; 020EB4A2 9fe5
-	.word    0xE1A06000          ; 020EB4A4
-	.word    0xE5940000          ; 020EB4A8
-	.word    0xE1A05001          ; 020EB4AC
-	.word    0xE3500000          ; 020EB4B0
-	.word    0x13A00000          ; 020EB4B4
-	.hword   0x8070              ; 020EB4B8
-.loc_020EB4BA:
-	adds     r5, r7, r2               ; 020EB4BA bd18
-	movs     r0, r5                   ; 020EB4BC 2800
-	b        .loc_020EB000            ; 020EB4BE 9fe5
-	.word    0xE59F1028          ; 020EB4C0
-	.word    0xE3A02C02          ; 020EB4C4
-	.word    0xEBFE36DC          ; 020EB4C8
-	.word    0xE5903014          ; 020EB4CC
-	.word    0xE1A01006          ; 020EB4D0
-	.word    0xE1A02005          ; 020EB4D4
-	.word    0xE5843000          ; 020EB4D8
-	.word    0xEB000097          ; 020EB4DC
-	.word    0xE3A00001          ; 020EB4E0
-	.word    0xE8BD8070          ; 020EB4E4
-
-
-Sub_020EB4E8::
-; General logic (not yet identified)
-; thumb at 0x020EB4E8, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r2, r4, r5, lr}         ; 020EB4E8 34b5
-	lsls     r3, r4, #8               ; 020EB4EA 2302
-
-
-Sub_020EB4EC::
-; General logic (not yet identified)
-; thumb at 0x020EB4EC, 0x8 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r3, r6, lr}             ; 020EB4EC 48b5
-	lsls     r6, r1, #8               ; 020EB4EE 0e02
+; arm at 0x020EB49C, 0x58 bytes, class: cache_mpu
+; calls: CacheMpu_02079040, Sub_020EB740
+; called from 1 known site(s)
+	.arm
+	push     {r4, r5, r6, lr}         ; 020EB49C 70402de9
+	ldr      r4, [pc, #0x40]          ; 020EB4A0 40409fe5
+	mov      r6, r0                   ; 020EB4A4 0060a0e1
+	ldr      r0, [r4]                 ; 020EB4A8 000094e5
+	mov      r5, r1                   ; 020EB4AC 0150a0e1
+	cmp      r0, #0                   ; 020EB4B0 000050e3
+	movne    r0, #0                   ; 020EB4B4 0000a013
+	popne    {r4, r5, r6, pc}         ; 020EB4B8 7080bd18
+	; func pointer
+	ldr      r0, [pc, #0x28]          ; 020EB4BC 28009fe5
+	; func pointer
+	ldr      r1, [pc, #0x28]          ; 020EB4C0 28109fe5
+	mov      r2, #0x200               ; 020EB4C4 022ca0e3
+	bl       CacheMpu_02079040        ; 020EB4C8 dc36feeb
+	ldr      r3, [r0, #0x14]          ; 020EB4CC 143090e5
+	mov      r1, r6                   ; 020EB4D0 0610a0e1
+	mov      r2, r5                   ; 020EB4D4 0520a0e1
+	str      r3, [r4]                 ; 020EB4D8 003084e5
+	bl       Sub_020EB740             ; 020EB4DC 970000eb
+	mov      r0, #1                   ; 020EB4E0 0100a0e3
+	pop      {r4, r5, r6, pc}         ; 020EB4E4 7080bde8
+	.word    0x0223B534          ; 020EB4E8
+	; func pointer -> Format_020EB548
+	.word    0x020EB548          ; 020EB4EC
+	; func pointer -> Sub_020EB72C
 	.word    0x020EB72C          ; 020EB4F0
 
 
@@ -6578,7 +6213,7 @@ Sub_020EB4F4::
 ; General logic (not yet identified)
 ; arm at 0x020EB4F4, 0x18 bytes
 ; calls: Sub_020EB478
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020EB4F4 08402de9
 	bl       Sub_020EB478             ; 020EB4F8 deffffeb
@@ -6590,9 +6225,9 @@ Sub_020EB4F4::
 
 Sub_020EB50C::
 ; General logic (not yet identified)
-; arm at 0x020EB50C, 0x38 bytes
+; arm at 0x020EB50C, 0x20 bytes
 ; calls: Sub_020EB478
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020EB50C 08402de9
 	bl       Sub_020EB478             ; 020EB510 d8ffffeb
@@ -6602,266 +6237,260 @@ Sub_020EB50C::
 	strne    r1, [r0, #0x1c]          ; 020EB520 1c108015
 	movne    r0, r1                   ; 020EB524 0100a011
 	pop      {r3, pc}                 ; 020EB528 0880bde8
-	.word    0xE59F0010          ; 020EB52C
-	.word    0xE5900000          ; 020EB530
-	.word    0xE3500000          ; 020EB534
-	.word    0x03A00001          ; 020EB538
-	.word    0x13A00000          ; 020EB53C
-	.word    0xE12FFF1E          ; 020EB540
 
 
-Sub_020EB544::
-; General logic (not yet identified)
-; thumb at 0x020EB544, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r2, r4, r5, lr}         ; 020EB544 34b5
-	lsls     r3, r4, #8               ; 020EB546 2302
-
-
-Sub_020EB548::
+Sub_020EB52C::
 ; Leaf function (calls nothing)
-; thumb at 0x020EB548, 0x1F4 bytes
+; arm at 0x020EB52C, 0x1C bytes
+; called from 1 known site(s)
+	.arm
+	ldr      r0, [pc, #0x10]          ; 020EB52C 10009fe5
+	ldr      r0, [r0]                 ; 020EB530 000090e5
+	cmp      r0, #0                   ; 020EB534 000050e3
+	moveq    r0, #1                   ; 020EB538 0100a003
+	movne    r0, #0                   ; 020EB53C 0000a013
+	bx       lr                       ; 020EB540 1eff2fe1
+	.word    0x0223B534          ; 020EB544
+
+
+Format_020EB548::
+; References strings: "DigiConvertNameStep=%d"
+; Contains a loop
+; arm at 0x020EB548, 0x1E4 bytes, class: format
+; calls: TaskGetCurrent, Thunk_0207B40C, MsgGetStringBank7, Sub_020E9B74, MiCpuFill8, Sub_020B6F9C, Sub_020B6F64, Sub_020B7084 ...
 ; called from 0 known site(s)
-	.thumb
-	lsrs     r0, r7                   ; 020EB548 f840
-	.hword   0xE92D              ; 020EB54A
-	.hword   0xD0D0              ; 020EB54C
-.loc_020EB54E:
-	b        .loc_020EB9EC            ; 020EB54E 4de2
-	.word    0xEBFE36FA          ; 020EB550
-	.word    0xE1A06000          ; 020EB554
-	.word    0xE3A05000          ; 020EB558
-	.word    0xE5963024          ; 020EB55C
-	.word    0xE59F21BC          ; 020EB560
-	.word    0xE1A00005          ; 020EB564
-	.word    0xE3A01004          ; 020EB568
-	.word    0xEBFE3FA6          ; 020EB56C
-	.word    0xE5961024          ; 020EB570
-	.word    0xE351000A          ; 020EB574
-	.word    0xCA000004          ; 020EB578
-	.word    0xAA00003C          ; 020EB57C
-	.word    0xE3510000          ; 020EB580
-	.word    0x0A00000B          ; 020EB584
-	.word    0xE28DD0D0          ; 020EB588
-	.word    0xE8BD80F8          ; 020EB58C
-	.word    0xE3510FFA          ; 020EB590
-	.word    0xCA000002          ; 020EB594
-	.word    0x0A000049          ; 020EB598
-	.word    0xE28DD0D0          ; 020EB59C
-	.word    0xE8BD80F8          ; 020EB5A0
-	.word    0xE59F017C          ; 020EB5A4
-	.word    0xE1510000          ; 020EB5A8
-	.word    0x0A00004E          ; 020EB5AC
-	.word    0xE28DD0D0          ; 020EB5B0
-	.word    0xE8BD80F8          ; 020EB5B4
-	.word    0xE5960050          ; 020EB5B8
-	.word    0xE5900004          ; 020EB5BC
-	.word    0xE1D000FE          ; 020EB5C0
-	.word    0xEB006BAA          ; 020EB5C4
-	.word    0xE3A0E001          ; 020EB5C8
-	.word    0xE1A04000          ; 020EB5CC
-	.word    0xE3A01008          ; 020EB5D0
-	.word    0xE3A0300B          ; 020EB5D4
-	.word    0xE3A0C00D          ; 020EB5D8
-	.word    0xE58D106C          ; 020EB5DC
-	.word    0xE3A0701C          ; 020EB5E0
-	.hword   0x3070              ; 020EB5E4
-.loc_020EB5E6:
-	b        .loc_020EB104            ; 020EB5E6 8de5
-	.word    0xE28D2078          ; 020EB5E8
-	.word    0xE1A00005          ; 020EB5EC
-	.word    0xE1A01004          ; 020EB5F0
-	.word    0xE1A03007          ; 020EB5F4
-	.word    0xE58DC074          ; 020EB5F8
-	.word    0xE58D5060          ; 020EB5FC
-	.word    0xE58DE064          ; 020EB600
-	.word    0xE58DE068          ; 020EB604
-	.word    0xEBFFF959          ; 020EB608
-	.word    0xE28D0094          ; 020EB60C
-	.word    0xE1A01005          ; 020EB610
-	.word    0xE1A02007          ; 020EB614
-	.word    0xEBFC725A          ; 020EB618
-	.word    0xE1A00005          ; 020EB61C
-	.word    0xE1A01004          ; 020EB620
-	.word    0xE1A03007          ; 020EB624
-	.word    0xE28D20B0          ; 020EB628
-	.word    0xEBFFF950          ; 020EB62C
-	.word    0xE2860030          ; 020EB630
-	.word    0xE24DE010          ; 020EB634
-	.word    0xE58D00CC          ; 020EB638
-	.word    0xE28DC060          ; 020EB63C
-	.word    0xE1A0500E          ; 020EB640
-	.word    0xE3A04007          ; 020EB644
-	.word    0xE8BC000F          ; 020EB648
-	.word    0xE8A5000F          ; 020EB64C
-	.word    0xE2544001          ; 020EB650
-	.word    0x1AFFFFFB          ; 020EB654
-	.word    0xE89E000F          ; 020EB658
-	.word    0xEBFF2E4E          ; 020EB65C
-	.word    0xEBFF2E3F          ; 020EB660
-	.word    0xE3A0000A          ; 020EB664
-	.word    0xE28DD0D0          ; 020EB668
-	.word    0xE5860024          ; 020EB66C
-	.word    0xE8BD80F8          ; 020EB670
-	.word    0xEBFF2E82          ; 020EB674
-	.word    0xE3500000          ; 020EB678
-	.word    0x028DD0D0          ; 020EB67C
-	.word    0x08BD80F8          ; 020EB680
-	.word    0xE596204C          ; 020EB684
-	.word    0xE1A00005          ; 020EB688
-	.word    0xE2861030          ; 020EB68C
-	.word    0xE282200E          ; 020EB690
-	.word    0xE3A03012          ; 020EB694
-	.word    0xEBFFF935          ; 020EB698
-	.word    0xE596004C          ; 020EB69C
-	.word    0xEB000B0C          ; 020EB6A0
-	.word    0xE596004C          ; 020EB6A4
-	.word    0xEB000679          ; 020EB6A8
-	.word    0xE3A00001          ; 020EB6AC
-	.word    0xE5860020          ; 020EB6B0
-	.word    0xE3A00FFA          ; 020EB6B4
-	.word    0xE28DD0D0          ; 020EB6B8
-	.word    0xE5860024          ; 020EB6BC
-	.word    0xE8BD80F8          ; 020EB6C0
-	.hword   0x001C              ; 020EB6C4
-.loc_020EB6C6:
-	b        .loc_020EB1F6            ; 020EB6C6 96e5
-	.word    0xE3500000          ; 020EB6C8
-	.word    0x028DD0D0          ; 020EB6CC
-	.word    0x08BD80F8          ; 020EB6D0
-	.word    0xEB000AD6          ; 020EB6D4
-	.word    0xEB00064C          ; 020EB6D8
-	.word    0xE59F0044          ; 020EB6DC
-	.word    0xE28DD0D0          ; 020EB6E0
-	.word    0xE5860024          ; 020EB6E4
-	.word    0xE8BD80F8          ; 020EB6E8
+	.arm
+	push     {r3, r4, r5, r6, r7, lr} ; 020EB548 f8402de9
+	sub      sp, sp, #0xd0            ; 020EB54C d0d04de2
+	bl       TaskGetCurrent           ; 020EB550 fa36feeb
+	mov      r6, r0                   ; 020EB554 0060a0e1
+	mov      r5, #0                   ; 020EB558 0050a0e3
+	ldr      r3, [r6, #0x24]          ; 020EB55C 243096e5
+	; string "DigiConvertNameStep=%d"
+	ldr      r2, [pc, #0x1bc]         ; 020EB560 bc219fe5
+	mov      r0, r5                   ; 020EB564 0500a0e1
+	mov      r1, #4                   ; 020EB568 0410a0e3
+	bl       Thunk_0207B40C           ; 020EB56C a63ffeeb
+	ldr      r1, [r6, #0x24]          ; 020EB570 241096e5
+	cmp      r1, #0xa                 ; 020EB574 0a0051e3
+	bgt      .loc_020EB590            ; 020EB578 040000ca
+	bge      .loc_020EB674            ; 020EB57C 3c0000aa
+	cmp      r1, #0                   ; 020EB580 000051e3
+	beq      .loc_020EB5B8            ; 020EB584 0b00000a
+	add      sp, sp, #0xd0            ; 020EB588 d0d08de2
+	pop      {r3, r4, r5, r6, r7, pc} ; 020EB58C f880bde8
+.loc_020EB590:
+	cmp      r1, #0x3e8               ; 020EB590 fa0f51e3
+	bgt      .loc_020EB5A4            ; 020EB594 020000ca
+	beq      .loc_020EB6C4            ; 020EB598 4900000a
+	add      sp, sp, #0xd0            ; 020EB59C d0d08de2
+	pop      {r3, r4, r5, r6, r7, pc} ; 020EB5A0 f880bde8
+.loc_020EB5A4:
+	ldr      r0, [pc, #0x17c]         ; 020EB5A4 7c019fe5
+	cmp      r1, r0                   ; 020EB5A8 000051e1
+	beq      .loc_020EB6EC            ; 020EB5AC 4e00000a
+	add      sp, sp, #0xd0            ; 020EB5B0 d0d08de2
+	pop      {r3, r4, r5, r6, r7, pc} ; 020EB5B4 f880bde8
+.loc_020EB5B8:
+	ldr      r0, [r6, #0x50]          ; 020EB5B8 500096e5
+	ldr      r0, [r0, #4]             ; 020EB5BC 040090e5
+	ldrsh    r0, [r0, #0xe]           ; 020EB5C0 fe00d0e1
+	bl       MsgGetStringBank7        ; 020EB5C4 aa6b00eb
+	mov      lr, #1                   ; 020EB5C8 01e0a0e3
+	mov      r4, r0                   ; 020EB5CC 0040a0e1
+	mov      r1, #8                   ; 020EB5D0 0810a0e3
+	mov      r3, #0xb                 ; 020EB5D4 0b30a0e3
+	mov      ip, #0xd                 ; 020EB5D8 0dc0a0e3
+	str      r1, [sp, #0x6c]          ; 020EB5DC 6c108de5
+	mov      r7, #0x1c                ; 020EB5E0 1c70a0e3
+	str      r3, [sp, #0x70]          ; 020EB5E4 70308de5
+	add      r2, sp, #0x78            ; 020EB5E8 78208de2
+	mov      r0, r5                   ; 020EB5EC 0500a0e1
+	mov      r1, r4                   ; 020EB5F0 0410a0e1
+	mov      r3, r7                   ; 020EB5F4 0730a0e1
+	str      ip, [sp, #0x74]          ; 020EB5F8 74c08de5
+	str      r5, [sp, #0x60]          ; 020EB5FC 60508de5
+	str      lr, [sp, #0x64]          ; 020EB600 64e08de5
+	str      lr, [sp, #0x68]          ; 020EB604 68e08de5
+	bl       Sub_020E9B74             ; 020EB608 59f9ffeb
+	add      r0, sp, #0x94            ; 020EB60C 94008de2
+	mov      r1, r5                   ; 020EB610 0510a0e1
+	mov      r2, r7                   ; 020EB614 0720a0e1
+	bl       MiCpuFill8               ; 020EB618 5a72fceb
+	mov      r0, r5                   ; 020EB61C 0500a0e1
+	mov      r1, r4                   ; 020EB620 0410a0e1
+	mov      r3, r7                   ; 020EB624 0730a0e1
+	add      r2, sp, #0xb0            ; 020EB628 b0208de2
+	bl       Sub_020E9B74             ; 020EB62C 50f9ffeb
+	add      r0, r6, #0x30            ; 020EB630 300086e2
+	sub      lr, sp, #0x10            ; 020EB634 10e04de2
+	str      r0, [sp, #0xcc]          ; 020EB638 cc008de5
+	add      ip, sp, #0x60            ; 020EB63C 60c08de2
+	mov      r5, lr                   ; 020EB640 0e50a0e1
+	mov      r4, #7                   ; 020EB644 0740a0e3
+.loc_020EB648:
+	ldm      ip!, {r0, r1, r2, r3}    ; 020EB648 0f00bce8
+	stm      r5!, {r0, r1, r2, r3}    ; 020EB64C 0f00a5e8
+	subs     r4, r4, #1               ; 020EB650 014054e2
+	bne      .loc_020EB648            ; 020EB654 fbffff1a
+	ldm      lr, {r0, r1, r2, r3}     ; 020EB658 0f009ee8
+	bl       Sub_020B6F9C             ; 020EB65C 4e2effeb
+	bl       Sub_020B6F64             ; 020EB660 3f2effeb
+	mov      r0, #0xa                 ; 020EB664 0a00a0e3
+	add      sp, sp, #0xd0            ; 020EB668 d0d08de2
+	str      r0, [r6, #0x24]          ; 020EB66C 240086e5
+	pop      {r3, r4, r5, r6, r7, pc} ; 020EB670 f880bde8
+.loc_020EB674:
+	bl       Sub_020B7084             ; 020EB674 822effeb
+	cmp      r0, #0                   ; 020EB678 000050e3
+	addeq    sp, sp, #0xd0            ; 020EB67C d0d08d02
+	popeq    {r3, r4, r5, r6, r7, pc} ; 020EB680 f880bd08
+	ldr      r2, [r6, #0x4c]          ; 020EB684 4c2096e5
+	mov      r0, r5                   ; 020EB688 0500a0e1
+	add      r1, r6, #0x30            ; 020EB68C 301086e2
+	add      r2, r2, #0xe             ; 020EB690 0e2082e2
+	mov      r3, #0x12                ; 020EB694 1230a0e3
+	bl       Sub_020E9B74             ; 020EB698 35f9ffeb
+	ldr      r0, [r6, #0x4c]          ; 020EB69C 4c0096e5
+	bl       Sub_020EE2D8             ; 020EB6A0 0c0b00eb
+	ldr      r0, [r6, #0x4c]          ; 020EB6A4 4c0096e5
+	bl       Sub_020ED094             ; 020EB6A8 790600eb
+	mov      r0, #1                   ; 020EB6AC 0100a0e3
+	str      r0, [r6, #0x20]          ; 020EB6B0 200086e5
+	mov      r0, #0x3e8               ; 020EB6B4 fa0fa0e3
+	add      sp, sp, #0xd0            ; 020EB6B8 d0d08de2
+	str      r0, [r6, #0x24]          ; 020EB6BC 240086e5
+	pop      {r3, r4, r5, r6, r7, pc} ; 020EB6C0 f880bde8
+.loc_020EB6C4:
+	ldr      r0, [r6, #0x1c]          ; 020EB6C4 1c0096e5
+	cmp      r0, #0                   ; 020EB6C8 000050e3
+	addeq    sp, sp, #0xd0            ; 020EB6CC d0d08d02
+	popeq    {r3, r4, r5, r6, r7, pc} ; 020EB6D0 f880bd08
+	bl       Sub_020EE234             ; 020EB6D4 d60a00eb
+	bl       Sub_020ED010             ; 020EB6D8 4c0600eb
+	ldr      r0, [pc, #0x44]          ; 020EB6DC 44009fe5
+	add      sp, sp, #0xd0            ; 020EB6E0 d0d08de2
+	str      r0, [r6, #0x24]          ; 020EB6E4 240086e5
+	pop      {r3, r4, r5, r6, r7, pc} ; 020EB6E8 f880bde8
 .loc_020EB6EC:
-	lsrs     r1, r3, #0xb             ; 020EB6EC d90a
-	add.w    r0, r0, r0               ; 020EB6EE 00eb0000
-	b        .loc_020EBD96            ; 020EB6F2 50e3
-	.word    0x028DD0D0          ; 020EB6F4
-	.word    0x08BD80F8          ; 020EB6F8
-	.word    0xEB00064C          ; 020EB6FC
-	.word    0xE3500000          ; 020EB700
-	.word    0x028DD0D0          ; 020EB704
-	.word    0x08BD80F8          ; 020EB708
-	.word    0xE1A00006          ; 020EB70C
-	.word    0xEB000054          ; 020EB710
-	.word    0xE1A00006          ; 020EB714
-	.word    0xEBFE367E          ; 020EB718
-	.word    0xE28DD0D0          ; 020EB71C
-	.word    0xE8BD80F8          ; 020EB720
+	bl       Sub_020EE258             ; 020EB6EC d90a00eb
+	cmp      r0, #0                   ; 020EB6F0 000050e3
+	addeq    sp, sp, #0xd0            ; 020EB6F4 d0d08d02
+	popeq    {r3, r4, r5, r6, r7, pc} ; 020EB6F8 f880bd08
+	bl       Sub_020ED034             ; 020EB6FC 4c0600eb
+	cmp      r0, #0                   ; 020EB700 000050e3
+	addeq    sp, sp, #0xd0            ; 020EB704 d0d08d02
+	popeq    {r3, r4, r5, r6, r7, pc} ; 020EB708 f880bd08
+	mov      r0, r6                   ; 020EB70C 0600a0e1
+	bl       Sub_020EB868             ; 020EB710 540000eb
+	mov      r0, r6                   ; 020EB714 0600a0e1
+	bl       TaskDelete               ; 020EB718 7e36feeb
+	add      sp, sp, #0xd0            ; 020EB71C d0d08de2
+	pop      {r3, r4, r5, r6, r7, pc} ; 020EB720 f880bde8
 	; ptr to string "DigiConvertNameStep=%d"
 	.word    0x0215AF88          ; 020EB724
-	.hword   0x03F2              ; 020EB728
-.loc_020EB72A:
-	movs     r0, r0                   ; 020EB72A 0000
-	movs     r0, r1                   ; 020EB72C 0800
-	b        .loc_020EB270            ; 020EB72E 9fe5
-	.word    0xE3A01000          ; 020EB730
-	.word    0xE5801000          ; 020EB734
-	.word    0xE12FFF1E          ; 020EB738
+	.word    0x000003F2          ; 020EB728
 
 
-Sub_020EB73C::
+Sub_020EB72C::
+; Leaf function (calls nothing)
+; arm at 0x020EB72C, 0x14 bytes
+; called from 0 known site(s)
+	.arm
+	ldr      r0, [pc, #8]             ; 020EB72C 08009fe5
+	mov      r1, #0                   ; 020EB730 0010a0e3
+	str      r1, [r0]                 ; 020EB734 001080e5
+	bx       lr                       ; 020EB738 1eff2fe1
+	.word    0x0223B534          ; 020EB73C
+
+
+Sub_020EB740::
 ; General logic (not yet identified)
-; thumb at 0x020EB73C, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r2, r4, r5, lr}         ; 020EB73C 34b5
-	lsls     r3, r4, #8               ; 020EB73E 2302
-
-
-Thunk_020EB740::
-; Thunk/veneer: forwards control to another routine
-; thumb at 0x020EB740, 0x128 bytes
-; called from 0 known site(s)
-	.thumb
-	rors     r0, r6                   ; 020EB740 f041
-	.hword   0xE92D              ; 020EB742
-	.word    0xE24DD058          ; 020EB744
-	.word    0xE1A08000          ; 020EB748
-	.word    0xE3A07000          ; 020EB74C
-	.word    0xE1A00001          ; 020EB750
-	.word    0xE5881028          ; 020EB754
-	.word    0xE1A01002          ; 020EB758
-	.word    0xE588701C          ; 020EB75C
-	.word    0xE5887020          ; 020EB760
-	.word    0xE5887024          ; 020EB764
-	.word    0xE588202C          ; 020EB768
-	.word    0xEBFF09CE          ; 020EB76C
-	.word    0xE588004C          ; 020EB770
-	.word    0xE1D000FC          ; 020EB774
-	.word    0xEBFF0416          ; 020EB778
-	.word    0xE5880050          ; 020EB77C
-	.word    0xE3A00061          ; 020EB780
-	.word    0xE58D0034          ; 020EB784
-	.word    0xE3A00014          ; 020EB788
-	.word    0xE3A06003          ; 020EB78C
-	.word    0xE5CD004C          ; 020EB790
-	.word    0xE58D7038          ; 020EB794
-	.word    0xE58D703C          ; 020EB798
-	.word    0xE5CD604D          ; 020EB79C
-	.word    0xE28D1034          ; 020EB7A0
-	.word    0xE3A05001          ; 020EB7A4
-	.word    0xE58D1000          ; 020EB7A8
-	.word    0xE3A0001A          ; 020EB7AC
-	.word    0xE1A01005          ; 020EB7B0
-	.word    0xE1A02007          ; 020EB7B4
-	.word    0xE1A03007          ; 020EB7B8
-	.word    0xEBFE647A          ; 020EB7BC
-	.word    0xE5880054          ; 020EB7C0
-	.hword   0x0002              ; 020EB7C4
-.loc_020EB7C6:
-	b        .loc_020EBF0A            ; 020EB7C6 a0e3
-	.word    0xE3A0400A          ; 020EB7C8
-	.word    0xE58D0020          ; 020EB7CC
-	.word    0xE5CD002A          ; 020EB7D0
-	.word    0xE5CD002F          ; 020EB7D4
-	.word    0xE3A00006          ; 020EB7D8
-	.word    0xE1CD02B6          ; 020EB7DC
-	.word    0xE3A0000B          ; 020EB7E0
-	.word    0xE5CD0029          ; 020EB7E4
-	.word    0xE3A00007          ; 020EB7E8
-	.word    0xE5CD0031          ; 020EB7EC
-	.word    0xE3A00008          ; 020EB7F0
-	.word    0xE5CD0032          ; 020EB7F4
-	.word    0xE28D001C          ; 020EB7F8
-	.word    0xE58D501C          ; 020EB7FC
-	.word    0xE1CD52B4          ; 020EB800
-	.word    0xE5CD702B          ; 020EB804
-	.word    0xE1CD52BC          ; 020EB808
-	.word    0xE5CD502E          ; 020EB80C
-	.word    0xE5CD6030          ; 020EB810
-	.word    0xE5CD4028          ; 020EB814
-	.word    0xEB000A6C          ; 020EB818
-	.word    0xE3A000C8          ; 020EB81C
-	.word    0xE58D000C          ; 020EB820
-	.word    0xE3A00098          ; 020EB824
-	.word    0xE58D0010          ; 020EB828
-	.word    0xE58D5004          ; 020EB82C
-	.word    0xE5CD4014          ; 020EB830
-	.word    0xE5CD4019          ; 020EB834
-	.word    0xE5CD7015          ; 020EB838
-	.word    0xE5CD7018          ; 020EB83C
-	.word    0xE5CD6016          ; 020EB840
-	.word    0xE5CD6017          ; 020EB844
-	.word    0xE28D0004          ; 020EB848
-	.word    0xEB0005D6          ; 020EB84C
-	.word    0xE598004C          ; 020EB850
-	.word    0xEB000A9F          ; 020EB854
-	.word    0xE598004C          ; 020EB858
-	.word    0xEB00060C          ; 020EB85C
-	.word    0xE28DD058          ; 020EB860
-	.word    0xE8BD81F0          ; 020EB864
+; arm at 0x020EB740, 0x128 bytes
+; calls: DigimonFindByUid, SpeciesGetInfo, ObjCreate, CacheMpu_020EE1D0, CacheMpu_020ECFAC, Sub_020EE2D8, Sub_020ED094
+; called from 1 known site(s)
+	.arm
+	push     {r4, r5, r6, r7, r8, lr} ; 020EB740 f0412de9
+	sub      sp, sp, #0x58            ; 020EB744 58d04de2
+	mov      r8, r0                   ; 020EB748 0080a0e1
+	mov      r7, #0                   ; 020EB74C 0070a0e3
+	mov      r0, r1                   ; 020EB750 0100a0e1
+	str      r1, [r8, #0x28]          ; 020EB754 281088e5
+	mov      r1, r2                   ; 020EB758 0210a0e1
+	str      r7, [r8, #0x1c]          ; 020EB75C 1c7088e5
+	str      r7, [r8, #0x20]          ; 020EB760 207088e5
+	str      r7, [r8, #0x24]          ; 020EB764 247088e5
+	str      r2, [r8, #0x2c]          ; 020EB768 2c2088e5
+	bl       DigimonFindByUid         ; 020EB76C ce09ffeb
+	str      r0, [r8, #0x4c]          ; 020EB770 4c0088e5
+	ldrsh    r0, [r0, #0xc]           ; 020EB774 fc00d0e1
+	bl       SpeciesGetInfo           ; 020EB778 1604ffeb
+	str      r0, [r8, #0x50]          ; 020EB77C 500088e5
+	mov      r0, #0x61                ; 020EB780 6100a0e3
+	str      r0, [sp, #0x34]          ; 020EB784 34008de5
+	mov      r0, #0x14                ; 020EB788 1400a0e3
+	mov      r6, #3                   ; 020EB78C 0360a0e3
+	strb     r0, [sp, #0x4c]          ; 020EB790 4c00cde5
+	str      r7, [sp, #0x38]          ; 020EB794 38708de5
+	str      r7, [sp, #0x3c]          ; 020EB798 3c708de5
+	strb     r6, [sp, #0x4d]          ; 020EB79C 4d60cde5
+	add      r1, sp, #0x34            ; 020EB7A0 34108de2
+	mov      r5, #1                   ; 020EB7A4 0150a0e3
+	str      r1, [sp]                 ; 020EB7A8 00108de5
+	mov      r0, #0x1a                ; 020EB7AC 1a00a0e3
+	mov      r1, r5                   ; 020EB7B0 0510a0e1
+	mov      r2, r7                   ; 020EB7B4 0720a0e1
+	mov      r3, r7                   ; 020EB7B8 0730a0e1
+	bl       ObjCreate                ; 020EB7BC 7a64feeb
+	str      r0, [r8, #0x54]          ; 020EB7C0 540088e5
+	mov      r0, #2                   ; 020EB7C4 0200a0e3
+	mov      r4, #0xa                 ; 020EB7C8 0a40a0e3
+	str      r0, [sp, #0x20]          ; 020EB7CC 20008de5
+	strb     r0, [sp, #0x2a]          ; 020EB7D0 2a00cde5
+	strb     r0, [sp, #0x2f]          ; 020EB7D4 2f00cde5
+	mov      r0, #6                   ; 020EB7D8 0600a0e3
+	strh     r0, [sp, #0x26]          ; 020EB7DC b602cde1
+	mov      r0, #0xb                 ; 020EB7E0 0b00a0e3
+	strb     r0, [sp, #0x29]          ; 020EB7E4 2900cde5
+	mov      r0, #7                   ; 020EB7E8 0700a0e3
+	strb     r0, [sp, #0x31]          ; 020EB7EC 3100cde5
+	mov      r0, #8                   ; 020EB7F0 0800a0e3
+	strb     r0, [sp, #0x32]          ; 020EB7F4 3200cde5
+	add      r0, sp, #0x1c            ; 020EB7F8 1c008de2
+	str      r5, [sp, #0x1c]          ; 020EB7FC 1c508de5
+	strh     r5, [sp, #0x24]          ; 020EB800 b452cde1
+	strb     r7, [sp, #0x2b]          ; 020EB804 2b70cde5
+	strh     r5, [sp, #0x2c]          ; 020EB808 bc52cde1
+	strb     r5, [sp, #0x2e]          ; 020EB80C 2e50cde5
+	strb     r6, [sp, #0x30]          ; 020EB810 3060cde5
+	strb     r4, [sp, #0x28]          ; 020EB814 2840cde5
+	bl       CacheMpu_020EE1D0        ; 020EB818 6c0a00eb
+	mov      r0, #0xc8                ; 020EB81C c800a0e3
+	str      r0, [sp, #0xc]           ; 020EB820 0c008de5
+	mov      r0, #0x98                ; 020EB824 9800a0e3
+	str      r0, [sp, #0x10]          ; 020EB828 10008de5
+	str      r5, [sp, #4]             ; 020EB82C 04508de5
+	strb     r4, [sp, #0x14]          ; 020EB830 1440cde5
+	strb     r4, [sp, #0x19]          ; 020EB834 1940cde5
+	strb     r7, [sp, #0x15]          ; 020EB838 1570cde5
+	strb     r7, [sp, #0x18]          ; 020EB83C 1870cde5
+	strb     r6, [sp, #0x16]          ; 020EB840 1660cde5
+	strb     r6, [sp, #0x17]          ; 020EB844 1760cde5
+	add      r0, sp, #4               ; 020EB848 04008de2
+	bl       CacheMpu_020ECFAC        ; 020EB84C d60500eb
+	ldr      r0, [r8, #0x4c]          ; 020EB850 4c0098e5
+	bl       Sub_020EE2D8             ; 020EB854 9f0a00eb
+	ldr      r0, [r8, #0x4c]          ; 020EB858 4c0098e5
+	bl       Sub_020ED094             ; 020EB85C 0c0600eb
+	add      sp, sp, #0x58            ; 020EB860 58d08de2
+	pop      {r4, r5, r6, r7, r8, pc} ; 020EB864 f081bde8
 
 
 Sub_020EB868::
 ; General logic (not yet identified)
 ; arm at 0x020EB868, 0x24 bytes
 ; calls: ObjDestroy
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020EB868 38402de9
 	mov      r5, r0                   ; 020EB86C 0050a0e1
@@ -6876,7 +6505,7 @@ Sub_020EB868::
 
 Sub_020EB88C::
 ; General logic (not yet identified)
-; arm at 0x020EB88C, 0x20 bytes
+; arm at 0x020EB88C, 0x24 bytes
 ; calls: TaskFindById
 ; called from 3 known site(s)
 	.arm
@@ -6888,62 +6517,46 @@ Sub_020EB88C::
 	popeq    {r3, pc}                 ; 020EB8A0 0880bd08
 	bl       TaskFindById             ; 020EB8A4 2c36feeb
 	pop      {r3, pc}                 ; 020EB8A8 0880bde8
+	.word    0x0223B538          ; 020EB8AC
 
 
-Sub_020EB8AC::
+CacheMpu_020EB8B0::
 ; General logic (not yet identified)
-; thumb at 0x020EB8AC, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r3, r4, r5, lr}         ; 020EB8AC 38b5
-	lsls     r3, r4, #8               ; 020EB8AE 2302
-
-
-Sub_020EB8B0::
-; Leaf function (calls nothing)
-; thumb at 0x020EB8B0, 0x44 bytes
-; called from 0 known site(s)
-	.thumb
-	ands     r0, r7                   ; 020EB8B0 3840
-	push.w   {r3, r4, r5, lr}         ; 020EB8B2 2de93840
-	b        .loc_020EB3F8            ; 020EB8B6 9fe5
-	.word    0xE1A05000          ; 020EB8B8
-	.word    0xE5940000          ; 020EB8BC
-	.word    0xE3500000          ; 020EB8C0
-	.word    0x13A00000          ; 020EB8C4
-	.word    0x18BD8038          ; 020EB8C8
-	.word    0xE59F0024          ; 020EB8CC
-	.word    0xE59F1024          ; 020EB8D0
-	.word    0xE3A02C02          ; 020EB8D4
-.loc_020EB8D8:
-	adds     r5, #0xd8                ; 020EB8D8 d835
-	.hword   0xEBFE              ; 020EB8DA
-	.word    0xE5902014          ; 020EB8DC
-	.word    0xE1A01005          ; 020EB8E0
-	.word    0xE5842000          ; 020EB8E4
-	.word    0xEB00012E          ; 020EB8E8
-	.word    0xE3A00001          ; 020EB8EC
-	.word    0xE8BD8038          ; 020EB8F0
-
-
-Sub_020EB8F4::
-; Leaf function (calls nothing)
-; thumb at 0x020EB8F4, 0xC bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r3, r4, r5, lr}         ; 020EB8F4 38b5
-	lsls     r3, r4, #8               ; 020EB8F6 2302
-	cbnz     r0, #0x20eb91a           ; 020EB8F8 78b9
-	lsls     r6, r1, #8               ; 020EB8FA 0e02
-	pop      {r2, r4, r7, pc}         ; 020EB8FC 94bd
-	.hword   0x020E              ; 020EB8FE
+; arm at 0x020EB8B0, 0x50 bytes, class: cache_mpu
+; calls: CacheMpu_02079040, Sub_020EBDA8
+; called from 1 known site(s)
+	.arm
+	push     {r3, r4, r5, lr}         ; 020EB8B0 38402de9
+	ldr      r4, [pc, #0x38]          ; 020EB8B4 38409fe5
+	mov      r5, r0                   ; 020EB8B8 0050a0e1
+	ldr      r0, [r4]                 ; 020EB8BC 000094e5
+	cmp      r0, #0                   ; 020EB8C0 000050e3
+	movne    r0, #0                   ; 020EB8C4 0000a013
+	popne    {r3, r4, r5, pc}         ; 020EB8C8 3880bd18
+	; func pointer
+	ldr      r0, [pc, #0x24]          ; 020EB8CC 24009fe5
+	; func pointer
+	ldr      r1, [pc, #0x24]          ; 020EB8D0 24109fe5
+	mov      r2, #0x200               ; 020EB8D4 022ca0e3
+	bl       CacheMpu_02079040        ; 020EB8D8 d835feeb
+	ldr      r2, [r0, #0x14]          ; 020EB8DC 142090e5
+	mov      r1, r5                   ; 020EB8E0 0510a0e1
+	str      r2, [r4]                 ; 020EB8E4 002084e5
+	bl       Sub_020EBDA8             ; 020EB8E8 2e0100eb
+	mov      r0, #1                   ; 020EB8EC 0100a0e3
+	pop      {r3, r4, r5, pc}         ; 020EB8F0 3880bde8
+	.word    0x0223B538          ; 020EB8F4
+	; func pointer -> Format_020EB978
+	.word    0x020EB978          ; 020EB8F8
+	; func pointer -> Sub_020EBD94
+	.word    0x020EBD94          ; 020EB8FC
 
 
 Sub_020EB900::
 ; General logic (not yet identified)
 ; arm at 0x020EB900, 0x18 bytes
 ; calls: Sub_020EB88C
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020EB900 08402de9
 	bl       Sub_020EB88C             ; 020EB904 e0ffffeb
@@ -6957,7 +6570,7 @@ Sub_020EB918::
 ; General logic (not yet identified)
 ; arm at 0x020EB918, 0x24 bytes
 ; calls: Sub_020EB88C
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020EB918 08402de9
 	bl       Sub_020EB88C             ; 020EB91C daffffeb
@@ -6972,9 +6585,9 @@ Sub_020EB918::
 
 Sub_020EB93C::
 ; General logic (not yet identified)
-; arm at 0x020EB93C, 0x38 bytes
+; arm at 0x020EB93C, 0x20 bytes
 ; calls: Sub_020EB88C
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020EB93C 08402de9
 	bl       Sub_020EB88C             ; 020EB940 d1ffffeb
@@ -6984,2896 +6597,18 @@ Sub_020EB93C::
 	strne    r1, [r0, #0x20]          ; 020EB950 20108015
 	movne    r0, r1                   ; 020EB954 0100a011
 	pop      {r3, pc}                 ; 020EB958 0880bde8
-	.word    0xE59F0010          ; 020EB95C
-	.word    0xE5900000          ; 020EB960
-	.word    0xE3500000          ; 020EB964
-	.word    0x03A00001          ; 020EB968
-	.word    0x13A00000          ; 020EB96C
-	.word    0xE12FFF1E          ; 020EB970
 
 
-Sub_020EB974::
-; General logic (not yet identified)
-; thumb at 0x020EB974, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r3, r4, r5, lr}         ; 020EB974 38b5
-	lsls     r3, r4, #8               ; 020EB976 2302
-
-
-Sub_020EB978::
+Sub_020EB95C::
 ; Leaf function (calls nothing)
-; thumb at 0x020EB978, 0x23A bytes
-; called from 0 known site(s)
-	.thumb
-	rors     r0, r6                   ; 020EB978 f041
-	.hword   0xE92D              ; 020EB97A
-	.word    0xE24DD010          ; 020EB97C
-	.word    0xE3A05002          ; 020EB980
-	.word    0xE3A04001          ; 020EB984
-	.word    0xEBFE35EC          ; 020EB988
-	.word    0xE1A07000          ; 020EB98C
-	.word    0xE3A06000          ; 020EB990
-	.word    0xE5973028          ; 020EB994
-	.word    0xE59F23E8          ; 020EB998
-	.word    0xE1A00006          ; 020EB99C
-	.word    0xE3A01004          ; 020EB9A0
-	.word    0xEBFE3E98          ; 020EB9A4
-	.word    0xE5971028          ; 020EB9A8
-	.word    0xE59F83D8          ; 020EB9AC
-	.word    0xE1510008          ; 020EB9B0
-	.word    0xCA00001E          ; 020EB9B4
-	.word    0xAA0000B4          ; 020EB9B8
-	.word    0xE248000F          ; 020EB9BC
-	.word    0xE1510000          ; 020EB9C0
-	.word    0xCA000016          ; 020EB9C4
-	.word    0xE2510FFA          ; 020EB9C8
-	.word    0x508FF100          ; 020EB9CC
-	.word    0xEA00000F          ; 020EB9D0
-	.word    0xEA00003E          ; 020EB9D4
-	.word    0xEA0000E8          ; 020EB9D8
-	.word    0xEA0000E7          ; 020EB9DC
-	.word    0xEA0000E6          ; 020EB9E0
-	.word    0xEA0000E5          ; 020EB9E4
-	.word    0xEA0000E4          ; 020EB9E8
-.loc_020EB9EC:
-	lsls     r3, r4, #3               ; 020EB9EC e300
-	and.w    r0, r0, r2, asr #3       ; 020EB9EE 00eae200
-	and.w    r0, r0, r1, asr #3       ; 020EB9F2 00eae100
-	and.w    r0, r0, r0, asr #3       ; 020EB9F6 00eae000
-	and.w    r0, r0, ip, rrx          ; 020EB9FA 00ea3c00
-	and.w    r0, r0, r5, lsl #1       ; 020EB9FE 00ea4500
-	and.w    r0, r0, ip, lsl #1       ; 020EBA02 00ea4c00
-	and.w    r0, r0, sl, lsr #1       ; 020EBA06 00ea5a00
-	and.w    r0, r0, sb, asr #1       ; 020EBA0A 00ea6900
-	and.w    r0, r0, r7, ror #1       ; 020EBA0E 00ea7700
-	and.w    r0, r0, r0               ; 020EBA12 00ea0000
-	b        .loc_020EC0BC            ; 020EBA16 51e3
-	.word    0x0A000017          ; 020EBA18
-	.word    0xE28DD010          ; 020EBA1C
-	.word    0xE8BD81F0          ; 020EBA20
-	.word    0xE3510FFF          ; 020EBA24
-	.word    0x0A000082          ; 020EBA28
-	.word    0xE28DD010          ; 020EBA2C
-	.word    0xE8BD81F0          ; 020EBA30
-	.word    0xE3510E7D          ; 020EBA34
-	.word    0xCA000004          ; 020EBA38
-	.word    0xAA0000A6          ; 020EBA3C
-.loc_020EBA40:
-	lsrs     r1, r0, #0x19            ; 020EBA40 410e
-	b        .loc_020EC0E8            ; 020EBA42 51e3
-	.word    0x0A000098          ; 020EBA44
-	.word    0xE28DD010          ; 020EBA48
-	.word    0xE8BD81F0          ; 020EBA4C
-	.word    0xE2880FF5          ; 020EBA50
-	.word    0xE1510000          ; 020EBA54
-	.word    0xCA000002          ; 020EBA58
-	.word    0x0A0000AF          ; 020EBA5C
-	.word    0xE28DD010          ; 020EBA60
-	.word    0xE8BD81F0          ; 020EBA64
-	.word    0xE59F0320          ; 020EBA68
-	.word    0xE1510000          ; 020EBA6C
-	.word    0x0A0000BC          ; 020EBA70
-	.word    0xE28DD010          ; 020EBA74
-	.word    0xE8BD81F0          ; 020EBA78
-	.word    0xE597001C          ; 020EBA7C
-	.word    0xE3500000          ; 020EBA80
-	.word    0x159F0304          ; 020EBA84
-	.word    0x128DD010          ; 020EBA88
-	.word    0x15870028          ; 020EBA8C
-	.word    0x18BD81F0          ; 020EBA90
-	.word    0xE3A0100C          ; 020EBA94
-	.word    0xE3A00000          ; 020EBA98
-	.word    0xE58D1000          ; 020EBA9C
-	.word    0xE58D0004          ; 020EBAA0
-	.word    0xE3A01003          ; 020EBAA4
-	.word    0xE58D1008          ; 020EBAA8
-	.word    0xE58D000C          ; 020EBAAC
-	.word    0xE597202C          ; 020EBAB0
-	.word    0xE1A03000          ; 020EBAB4
-	.word    0xEB000642          ; 020EBAB8
-	.word    0xE597002C          ; 020EBABC
-	.word    0xEB0009EB          ; 020EBAC0
-	.word    0xE3A00FFA          ; 020EBAC4
-	.word    0xE28DD010          ; 020EBAC8
-	.word    0xE5870028          ; 020EBACC
-	.word    0xE8BD81F0          ; 020EBAD0
-	.word    0xEB000868          ; 020EBAD4
-	.word    0xE3500000          ; 020EBAD8
-	.word    0x13A0001E          ; 020EBADC
-	.word    0x1587003C          ; 020EBAE0
-	.word    0x12800FF5          ; 020EBAE4
-	.word    0xE28DD010          ; 020EBAE8
-	.word    0x15870028          ; 020EBAEC
-	.word    0xE8BD81F0          ; 020EBAF0
-	.word    0xE597003C          ; 020EBAF4
-	.word    0xE28DD010          ; 020EBAF8
-	.word    0xE2400001          ; 020EBAFC
-	.word    0xE587003C          ; 020EBB00
-	.word    0xE3500000          ; 020EBB04
-	.word    0xD587503C          ; 020EBB08
-	.word    0xD5876040          ; 020EBB0C
-	.word    0xD2850FFD          ; 020EBB10
-	.word    0xD5870028          ; 020EBB14
-	.word    0xE8BD81F0          ; 020EBB18
-	.word    0xE1A00004          ; 020EBB1C
-	.word    0xEBFE377E          ; 020EBB20
-	.word    0xE3500000          ; 020EBB24
-	.word    0x1587503C          ; 020EBB28
-	.word    0x13A00FFD          ; 020EBB2C
-	.word    0xE28DD010          ; 020EBB30
-	.word    0x15870028          ; 020EBB34
-	.word    0xE8BD81F0          ; 020EBB38
-	.word    0xE597003C          ; 020EBB3C
-	.word    0xE2400001          ; 020EBB40
-	.word    0xE3500000          ; 020EBB44
-	.word    0xC28DD010          ; 020EBB48
-	.word    0xE587003C          ; 020EBB4C
-	.word    0xC8BD81F0          ; 020EBB50
-	.word    0xE1A00004          ; 020EBB54
-	.word    0xE1A01006          ; 020EBB58
-	.word    0xE1A02004          ; 020EBB5C
-	.word    0xE1A03005          ; 020EBB60
-	.word    0xEBFE3720          ; 020EBB64
-	.word    0xE2840FFD          ; 020EBB68
-	.word    0xE28DD010          ; 020EBB6C
-	.word    0xE5870028          ; 020EBB70
-	.word    0xE8BD81F0          ; 020EBB74
-	.word    0xE1A00004          ; 020EBB78
-	.word    0xEBFE3767          ; 020EBB7C
-	.word    0xE3500000          ; 020EBB80
-	.word    0x028DD010          ; 020EBB84
-	.word    0x08BD81F0          ; 020EBB88
-	.word    0xE5970040          ; 020EBB8C
-	.word    0xE28DD010          ; 020EBB90
-	.word    0xE2800001          ; 020EBB94
-	.word    0xE5870040          ; 020EBB98
-	.word    0xE3500002          ; 020EBB9C
-	.word    0xE587503C          ; 020EBBA0
-	.word    0xA2640FFE          ; 020EBBA4
-	.word    0xA5870028          ; 020EBBA8
-	.word    0xB2850FFD          ; 020EBBAC
-	.hword   0x0028              ; 020EBBB0
-
-
-Sub_020EBBB2::
-; Leaf function (calls nothing)
-; thumb at 0x020EBBB2, 0x1F2 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r0, r1, r2, r7, lr}     ; 020EBBB2 87b5
-	strh     r0, [r6, #0xe]           ; 020EBBB4 f081
-	pop.w    {r2, r3, r4, r5}         ; 020EBBB6 bde83c00
-	b        .loc_020EB6EC            ; 020EBBBA 97e5
-	.word    0xE2400001          ; 020EBBBC
-	.word    0xE3500000          ; 020EBBC0
-	.word    0xC28DD010          ; 020EBBC4
-	.word    0xE587003C          ; 020EBBC8
-	.word    0xC8BD81F0          ; 020EBBCC
-	.word    0xE1A00004          ; 020EBBD0
-	.word    0xE1A01004          ; 020EBBD4
-	.word    0xE1A02004          ; 020EBBD8
-	.word    0xE1A03005          ; 020EBBDC
-	.word    0xEBFE3701          ; 020EBBE0
-	.word    0xE2640FFD          ; 020EBBE4
-	.word    0xE28DD010          ; 020EBBE8
-	.word    0xE5870028          ; 020EBBEC
-	.word    0xE8BD81F0          ; 020EBBF0
-	.word    0xE597003C          ; 020EBBF4
-	.word    0xE2400001          ; 020EBBF8
-	.word    0xE3500000          ; 020EBBFC
-	.word    0xC28DD010          ; 020EBC00
-	.word    0xE587003C          ; 020EBC04
-	.word    0xC8BD81F0          ; 020EBC08
-	.word    0xE1A00004          ; 020EBC0C
-	.word    0xE1A01004          ; 020EBC10
-	.word    0xE1A02004          ; 020EBC14
-	.word    0xE3A0303C          ; 020EBC18
-	.word    0xEBFE36F2          ; 020EBC1C
-	.word    0xE1A00004          ; 020EBC20
-	.word    0xEB00084B          ; 020EBC24
-	.word    0xE3A00FFF          ; 020EBC28
-	.word    0xE28DD010          ; 020EBC2C
-	.word    0xE5870028          ; 020EBC30
-	.word    0xE8BD81F0          ; 020EBC34
-	.word    0xE1A00004          ; 020EBC38
-	.word    0xEBFE3737          ; 020EBC3C
-	.word    0xE3500000          ; 020EBC40
-	.word    0x028DD010          ; 020EBC44
-	.word    0x08BD81F0          ; 020EBC48
-	.word    0xE1A00005          ; 020EBC4C
-	.word    0xEB000840          ; 020EBC50
-	.word    0xE5970034          ; 020EBC54
-	.word    0xE5971038          ; 020EBC58
-	.word    0xEBFF0892          ; 020EBC5C
-	.word    0xE3500000          ; 020EBC60
-	.word    0x0A000000          ; 020EBC64
-	.word    0xEB00099A          ; 020EBC68
-	.word    0xE3A00001          ; 020EBC6C
-	.word    0xE1A02000          ; 020EBC70
-	.word    0xE3A01000          ; 020EBC74
-	.word    0xE3A0303C          ; 020EBC78
-	.word    0xEBFE36DA          ; 020EBC7C
-	.word    0xE59F0104          ; 020EBC80
-	.word    0xE28DD010          ; 020EBC84
-	.word    0xE5870028          ; 020EBC88
-	.word    0xE8BD81F0          ; 020EBC8C
-	.word    0xE1A00004          ; 020EBC90
-	.word    0xEBFE3721          ; 020EBC94
-	.word    0xE3500000          ; 020EBC98
-	.word    0x13A00E41          ; 020EBC9C
-	.word    0xE28DD010          ; 020EBCA0
-	.word    0x15870028          ; 020EBCA4
-	.word    0xE8BD81F0          ; 020EBCA8
-	.word    0xEBFE39C3          ; 020EBCAC
-	.word    0xE3100001          ; 020EBCB0
-	.word    0x1A000003          ; 020EBCB4
-	.word    0xEBFE3DAC          ; 020EBCB8
-	.word    0xE3500000          ; 020EBCBC
-	.word    0x028DD010          ; 020EBCC0
-	.word    0x08BD81F0          ; 020EBCC4
-	.word    0xE5874024          ; 020EBCC8
-	.word    0xE3A00E7D          ; 020EBCCC
-	.word    0xE28DD010          ; 020EBCD0
-	.word    0xE5870028          ; 020EBCD4
-	.word    0xE8BD81F0          ; 020EBCD8
-	.word    0xE5970020          ; 020EBCDC
-	.word    0xE3500000          ; 020EBCE0
-	.word    0x028DD010          ; 020EBCE4
-	.word    0x08BD81F0          ; 020EBCE8
-	.word    0xEB000950          ; 020EBCEC
-	.word    0xEB000827          ; 020EBCF0
-	.word    0xE597001C          ; 020EBCF4
-	.word    0xE3500001          ; 020EBCF8
-	.word    0x02880FF5          ; 020EBCFC
-	.word    0x028DD010          ; 020EBD00
-	.word    0x05870028          ; 020EBD04
-	.word    0x08BD81F0          ; 020EBD08
-	.word    0xEB0007E4          ; 020EBD0C
-	.word    0xE2880FF5          ; 020EBD10
-	.word    0xE28DD010          ; 020EBD14
-	.word    0xE5870028          ; 020EBD18
-	.word    0xE8BD81F0          ; 020EBD1C
-	.hword   0x07E7              ; 020EBD20
-.loc_020EBD22:
-	add.w    r0, r0, r0               ; 020EBD22 00eb0000
-	b        .loc_020EC3CA            ; 020EBD26 50e3
-	.word    0x028DD010          ; 020EBD28
-	.word    0x08BD81F0          ; 020EBD2C
-	.word    0xEB000948          ; 020EBD30
-	.word    0xE3500000          ; 020EBD34
-	.word    0x028DD010          ; 020EBD38
-	.word    0x08BD81F0          ; 020EBD3C
-	.word    0xEB00081B          ; 020EBD40
-	.word    0xE3500000          ; 020EBD44
-	.word    0x028DD010          ; 020EBD48
-	.word    0x08BD81F0          ; 020EBD4C
-.loc_020EBD50:
-	movs     r7, r0                   ; 020EBD50 0700
-	b        .loc_020EC096            ; 020EBD52 a0e1
-	.word    0xEB000055          ; 020EBD54
-	.word    0xE1A00007          ; 020EBD58
-	.word    0xEBFE34ED          ; 020EBD5C
-	.word    0xE28DD010          ; 020EBD60
-	.word    0xE8BD81F0          ; 020EBD64
-	.word    0xE3A00003          ; 020EBD68
-	.word    0xEBFE36EB          ; 020EBD6C
-	.word    0xE3500000          ; 020EBD70
-	.word    0x15874024          ; 020EBD74
-	.word    0x13A00E7D          ; 020EBD78
-	.word    0x15870028          ; 020EBD7C
-	.word    0xE28DD010          ; 020EBD80
-	.word    0xE8BD81F0          ; 020EBD84
-	.hword   0xAFA0              ; 020EBD88
-.loc_020EBD8A:
-	lsls     r5, r2, #8               ; 020EBD8A 1502
-	lsls     r6, r0, #0x10            ; 020EBD8C 0604
-	movs     r0, r0                   ; 020EBD8E 0000
-	lsrs     r0, r7, #0xe             ; 020EBD90 b80b
-.loc_020EBD92:
-	movs     r0, r0                   ; 020EBD92 0000
-	movs     r0, r1                   ; 020EBD94 0800
-.loc_020EBD96:
-	b        .loc_020EB8D8            ; 020EBD96 9fe5
-	.word    0xE3A01000          ; 020EBD98
-	.word    0xE5801000          ; 020EBD9C
-	.word    0xE12FFF1E          ; 020EBDA0
-
-
-Sub_020EBDA4::
-; General logic (not yet identified)
-; thumb at 0x020EBDA4, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r3, r4, r5, lr}         ; 020EBDA4 38b5
-	lsls     r3, r4, #8               ; 020EBDA6 2302
-
-
-Sub_020EBDA8::
-; General logic (not yet identified)
-; thumb at 0x020EBDA8, 0x108 bytes
-; called from 0 known site(s)
-	.thumb
-	mvns     r0, r7                   ; 020EBDA8 f843
-	.hword   0xE92D              ; 020EBDAA
-	.word    0xE24DD028          ; 020EBDAC
-	.word    0xE1A09000          ; 020EBDB0
-	.word    0xE3A08000          ; 020EBDB4
-	.word    0xE1A00001          ; 020EBDB8
-	.word    0xE589102C          ; 020EBDBC
-	.word    0xE5898020          ; 020EBDC0
-	.word    0xE5898024          ; 020EBDC4
-	.word    0xE5898028          ; 020EBDC8
-	.word    0xE589801C          ; 020EBDCC
-	.word    0xEBFF0A4C          ; 020EBDD0
-	.word    0xE1A01000          ; 020EBDD4
-	.word    0xE3A07001          ; 020EBDD8
-	.word    0xE599002C          ; 020EBDDC
-	.word    0xE1A02007          ; 020EBDE0
-	.word    0xE5891030          ; 020EBDE4
-	.word    0xEBFF0846          ; 020EBDE8
-	.word    0xE3A06004          ; 020EBDEC
-	.word    0xE5890034          ; 020EBDF0
-	.word    0xE5891038          ; 020EBDF4
-	.word    0xE1A01008          ; 020EBDF8
-	.word    0xE1A02006          ; 020EBDFC
-	.word    0xE2890044          ; 020EBE00
-	.word    0xEBFC705F          ; 020EBE04
-	.word    0xE2460005          ; 020EBE08
-	.word    0xE5890044          ; 020EBE0C
-	.word    0xE3A00002          ; 020EBE10
-	.word    0xE3A05008          ; 020EBE14
-	.word    0xE3A04007          ; 020EBE18
-	.word    0xE58D0014          ; 020EBE1C
-	.word    0xE5CD001E          ; 020EBE20
-	.word    0xE5CD0023          ; 020EBE24
-	.word    0xE3A0000A          ; 020EBE28
-	.word    0xE5CD001C          ; 020EBE2C
-	.word    0xE3A00009          ; 020EBE30
-	.word    0xE5CD001D          ; 020EBE34
-	.word    0xE3A00003          ; 020EBE38
-	.word    0xE5CD0024          ; 020EBE3C
-	.word    0xE3A00005          ; 020EBE40
-	.word    0xE5CD0026          ; 020EBE44
-	.word    0xE28D0010          ; 020EBE48
-	.word    0xE58D7010          ; 020EBE4C
-	.word    0xE5CD701F          ; 020EBE50
-	.word    0xE1CD72B0          ; 020EBE54
-	.word    0xE5CD7022          ; 020EBE58
-	.word    0xE5CD6025          ; 020EBE5C
-	.word    0xE1CD51B8          ; 020EBE60
-	.word    0xE1CD41BA          ; 020EBE64
-	.word    0xEB0008D8          ; 020EBE68
-	.word    0xE5CD500C          ; 020EBE6C
-	.word    0xE58D7000          ; 020EBE70
-	.word    0xE58D7004          ; 020EBE74
-	.word    0xE5CD700E          ; 020EBE78
-	.word    0xE1CD40B8          ; 020EBE7C
-	.word    0xE5CD400D          ; 020EBE80
-	.word    0xE1CD80BA          ; 020EBE84
-	.word    0xE5CD800F          ; 020EBE88
-	.word    0xE5991030          ; 020EBE8C
-	.word    0xE28D0000          ; 020EBE90
-	.word    0xEB00079A          ; 020EBE94
-	.word    0xE2890048          ; 020EBE98
-	.word    0xE1A01008          ; 020EBE9C
-	.word    0xE1A02006          ; 020EBEA0
-	.word    0xEBFC7037          ; 020EBEA4
-	.word    0xE28DD028          ; 020EBEA8
-	.word    0xE8BD83F8          ; 020EBEAC
-
-
-Sub_020EBEB0::
-; General logic (not yet identified)
-; arm at 0x020EBEB0, 0x24 bytes
-; calls: ObjDestroy
-; called from 0 known site(s)
-	.arm
-	push     {r3, r4, r5, lr}         ; 020EBEB0 38402de9
-	mov      r5, r0                   ; 020EBEB4 0050a0e1
-	ldr      r0, [r5, #0x44]          ; 020EBEB8 440095e5
-	mvn      r4, #0                   ; 020EBEBC 0040e0e3
-	cmp      r0, r4                   ; 020EBEC0 040050e1
-	popeq    {r3, r4, r5, pc}         ; 020EBEC4 3880bd08
-	bl       ObjDestroy               ; 020EBEC8 b563feeb
-	str      r4, [r5, #0x44]          ; 020EBECC 444085e5
-	pop      {r3, r4, r5, pc}         ; 020EBED0 3880bde8
-
-
-Sub_020EBED4::
-; General logic (not yet identified)
-; arm at 0x020EBED4, 0x20 bytes
-; calls: TaskFindById
-; called from 2 known site(s)
-	.arm
-	push     {r3, lr}                 ; 020EBED4 08402de9
-	ldr      r0, [pc, #0x14]          ; 020EBED8 14009fe5
-	ldr      r0, [r0]                 ; 020EBEDC 000090e5
-	cmp      r0, #0                   ; 020EBEE0 000050e3
-	moveq    r0, #0                   ; 020EBEE4 0000a003
-	popeq    {r3, pc}                 ; 020EBEE8 0880bd08
-	bl       TaskFindById             ; 020EBEEC 9a34feeb
-	pop      {r3, pc}                 ; 020EBEF0 0880bde8
-
-
-Sub_020EBEF4::
-; General logic (not yet identified)
-; thumb at 0x020EBEF4, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r2, r3, r4, r5, lr}     ; 020EBEF4 3cb5
-	lsls     r3, r4, #8               ; 020EBEF6 2302
-
-
-Sub_020EBEF8::
-; Leaf function (calls nothing)
-; thumb at 0x020EBEF8, 0xA4 bytes
-; called from 1 known site(s)
-	.thumb
-	lsrs     r0, r7                   ; 020EBEF8 f840
-	push.w   {r3, r4, r7, ip, lr}     ; 020EBEFA 2de99850
-	b        .loc_020EBA40            ; 020EBEFE 9fe5
-	.word    0xE5950000          ; 020EBF00
-	.word    0xE3500000          ; 020EBF04
-	.hword   0x0000              ; 020EBF08
-.loc_020EBF0A:
-	asrs     r0, r4, #0xe             ; 020EBF0A a013
-	strh     r0, [r7, #6]             ; 020EBF0C f880
-	adds     r5, r7, r2               ; 020EBF0E bd18
-	movs     r2, r1                   ; 020EBF10 0a00
-	b        .loc_020EC656            ; 020EBF12 a0e3
-	.word    0xEBFE5EFC          ; 020EBF14
-	.word    0xE59F0080          ; 020EBF18
-	.word    0xE59F1080          ; 020EBF1C
-	.word    0xE3A02C02          ; 020EBF20
-	.word    0xEBFE3445          ; 020EBF24
-	.word    0xE1A04000          ; 020EBF28
-	.word    0xE5940014          ; 020EBF2C
-	.word    0xE3A07000          ; 020EBF30
-	.word    0xE5850000          ; 020EBF34
-	.word    0xE584701C          ; 020EBF38
-	.word    0xE5847020          ; 020EBF3C
-	.word    0xE284002C          ; 020EBF40
-	.word    0xE5847024          ; 020EBF44
-	.word    0xEB001393          ; 020EBF48
-	.word    0xE3A06001          ; 020EBF4C
-	.word    0xE3A05008          ; 020EBF50
-	.word    0xE1A00006          ; 020EBF54
-	.word    0xE1A01005          ; 020EBF58
-	.word    0xEBFEE67B          ; 020EBF5C
-	.word    0xE2451009          ; 020EBF60
-	.word    0xE5840044          ; 020EBF64
-.loc_020EBF68:
-	movs     r1, r0                   ; 020EBF68 0100
-	b        .loc_020EC20E            ; 020EBF6A 50e1
-	.word    0x1A000008          ; 020EBF6C
-	.word    0xEBFEE694          ; 020EBF70
-	.word    0xE1A01006          ; 020EBF74
-	.word    0xE1A02005          ; 020EBF78
-	.word    0xE1A03007          ; 020EBF7C
-	.word    0xE5840044          ; 020EBF80
-	.word    0xEBFEE5B3          ; 020EBF84
-	.word    0xE594001C          ; 020EBF88
-	.word    0xE3800004          ; 020EBF8C
-	.word    0xE584001C          ; 020EBF90
-	.word    0xE3A00001          ; 020EBF94
-	.word    0xE8BD80F8          ; 020EBF98
-
-
-Sub_020EBF9C::
-; General logic (not yet identified)
-; thumb at 0x020EBF9C, 0xC bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r2, r3, r4, r5, lr}     ; 020EBF9C 3cb5
-	lsls     r3, r4, #8               ; 020EBF9E 2302
-	; func pointer -> Sub_020EC000
-	.word    0x020EC000          ; 020EBFA0
-	; func pointer -> Display_020EC404
-	.word    0x020EC404          ; 020EBFA4
-
-
-Sub_020EBFA8::
-; General logic (not yet identified)
-; arm at 0x020EBFA8, 0x18 bytes
-; calls: Sub_020EBED4
+; arm at 0x020EB95C, 0x1C bytes
 ; called from 1 known site(s)
 	.arm
-	push     {r3, lr}                 ; 020EBFA8 08402de9
-	bl       Sub_020EBED4             ; 020EBFAC c8ffffeb
-	cmp      r0, #0                   ; 020EBFB0 000050e3
-	ldrne    r0, [r0, #0x20]          ; 020EBFB4 20009015
-	mvneq    r0, #0                   ; 020EBFB8 0000e003
-	pop      {r3, pc}                 ; 020EBFBC 0880bde8
-
-
-Sub_020EBFC0::
-; General logic (not yet identified)
-; arm at 0x020EBFC0, 0x24 bytes
-; calls: Sub_020EBED4
-; called from 1 known site(s)
-	.arm
-	push     {r3, lr}                 ; 020EBFC0 08402de9
-	bl       Sub_020EBED4             ; 020EBFC4 c2ffffeb
-	cmp      r0, #0                   ; 020EBFC8 000050e3
-	moveq    r0, #0                   ; 020EBFCC 0000a003
-	ldrne    r1, [r0, #0x1c]          ; 020EBFD0 1c109015
-	orrne    r1, r1, #1               ; 020EBFD4 01108113
-	strne    r1, [r0, #0x1c]          ; 020EBFD8 1c108015
-	movne    r0, #1                   ; 020EBFDC 0100a013
-	pop      {r3, pc}                 ; 020EBFE0 0880bde8
-
-
-Sub_020EBFE4::
-; Leaf function (calls nothing)
-; arm at 0x020EBFE4, 0x18 bytes
-; called from 1 known site(s)
-	.arm
-	ldr      r0, [pc, #0x10]          ; 020EBFE4 10009fe5
-	ldr      r0, [r0]                 ; 020EBFE8 000090e5
-	cmp      r0, #0                   ; 020EBFEC 000050e3
-	moveq    r0, #1                   ; 020EBFF0 0100a003
-	movne    r0, #0                   ; 020EBFF4 0000a013
-	bx       lr                       ; 020EBFF8 1eff2fe1
-
-
-Sub_020EBFFC::
-; General logic (not yet identified)
-; thumb at 0x020EBFFC, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r2, r3, r4, r5, lr}     ; 020EBFFC 3cb5
-	lsls     r3, r4, #8               ; 020EBFFE 2302
-
-
-Sub_020EC000::
-; Leaf function (calls nothing)
-; thumb at 0x020EC000, 0x1EA bytes
-; called from 0 known site(s)
-	.thumb
-	lsrs     r0, r7                   ; 020EC000 f840
-	.hword   0xE92D              ; 020EC002
-	.word    0xE24DD008          ; 020EC004
-	.word    0xE3A06000          ; 020EC008
-	.word    0xE3A05003          ; 020EC00C
-	.word    0xEBFE344A          ; 020EC010
-	.word    0xE59F13D4          ; 020EC014
-	.word    0xE1A04000          ; 020EC018
-	.word    0xE5910004          ; 020EC01C
-	.word    0xE5911000          ; 020EC020
-	.word    0xE58D0004          ; 020EC024
-	.word    0xE58D1000          ; 020EC028
-	.word    0xE5941024          ; 020EC02C
-	.word    0xE28D7000          ; 020EC030
-	.word    0xE3510E4B          ; 020EC034
-	.word    0xCA000018          ; 020EC038
-	.word    0xAA000099          ; 020EC03C
-	.word    0xE35100C8          ; 020EC040
-	.word    0xCA000009          ; 020EC044
-	.word    0xAA00004D          ; 020EC048
-	.word    0xE3510000          ; 020EC04C
-	.word    0xCA000002          ; 020EC050
-	.word    0x0A00002D          ; 020EC054
-	.word    0xE28DD008          ; 020EC058
-	.word    0xE8BD80F8          ; 020EC05C
-	.word    0xE3510064          ; 020EC060
-	.word    0x0A000038          ; 020EC064
-	.word    0xE28DD008          ; 020EC068
-	.word    0xE8BD80F8          ; 020EC06C
-	.word    0xE3510FFA          ; 020EC070
-	.word    0xCA000004          ; 020EC074
-	.word    0xAA000067          ; 020EC078
-	.word    0xE3510F4B          ; 020EC07C
-	.word    0x0A00004A          ; 020EC080
-	.word    0xE28DD008          ; 020EC084
-	.word    0xE8BD80F8          ; 020EC088
-	.word    0xE59F0360          ; 020EC08C
-	.word    0xE1510000          ; 020EC090
-	.hword   0x0073              ; 020EC094
-.loc_020EC096:
-	lsrs     r0, r0, #8               ; 020EC096 000a
-	beq      .loc_020EC0AC            ; 020EC098 08d0
-	b        .loc_020EC5B8            ; 020EC09A 8de2
-	.word    0xE8BD80F8          ; 020EC09C
-	.word    0xE59F5350          ; 020EC0A0
-	.word    0xE1510005          ; 020EC0A4
-	.word    0xCA00000A          ; 020EC0A8
-.loc_020EC0AC:
-	lsls     r4, r4, #2               ; 020EC0AC a400
-	add      r2, sp, #0               ; 020EC0AE 00aa
-	lsrs     r2, r6, #0x18            ; 020EC0B0 320e
-	b        .loc_020EC540            ; 020EC0B2 45e2
-	.word    0xE1510000          ; 020EC0B4
-	.word    0xCA000002          ; 020EC0B8
-.loc_020EC0BC:
-	lsls     r5, r0, #2               ; 020EC0BC 8500
-	lsrs     r0, r0, #8               ; 020EC0BE 000a
-	beq      .loc_020EC0D4            ; 020EC0C0 08d0
-	b        .loc_020EC5E0            ; 020EC0C2 8de2
-	.word    0xE8BD80F8          ; 020EC0C4
-	.word    0xE3510E7D          ; 020EC0C8
-	.word    0x0A00008E          ; 020EC0CC
-	.word    0xE28DD008          ; 020EC0D0
-.loc_020EC0D4:
-	strh     r0, [r7, #6]             ; 020EC0D4 f880
-	pop.w    {r3, r6, r7}             ; 020EC0D6 bde8c800
-	b        .loc_020EC5E8            ; 020EC0DA 85e2
-	.word    0xE1510000          ; 020EC0DC
-	.word    0xCA000005          ; 020EC0E0
-	.word    0xAA0000AE          ; 020EC0E4
-.loc_020EC0E8:
-	lsls     r4, r4, #1               ; 020EC0E8 6400
-	b        .loc_020EC5F8            ; 020EC0EA 85e2
-	.word    0xE1510000          ; 020EC0EC
-	.word    0x0A0000A0          ; 020EC0F0
-	.word    0xE28DD008          ; 020EC0F4
-	.word    0xE8BD80F8          ; 020EC0F8
-	.word    0xE59F02F8          ; 020EC0FC
-	.word    0xE1510000          ; 020EC100
-	.word    0x0A0000AB          ; 020EC104
-	.word    0xE28DD008          ; 020EC108
-	.word    0xE8BD80F8          ; 020EC10C
-	.word    0xE5940044          ; 020EC110
-	.word    0xE284102C          ; 020EC114
-	.hword   0x1327              ; 020EC118
-.loc_020EC11A:
-	add.w    r0, r0, r7               ; 020EC11A 00eb0700
-	b        .loc_020EC462            ; 020EC11E a0e1
-	.word    0xE1A01007          ; 020EC120
-	.word    0xEB0012DB          ; 020EC124
-	.word    0xE1A01006          ; 020EC128
-	.word    0xE1A02001          ; 020EC12C
-	.word    0xE2413001          ; 020EC130
-	.word    0xE1A00005          ; 020EC134
-	.word    0xEBFE35AB          ; 020EC138
-	.word    0xE3A00064          ; 020EC13C
-	.word    0xE28DD008          ; 020EC140
-	.word    0xE5840024          ; 020EC144
-	.word    0xE8BD80F8          ; 020EC148
-	.word    0xEB00133D          ; 020EC14C
-	.word    0xE3500000          ; 020EC150
-	.word    0x028DD008          ; 020EC154
-	.word    0xE5840028          ; 020EC158
-	.word    0x08BD80F8          ; 020EC15C
-	.word    0xE1A02006          ; 020EC160
-	.word    0xE2423001          ; 020EC164
-	.word    0xE1A00005          ; 020EC168
-	.word    0xE3A01001          ; 020EC16C
-	.word    0xEBFE359D          ; 020EC170
-	.word    0xE3A000C8          ; 020EC174
-	.word    0xE28DD008          ; 020EC178
-	.word    0xE5840024          ; 020EC17C
-	.word    0xE8BD80F8          ; 020EC180
-	.word    0xE1A00005          ; 020EC184
-	.word    0xEBFE35E4          ; 020EC188
-	.word    0xE3500000          ; 020EC18C
-	.word    0x028DD008          ; 020EC190
-	.word    0x08BD80F8          ; 020EC194
-	.word    0xEB001330          ; 020EC198
-	.word    0xEB0012EB          ; 020EC19C
-	.word    0xE3A00F4B          ; 020EC1A0
-	.word    0xE28DD008          ; 020EC1A4
-	.word    0xE5840024          ; 020EC1A8
-	.word    0xE8BD80F8          ; 020EC1AC
-	.word    0xEB001333          ; 020EC1B0
-	.word    0xE3500000          ; 020EC1B4
-	.word    0x028DD008          ; 020EC1B8
-	.word    0x08BD80F8          ; 020EC1BC
-	.word    0xE5940028          ; 020EC1C0
-	.word    0xE3500001          ; 020EC1C4
-	.word    0x059F022C          ; 020EC1C8
-	.word    0x028DD008          ; 020EC1CC
-	.word    0x05840024          ; 020EC1D0
-	.word    0x08BD80F8          ; 020EC1D4
-	.word    0xE3500002          ; 020EC1D8
-	.word    0x1A00000A          ; 020EC1DC
-	.word    0xE594002C          ; 020EC1E0
-	.word    0xE3500000          ; 020EC1E4
-	.hword   0x020C              ; 020EC1E8
-
-
-Sub_020EC1EA::
-; Leaf function (calls nothing)
-; thumb at 0x020EC1EA, 0x8 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r0, r1, r2, r3, r4, r7, lr} ; 020EC1EA 9fb5
-	beq      .loc_020EC200            ; 020EC1EC 08d0
-	uxth     r5, r1                   ; 020EC1EE 8db2
-	movs     r4, r4                   ; 020EC1F0 2400
-
-
-Sub_020EC1F2::
-; Leaf function (calls nothing)
-; thumb at 0x020EC1F2, 0x212 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r2, r7, lr}             ; 020EC1F2 84b5
-	strh     r0, [r7, #6]             ; 020EC1F4 f880
-	.hword   0xB8BD              ; 020EC1F6
-	.word    0xEBFE7FAF          ; 020EC1F8
-	.word    0xE3A00FFA          ; 020EC1FC
-.loc_020EC200:
-	beq      .loc_020EC214            ; 020EC200 08d0
-	b        .loc_020EC720            ; 020EC202 8de2
-	.word    0xE5840024          ; 020EC204
-	.word    0xE8BD80F8          ; 020EC208
-	.hword   0x01E8              ; 020EC20C
-.loc_020EC20E:
-	b        .loc_020EBD50            ; 020EC20E 9fe5
-	.word    0xE28DD008          ; 020EC210
-.loc_020EC214:
-	movs     r4, r4                   ; 020EC214 2400
-	b        .loc_020EBD22            ; 020EC216 84e5
-	.word    0xE8BD80F8          ; 020EC218
-	.word    0xEBFE5E4C          ; 020EC21C
-	.word    0xE3A0000B          ; 020EC220
-	.word    0xEBFE5E38          ; 020EC224
-	.word    0xE1A00006          ; 020EC228
-	.word    0xE1A01007          ; 020EC22C
-	.word    0xEB001298          ; 020EC230
-	.word    0xE1A00005          ; 020EC234
-	.word    0xEBFE7F68          ; 020EC238
-	.word    0xE594002C          ; 020EC23C
-	.word    0xEBFFFD9A          ; 020EC240
-	.word    0xE1A00005          ; 020EC244
-.loc_020EC248:
-	adds     r0, #4                   ; 020EC248 0430
-	b        .loc_020EC6D8            ; 020EC24A 45e2
-	.word    0xE1A01006          ; 020EC24C
-	.word    0xE1A02006          ; 020EC250
-	.word    0xEBFE3564          ; 020EC254
-	.word    0xE59F0194          ; 020EC258
-.loc_020EC25C:
-	beq      .loc_020EC270            ; 020EC25C 08d0
-	b        .loc_020EC77C            ; 020EC25E 8de2
-	.word    0xE5840024          ; 020EC260
-	.word    0xE8BD80F8          ; 020EC264
-	.word    0xEBFFFDA4          ; 020EC268
-	.word    0xE3500000          ; 020EC26C
-.loc_020EC270:
-	beq      .loc_020EC284            ; 020EC270 08d0
-	lsls     r5, r1, #0xa             ; 020EC272 8d02
-	strh     r0, [r7, #6]             ; 020EC274 f880
-	lsrs     r5, r7, #2               ; 020EC276 bd08
-	stc2     p11, c14, [r6, #0x3fc]!  ; 020EC278 a6fdffeb
-	movs     r4, r7                   ; 020EC27C 3c00
-	b        .loc_020EBD8A            ; 020EC27E 84e5
-	.word    0xE1A02006          ; 020EC280
-.loc_020EC284:
-	asrs     r0, r0, #1               ; 020EC284 4010
-	b        .loc_020EBD92            ; 020EC286 84e5
-.loc_020EC288:
-	adds     r0, #1                   ; 020EC288 0130
-	b        .loc_020EC712            ; 020EC28A 42e2
-	.word    0xE1A00005          ; 020EC28C
-	.word    0xE3A01001          ; 020EC290
-	.word    0xEBFE3554          ; 020EC294
-	.word    0xE3A00E4B          ; 020EC298
-	.word    0xE28DD008          ; 020EC29C
-	.word    0xE5840024          ; 020EC2A0
-	.word    0xE8BD80F8          ; 020EC2A4
-	.word    0xE1A00005          ; 020EC2A8
-	.word    0xEBFE359B          ; 020EC2AC
-	.word    0xE3500000          ; 020EC2B0
-	.word    0x028DD008          ; 020EC2B4
-	.word    0x08BD80F8          ; 020EC2B8
-	.word    0xEBFE7F7E          ; 020EC2BC
-	.word    0xEB0012A2          ; 020EC2C0
-	.word    0xEBFFFD9C          ; 020EC2C4
-	.word    0xE59F0130          ; 020EC2C8
-	.word    0xE28DD008          ; 020EC2CC
-	.word    0xE5840024          ; 020EC2D0
-	.word    0xE8BD80F8          ; 020EC2D4
-	.word    0xEBFFFD9F          ; 020EC2D8
-	.word    0xE3500000          ; 020EC2DC
-	.word    0x028DD008          ; 020EC2E0
-	.word    0x08BD80F8          ; 020EC2E4
-	.word    0xE1A00006          ; 020EC2E8
-	.word    0xEBFE7F3B          ; 020EC2EC
-	.word    0xEBFE5E17          ; 020EC2F0
-	.word    0xE3A0000A          ; 020EC2F4
-	.word    0xEBFE5E03          ; 020EC2F8
-	.word    0xE3A00E7D          ; 020EC2FC
-	.word    0xE28DD008          ; 020EC300
-	.word    0xE5840024          ; 020EC304
-	.word    0xE8BD80F8          ; 020EC308
-	.word    0xE594003C          ; 020EC30C
-	.word    0xE5941040          ; 020EC310
-	.word    0xEBFFFC60          ; 020EC314
-	.word    0xE1A00007          ; 020EC318
-	.word    0xE1A01007          ; 020EC31C
-	.word    0xEB00125C          ; 020EC320
-	.word    0xE1A01006          ; 020EC324
-	.word    0xE1A02001          ; 020EC328
-	.word    0xE2413001          ; 020EC32C
-	.word    0xE3A00003          ; 020EC330
-	.word    0xEBFE352C          ; 020EC334
-	.word    0xE28DD008          ; 020EC338
-	.word    0xE5845024          ; 020EC33C
-	.word    0xE8BD80F8          ; 020EC340
-	.word    0xEBFFFC6A          ; 020EC344
-	.word    0xE3500000          ; 020EC348
-	.word    0x028DD008          ; 020EC34C
-	.word    0x08BD80F8          ; 020EC350
-	.word    0xE1A02006          ; 020EC354
-	.word    0xE2423001          ; 020EC358
-	.word    0xE3A00003          ; 020EC35C
-	.word    0xE3A01001          ; 020EC360
-	.word    0xEBFE3520          ; 020EC364
-	.word    0xE2850064          ; 020EC368
-	.word    0xE28DD008          ; 020EC36C
-	.word    0xE5840024          ; 020EC370
-	.word    0xE8BD80F8          ; 020EC374
-	.word    0xE3A00003          ; 020EC378
-	.word    0xEBFE3567          ; 020EC37C
-	.word    0xE3500000          ; 020EC380
-	.word    0x028DD008          ; 020EC384
-	.word    0x08BD80F8          ; 020EC388
-	.word    0xEB00126F          ; 020EC38C
-	.word    0xEBFFFC5D          ; 020EC390
-	.word    0xE28500C8          ; 020EC394
-	.word    0xE28DD008          ; 020EC398
-	.word    0xE5840024          ; 020EC39C
-	.word    0xE8BD80F8          ; 020EC3A0
-	.word    0xEBFFFC60          ; 020EC3A4
-	.word    0xE3500000          ; 020EC3A8
-	.word    0xE28DD008          ; 020EC3AC
-	.word    0x15846024          ; 020EC3B0
-	.word    0xE8BD80F8          ; 020EC3B4
-	.word    0xE3A00001          ; 020EC3B8
-	.word    0xE5840020          ; 020EC3BC
-	.word    0xE594001C          ; 020EC3C0
-	.word    0xE3100001          ; 020EC3C4
-	.hword   0xD008              ; 020EC3C8
-.loc_020EC3CA:
-	lsls     r5, r1, #0xa             ; 020EC3CA 8d02
-	strh     r0, [r7, #6]             ; 020EC3CC f880
-	lsrs     r5, r7, #2               ; 020EC3CE bd08
-	movs     r4, r0                   ; 020EC3D0 0400
-	b        .loc_020EC9F6            ; 020EC3D2 10e3
-	.word    0x0A000001          ; 020EC3D4
-	.word    0xE5940044          ; 020EC3D8
-	.word    0xEBFEE50D          ; 020EC3DC
-	.word    0xE1A00004          ; 020EC3E0
-	.word    0xEBFE334B          ; 020EC3E4
-	.word    0xE28DD008          ; 020EC3E8
-	.word    0xE8BD80F8          ; 020EC3EC
-	.word    0x02144A1C          ; 020EC3F0
-	.word    0x0000044C          ; 020EC3F4
-	.word    0x00000834          ; 020EC3F8
-	.word    0x00002328          ; 020EC3FC
-	.word    0x00000514          ; 020EC400
-
-
-Display_020EC404::
-; General logic (not yet identified)
-; arm at 0x020EC404, 0x18 bytes, class: display
-; calls: Display_02083B54
-; called from 0 known site(s)
-	.arm
-	push     {r3, lr}                 ; 020EC404 08402de9
-	bl       Display_02083B54         ; 020EC408 d15dfeeb
-	ldr      r0, [pc, #8]             ; 020EC40C 08009fe5
-	mov      r1, #0                   ; 020EC410 0010a0e3
-	str      r1, [r0]                 ; 020EC414 001080e5
-	pop      {r3, pc}                 ; 020EC418 0880bde8
-
-
-Sub_020EC41C::
-; General logic (not yet identified)
-; thumb at 0x020EC41C, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r2, r3, r4, r5, lr}     ; 020EC41C 3cb5
-	lsls     r3, r4, #8               ; 020EC41E 2302
-
-
-Thunk_020EC420::
-; Thunk/veneer: forwards control to another routine
-; thumb at 0x020EC420, 0x20 bytes
-; called from 1 known site(s)
-	.thumb
-	ands     r0, r1                   ; 020EC420 0840
-	push.w   {r2, r4}                 ; 020EC422 2de91400
-	b        .loc_020EBF68            ; 020EC426 9fe5
-	.word    0xE5900000          ; 020EC428
-	.word    0xE3500000          ; 020EC42C
-	.word    0x03A00000          ; 020EC430
-	.word    0x08BD8008          ; 020EC434
-	.word    0xEBFE3347          ; 020EC438
-	.word    0xE8BD8008          ; 020EC43C
-
-
-Sub_020EC440::
-; General logic (not yet identified)
-; thumb at 0x020EC440, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r6, lr}                 ; 020EC440 40b5
-	lsls     r3, r4, #8               ; 020EC442 2302
-
-
-Sub_020EC444::
-; Leaf function (calls nothing)
-; thumb at 0x020EC444, 0xAC bytes
-; called from 0 known site(s)
-	.thumb
-	mvns     r0, r7                   ; 020EC444 f843
-	.hword   0xE92D              ; 020EC446
-	.word    0xE59F70A0          ; 020EC448
-	.word    0xE1A06000          ; 020EC44C
-	.word    0xE5970000          ; 020EC450
-	.word    0xE1A05001          ; 020EC454
-	.word    0xE3500000          ; 020EC458
-	.word    0x13A00000          ; 020EC45C
-	.hword   0x83F8              ; 020EC460
-.loc_020EC462:
-	adds     r5, r7, r2               ; 020EC462 bd18
-	movs     r2, r1                   ; 020EC464 0a00
-	b        .loc_020ECBAA            ; 020EC466 a0e3
-	.word    0xEBFE5DA7          ; 020EC468
-	.word    0xE59F0080          ; 020EC46C
-	.word    0xE59F1080          ; 020EC470
-	.word    0xE3A02C02          ; 020EC474
-	.word    0xEBFE32F0          ; 020EC478
-	.word    0xE1A04000          ; 020EC47C
-	.word    0xE5940014          ; 020EC480
-	.word    0xE3A09001          ; 020EC484
-	.word    0xE3A08008          ; 020EC488
-	.word    0xE5870000          ; 020EC48C
-	.word    0xE3A07000          ; 020EC490
-	.word    0xE584701C          ; 020EC494
-	.word    0xE5846024          ; 020EC498
-	.word    0xE5847028          ; 020EC49C
-	.word    0xE584502C          ; 020EC4A0
-	.word    0xE1A00009          ; 020EC4A4
-	.word    0xE1A01008          ; 020EC4A8
-	.word    0xE5847030          ; 020EC4AC
-	.word    0xEBFEE526          ; 020EC4B0
-	.word    0xE2481009          ; 020EC4B4
-	.word    0xE5840020          ; 020EC4B8
-	.word    0xE1500001          ; 020EC4BC
-	.word    0x1A000008          ; 020EC4C0
-	.word    0xEBFEE53F          ; 020EC4C4
-	.word    0xE1A01009          ; 020EC4C8
-	.word    0xE1A02008          ; 020EC4CC
-	.word    0xE1A03007          ; 020EC4D0
-	.word    0xE5840020          ; 020EC4D4
-	.word    0xEBFEE45E          ; 020EC4D8
-	.word    0xE594001C          ; 020EC4DC
-	.word    0xE3800004          ; 020EC4E0
-	.word    0xE584001C          ; 020EC4E4
-	.word    0xE3A00001          ; 020EC4E8
-	.word    0xE8BD83F8          ; 020EC4EC
-
-
-Sub_020EC4F0::
-; Leaf function (calls nothing)
-; thumb at 0x020EC4F0, 0xC bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r6, lr}                 ; 020EC4F0 40b5
-	lsls     r3, r4, #8               ; 020EC4F2 2302
-	stm      r5!, {r2, r4, r6}        ; 020EC4F4 54c5
-	lsls     r6, r1, #8               ; 020EC4F6 0e02
-	stm      r6!, {r2, r5, r6, r7}    ; 020EC4F8 e4c6
-	lsls     r6, r1, #8               ; 020EC4FA 0e02
-
-
-Sub_020EC4FC::
-; General logic (not yet identified)
-; thumb at 0x020EC4FC, 0x18 bytes
-; called from 0 known site(s)
-	.thumb
-	ands     r0, r1                   ; 020EC4FC 0840
-	.hword   0xE92D              ; 020EC4FE
-	.word    0xEBFFFFC6          ; 020EC500
-	.word    0xE3500000          ; 020EC504
-	.word    0x15900028          ; 020EC508
-	.word    0x03A00000          ; 020EC50C
-	.word    0xE8BD8008          ; 020EC510
-
-
-Sub_020EC514::
-; General logic (not yet identified)
-; arm at 0x020EC514, 0x3C bytes
-; calls: Thunk_020EC420
-; called from 0 known site(s)
-	.arm
-	push     {r3, lr}                 ; 020EC514 08402de9
-	bl       Thunk_020EC420           ; 020EC518 c0ffffeb
-	cmp      r0, #0                   ; 020EC51C 000050e3
-	moveq    r0, #0                   ; 020EC520 0000a003
-	ldrne    r1, [r0, #0x1c]          ; 020EC524 1c109015
-	orrne    r1, r1, #1               ; 020EC528 01108113
-	strne    r1, [r0, #0x1c]          ; 020EC52C 1c108015
-	movne    r0, #1                   ; 020EC530 0100a013
-	pop      {r3, pc}                 ; 020EC534 0880bde8
-	.word    0xE59F0010          ; 020EC538
-	.word    0xE5900000          ; 020EC53C
-	.thumb
-.loc_020EC540:
-	movs     r0, r0                   ; 020EC540 0000
-	b        .loc_020ECBE6            ; 020EC542 50e3
-	.word    0x03A00001          ; 020EC544
-	.word    0x13A00000          ; 020EC548
-	.word    0xE12FFF1E          ; 020EC54C
-
-
-Sub_020EC550::
-; General logic (not yet identified)
-; thumb at 0x020EC550, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r6, lr}                 ; 020EC550 40b5
-	lsls     r3, r4, #8               ; 020EC552 2302
-
-
-Sub_020EC554::
-; Leaf function (calls nothing)
-; thumb at 0x020EC554, 0x190 bytes
-; called from 0 known site(s)
-	.thumb
-	ands     r0, r7                   ; 020EC554 3840
-	.hword   0xE92D              ; 020EC556
-	.word    0xE24DD008          ; 020EC558
-	.word    0xEBFE32F7          ; 020EC55C
-	.word    0xE59F1170          ; 020EC560
-	.word    0xE1A04000          ; 020EC564
-	.word    0xE5910004          ; 020EC568
-	.word    0xE5911000          ; 020EC56C
-	.word    0xE58D0004          ; 020EC570
-	.word    0xE58D1000          ; 020EC574
-	.word    0xE5941030          ; 020EC578
-	.word    0xE59F5158          ; 020EC57C
-	.word    0xE28D0000          ; 020EC580
-	.word    0xE1510005          ; 020EC584
-	.word    0xCA000009          ; 020EC588
-	.word    0xAA000030          ; 020EC58C
-	.word    0xE3510000          ; 020EC590
-	.word    0xCA000002          ; 020EC594
-	.word    0x0A00000F          ; 020EC598
-	.word    0xE28DD008          ; 020EC59C
-	.word    0xE8BD8038          ; 020EC5A0
-	.word    0xE3510FFA          ; 020EC5A4
-	.word    0x0A00001C          ; 020EC5A8
-	.word    0xE28DD008          ; 020EC5AC
-	.word    0xE8BD8038          ; 020EC5B0
-	.word    0xE3510E4B          ; 020EC5B4
-.loc_020EC5B8:
-	movs     r2, r0                   ; 020EC5B8 0200
-	.hword   0xCA00              ; 020EC5BA
-	.word    0x0A00002E          ; 020EC5BC
-	.word    0xE28DD008          ; 020EC5C0
-	.word    0xE8BD8038          ; 020EC5C4
-	.word    0xE59F0110          ; 020EC5C8
-	.word    0xE1510000          ; 020EC5CC
-	.word    0x0A000032          ; 020EC5D0
-	.word    0xE28DD008          ; 020EC5D4
-	.word    0xE8BD8038          ; 020EC5D8
-	.word    0xE3A05000          ; 020EC5DC
-.loc_020EC5E0:
-	asrs     r0, r0, #0x20            ; 020EC5E0 0010
-	b        .loc_020EC926            ; 020EC5E2 a0e1
-	.word    0xE5845028          ; 020EC5E4
-.loc_020EC5E8:
-	asrs     r2, r5, #6               ; 020EC5E8 aa11
-	add.w    r0, r0, r0, asr #32      ; 020EC5EA 00eb2000
-	b        .loc_020EC11A            ; 020EC5EE 94e5
-	.word    0xE5941024          ; 020EC5F0
-	.word    0xE594202C          ; 020EC5F4
-.loc_020EC5F8:
-	asrs     r2, r5, #0x1a            ; 020EC5F8 aa16
-	add.w    r0, r0, r3               ; 020EC5FA 00eb0300
-	b        .loc_020ECD42            ; 020EC5FE a0e3
-	.word    0xE1A01005          ; 020EC600
-	.word    0xE1A02005          ; 020EC604
-	.word    0xE2403004          ; 020EC608
-	.word    0xEBFE3476          ; 020EC60C
-	.word    0xE3A00FFA          ; 020EC610
-	.word    0xE28DD008          ; 020EC614
-	.word    0xE5840030          ; 020EC618
-	.word    0xE8BD8038          ; 020EC61C
-	.word    0xEB0016E6          ; 020EC620
-	.word    0xE3500000          ; 020EC624
-	.word    0x028DD008          ; 020EC628
-	.word    0xE584002C          ; 020EC62C
-	.word    0x08BD8038          ; 020EC630
-	.word    0xE3A02000          ; 020EC634
-	.word    0xE2423001          ; 020EC638
-	.word    0xE3A00003          ; 020EC63C
-	.word    0xE3A01001          ; 020EC640
-	.word    0xEBFE3468          ; 020EC644
-	.word    0xE28DD008          ; 020EC648
-	.word    0xE5845030          ; 020EC64C
-	.word    0xE8BD8038          ; 020EC650
-	.hword   0x0003              ; 020EC654
-.loc_020EC656:
-	b        .loc_020ECD9A            ; 020EC656 a0e3
-	.word    0xEBFE34B0          ; 020EC658
-	.word    0xE3500000          ; 020EC65C
-	.word    0x028DD008          ; 020EC660
-	.word    0x08BD8038          ; 020EC664
-	.word    0xEB0016DA          ; 020EC668
-	.word    0xE3A00E4B          ; 020EC66C
-	.word    0xE28DD008          ; 020EC670
-	.word    0xE5840030          ; 020EC674
-	.word    0xE8BD8038          ; 020EC678
-	.word    0xEB0016DD          ; 020EC67C
-	.word    0xE3500000          ; 020EC680
-	.word    0x028DD008          ; 020EC684
-	.word    0x08BD8038          ; 020EC688
-	.word    0xEB0011AF          ; 020EC68C
-	.word    0xE59F0048          ; 020EC690
-	.word    0xE28DD008          ; 020EC694
-	.word    0xE5840030          ; 020EC698
-	.word    0xE8BD8038          ; 020EC69C
-	.word    0xE594002C          ; 020EC6A0
-	.word    0xE5840028          ; 020EC6A4
-	.word    0xE594001C          ; 020EC6A8
-	.word    0xE3100001          ; 020EC6AC
-	.word    0x028DD008          ; 020EC6B0
-	.word    0x08BD8038          ; 020EC6B4
-	.word    0xE3100004          ; 020EC6B8
-	.word    0x0A000001          ; 020EC6BC
-	.word    0xE5940020          ; 020EC6C0
-	.word    0xEBFEE453          ; 020EC6C4
-	.word    0xE1A00004          ; 020EC6C8
-	.word    0xEBFE3291          ; 020EC6CC
-	.word    0xE28DD008          ; 020EC6D0
-	.word    0xE8BD8038          ; 020EC6D4
-.loc_020EC6D8:
-	ldr      r2, [pc, #0x90]          ; 020EC6D8 244a
-	lsls     r4, r2, #8               ; 020EC6DA 1402
-	lsls     r4, r1, #0x11            ; 020EC6DC 4c04
-	movs     r0, r0                   ; 020EC6DE 0000
-	movs     r3, #0x28                ; 020EC6E0 2823
-	movs     r0, r0                   ; 020EC6E2 0000
-
-
-Sub_020EC6E4::
-; General logic (not yet identified)
-; thumb at 0x020EC6E4, 0x18 bytes
-; called from 0 known site(s)
-	.thumb
-	ands     r0, r1                   ; 020EC6E4 0840
-	push.w   {r0, r3, r4, r8, sl, fp, ip, lr} ; 020EC6E6 2de9195d
-	.hword   0xEBFE              ; 020EC6EA
-	.word    0xE59F0008          ; 020EC6EC
-	.word    0xE3A01000          ; 020EC6F0
-	.word    0xE5801000          ; 020EC6F4
-	.word    0xE8BD8008          ; 020EC6F8
-
-
-Sub_020EC6FC::
-; General logic (not yet identified)
-; thumb at 0x020EC6FC, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r6, lr}                 ; 020EC6FC 40b5
-	lsls     r3, r4, #8               ; 020EC6FE 2302
-
-
-Sub_020EC700::
-; Leaf function (calls nothing)
-; thumb at 0x020EC700, 0x38 bytes
-; called from 1 known site(s)
-	.thumb
-	ands     r0, r2                   ; 020EC700 1040
-	push.w   {r2, r3, r5, lr}         ; 020EC702 2de92c40
-	b        .loc_020EC248            ; 020EC706 9fe5
-	.word    0xE5940000          ; 020EC708
-	.word    0xE3500000          ; 020EC70C
-	.hword   0x0000              ; 020EC710
-.loc_020EC712:
-	asrs     r0, r4, #0xe             ; 020EC712 a013
-	strh     r0, [r2]                 ; 020EC714 1080
-	adds     r5, r7, r2               ; 020EC716 bd18
-	movs     r4, r3                   ; 020EC718 1c00
-	b        .loc_020EC25C            ; 020EC71A 9fe5
-	.word    0xE59F101C          ; 020EC71C
-.loc_020EC720:
-	cmp      r4, #2                   ; 020EC720 022c
-	b        .loc_020ECE66            ; 020EC722 a0e3
-	.word    0xEBFE3245          ; 020EC724
-	.word    0xE5901014          ; 020EC728
-	.word    0xE5841000          ; 020EC72C
-	.word    0xEB000034          ; 020EC730
-	.word    0xE8BD8010          ; 020EC734
-
-
-Sub_020EC738::
-; Leaf function (calls nothing)
-; thumb at 0x020EC738, 0x24 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r2, r6, lr}             ; 020EC738 44b5
-	lsls     r3, r4, #8               ; 020EC73A 2302
-	stm      r7!, {r2, r4, r6, r7}    ; 020EC73C d4c7
-	lsls     r6, r1, #8               ; 020EC73E 0e02
-	stm      r7!, {r2, r5, r6, r7}    ; 020EC740 e4c7
-	lsls     r6, r1, #8               ; 020EC742 0e02
-	movs     r0, r2                   ; 020EC744 1000
-	b        .loc_020EC288            ; 020EC746 9fe5
-	.word    0xE5900000          ; 020EC748
-	.word    0xE3500000          ; 020EC74C
-	.word    0x03A00001          ; 020EC750
-	.word    0x13A00000          ; 020EC754
-	.word    0xE12FFF1E          ; 020EC758
-
-
-Sub_020EC75C::
-; General logic (not yet identified)
-; thumb at 0x020EC75C, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r2, r6, lr}             ; 020EC75C 44b5
-	lsls     r3, r4, #8               ; 020EC75E 2302
-
-
-Sub_020EC760::
-; General logic (not yet identified)
-; thumb at 0x020EC760, 0x68 bytes
-; called from 0 known site(s)
-	.thumb
-	ands     r0, r1                   ; 020EC760 0840
-	.hword   0xE92D              ; 020EC762
-	.word    0xEBFE7DE9          ; 020EC764
-	.word    0xE3A000FE          ; 020EC768
-	.word    0xEBFE7DC5          ; 020EC76C
-	.word    0xE3A000FC          ; 020EC770
-	.word    0xEBFE7DC3          ; 020EC774
-	.word    0xE3A000FD          ; 020EC778
-.loc_020EC77C:
-	ldrb     r1, [r0, #0x17]          ; 020EC77C c17d
-	.hword   0xEBFE              ; 020EC77E
-	.word    0xE3A000EB          ; 020EC780
-	.word    0xEBFE7DBF          ; 020EC784
-	.word    0xE3A000EC          ; 020EC788
-	.word    0xEBFE7DBD          ; 020EC78C
-	.word    0xE3A000ED          ; 020EC790
-	.word    0xEBFE7DBB          ; 020EC794
-	.word    0xE3A000EE          ; 020EC798
-	.word    0xEBFE7DB9          ; 020EC79C
-	.word    0xE3A000EF          ; 020EC7A0
-	.word    0xEBFE7DB7          ; 020EC7A4
-	.word    0xE3A000FF          ; 020EC7A8
-	.word    0xEBFE7DB5          ; 020EC7AC
-	.word    0xE3A0007F          ; 020EC7B0
-	.word    0xEBFE7DB3          ; 020EC7B4
-	.word    0xE3A000F8          ; 020EC7B8
-	.word    0xEBFE7DB1          ; 020EC7BC
-	.word    0xEBFE7DBB          ; 020EC7C0
-	.word    0xE8BD8008          ; 020EC7C4
-
-
-Thunk_020EC7C8::
-; Thunk/veneer: forwards control to another routine
-; arm at 0x020EC7C8, 0xC bytes
-; called from 1 known site(s)
-	.arm
-	; func pointer
-	ldr      ip, [pc]                 ; 020EC7C8 00c09fe5
-	bx       ip                       ; 020EC7CC 1cff2fe1
-	; func pointer -> Sub_0208BF10
-	.word    0x0208BF10          ; 020EC7D0
-
-
-Sub_020EC7D4::
-; General logic (not yet identified)
-; arm at 0x020EC7D4, 0x10 bytes
-; calls: TaskGetCurrent, Sub_020EC86C
-; called from 0 known site(s)
-	.arm
-	push     {r3, lr}                 ; 020EC7D4 08402de9
-	bl       TaskGetCurrent           ; 020EC7D8 5832feeb
-	bl       Sub_020EC86C             ; 020EC7DC 220000eb
-	pop      {r3, pc}                 ; 020EC7E0 0880bde8
-
-
-Sub_020EC7E4::
-; General logic (not yet identified)
-; arm at 0x020EC7E4, 0x20 bytes
-; calls: TaskGetCurrent, Sub_020EC854, Thunk_020DFEA0
-; called from 0 known site(s)
-	.arm
-	push     {r3, lr}                 ; 020EC7E4 08402de9
-	bl       TaskGetCurrent           ; 020EC7E8 5432feeb
-	bl       Sub_020EC854             ; 020EC7EC 180000eb
-	bl       Thunk_020DFEA0           ; 020EC7F0 aacdffeb
-	ldr      r0, [pc, #8]             ; 020EC7F4 08009fe5
-	mov      r1, #0                   ; 020EC7F8 0010a0e3
-	str      r1, [r0]                 ; 020EC7FC 001080e5
-	pop      {r3, pc}                 ; 020EC800 0880bde8
-
-
-Sub_020EC804::
-; General logic (not yet identified)
-; thumb at 0x020EC804, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r2, r6, lr}             ; 020EC804 44b5
-	lsls     r3, r4, #8               ; 020EC806 2302
-
-
-Sub_020EC808::
-; General logic (not yet identified)
-; thumb at 0x020EC808, 0x4C bytes
-; called from 0 known site(s)
-	.thumb
-	eors     r0, r6                   ; 020EC808 7040
-	.hword   0xE92D              ; 020EC80A
-	.word    0xE1A06000          ; 020EC80C
-	.word    0xE3A05000          ; 020EC810
-	.word    0xE3A00002          ; 020EC814
-	.word    0xE5865020          ; 020EC818
-	.word    0xE5865024          ; 020EC81C
-	.word    0xE5865028          ; 020EC820
-	.word    0xE586002C          ; 020EC824
-	.word    0xEBFEE466          ; 020EC828
-	.word    0xE3A04001          ; 020EC82C
-	.word    0xE1A01004          ; 020EC830
-	.word    0xE1A03005          ; 020EC834
-	.word    0xE3A02008          ; 020EC838
-	.word    0xE586001C          ; 020EC83C
-	.word    0xEBFEE384          ; 020EC840
-	.word    0xE5865024          ; 020EC844
-	.word    0xEBFFFFC4          ; 020EC848
-	.word    0xE1A00004          ; 020EC84C
-	.word    0xE8BD8070          ; 020EC850
-
-
-Sub_020EC854::
-; General logic (not yet identified)
-; arm at 0x020EC854, 0x18 bytes
-; calls: MsgFreeSlot, Thunk_020EC7C8
-; called from 1 known site(s)
-	.arm
-	push     {r3, lr}                 ; 020EC854 08402de9
-	ldr      r0, [r0, #0x1c]          ; 020EC858 1c0090e5
-	bl       MsgFreeSlot              ; 020EC85C ede3feeb
-	bl       Thunk_020EC7C8           ; 020EC860 d8ffffeb
-	mov      r0, #1                   ; 020EC864 0100a0e3
-	pop      {r3, pc}                 ; 020EC868 0880bde8
-
-
-Sub_020EC86C::
-; General logic (not yet identified)
-; arm at 0x020EC86C, 0x58 bytes
-; calls: Sub_02079118
-; called from 1 known site(s)
-	.arm
-	push     {r4, lr}                 ; 020EC86C 10402de9
-	mov      r4, r0                   ; 020EC870 0040a0e1
-	ldr      r2, [r4, #0x20]          ; 020EC874 202094e5
-	cmn      r2, #1                   ; 020EC878 010072e3
-	moveq    r0, #1                   ; 020EC87C 0100a003
-	popeq    {r4, pc}                 ; 020EC880 1080bd08
-	; ptr 0x0215AFB8
-	ldr      r1, [pc, #0x34]          ; 020EC884 34109fe5
-	add      r0, r4, #0x24            ; 020EC888 240084e2
-	ldr      r1, [r1, r2, lsl #2]     ; 020EC88C 021191e7
-	blx      r1                       ; 020EC890 31ff2fe1
-	ldr      r1, [r4, #0x20]          ; 020EC894 201094e5
-	cmp      r1, r0                   ; 020EC898 000051e1
-	movne    r1, #0                   ; 020EC89C 0010a013
-	strne    r0, [r4, #0x20]          ; 020EC8A0 20008415
-	strne    r1, [r4, #0x28]          ; 020EC8A4 28108415
-	cmn      r0, #1                   ; 020EC8A8 010070e3
-	bne      .loc_020EC8B8            ; 020EC8AC 0100001a
-	mov      r0, r4                   ; 020EC8B0 0400a0e1
-	bl       Sub_02079118             ; 020EC8B4 1732feeb
-.loc_020EC8B8:
-	mov      r0, #1                   ; 020EC8B8 0100a0e3
-	pop      {r4, pc}                 ; 020EC8BC 1080bde8
-	.word    0x0215AFB8          ; 020EC8C0
-
-
-Sub_020EC8C4::
-; General logic (not yet identified)
-; arm at 0x020EC8C4, 0x14 bytes
-; calls: Sub_0208BFE0
-; called from 0 known site(s)
-	.arm
-	push     {r3, lr}                 ; 020EC8C4 08402de9
-	mov      r0, #0                   ; 020EC8C8 0000a0e3
-	bl       Sub_0208BFE0             ; 020EC8CC c37dfeeb
-	mov      r0, #1                   ; 020EC8D0 0100a0e3
-	pop      {r3, pc}                 ; 020EC8D4 0880bde8
-
-
-Sub_020EC8D8::
-; Leaf function (calls nothing)
-; arm at 0x020EC8D8, 0xCC bytes
-; called from 0 known site(s)
-	.arm
-	push     {r4, lr}                 ; 020EC8D8 10402de9
-	.thumb
-.loc_020EC8DC:
-	ands     r0, r0                   ; 020EC8DC 0040
-	b        .loc_020ECC22            ; 020EC8DE a0e1
-	.word    0xE5940004          ; 020EC8E0
-	.word    0xE3500000          ; 020EC8E4
-	.word    0x0A000004          ; 020EC8E8
-	.word    0xE3500064          ; 020EC8EC
-	.word    0x0A000008          ; 020EC8F0
-	.word    0xE35000C8          ; 020EC8F4
-	.word    0x0A00000D          ; 020EC8F8
-	.word    0xEA000026          ; 020EC8FC
-	.word    0xE5940000          ; 020EC900
-	.word    0xE5941008          ; 020EC904
-	.word    0xEBFFFECD          ; 020EC908
-	.word    0xE3A00064          ; 020EC90C
-	.word    0xE5840004          ; 020EC910
-	.word    0xEA000020          ; 020EC914
-	.word    0xEBFFFEF7          ; 020EC918
-	.word    0xE5840008          ; 020EC91C
-	.word    0xE3500000          ; 020EC920
-	.hword   0x001C              ; 020EC924
-.loc_020EC926:
-	lsrs     r0, r0, #8               ; 020EC926 000a
-	.word    0xEBFFFEF9          ; 020EC928
-	.word    0xE3A000C8          ; 020EC92C
-	.word    0xEAFFFFF6          ; 020EC930
-	.word    0xEBFFFEFF          ; 020EC934
-	.word    0xE3500000          ; 020EC938
-	.word    0x0A000016          ; 020EC93C
-	.word    0xE5940008          ; 020EC940
-	.word    0xE3500001          ; 020EC944
-	.word    0x03A00008          ; 020EC948
-	.word    0x08BD8010          ; 020EC94C
-	.word    0xE3500005          ; 020EC950
-	.word    0x03A00002          ; 020EC954
-	.word    0x08BD8010          ; 020EC958
-	.word    0xE3500006          ; 020EC95C
-	.word    0x03A00003          ; 020EC960
-	.word    0x08BD8010          ; 020EC964
-	.word    0xE3500002          ; 020EC968
-	.word    0x03A00004          ; 020EC96C
-	.word    0x08BD8010          ; 020EC970
-	.word    0xE3500004          ; 020EC974
-	.word    0x03A00005          ; 020EC978
-	.word    0x08BD8010          ; 020EC97C
-	.word    0xE3500003          ; 020EC980
-	.word    0x03A00006          ; 020EC984
-	.word    0x08BD8010          ; 020EC988
-	.word    0xE3500007          ; 020EC98C
-	.word    0x03A00007          ; 020EC990
-	.word    0x13A00008          ; 020EC994
-	.word    0xE8BD8010          ; 020EC998
-	.word    0xE3A00001          ; 020EC99C
-	.word    0xE8BD8010          ; 020EC9A0
-
-
-Sub_020EC9A4::
-; Contains a loop
-; arm at 0x020EC9A4, 0x6C bytes
-; calls: Sub_020EBEF8, Sub_020EBFA8, Sub_020EBFC0, Sub_020EBFE4
-; called from 0 known site(s)
-	.arm
-	push     {r4, lr}                 ; 020EC9A4 10402de9
-	mov      r4, r0                   ; 020EC9A8 0040a0e1
-	ldr      r0, [r4, #4]             ; 020EC9AC 040094e5
-	cmp      r0, #0                   ; 020EC9B0 000050e3
-	beq      .loc_020EC9CC            ; 020EC9B4 0400000a
-	cmp      r0, #0x64                ; 020EC9B8 640050e3
-	beq      .loc_020EC9DC            ; 020EC9BC 0600000a
-	cmp      r0, #0xc8                ; 020EC9C0 c80050e3
-	beq      .loc_020EC9F8            ; 020EC9C4 0b00000a
-	b        .loc_020ECA08            ; 020EC9C8 0e0000ea
-.loc_020EC9CC:
-	bl       Sub_020EBEF8             ; 020EC9CC 49fdffeb
-	mov      r0, #0x64                ; 020EC9D0 6400a0e3
-.loc_020EC9D4:
-	str      r0, [r4, #4]             ; 020EC9D4 040084e5
-	b        .loc_020ECA08            ; 020EC9D8 0a0000ea
-.loc_020EC9DC:
-	bl       Sub_020EBFA8             ; 020EC9DC 71fdffeb
-	str      r0, [r4, #0xc]           ; 020EC9E0 0c0084e5
-	cmp      r0, #0                   ; 020EC9E4 000050e3
-	beq      .loc_020ECA08            ; 020EC9E8 0600000a
-	bl       Sub_020EBFC0             ; 020EC9EC 73fdffeb
-	mov      r0, #0xc8                ; 020EC9F0 c800a0e3
-	b        .loc_020EC9D4            ; 020EC9F4 f6ffffea
-.loc_020EC9F8:
-	bl       Sub_020EBFE4             ; 020EC9F8 79fdffeb
-	cmp      r0, #0                   ; 020EC9FC 000050e3
-	movne    r0, #1                   ; 020ECA00 0100a013
-	popne    {r4, pc}                 ; 020ECA04 1080bd18
-.loc_020ECA08:
-	mov      r0, #2                   ; 020ECA08 0200a0e3
-	pop      {r4, pc}                 ; 020ECA0C 1080bde8
-
-
-Sub_020ECA10::
-; Contains a loop
-; arm at 0x020ECA10, 0x74 bytes
-; calls: Sub_020F3220, Sub_020F32F4, Sub_020F330C, 0x020F3330
-; called from 0 known site(s)
-	.arm
-	push     {r4, lr}                 ; 020ECA10 10402de9
-	mov      r4, r0                   ; 020ECA14 0040a0e1
-	ldr      r0, [r4, #4]             ; 020ECA18 040094e5
-	cmp      r0, #0                   ; 020ECA1C 000050e3
-	beq      .loc_020ECA38            ; 020ECA20 0400000a
-	cmp      r0, #0x64                ; 020ECA24 640050e3
-	beq      .loc_020ECA50            ; 020ECA28 0800000a
-	cmp      r0, #0xc8                ; 020ECA2C c80050e3
-	beq      .loc_020ECA6C            ; 020ECA30 0d00000a
-	b        .loc_020ECA7C            ; 020ECA34 100000ea
-.loc_020ECA38:
-	mov      r0, #0                   ; 020ECA38 0000a0e3
-	mov      r1, r0                   ; 020ECA3C 0010a0e1
-	bl       Sub_020F3220             ; 020ECA40 f61900eb
-	mov      r0, #0x64                ; 020ECA44 6400a0e3
-.loc_020ECA48:
-	str      r0, [r4, #4]             ; 020ECA48 040084e5
-	b        .loc_020ECA7C            ; 020ECA4C 0a0000ea
-.loc_020ECA50:
-	bl       Sub_020F32F4             ; 020ECA50 271a00eb
-	str      r0, [r4, #0xc]           ; 020ECA54 0c0084e5
-	cmp      r0, #0                   ; 020ECA58 000050e3
-	beq      .loc_020ECA7C            ; 020ECA5C 0600000a
-	bl       Sub_020F330C             ; 020ECA60 291a00eb
-	mov      r0, #0xc8                ; 020ECA64 c800a0e3
-	b        .loc_020ECA48            ; 020ECA68 f6ffffea
-.loc_020ECA6C:
-	bl       .loc_020F3330            ; 020ECA6C 2f1a00eb
-	cmp      r0, #0                   ; 020ECA70 000050e3
-	movne    r0, #1                   ; 020ECA74 0100a013
-	popne    {r4, pc}                 ; 020ECA78 1080bd18
-.loc_020ECA7C:
-	mov      r0, #3                   ; 020ECA7C 0300a0e3
-	pop      {r4, pc}                 ; 020ECA80 1080bde8
-
-
-Sub_020ECA84::
-; Contains a loop
-; arm at 0x020ECA84, 0x6C bytes
-; calls: Sub_020F0224, Sub_020F02DC, 0x020F02F4, Sub_020F0318
-; called from 0 known site(s)
-	.arm
-	push     {r4, lr}                 ; 020ECA84 10402de9
-	mov      r4, r0                   ; 020ECA88 0040a0e1
-	ldr      r0, [r4, #4]             ; 020ECA8C 040094e5
-	cmp      r0, #0                   ; 020ECA90 000050e3
-	beq      .loc_020ECAAC            ; 020ECA94 0400000a
-	cmp      r0, #0x64                ; 020ECA98 640050e3
-	beq      .loc_020ECABC            ; 020ECA9C 0600000a
-	cmp      r0, #0xc8                ; 020ECAA0 c80050e3
-	beq      .loc_020ECAD8            ; 020ECAA4 0b00000a
-	b        .loc_020ECAE8            ; 020ECAA8 0e0000ea
-.loc_020ECAAC:
-	bl       Sub_020F0224             ; 020ECAAC dc0d00eb
-	mov      r0, #0x64                ; 020ECAB0 6400a0e3
-.loc_020ECAB4:
-	str      r0, [r4, #4]             ; 020ECAB4 040084e5
-	b        .loc_020ECAE8            ; 020ECAB8 0a0000ea
-.loc_020ECABC:
-	bl       Sub_020F02DC             ; 020ECABC 060e00eb
-	str      r0, [r4, #0xc]           ; 020ECAC0 0c0084e5
-	cmp      r0, #0                   ; 020ECAC4 000050e3
-	beq      .loc_020ECAE8            ; 020ECAC8 0600000a
-	bl       .loc_020F02F4            ; 020ECACC 080e00eb
-	mov      r0, #0xc8                ; 020ECAD0 c800a0e3
-	b        .loc_020ECAB4            ; 020ECAD4 f6ffffea
-.loc_020ECAD8:
-	bl       Sub_020F0318             ; 020ECAD8 0e0e00eb
-	cmp      r0, #0                   ; 020ECADC 000050e3
-	movne    r0, #1                   ; 020ECAE0 0100a013
-	popne    {r4, pc}                 ; 020ECAE4 1080bd18
-.loc_020ECAE8:
-	mov      r0, #4                   ; 020ECAE8 0400a0e3
-	pop      {r4, pc}                 ; 020ECAEC 1080bde8
-
-
-Thunk_020ECAF0::
-; Thunk/veneer: forwards control to another routine
-; arm at 0x020ECAF0, 0x6C bytes
-; called from 0 known site(s)
-	.arm
-	push     {r4, lr}                 ; 020ECAF0 10402de9
-	.thumb
-.loc_020ECAF4:
-	ands     r0, r0                   ; 020ECAF4 0040
-	b        .loc_020ECE3A            ; 020ECAF6 a0e1
-	.word    0xE5940004          ; 020ECAF8
-	.word    0xE3500000          ; 020ECAFC
-	.word    0x0A000004          ; 020ECB00
-	.word    0xE3500064          ; 020ECB04
-	.word    0x0A000006          ; 020ECB08
-	.word    0xE35000C8          ; 020ECB0C
-	.word    0x0A00000B          ; 020ECB10
-	.word    0xEA00000E          ; 020ECB14
-	.word    0xEB000ED7          ; 020ECB18
-	.word    0xE3A00064          ; 020ECB1C
-	.word    0xE5840004          ; 020ECB20
-	.word    0xEA00000A          ; 020ECB24
-	.word    0xEB000EFF          ; 020ECB28
-	.word    0xE584000C          ; 020ECB2C
-	.word    0xE3500000          ; 020ECB30
-	.word    0x0A000006          ; 020ECB34
-	.word    0xEB000F01          ; 020ECB38
-	.word    0xE3A000C8          ; 020ECB3C
-	.word    0xEAFFFFF6          ; 020ECB40
-	.word    0xEB000F07          ; 020ECB44
-	.word    0xE3500000          ; 020ECB48
-	.word    0x13A00001          ; 020ECB4C
-	.word    0x18BD8010          ; 020ECB50
-	.word    0xE3A00005          ; 020ECB54
-	.word    0xE8BD8010          ; 020ECB58
-
-
-Sub_020ECB5C::
-; Contains a loop
-; arm at 0x020ECB5C, 0x6C bytes
-; calls: Thunk_020EFBD8, Sub_020EFC80, Sub_020EFC98, Sub_020EFCBC
-; called from 0 known site(s)
-	.arm
-	push     {r4, lr}                 ; 020ECB5C 10402de9
-	mov      r4, r0                   ; 020ECB60 0040a0e1
-	ldr      r0, [r4, #4]             ; 020ECB64 040094e5
-	cmp      r0, #0                   ; 020ECB68 000050e3
-	beq      .loc_020ECB84            ; 020ECB6C 0400000a
-	cmp      r0, #0x64                ; 020ECB70 640050e3
-	beq      .loc_020ECB94            ; 020ECB74 0600000a
-	cmp      r0, #0xc8                ; 020ECB78 c80050e3
-	beq      .loc_020ECBB0            ; 020ECB7C 0b00000a
-	b        .loc_020ECBC0            ; 020ECB80 0e0000ea
-.loc_020ECB84:
-	bl       Thunk_020EFBD8           ; 020ECB84 130c00eb
-	mov      r0, #0x64                ; 020ECB88 6400a0e3
-.loc_020ECB8C:
-	str      r0, [r4, #4]             ; 020ECB8C 040084e5
-	b        .loc_020ECBC0            ; 020ECB90 0a0000ea
-.loc_020ECB94:
-	bl       Sub_020EFC80             ; 020ECB94 390c00eb
-	str      r0, [r4, #0xc]           ; 020ECB98 0c0084e5
-	cmp      r0, #0                   ; 020ECB9C 000050e3
-	beq      .loc_020ECBC0            ; 020ECBA0 0600000a
-	bl       Sub_020EFC98             ; 020ECBA4 3b0c00eb
-	mov      r0, #0xc8                ; 020ECBA8 c800a0e3
-	b        .loc_020ECB8C            ; 020ECBAC f6ffffea
-.loc_020ECBB0:
-	bl       Sub_020EFCBC             ; 020ECBB0 410c00eb
-	cmp      r0, #0                   ; 020ECBB4 000050e3
-	movne    r0, #1                   ; 020ECBB8 0100a013
-	popne    {r4, pc}                 ; 020ECBBC 1080bd18
-.loc_020ECBC0:
-	mov      r0, #6                   ; 020ECBC0 0600a0e3
-	pop      {r4, pc}                 ; 020ECBC4 1080bde8
-
-
-Sub_020ECBC8::
-; Contains a loop
-; arm at 0x020ECBC8, 0x6C bytes
-; calls: Sub_020EF670, Thunk_020EF718, Sub_020EF730, Sub_020EF754
-; called from 0 known site(s)
-	.arm
-	push     {r4, lr}                 ; 020ECBC8 10402de9
-	mov      r4, r0                   ; 020ECBCC 0040a0e1
-	ldr      r0, [r4, #4]             ; 020ECBD0 040094e5
-	cmp      r0, #0                   ; 020ECBD4 000050e3
-	beq      .loc_020ECBF0            ; 020ECBD8 0400000a
-	cmp      r0, #0x64                ; 020ECBDC 640050e3
-	beq      .loc_020ECC00            ; 020ECBE0 0600000a
-	cmp      r0, #0xc8                ; 020ECBE4 c80050e3
-	beq      .loc_020ECC1C            ; 020ECBE8 0b00000a
-	b        .loc_020ECC2C            ; 020ECBEC 0e0000ea
-.loc_020ECBF0:
-	bl       Sub_020EF670             ; 020ECBF0 9e0a00eb
-	mov      r0, #0x64                ; 020ECBF4 6400a0e3
-.loc_020ECBF8:
-	str      r0, [r4, #4]             ; 020ECBF8 040084e5
-	b        .loc_020ECC2C            ; 020ECBFC 0a0000ea
-.loc_020ECC00:
-	bl       Thunk_020EF718           ; 020ECC00 c40a00eb
-	str      r0, [r4, #0xc]           ; 020ECC04 0c0084e5
-	cmp      r0, #0                   ; 020ECC08 000050e3
-	beq      .loc_020ECC2C            ; 020ECC0C 0600000a
-	bl       Sub_020EF730             ; 020ECC10 c60a00eb
-	mov      r0, #0xc8                ; 020ECC14 c800a0e3
-	b        .loc_020ECBF8            ; 020ECC18 f6ffffea
-.loc_020ECC1C:
-	bl       Sub_020EF754             ; 020ECC1C cc0a00eb
-	cmp      r0, #0                   ; 020ECC20 000050e3
-	movne    r0, #1                   ; 020ECC24 0100a013
-	popne    {r4, pc}                 ; 020ECC28 1080bd18
-.loc_020ECC2C:
-	mov      r0, #7                   ; 020ECC2C 0700a0e3
-	pop      {r4, pc}                 ; 020ECC30 1080bde8
-
-
-Sub_020ECC34::
-; General logic (not yet identified)
-; arm at 0x020ECC34, 0x10 bytes
-; calls: Sub_0208C0BC
-; called from 0 known site(s)
-	.arm
-	push     {r3, lr}                 ; 020ECC34 08402de9
-	bl       Sub_0208C0BC             ; 020ECC38 1f7dfeeb
-	mvn      r0, #0                   ; 020ECC3C 0000e0e3
-	pop      {r3, pc}                 ; 020ECC40 0880bde8
-
-
-Sub_020ECC44::
-; Uses multiply instructions
-; arm at 0x020ECC44, 0x1F0 bytes
-; calls: ResourceRefAcquire, HeapAlloc, AllocCountInc, Thunk_02088138
-; called from 7 known site(s)
-	.arm
-	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020ECC44 f04f2de9
-	sub      sp, sp, #0x44            ; 020ECC48 44d04de2
-	ldr      r5, [sp, #0x70]          ; 020ECC4C 70509de5
-	mov      r8, r0                   ; 020ECC50 0080a0e1
-	cmp      r5, #4                   ; 020ECC54 040055e3
-	mov      r7, r1                   ; 020ECC58 0170a0e1
-	str      r2, [sp, #0xc]           ; 020ECC5C 0c208de5
-	mov      r6, r3                   ; 020ECC60 0360a0e1
-	movgt    r5, #4                   ; 020ECC64 0450a0c3
-	bgt      .loc_020ECC74            ; 020ECC68 010000ca
-	cmp      r5, #0                   ; 020ECC6C 000055e3
-	movlt    r5, #0                   ; 020ECC70 0050a0b3
-.loc_020ECC74:
-	mov      r0, #0                   ; 020ECC74 0000a0e3
-	bl       ResourceRefAcquire       ; 020ECC78 2b70feeb
-	ldr      r0, [pc, #0x188]         ; 020ECC7C 88019fe5
-	mov      r1, #0x68                ; 020ECC80 6810a0e3
-	ldr      r0, [r0]                 ; 020ECC84 000090e5
-	mov      r2, #4                   ; 020ECC88 0420a0e3
-	bl       HeapAlloc                ; 020ECC8C 8eeefceb
-	movs     sl, r0                   ; 020ECC90 00a0b0e1
-	beq      .loc_020ECC9C            ; 020ECC94 0000000a
-	bl       AllocCountInc            ; 020ECC98 1e35feeb
-.loc_020ECC9C:
-	mov      r0, #0x14                ; 020ECC9C 1400a0e3
-	mul      r4, r5, r0               ; 020ECCA0 950004e0
-	mov      sb, #0                   ; 020ECCA4 0090a0e3
-	; ptr 0x0215AFE2
-	ldr      r0, [pc, #0x160]         ; 020ECCA8 60019fe5
-	strh     sb, [sl, #0x64]          ; 020ECCAC b496cae1
-	ldrsh    r0, [r0, r4]             ; 020ECCB0 f40090e1
-	cmp      r0, #0                   ; 020ECCB4 000050e3
-	; ptr 0x0215AFE4
-	ldrne    r0, [pc, #0x154]         ; 020ECCB8 54019f15
-	ldrshne  r0, [r0, r4]             ; 020ECCBC f4009011
-	cmpne    r0, #0                   ; 020ECCC0 00005013
-	beq      .loc_020ECD24            ; 020ECCC4 1600000a
-	; ptr 0x0215AFDC
-	ldr      fp, [pc, #0x148]         ; 020ECCC8 48b19fe5
-	ldrsh    r1, [sp, #0x68]          ; 020ECCCC f816dde1
-	ldrsh    r0, [fp, r4]             ; 020ECCD0 f4009be1
-	strh     r6, [sp, #0x10]          ; 020ECCD4 b061cde1
-	strh     r1, [sp, #0x12]          ; 020ECCD8 b211cde1
-	add      sb, fp, r4               ; 020ECCDC 04908be0
-	bl       Thunk_02088138           ; 020ECCE0 146dfeeb
-	ldrb     r2, [sp, #0x6c]          ; 020ECCE4 6c20dde5
-	.thumb
-.loc_020ECCE8:
-	asrs     r2, r0, #0x20            ; 020ECCE8 0210
-	b        .loc_020ED200            ; 020ECCEA 89e2
-	.word    0xE28D0010          ; 020ECCEC
-	.word    0xE58D2000          ; 020ECCF0
-	.word    0xE58D1004          ; 020ECCF4
-	.word    0xE58D0008          ; 020ECCF8
-	.word    0xE19B20F4          ; 020ECCFC
-	.word    0xE59D300C          ; 020ECD00
-	.word    0xE1A00008          ; 020ECD04
-	.word    0xE1A01007          ; 020ECD08
-	.word    0xEBFE6B4D          ; 020ECD0C
-	.word    0xE19B00F4          ; 020ECD10
-	.word    0xEBFE6D0E          ; 020ECD14
-	.word    0xE1A09000          ; 020ECD18
-	.word    0xE19B00F4          ; 020ECD1C
-	.word    0xEBFE6D35          ; 020ECD20
-	.arm
-.loc_020ECD24:
-	ldrh     r1, [sl, #0x64]          ; 020ECD24 b416dae1
-	lsl      r0, sb, #0x10            ; 020ECD28 0908a0e1
-	ldrb     r3, [sp, #0x6c]          ; 020ECD2C 6c30dde5
-	add      r0, r1, r0, lsr #16      ; 020ECD30 200881e0
-	strh     r0, [sl, #0x64]          ; 020ECD34 b406cae1
-	; ptr 0x0215AFEE
-	ldr      r1, [pc, #0xdc]          ; 020ECD38 dc109fe5
-	; ptr 0x0215AFEF
-	ldr      r0, [pc, #0xdc]          ; 020ECD3C dc009fe5
-	ldrb     r2, [r1, r4]             ; 020ECD40 0420d1e7
-	ldrb     r0, [r0, r4]             ; 020ECD44 0400d0e7
-	add      r1, r3, #3               ; 020ECD48 031083e2
-	and      r3, r1, #0xff            ; 020ECD4C ff3001e2
-	mov      sb, #0                   ; 020ECD50 0090a0e3
-	mov      fp, #8                   ; 020ECD54 08b0a0e3
-	str      fp, [sp, #0x20]          ; 020ECD58 20b08de5
-	str      r3, [sp, #0x24]          ; 020ECD5C 24308de5
-	; ptr 0x0215AFEA
-	ldr      fp, [pc, #0xbc]          ; 020ECD60 bcb09fe5
-	; ptr 0x0215AFEC
-	ldr      r3, [pc, #0xbc]          ; 020ECD64 bc309fe5
-	; ptr 0x0215AFE6
-	ldr      ip, [pc, #0xbc]          ; 020ECD68 bcc09fe5
-	str      r2, [sp, #0x28]          ; 020ECD6C 28208de5
-	ldrsh    r2, [ip, r4]             ; 020ECD70 f4209ce1
-	str      r8, [sp, #0x14]          ; 020ECD74 14808de5
-	str      r7, [sp, #0x18]          ; 020ECD78 18708de5
-	str      sb, [sp, #0x1c]          ; 020ECD7C 1c908de5
-	str      r0, [sp, #0x2c]          ; 020ECD80 2c008de5
-	ldrh     r0, [sl, #0x64]          ; 020ECD84 b406dae1
-	ldr      ip, [sp, #0xc]           ; 020ECD88 0cc09de5
-	ldrsh    fp, [fp, r4]             ; 020ECD8C f4b09be1
-	add      ip, ip, r0               ; 020ECD90 00c08ce0
-	ldrsh    r3, [r3, r4]             ; 020ECD94 f43093e1
-	; ptr 0x0215AFE8
-	ldr      r1, [pc, #0x90]          ; 020ECD98 90109fe5
-	add      r2, r6, r2               ; 020ECD9C 022086e0
-	ldrsh    r4, [r1, r4]             ; 020ECDA0 f44091e1
-	ldrsh    r0, [sp, #0x68]          ; 020ECDA4 f806dde1
-	add      r1, sp, #0x14            ; 020ECDA8 14108de2
-	str      ip, [sp, #0x30]          ; 020ECDAC 30c08de5
-	add      r0, r0, r4               ; 020ECDB0 040080e0
-	strh     r0, [sp, #0x3a]          ; 020ECDB4 ba03cde1
-	strh     fp, [sp, #0x34]          ; 020ECDB8 b4b3cde1
-	.thumb
-.loc_020ECDBC:
-	adds     r3, #0xb6                ; 020ECDBC b633
-	b        .loc_020ED15C            ; 020ECDBE cde1
-	.word    0xE1CD23B8          ; 020ECDC0
-	.word    0xE1CD93BC          ; 020ECDC4
-	.word    0xE28A0014          ; 020ECDC8
-	.word    0xEBFE7022          ; 020ECDCC
-	.word    0xE1DA26B4          ; 020ECDD0
-	.word    0xE1DD16F8          ; 020ECDD4
-	.word    0xE0820000          ; 020ECDD8
-	.word    0xE1CA06B4          ; 020ECDDC
-	.word    0xE58A8000          ; 020ECDE0
-	.word    0xE58A7004          ; 020ECDE4
-	.word    0xE1CA60BA          ; 020ECDE8
-	.word    0xE1CA10BC          ; 020ECDEC
-	.word    0xE1CA50B8          ; 020ECDF0
-	.word    0xE1CA90BE          ; 020ECDF4
-	.word    0xE1CA91B0          ; 020ECDF8
-	.word    0xE1A0000A          ; 020ECDFC
-	.word    0xE1CA91B2          ; 020ECE00
-	.word    0xE28DD044          ; 020ECE04
-	.hword   0x8FF0              ; 020ECE08
-.loc_020ECE0A:
-	pop.w    {r2, r4, sb, sl, ip, sp} ; 020ECE0A bde81436
-	lsls     r7, r2, #8               ; 020ECE0E 1702
-	add      r7, sp, #0x388           ; 020ECE10 e2af
-	lsls     r5, r2, #8               ; 020ECE12 1502
-	add      r7, sp, #0x390           ; 020ECE14 e4af
-	lsls     r5, r2, #8               ; 020ECE16 1502
-	add      r7, sp, #0x370           ; 020ECE18 dcaf
-.loc_020ECE1A:
-	lsls     r5, r2, #8               ; 020ECE1A 1502
-	add      r7, sp, #0x3b8           ; 020ECE1C eeaf
-	lsls     r5, r2, #8               ; 020ECE1E 1502
-	add      r7, sp, #0x3bc           ; 020ECE20 efaf
-	lsls     r5, r2, #8               ; 020ECE22 1502
-	add      r7, sp, #0x3a8           ; 020ECE24 eaaf
-	lsls     r5, r2, #8               ; 020ECE26 1502
-	add      r7, sp, #0x3b0           ; 020ECE28 ecaf
-	lsls     r5, r2, #8               ; 020ECE2A 1502
-	add      r7, sp, #0x398           ; 020ECE2C e6af
-	lsls     r5, r2, #8               ; 020ECE2E 1502
-	add      r7, sp, #0x3a0           ; 020ECE30 e8af
-	lsls     r5, r2, #8               ; 020ECE32 1502
-
-
-Sub_020ECE34::
-; Leaf function (calls nothing)
-; thumb at 0x020ECE34, 0xAC bytes
-; called from 9 known site(s)
-	.thumb
-	ands     r0, r3                   ; 020ECE34 1840
-	.hword   0xE92D              ; 020ECE36
-	.hword   0xD00C              ; 020ECE38
-.loc_020ECE3A:
-	b        .loc_020ED2D8            ; 020ECE3A 4de2
-	.word    0xE1A04000          ; 020ECE3C
-	.word    0xE2840014          ; 020ECE40
-	.word    0xEBFE70F3          ; 020ECE44
-	.word    0xE3540000          ; 020ECE48
-	.word    0x0A000000          ; 020ECE4C
-	.word    0xEBFE34B6          ; 020ECE50
-	.word    0xE59F0070          ; 020ECE54
-	.word    0xE1A01004          ; 020ECE58
-	.word    0xE5900000          ; 020ECE5C
-	.word    0xEBFCEE25          ; 020ECE60
-	.hword   0x0000              ; 020ECE64
-.loc_020ECE66:
-	b        .loc_020ED5AA            ; 020ECE66 a0e3
-	.word    0xEBFE6FCD          ; 020ECE68
-	.word    0xE1D420F8          ; 020ECE6C
-	.word    0xE3A00014          ; 020ECE70
-	.word    0xE59F1054          ; 020ECE74
-	.word    0xE16C0082          ; 020ECE78
-	.word    0xE59F0050          ; 020ECE7C
-	.word    0xE19110FC          ; 020ECE80
-	.word    0xE19000FC          ; 020ECE84
-	.word    0xE1D420FA          ; 020ECE88
-	.word    0xE3510000          ; 020ECE8C
-	.word    0x13500000          ; 020ECE90
-	.word    0x059F103C          ; 020ECE94
-	.word    0x059F003C          ; 020ECE98
-	.word    0xE1D430FC          ; 020ECE9C
-	.word    0x019110FC          ; 020ECEA0
-	.word    0x019000FC          ; 020ECEA4
-	.word    0xE58D1000          ; 020ECEA8
-	.word    0xE58D0004          ; 020ECEAC
-	.word    0xE3A00000          ; 020ECEB0
-	.word    0xE58D0008          ; 020ECEB4
-	.word    0xE8940003          ; 020ECEB8
-.loc_020ECEBC:
-	sbcs     r4, r1                   ; 020ECEBC 8c41
-	.hword   0xEBFE              ; 020ECEBE
-	.word    0xE3A00001          ; 020ECEC0
-	.word    0xE28DD00C          ; 020ECEC4
-	.word    0xE8BD8018          ; 020ECEC8
-	.word    0x02173614          ; 020ECECC
-	.word    0x0215AFE2          ; 020ECED0
-	.word    0x0215AFE4          ; 020ECED4
-	.word    0x0215AFEA          ; 020ECED8
-	.word    0x0215AFEC          ; 020ECEDC
-
-
-Sub_020ECEE0::
-; Leaf function (calls nothing)
-; arm at 0x020ECEE0, 0x8C bytes
-; called from 9 known site(s)
-	.arm
-	push     {r3, r4, r5, lr}         ; 020ECEE0 38402de9
-	sub      sp, sp, #8               ; 020ECEE4 08d04de2
-	mov      r5, r0                   ; 020ECEE8 0050a0e1
-	.thumb
-.loc_020ECEEC:
-	movs     r4, r2                   ; 020ECEEC 1400
-	b        .loc_020ED3FC            ; 020ECEEE 85e2
-	.word    0xE1A04001          ; 020ECEF0
-	.word    0xEBFE70F5          ; 020ECEF4
-	.word    0xE1D501B2          ; 020ECEF8
-	.word    0xE3A03000          ; 020ECEFC
-	.hword   0x0001              ; 020ECF00
-.loc_020ECF02:
-	b        .loc_020ED526            ; 020ECF02 10e3
-	.word    0x11D502B4          ; 020ECF04
-	.word    0x01D512B4          ; 020ECF08
-	.word    0x13800002          ; 020ECF0C
-	.word    0x059F004C          ; 020ECF10
-	.word    0x00010000          ; 020ECF14
-	.word    0xE1C502B4          ; 020ECF18
-	.word    0xE1D501B2          ; 020ECF1C
-	.word    0xE3100002          ; 020ECF20
-	.word    0x11D502B4          ; 020ECF24
-	.word    0x01D512B4          ; 020ECF28
-	.word    0x13800008          ; 020ECF2C
-	.word    0x059F0030          ; 020ECF30
-	.word    0x00010000          ; 020ECF34
-	.word    0xE1C502B4          ; 020ECF38
-	.word    0xE3E00000          ; 020ECF3C
-	.word    0xE88D0011          ; 020ECF40
-	.word    0xE1D510FE          ; 020ECF44
-	.word    0xE1D521F0          ; 020ECF48
-	.word    0xE2850014          ; 020ECF4C
-	.word    0xEBFE70C9          ; 020ECF50
-	.word    0xE2850014          ; 020ECF54
-	.word    0xEBFE70D1          ; 020ECF58
-	.word    0xE28DD008          ; 020ECF5C
-	.word    0xE8BD8038          ; 020ECF60
-	.word    0x0000FFFD          ; 020ECF64
-	.word    0x0000FFF7          ; 020ECF68
-
-
-Sub_020ECF6C::
-; General logic (not yet identified)
-; arm at 0x020ECF6C, 0x1C bytes
-; calls: Sub_020892D0, Sub_020892A4
-; called from 1 known site(s)
-	.arm
-	push     {r4, lr}                 ; 020ECF6C 10402de9
-	mov      r4, r0                   ; 020ECF70 0040a0e1
-	add      r0, r4, #0x14            ; 020ECF74 140084e2
-	bl       Sub_020892D0             ; 020ECF78 d470feeb
-	add      r0, r4, #0x14            ; 020ECF7C 140084e2
-	bl       Sub_020892A4             ; 020ECF80 c770feeb
-	pop      {r4, pc}                 ; 020ECF84 1080bde8
-
-
-Sub_020ECF88::
-; General logic (not yet identified)
-; arm at 0x020ECF88, 0x20 bytes
-; calls: TaskFindById
-; called from 1 known site(s)
-	.arm
-	push     {r3, lr}                 ; 020ECF88 08402de9
-	ldr      r0, [pc, #0x14]          ; 020ECF8C 14009fe5
-	ldr      r0, [r0]                 ; 020ECF90 000090e5
-	cmp      r0, #0                   ; 020ECF94 000050e3
-	moveq    r0, #0                   ; 020ECF98 0000a003
-	popeq    {r3, pc}                 ; 020ECF9C 0880bd08
-	bl       TaskFindById             ; 020ECFA0 6d30feeb
-	pop      {r3, pc}                 ; 020ECFA4 0880bde8
-
-
-Sub_020ECFA8::
-; General logic (not yet identified)
-; thumb at 0x020ECFA8, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r3, r6, lr}             ; 020ECFA8 48b5
-	lsls     r3, r4, #8               ; 020ECFAA 2302
-
-
-Thunk_020ECFAC::
-; Thunk/veneer: forwards control to another routine
-; thumb at 0x020ECFAC, 0x40 bytes
-; called from 1 known site(s)
-	.thumb
-	ands     r0, r7                   ; 020ECFAC 3840
-	push.w   {r2, r4, r5, lr}         ; 020ECFAE 2de93440
-	b        .loc_020ECAF4            ; 020ECFB2 9fe5
-	.word    0xE1A05000          ; 020ECFB4
-	.word    0xE5940000          ; 020ECFB8
-	.word    0xE3500000          ; 020ECFBC
-	.word    0x13A00000          ; 020ECFC0
-	.word    0x18BD8038          ; 020ECFC4
-	.word    0xE59F0020          ; 020ECFC8
-	.word    0xE59F1020          ; 020ECFCC
-	.word    0xE3A02C02          ; 020ECFD0
-	.word    0xEBFE3019          ; 020ECFD4
-	.word    0xE5902014          ; 020ECFD8
-	.word    0xE1A01005          ; 020ECFDC
-	.word    0xE5842000          ; 020ECFE0
-	.word    0xEB00004D          ; 020ECFE4
-	.word    0xE8BD8038          ; 020ECFE8
-
-
-Memset_020ECFEC::
-; Small leaf loop that only stores memory (memset/fill-style)
-; Leaf function (calls nothing)
-; Contains a loop
-; thumb at 0x020ECFEC, 0xC bytes, class: memset
-; called from 0 known site(s)
-	.thumb
-	push     {r3, r6, lr}             ; 020ECFEC 48b5
-	lsls     r3, r4, #8               ; 020ECFEE 2302
-	beq      Memset_020ECFEC          ; 020ECFF0 fcd0
-	lsls     r6, r1, #8               ; 020ECFF2 0e02
-	bne      Sub_020ED010             ; 020ECFF4 0cd1
-	lsls     r6, r1, #8               ; 020ECFF6 0e02
-
-
-Sub_020ECFF8::
-; Leaf function (calls nothing)
-; thumb at 0x020ECFF8, 0x18 bytes
-; called from 3 known site(s)
-	.thumb
-	ands     r0, r1                   ; 020ECFF8 0840
-	push.w   {r2, r3}                 ; 020ECFFA 2de90c00
-	add.w    r0, r0, r0               ; 020ECFFE 00eb0000
-	b        .loc_020ED6A6            ; 020ED002 50e3
-	.word    0x03A00001          ; 020ED004
-	.word    0x13A00000          ; 020ED008
-	.word    0xE8BD8008          ; 020ED00C
-
-
-Sub_020ED010::
-; General logic (not yet identified)
-; thumb at 0x020ED010, 0x24 bytes
-; called from 2 known site(s)
-	.thumb
-	ands     r0, r1                   ; 020ED010 0840
-	.hword   0xE92D              ; 020ED012
-	.word    0xEBFFFFDB          ; 020ED014
-	.word    0xE3500000          ; 020ED018
-	.word    0x03A00000          ; 020ED01C
-	.word    0x15901034          ; 020ED020
-	.word    0x13811102          ; 020ED024
-	.word    0x15801034          ; 020ED028
-	.word    0x13A00001          ; 020ED02C
-	.word    0xE8BD8008          ; 020ED030
-
-
-Sub_020ED034::
-; Leaf function (calls nothing)
-; arm at 0x020ED034, 0x18 bytes
-; called from 2 known site(s)
-	.arm
-	ldr      r0, [pc, #0x10]          ; 020ED034 10009fe5
-	ldr      r0, [r0]                 ; 020ED038 000090e5
-	cmp      r0, #0                   ; 020ED03C 000050e3
-	moveq    r0, #1                   ; 020ED040 0100a003
-	movne    r0, #0                   ; 020ED044 0000a013
-	bx       lr                       ; 020ED048 1eff2fe1
-
-
-Sub_020ED04C::
-; General logic (not yet identified)
-; thumb at 0x020ED04C, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r3, r6, lr}             ; 020ED04C 48b5
-	lsls     r3, r4, #8               ; 020ED04E 2302
-
-
-Thunk_020ED050::
-; Thunk/veneer: forwards control to another routine
-; thumb at 0x020ED050, 0x44 bytes
-; called from 1 known site(s)
-	.thumb
-	ands     r0, r2                   ; 020ED050 1040
-	stmdb    sp!, {lr}                ; 020ED052 2de90040
-	b        .loc_020ED39A            ; 020ED056 a0e1
-	.word    0xEBFFFFCA          ; 020ED058
-	.word    0xE3500000          ; 020ED05C
-	.word    0x03A00000          ; 020ED060
-	.word    0x08BD8010          ; 020ED064
-	.word    0xE5901034          ; 020ED068
-	.word    0xE3540000          ; 020ED06C
-	.word    0xE3C1100A          ; 020ED070
-	.word    0xE5801034          ; 020ED074
-	.word    0xE1A01001          ; 020ED078
-	.word    0xB3811008          ; 020ED07C
-	.word    0xA3811002          ; 020ED080
-	.word    0xE5801034          ; 020ED084
-	.word    0xE5804038          ; 020ED088
-	.word    0xE3A00001          ; 020ED08C
-	.word    0xE8BD8010          ; 020ED090
-
-
-Sub_020ED094::
-; General logic (not yet identified)
-; arm at 0x020ED094, 0x30 bytes
-; calls: DigimonUidValid, Sub_020ED0D4, Thunk_020ED050
-; called from 1 known site(s)
-	.arm
-	push     {r4, lr}                 ; 020ED094 10402de9
-	movs     r4, r0                   ; 020ED098 0040b0e1
-	beq      .loc_020ED0AC            ; 020ED09C 0200000a
-	bl       DigimonUidValid          ; 020ED0A0 7803ffeb
-	cmp      r0, #0                   ; 020ED0A4 000050e3
-	bne      .loc_020ED0B8            ; 020ED0A8 0200001a
-.loc_020ED0AC:
-	bl       Sub_020ED0D4             ; 020ED0AC 080000eb
-	mov      r0, #1                   ; 020ED0B0 0100a0e3
-	pop      {r4, pc}                 ; 020ED0B4 1080bde8
-.loc_020ED0B8:
-	ldrsh    r0, [r4, #0xc]           ; 020ED0B8 fc00d4e1
-	bl       Thunk_020ED050           ; 020ED0BC e3ffffeb
-	pop      {r4, pc}                 ; 020ED0C0 1080bde8
-
-
-Sub_020ED0C4::
-; General logic (not yet identified)
-; arm at 0x020ED0C4, 0x10 bytes
-; calls: DigimonFindByUid, Sub_020ED094
-; called from 0 known site(s)
-	.arm
-	push     {r3, lr}                 ; 020ED0C4 08402de9
-	bl       DigimonFindByUid         ; 020ED0C8 7703ffeb
-	bl       Sub_020ED094             ; 020ED0CC f0ffffeb
-	pop      {r3, pc}                 ; 020ED0D0 0880bde8
-
-
-Sub_020ED0D4::
-; General logic (not yet identified)
-; arm at 0x020ED0D4, 0x28 bytes
-; calls: Sub_020ECF88
-; called from 1 known site(s)
-	.arm
-	push     {r3, lr}                 ; 020ED0D4 08402de9
-.loc_020ED0D8:
-	bl       Sub_020ECF88             ; 020ED0D8 aaffffeb
-	cmp      r0, #0                   ; 020ED0DC 000050e3
-	moveq    r0, #0                   ; 020ED0E0 0000a003
-	ldrne    r1, [r0, #0x34]          ; 020ED0E4 34109015
-	bicne    r1, r1, #0xa             ; 020ED0E8 0a10c113
-	orrne    r1, r1, #8               ; 020ED0EC 08108113
-	strne    r1, [r0, #0x34]          ; 020ED0F0 34108015
-	movne    r0, #1                   ; 020ED0F4 0100a013
-	pop      {r3, pc}                 ; 020ED0F8 0880bde8
-
-
-Sub_020ED0FC::
-; General logic (not yet identified)
-; arm at 0x020ED0FC, 0x20 bytes
-; calls: TaskGetCurrent, Sub_020ED1E0
-; called from 0 known site(s)
-	.arm
-	push     {r3, lr}                 ; 020ED0FC 08402de9
-	bl       TaskGetCurrent           ; 020ED100 0e30feeb
-	bl       Sub_020ED1E0             ; 020ED104 350000eb
-	pop      {r3, pc}                 ; 020ED108 0880bde8
-	.word    0xE59F0008          ; 020ED10C
-	.word    0xE3A01000          ; 020ED110
-	.word    0xE5801000          ; 020ED114
-	.word    0xE12FFF1E          ; 020ED118
-
-
-Sub_020ED11C::
-; General logic (not yet identified)
-; thumb at 0x020ED11C, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r3, r6, lr}             ; 020ED11C 48b5
-	lsls     r3, r4, #8               ; 020ED11E 2302
-
-
-Sub_020ED120::
-; General logic (not yet identified)
-; thumb at 0x020ED120, 0xC0 bytes
-; called from 0 known site(s)
-	.thumb
-	eors     r0, r6                   ; 020ED120 7040
-	.hword   0xE92D              ; 020ED122
-	.word    0xE24DD028          ; 020ED124
-	.word    0xE1A05000          ; 020ED128
-	.word    0xE3A04000          ; 020ED12C
-	.word    0xE1A0C001          ; 020ED130
-	.word    0xE5854034          ; 020ED134
-	.word    0xE285601C          ; 020ED138
-	.word    0xE8BC000F          ; 020ED13C
-	.word    0xE8A6000F          ; 020ED140
-	.word    0xE89C0003          ; 020ED144
-	.word    0xE8860003          ; 020ED148
-	.word    0xE3A06008          ; 020ED14C
-	.word    0xE1A01004          ; 020ED150
-	.word    0xE1A02006          ; 020ED154
-	.word    0xE2850040          ; 020ED158
-.loc_020ED15C:
-	ldr      r1, [r1, #0x38]          ; 020ED15C 896b
-	.hword   0xEBFC              ; 020ED15E
-	.word    0xE2461009          ; 020ED160
-	.word    0xE5950020          ; 020ED164
-	.word    0xE5851040          ; 020ED168
-	.word    0xE5851044          ; 020ED16C
-	.word    0xE3100002          ; 020ED170
-	.word    0x1A000014          ; 020ED174
-	.word    0xE3A00061          ; 020ED178
-	.word    0xE58D0004          ; 020ED17C
-	.word    0xE5950024          ; 020ED180
-	.word    0xE3A03000          ; 020ED184
-	.word    0xE58D0008          ; 020ED188
-	.word    0xE5950028          ; 020ED18C
-	.word    0xE58D000C          ; 020ED190
-	.word    0xE5D50031          ; 020ED194
-	.word    0xE5CD001C          ; 020ED198
-	.word    0xE5D5002F          ; 020ED19C
-	.word    0xE5CD001D          ; 020ED1A0
-	.word    0xE595001C          ; 020ED1A4
-	.word    0xE3500000          ; 020ED1A8
-	.word    0xE28D0004          ; 020ED1AC
-	.word    0xE58D0000          ; 020ED1B0
-	.word    0x13A04001          ; 020ED1B4
-	.word    0xE5D5202C          ; 020ED1B8
-	.word    0xE1A01004          ; 020ED1BC
-	.word    0xE3A0002A          ; 020ED1C0
-	.word    0xEBFE5DF8          ; 020ED1C4
-	.word    0xE5850044          ; 020ED1C8
-	.word    0xE3A00000          ; 020ED1CC
-	.word    0xE585003C          ; 020ED1D0
-	.word    0xE3A00001          ; 020ED1D4
-	.word    0xE28DD028          ; 020ED1D8
-	.word    0xE8BD8070          ; 020ED1DC
-
-
-Sub_020ED1E0::
-; General logic (not yet identified)
-; arm at 0x020ED1E0, 0x9C bytes
-; calls: Sub_020ED27C, Sub_02079118
-; called from 1 known site(s)
-	.arm
-	push     {r4, lr}                 ; 020ED1E0 10402de9
-	mov      r4, r0                   ; 020ED1E4 0040a0e1
-	ldr      r1, [r4, #0x34]          ; 020ED1E8 341094e5
-	tst      r1, #0x80000000          ; 020ED1EC 020111e3
-	beq      .loc_020ED208            ; 020ED1F0 0400000a
-	bl       Sub_020ED27C             ; 020ED1F4 200000eb
-	mov      r0, r4                   ; 020ED1F8 0400a0e1
-	bl       Sub_02079118             ; 020ED1FC c52ffeeb
-	.thumb
-.loc_020ED200:
-	movs     r1, r0                   ; 020ED200 0100
-	b        .loc_020ED946            ; 020ED202 a0e3
-	.word    0xE8BD8010          ; 020ED204
-	.arm
-.loc_020ED208:
-	ldr      r0, [r4, #0x3c]          ; 020ED208 3c0094e5
-	cmp      r0, #0                   ; 020ED20C 000050e3
-	subgt    r0, r0, #1               ; 020ED210 010040c2
-	strgt    r0, [r4, #0x3c]          ; 020ED214 3c0084c5
-	.thumb
-.loc_020ED218:
-	movs     r1, r0                   ; 020ED218 0100
-	stm      r3!, {r5, r7}            ; 020ED21A a0c3
-	strh     r0, [r2]                 ; 020ED21C 1080
-	ldm      r0, {r0, r2, r3, r4, r5, r7} ; 020ED21E bdc8
-	movs     r2, r0                   ; 020ED220 0200
-	b        .loc_020ED848            ; 020ED222 11e3
-	.word    0x0A000008          ; 020ED224
-	.word    0xE5941038          ; 020ED228
-	.word    0xE2840040          ; 020ED22C
-	.word    0xE284201C          ; 020ED230
-	.word    0xEB00001C          ; 020ED234
-	.word    0xE5941034          ; 020ED238
-	.word    0xE3A0000F          ; 020ED23C
-	.word    0xE3C11002          ; 020ED240
-	.word    0xE5841034          ; 020ED244
-	.word    0xE584003C          ; 020ED248
-	.word    0xE5940034          ; 020ED24C
-	.word    0xE3100008          ; 020ED250
-	.word    0x0A000006          ; 020ED254
-	.word    0xE2840040          ; 020ED258
-	.word    0xEB000047          ; 020ED25C
-	.word    0xE5941034          ; 020ED260
-	.word    0xE3A0000F          ; 020ED264
-	.word    0xE3C11008          ; 020ED268
-	.word    0xE5841034          ; 020ED26C
-	.word    0xE584003C          ; 020ED270
-	.word    0xE3A00001          ; 020ED274
-	.word    0xE8BD8010          ; 020ED278
-
-
-Sub_020ED27C::
-; General logic (not yet identified)
-; arm at 0x020ED27C, 0x30 bytes
-; calls: Thunk_020ED380, ObjDestroy
-; called from 1 known site(s)
-	.arm
-	push     {r3, r4, r5, lr}         ; 020ED27C 38402de9
-	mov      r5, r0                   ; 020ED280 0050a0e1
-	add      r0, r5, #0x40            ; 020ED284 400085e2
-	bl       Thunk_020ED380           ; 020ED288 3c0000eb
-	ldr      r0, [r5, #0x44]          ; 020ED28C 440095e5
-	mvn      r4, #0                   ; 020ED290 0040e0e3
-	cmp      r0, r4                   ; 020ED294 040050e1
-	beq      .loc_020ED2A4            ; 020ED298 0100000a
-	bl       ObjDestroy               ; 020ED29C c05efeeb
-	str      r4, [r5, #0x44]          ; 020ED2A0 444085e5
-.loc_020ED2A4:
-	mov      r0, #1                   ; 020ED2A4 0100a0e3
-	pop      {r3, r4, r5, pc}         ; 020ED2A8 3880bde8
-
-
-Sub_020ED2AC::
-; General logic (not yet identified)
-; arm at 0x020ED2AC, 0x5A bytes
-; calls: SpeciesGetInfo, Thunk_020ED380
-; called from 0 known site(s)
-	.arm
-	push     {r4, r5, r6, r7, r8, lr} ; 020ED2AC f0412de9
-	sub      sp, sp, #0x30            ; 020ED2B0 30d04de2
-	mov      r7, r1                   ; 020ED2B4 0170a0e1
-	mov      r6, r0                   ; 020ED2B8 0060a0e1
-	mov      r0, r7                   ; 020ED2BC 0700a0e1
-	mov      r5, r2                   ; 020ED2C0 0250a0e1
-	bl       SpeciesGetInfo           ; 020ED2C4 43fdfeeb
-	mov      r4, r0                   ; 020ED2C8 0040a0e1
-	mov      r0, r6                   ; 020ED2CC 0600a0e1
-	bl       Thunk_020ED380           ; 020ED2D0 2a0000eb
-	cmp      r4, #0                   ; 020ED2D4 000054e3
-	.thumb
-.loc_020ED2D8:
-	movs     r3, r0                   ; 020ED2D8 0300
-	subs     r0, r0, r0               ; 020ED2DA 001a
-	movs     r4, r0                   ; 020ED2DC 0400
-	b        .loc_020ECE0A            ; 020ED2DE 94e5
-	.word    0xE3500000          ; 020ED2E0
-	.word    0x028DD030          ; 020ED2E4
-	.word    0x08BD81F0          ; 020ED2E8
-	.hword   0x0004              ; 020ED2EC
-.loc_020ED2EE:
-	b        .loc_020ECE1A            ; 020ED2EE 94e5
-	.word    0xE28D1008          ; 020ED2F0
-	.word    0xE1D040F6          ; 020ED2F4
-	.word    0xE28D2004          ; 020ED2F8
-	.word    0xE1A00007          ; 020ED2FC
-	.word    0xE3540000          ; 020ED300
-	.hword   0x4070              ; 020ED304
-
-
-Sub_020ED306::
-; Leaf function (calls nothing)
-; thumb at 0x020ED306, 0x7A bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r0, r1, r2, r3, r4, r7, lr} ; 020ED306 9fb5
-	str      r1, [r2, #0x38]          ; 020ED308 9163
-	add.w    r0, r0, r2, lsr #8       ; 020ED30A 00eb1220
-	b        .loc_020ECEBC            ; 020ED30E d5e5
-	.word    0xE595E00C          ; 020ED310
-	.word    0xE5D53014          ; 020ED314
-	.word    0xE5951000          ; 020ED318
-	.word    0xE5CD2025          ; 020ED31C
-	.word    0xE3A00061          ; 020ED320
-	.word    0xE3510000          ; 020ED324
-	.word    0x03A01000          ; 020ED328
-	.word    0xE58D000C          ; 020ED32C
-	.word    0xE5CD3024          ; 020ED330
-	.word    0xE5958008          ; 020ED334
-	.word    0xE59D7008          ; 020ED338
-.loc_020ED33C:
-	movs     r0, #0x11                ; 020ED33C 1120
-	b        .loc_020ECEEC            ; 020ED33E d5e5
-	.word    0xE0887007          ; 020ED340
-	.word    0xE59DC004          ; 020ED344
-	.word    0xE24EE060          ; 020ED348
-	.word    0xE08EC00C          ; 020ED34C
-	.word    0xE58D7010          ; 020ED350
-	.word    0xE58DC014          ; 020ED354
-	.word    0xE28D500C          ; 020ED358
-	.word    0x13A01001          ; 020ED35C
-	.word    0xE1A00004          ; 020ED360
-	.word    0xE3A03000          ; 020ED364
-	.word    0xE58D5000          ; 020ED368
-	.word    0xEBFE5D8E          ; 020ED36C
-	.word    0xE5860000          ; 020ED370
-	.word    0xE28DD030          ; 020ED374
-	.word    0xE8BD81F0          ; 020ED378
-	.word    0x00000401          ; 020ED37C
-
-
-Thunk_020ED380::
-; Thunk/veneer: forwards control to another routine
-; thumb at 0x020ED380, 0x24 bytes
-; called from 2 known site(s)
-	.thumb
-	ands     r0, r7                   ; 020ED380 3840
-	push.w   {ip, lr}                 ; 020ED382 2de90050
-	b        .loc_020ED6CA            ; 020ED386 a0e1
-	.word    0xE5950000          ; 020ED388
-	.word    0xE3E04000          ; 020ED38C
-	.word    0xE1500004          ; 020ED390
-	.word    0x08BD8038          ; 020ED394
-	.word    0xEBFE5E81          ; 020ED398
-	.word    0xE5854000          ; 020ED39C
-	.word    0xE8BD8038          ; 020ED3A0
-
-
-Sub_020ED3A4::
-; General logic (not yet identified)
-; arm at 0x020ED3A4, 0x20 bytes
-; calls: TaskFindById
-; called from 1 known site(s)
-	.arm
-	push     {r3, lr}                 ; 020ED3A4 08402de9
-	ldr      r0, [pc, #0x14]          ; 020ED3A8 14009fe5
-	ldr      r0, [r0]                 ; 020ED3AC 000090e5
-	cmp      r0, #0                   ; 020ED3B0 000050e3
-	moveq    r0, #0                   ; 020ED3B4 0000a003
-	popeq    {r3, pc}                 ; 020ED3B8 0880bd08
-	bl       TaskFindById             ; 020ED3BC 662ffeeb
-	pop      {r3, pc}                 ; 020ED3C0 0880bde8
-
-
-Sub_020ED3C4::
-; General logic (not yet identified)
-; thumb at 0x020ED3C4, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r2, r3, r6, lr}         ; 020ED3C4 4cb5
-	lsls     r3, r4, #8               ; 020ED3C6 2302
-
-
-Sub_020ED3C8::
-; Leaf function (calls nothing)
-; thumb at 0x020ED3C8, 0x2A0 bytes
-; called from 0 known site(s)
-	.thumb
-	ldr      r7, [pc, #0x3c0]         ; 020ED3C8 f04f
-	.hword   0xE92D              ; 020ED3CA
-	.word    0xE24DD024          ; 020ED3CC
-	.word    0xE1A08000          ; 020ED3D0
-	.word    0xE1A06001          ; 020ED3D4
-	.word    0xE1A04002          ; 020ED3D8
-	.word    0xE59F027C          ; 020ED3DC
-	.word    0xE59F127C          ; 020ED3E0
-	.word    0xE3A02C02          ; 020ED3E4
-	.word    0xE1A05003          ; 020ED3E8
-	.word    0xEBFE2F13          ; 020ED3EC
-	.word    0xE1A07000          ; 020ED3F0
-	.word    0xE5971014          ; 020ED3F4
-	.word    0xE59F0268          ; 020ED3F8
-.loc_020ED3FC:
-	asrs     r0, r0, #0x20            ; 020ED3FC 0010
-	b        .loc_020ECF02            ; 020ED3FE 80e5
-	.word    0xE587801C          ; 020ED400
-	.word    0xE5876020          ; 020ED404
-	.word    0xEBFEE16E          ; 020ED408
-	.word    0xE5870024          ; 020ED40C
-	.word    0xE3A06000          ; 020ED410
-	.word    0xE5DD1048          ; 020ED414
-	.word    0xE5C75028          ; 020ED418
-	.word    0xE5DD004C          ; 020ED41C
-	.word    0xE5C71029          ; 020ED420
-	.word    0xE5DD1050          ; 020ED424
-	.word    0xE5C7002A          ; 020ED428
-	.word    0xE5DD0054          ; 020ED42C
-	.word    0xE5C7102B          ; 020ED430
-	.word    0xE2468001          ; 020ED434
-	.word    0xE5C7002C          ; 020ED438
-	.word    0xE1C743B0          ; 020ED43C
-	.word    0xE5876038          ; 020ED440
-	.word    0xE587603C          ; 020ED444
-	.word    0xE5878048          ; 020ED448
-	.word    0xE5878044          ; 020ED44C
-	.word    0xE5876054          ; 020ED450
-	.word    0xE5876050          ; 020ED454
-	.word    0xE587604C          ; 020ED458
-	.word    0xE5876058          ; 020ED45C
-	.word    0xE587605C          ; 020ED460
-	.word    0xE5876070          ; 020ED464
-	.word    0xE5876074          ; 020ED468
-	.word    0xE5876078          ; 020ED46C
-	.word    0xE1D703F0          ; 020ED470
-	.word    0xEBFEFCD7          ; 020ED474
-	.word    0xE5870034          ; 020ED478
-.loc_020ED47C:
-	asrs     r0, r0, #0x20            ; 020ED47C 0010
-	b        .loc_020ECFA2            ; 020ED47E 90e5
-	.word    0xE3510000          ; 020ED480
-	.word    0x11D110D2          ; 020ED484
-	.word    0x13510000          ; 020ED488
-	.word    0xDA000002          ; 020ED48C
-	.word    0xE3510007          ; 020ED490
-	.word    0xB2811012          ; 020ED494
-	.word    0xB2818C0A          ; 020ED498
-	.word    0xE5900004          ; 020ED49C
-	.word    0xE3E09000          ; 020ED4A0
-	.word    0xE3500000          ; 020ED4A4
-	.word    0x11D090FE          ; 020ED4A8
-	.word    0xE5970024          ; 020ED4AC
-	.word    0xE3580000          ; 020ED4B0
-	.word    0xB3A08000          ; 020ED4B4
-	.word    0xE3590000          ; 020ED4B8
-	.word    0xE3A01001          ; 020ED4BC
-	.word    0xE3A02009          ; 020ED4C0
-	.word    0xE3A03000          ; 020ED4C4
-	.word    0xB3A09000          ; 020ED4C8
-	.word    0xEBFEE061          ; 020ED4CC
-	.word    0xE59F0194          ; 020ED4D0
-	.word    0xE3A01041          ; 020ED4D4
-	.word    0xE5900000          ; 020ED4D8
-	.word    0xE3A02004          ; 020ED4DC
-	.word    0xEBFCEC79          ; 020ED4E0
-	.word    0xE1B0A000          ; 020ED4E4
-	.word    0x0A000000          ; 020ED4E8
-	.word    0xEBFE3309          ; 020ED4EC
-	.word    0xE5CA6000          ; 020ED4F0
-	.word    0xE597101C          ; 020ED4F4
-	.word    0xE3A0B004          ; 020ED4F8
-	.word    0xE3A00006          ; 020ED4FC
-	.word    0xE58D1000          ; 020ED500
-	.word    0xE58D6004          ; 020ED504
-	.word    0xE58DB008          ; 020ED508
-	.word    0xE58D6010          ; 020ED50C
-	.word    0xE58D6014          ; 020ED510
-	.word    0xE58D000C          ; 020ED514
-	.word    0xE5D7002C          ; 020ED518
-	.word    0xE24B5F41          ; 020ED51C
-	.word    0xE58D0018          ; 020ED520
-	.hword   0x102B              ; 020ED524
-.loc_020ED526:
-	b        .loc_020ED0D8            ; 020ED526 d7e5
-	.word    0xE28D0000          ; 020ED528
-	.word    0xE58D101C          ; 020ED52C
-	.word    0xE5D71029          ; 020ED530
-	.word    0xE2811001          ; 020ED534
-	.word    0xE58D1020          ; 020ED538
-	.word    0xE58D5010          ; 020ED53C
-	.word    0xE58D6014          ; 020ED540
-	.word    0xEBFE808D          ; 020ED544
-	.word    0xE587004C          ; 020ED548
-	.word    0xE2464601          ; 020ED54C
-	.word    0xE5874058          ; 020ED550
-	.word    0xE587605C          ; 020ED554
-	.word    0xE5970024          ; 020ED558
-	.word    0xE1A01006          ; 020ED55C
-	.word    0xEBFEE0C1          ; 020ED560
-	.word    0xE1A01000          ; 020ED564
-	.word    0xE597004C          ; 020ED568
-	.word    0xEBFE80F7          ; 020ED56C
-	.word    0xE58D5010          ; 020ED570
-	.word    0xE58D6014          ; 020ED574
-	.word    0xE28D0000          ; 020ED578
-	.word    0xEBFE807F          ; 020ED57C
-	.word    0xE5870050          ; 020ED580
-	.word    0xE5874060          ; 020ED584
-	.word    0xE1A00008          ; 020ED588
-	.word    0xE5876064          ; 020ED58C
-	.word    0xEB0063B7          ; 020ED590
-	.word    0xE1A01000          ; 020ED594
-	.word    0xE1A00006          ; 020ED598
-	.word    0xEBFEDEE6          ; 020ED59C
-	.word    0xE5970024          ; 020ED5A0
-	.word    0xE3A01003          ; 020ED5A4
-	.word    0xEBFEE0AF          ; 020ED5A8
-	.word    0xE3A04020          ; 020ED5AC
-	.word    0xE1A0100A          ; 020ED5B0
-	.word    0xE1A02004          ; 020ED5B4
-	.word    0xEBFEDCE0          ; 020ED5B8
-	.word    0xE5970050          ; 020ED5BC
-	.word    0xE1A0100A          ; 020ED5C0
-	.word    0xEBFE80E1          ; 020ED5C4
-	.word    0xE3A01C01          ; 020ED5C8
-	.word    0xE59D2004          ; 020ED5CC
-	.word    0xE58D1010          ; 020ED5D0
-	.word    0xE3821001          ; 020ED5D4
-	.word    0xE58D1004          ; 020ED5D8
-	.word    0xE3A010AC          ; 020ED5DC
-	.word    0xE28D0000          ; 020ED5E0
-	.word    0xE58D1014          ; 020ED5E4
-	.word    0xEBFE8064          ; 020ED5E8
-	.word    0xE5870054          ; 020ED5EC
-	.word    0xE3A01601          ; 020ED5F0
-	.word    0xE5871068          ; 020ED5F4
-	.word    0xE3A0192B          ; 020ED5F8
-	.word    0xE1A00009          ; 020ED5FC
-	.word    0xE587106C          ; 020ED600
-	.word    0xEB00639A          ; 020ED604
-	.word    0xE1A01000          ; 020ED608
-	.word    0xE1A00006          ; 020ED60C
-	.word    0xEBFEDEC9          ; 020ED610
-	.word    0xE5970024          ; 020ED614
-	.word    0xE1A0100B          ; 020ED618
-	.word    0xEBFEE092          ; 020ED61C
-	.word    0xE1A02004          ; 020ED620
-	.word    0xE1A0100A          ; 020ED624
-	.word    0xEBFEDCC4          ; 020ED628
-	.word    0xE5970054          ; 020ED62C
-	.word    0xE1A0100A          ; 020ED630
-	.word    0xEBFE80C5          ; 020ED634
-	.word    0xE35A0000          ; 020ED638
-	.word    0x0A000000          ; 020ED63C
-	.word    0xEBFE32BA          ; 020ED640
-	.word    0xE59F0020          ; 020ED644
-	.word    0xE1A0100A          ; 020ED648
-	.word    0xE5900000          ; 020ED64C
-	.word    0xEBFCEC29          ; 020ED650
-	.word    0xE3A00001          ; 020ED654
-	.word    0xE28DD024          ; 020ED658
-	.word    0xE8BD8FF0          ; 020ED65C
-	; func pointer -> Sub_020ED670
-	.word    0x020ED670          ; 020ED660
-	; func pointer -> Sub_020EDC58
-	.word    0x020EDC58          ; 020ED664
-
-
-Sub_020ED668::
-; Leaf function (calls nothing)
-; thumb at 0x020ED668, 0x8 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r2, r3, r6, lr}         ; 020ED668 4cb5
-	lsls     r3, r4, #8               ; 020ED66A 2302
-	adds     r6, #0x14                ; 020ED66C 1436
-	lsls     r7, r2, #8               ; 020ED66E 1702
-
-
-Sub_020ED670::
-; Leaf function (calls nothing)
-; thumb at 0x020ED670, 0x2C6 bytes
-; called from 0 known site(s)
-	.thumb
-	lsrs     r0, r6                   ; 020ED670 f040
-	.hword   0xE92D              ; 020ED672
-	.word    0xE24DD074          ; 020ED674
-	.word    0xE3A06001          ; 020ED678
-	.word    0xE3A0403C          ; 020ED67C
-	.word    0xE3A05000          ; 020ED680
-	.word    0xEBFE2EAD          ; 020ED684
-	.word    0xE1A07000          ; 020ED688
-	.word    0xE5970038          ; 020ED68C
-	.word    0xE3500011          ; 020ED690
-	.word    0x908FF100          ; 020ED694
-	.word    0xEA000159          ; 020ED698
-	.word    0xEA000010          ; 020ED69C
-	.word    0xEA00001E          ; 020ED6A0
-	.hword   0x003A              ; 020ED6A4
-.loc_020ED6A6:
-	and.w    r0, r0, r2, lsl #1       ; 020ED6A6 00ea4200
-	and.w    r0, r0, fp, lsl #1       ; 020ED6AA 00ea4b00
-	and.w    r0, r0, r2, lsr #1       ; 020ED6AE 00ea5200
-	and.w    r0, r0, r4, asr #1       ; 020ED6B2 00ea6400
-	and.w    r0, r0, r2, lsl #2       ; 020ED6B6 00ea8200
-	and.w    r0, r0, r3, lsr #2       ; 020ED6BA 00ea9300
-	and.w    r0, r0, r1, lsr #3       ; 020ED6BE 00ead100
-	and.w    r0, r0, r6, asr #3       ; 020ED6C2 00eae600
-	and.w    r0, r0, lr, asr #3       ; 020ED6C6 00eaee00
-.loc_020ED6CA:
-	and.w    r0, r0, pc, ror #3       ; 020ED6CA 00eaff00
-	and.w    r1, r0, r6               ; 020ED6CE 00ea0601
-	and.w    r1, r0, sb               ; 020ED6D2 00ea0901
-	and.w    r1, r0, r1, asr #32      ; 020ED6D6 00ea2101
-	and.w    r1, r0, r6, asr #32      ; 020ED6DA 00ea2601
-	and.w    r1, r0, sl, asr #32      ; 020ED6DE 00ea2a01
-	and.w    r0, r0, ip, lsr #4       ; 020ED6E2 00ea1c10
-	b        .loc_020ED218            ; 020ED6E6 97e5
-	.word    0xE28D005C          ; 020ED6E8
-	.word    0xE58D105C          ; 020ED6EC
-	.word    0xE5971020          ; 020ED6F0
-	.word    0xE58D1060          ; 020ED6F4
-	.word    0xE5D72028          ; 020ED6F8
-	.word    0xE3A0101E          ; 020ED6FC
-	.word    0xE58D2064          ; 020ED700
-	.word    0xE58D5068          ; 020ED704
-	.word    0xE58D506C          ; 020ED708
-	.word    0xE58D1070          ; 020ED70C
-	.word    0xEBFE6F1D          ; 020ED710
-	.word    0xE5874040          ; 020ED714
-	.word    0xE5876038          ; 020ED718
-	.word    0xEA000138          ; 020ED71C
-	.word    0xE5970040          ; 020ED720
-	.word    0xE2400001          ; 020ED724
-	.word    0xE5870040          ; 020ED728
-	.word    0xE3500000          ; 020ED72C
-	.word    0xCA000133          ; 020ED730
-	.word    0xE3A02061          ; 020ED734
-	.word    0xE3A01080          ; 020ED738
-	.word    0xE3A00060          ; 020ED73C
-	.word    0xE58D2038          ; 020ED740
-	.word    0xE58D103C          ; 020ED744
-	.word    0xE58D0040          ; 020ED748
-	.word    0xE5D7002B          ; 020ED74C
-	.word    0xE28D2038          ; 020ED750
-	.word    0xE1A01005          ; 020ED754
-	.word    0xE5CD0051          ; 020ED758
-	.word    0xE5D7002C          ; 020ED75C
-	.word    0xE3A03000          ; 020ED760
-	.word    0xE5CD0050          ; 020ED764
-	.word    0xE597001C          ; 020ED768
-	.word    0xE3500000          ; 020ED76C
-	.word    0xE58D2000          ; 020ED770
-	.word    0xE5D72029          ; 020ED774
-	.word    0x11A01006          ; 020ED778
-	.word    0xE3A0003B          ; 020ED77C
-	.word    0xEBFE5C89          ; 020ED780
-	.word    0xE5870044          ; 020ED784
-	.word    0xE5874040          ; 020ED788
-	.word    0xE3A00002          ; 020ED78C
-	.word    0xEA00009B          ; 020ED790
-	.word    0xE5970040          ; 020ED794
-	.word    0xE2400001          ; 020ED798
-	.word    0xE5870040          ; 020ED79C
-	.word    0xE3500000          ; 020ED7A0
-	.word    0xCA000116          ; 020ED7A4
-	.word    0xE3A00006          ; 020ED7A8
-	.word    0xEBFE7A88          ; 020ED7AC
-	.word    0xE3A00003          ; 020ED7B0
-	.word    0xEA000092          ; 020ED7B4
-	.word    0xE1A01005          ; 020ED7B8
-	.word    0xE5970058          ; 020ED7BC
-	.word    0xE2412901          ; 020ED7C0
-	.word    0xEBFE3107          ; 020ED7C4
-	.word    0xE5870058          ; 020ED7C8
-	.word    0xE3500000          ; 020ED7CC
-	.word    0xA3A00078          ; 020ED7D0
-	.word    0xA5870040          ; 020ED7D4
-	.word    0xA3A00004          ; 020ED7D8
-	.word    0xEA000018          ; 020ED7DC
-	.word    0xE5970040          ; 020ED7E0
-	.word    0xE2400001          ; 020ED7E4
-	.word    0xE5870040          ; 020ED7E8
-	.word    0xE3500000          ; 020ED7EC
-	.word    0xD3A00A01          ; 020ED7F0
-	.word    0xD5870070          ; 020ED7F4
-	.word    0xD3A00005          ; 020ED7F8
-	.word    0xEA0000D6          ; 020ED7FC
-	.word    0xE5971070          ; 020ED800
-	.word    0xE59F0438          ; 020ED804
-	.word    0xE0823091          ; 020ED808
-	.word    0xE0222591          ; 020ED80C
-	.word    0xE1A01FC1          ; 020ED810
-	.word    0xE0222091          ; 020ED814
-	.word    0xE2933B02          ; 020ED818
-	.word    0xE0A20005          ; 020ED81C
-	.word    0xE1A01623          ; 020ED820
-	.word    0xE1811A00          ; 020ED824
-.loc_020ED828:
-	asrs     r0, r6, #1               ; 020ED828 7010
-	b        .loc_020ED33C            ; 020ED82A 87e5
-	.word    0xE5970058          ; 020ED82C
-	.word    0xE0800001          ; 020ED830
-	.word    0xE5870058          ; 020ED834
-	.word    0xE3500601          ; 020ED838
-	.word    0xA5874040          ; 020ED83C
-	.word    0xA3A00006          ; 020ED840
-	.word    0xA5870038          ; 020ED844
-.loc_020ED848:
-	lsls     r5, r5, #3               ; 020ED848 ed00
-	and.w    r0, r0, r0, lsl #1       ; 020ED84A 00ea4000
-	b        Thunk_020ED380           ; 020ED84E 97e5
-	.word    0xE2400001          ; 020ED850
-	.word    0xE5870040          ; 020ED854
-	.word    0xE3500000          ; 020ED858
-	.word    0xCA0000E8          ; 020ED85C
-	.word    0xE59F53E0          ; 020ED860
-	.word    0xE3A04A06          ; 020ED864
-	.word    0xE58D5000          ; 020ED868
-	.word    0xE98D0050          ; 020ED86C
-	.word    0xE5D70028          ; 020ED870
-	.word    0xE2666902          ; 020ED874
-	.word    0xE1A03006          ; 020ED878
-	.word    0xE1A00400          ; 020ED87C
-	.word    0xE2800C01          ; 020ED880
-	.word    0xE1A00800          ; 020ED884
-	.word    0xE1A01820          ; 020ED888
-	.word    0xE3A000C4          ; 020ED88C
-	.word    0xE3A02C01          ; 020ED890
-	.word    0xEBFE7589          ; 020ED894
-	.word    0xE5870074          ; 020ED898
-	.word    0xE58D5000          ; 020ED89C
-	.word    0xE58D4004          ; 020ED8A0
-	.word    0xE5D71029          ; 020ED8A4
-	.word    0xE1A03006          ; 020ED8A8
-	.word    0xE3A00000          ; 020ED8AC
-	.word    0xE1A01201          ; 020ED8B0
-	.word    0xE3A02010          ; 020ED8B4
-	.word    0xEBFE7557          ; 020ED8B8
-	.word    0xE5870078          ; 020ED8BC
-	.word    0xE3A00007          ; 020ED8C0
-	.word    0xEA00004E          ; 020ED8C4
-	.word    0xE5970078          ; 020ED8C8
-	.word    0xEBFE759E          ; 020ED8CC
-	.word    0xE3500000          ; 020ED8D0
-	.word    0x1A0000CA          ; 020ED8D4
-	.word    0xE5970074          ; 020ED8D8
-	.word    0xEBFE75AD          ; 020ED8DC
-	.word    0xE3500000          ; 020ED8E0
-	.word    0x0A0000C6          ; 020ED8E4
-	.word    0xE5875078          ; 020ED8E8
-	.word    0xE5970044          ; 020ED8EC
-	.word    0xE2451001          ; 020ED8F0
-	.word    0xE1500001          ; 020ED8F4
-	.word    0x0A000002          ; 020ED8F8
-	.word    0xEBFE5D28          ; 020ED8FC
-	.word    0xE2450001          ; 020ED900
-	.word    0xE5870044          ; 020ED904
-	.word    0xE3A00008          ; 020ED908
-	.word    0xEA00003C          ; 020ED90C
-	.word    0xE5970034          ; 020ED910
-	.word    0xE3E04000          ; 020ED914
-	.word    0xE5900004          ; 020ED918
-	.word    0xE28D1010          ; 020ED91C
-	.word    0xE3500000          ; 020ED920
-	.word    0x11D040F6          ; 020ED924
-	.word    0xE1D703F0          ; 020ED928
-	.word    0xE28D200C          ; 020ED92C
-	.word    0xE3540000          ; 020ED930
-	.hword   0x4310              ; 020ED934
-
-
-Sub_020ED936::
-; Leaf function (calls nothing)
-; thumb at 0x020ED936, 0x12 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r0, r1, r2, r3, r4, r7, lr} ; 020ED936 9fb5
-	str      r5, [r0, #0x20]          ; 020ED938 0562
-	add.w    r0, r0, r0, lsr #4       ; 020ED93A 00eb1010
-	b        .loc_020ED47C            ; 020ED93E 9de5
-	.word    0xE59D000C          ; 020ED940
-	.hword   0x1080              ; 020ED944
-.loc_020ED946:
-	b        .loc_020EDE4C            ; 020ED946 81e2
+	ldr      r0, [pc, #0x10]          ; 020EB95C 10009fe5
+	ldr      r0, [r0]                 ; 020EB960 000090e5
+	cmp      r0, #0                   ; 020EB964 000050e3
+	moveq    r0, #1                   ; 020EB968 0100a003
+	movne    r0, #0                   ; 020EB96C 0000a013
+	bx       lr                       ; 020EB970 1eff2fe1
+	.word    0x0223B538          ; 020EB974
 

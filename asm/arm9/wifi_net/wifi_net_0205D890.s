@@ -1,4 +1,4 @@
-; wifi_net/wifi_net_0205D890.s  0x0205D890-0x0205DCE4  (wifi_net)
+; wifi_net/wifi_net_0205D890.s  0x0205D890-0x0205DDBC  (wifi_net)
 ; Nintendo WiFi / networking library code (identified by HTTP/UDP/DWC strings). Categories are heuristic.
 
 	.text
@@ -107,7 +107,7 @@ WifiNet_0205D9D8::
 ; General logic (not yet identified)
 ; arm at 0x0205D9D8, 0x140 bytes, class: wifi_net
 ; calls: Strlen, Sub_0201EA14
-; called from 2 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 0205D9D8 f8432de9
 	add      r0, r0, #0x1000          ; 0205D9DC 010a80e2
@@ -197,9 +197,9 @@ WifiNet_0205D9D8::
 WifiNet_0205DB18::
 ; References strings: "httpresult"
 ; Contains a loop
-; arm at 0x0205DB18, 0x1CC bytes, class: wifi_net
+; arm at 0x0205DB18, 0x2A4 bytes, class: wifi_net
 ; calls: MiCpuFill8, Memcpy_0201ECDC, Strlen, WifiNet_0205D9D8, Strlen_0201EC70
-; called from 4 known site(s)
+; called from 3 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0205DB18 f04f2de9
 	sub      sp, sp, #0x14            ; 0205DB1C 14d04de2
@@ -328,4 +328,66 @@ WifiNet_0205DB18::
 	ldr      r0, [sp]                 ; 0205DCD8 00009de5
 	cmp      r6, r0                   ; 0205DCDC 000056e1
 	bhs      .loc_0205DD90            ; 0205DCE0 2a00002a
+.loc_0205DCE4:
+	; ptr 0x021504F4
+	ldr      r1, [pc, #0xc8]          ; 0205DCE4 c8109fe5
+	mov      r0, r6                   ; 0205DCE8 0600a0e1
+	bl       Memcpy_0201ECDC          ; 0205DCEC fa03ffeb
+	movs     r4, r0                   ; 0205DCF0 0040b0e1
+	beq      .loc_0205DD90            ; 0205DCF4 2500000a
+	ldrsb    r8, [r4]                 ; 0205DCF8 d080d4e1
+	add      r5, r4, #1               ; 0205DCFC 015084e2
+	; ptr 0x021504F8
+	ldr      r1, [pc, #0xb0]          ; 0205DD00 b0109fe5
+	mov      r0, r5                   ; 0205DD04 0500a0e1
+	strb     fp, [r4]                 ; 0205DD08 00b0c4e5
+	bl       Memcpy_0201ECDC          ; 0205DD0C f203ffeb
+	movs     sb, r0                   ; 0205DD10 0090b0e1
+	bne      .loc_0205DD28            ; 0205DD14 0300001a
+	; ptr 0x0215042C
+	ldr      r1, [pc, #0x8c]          ; 0205DD18 8c109fe5
+	mov      r0, r5                   ; 0205DD1C 0500a0e1
+	bl       Memcpy_0201ECDC          ; 0205DD20 ed03ffeb
+	mov      sb, r0                   ; 0205DD24 0090a0e1
+.loc_0205DD28:
+	cmp      sb, #0                   ; 0205DD28 000059e3
+	ldrsbne  r7, [sb]                 ; 0205DD2C d070d911
+	mov      r2, r6                   ; 0205DD30 0620a0e1
+	mov      r0, sl                   ; 0205DD34 0a00a0e1
+	add      r1, sp, #8               ; 0205DD38 08108de2
+	mov      r3, r5                   ; 0205DD3C 0530a0e1
+	strbne   fp, [sb]                 ; 0205DD40 00b0c915
+	bl       WifiNet_0205D9D8         ; 0205DD44 23ffffeb
+	cmp      r0, #1                   ; 0205DD48 010050e3
+	beq      .loc_0205DD68            ; 0205DD4C 0500000a
+	strb     r8, [r4]                 ; 0205DD50 0080c4e5
+	cmp      sb, #0                   ; 0205DD54 000059e3
+	add      sp, sp, #0x14            ; 0205DD58 14d08de2
+	strbne   r7, [sb]                 ; 0205DD5C 0070c915
+	mov      r0, #0                   ; 0205DD60 0000a0e3
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0205DD64 f08fbde8
+.loc_0205DD68:
+	mov      r0, r5                   ; 0205DD68 0500a0e1
+	bl       Strlen                   ; 0205DD6C 2103ffeb
+	add      r0, r5, r0               ; 0205DD70 000085e0
+	add      r6, r0, #1               ; 0205DD74 016080e2
+	ldr      r0, [sp]                 ; 0205DD78 00009de5
+	strb     r8, [r4]                 ; 0205DD7C 0080c4e5
+	cmp      sb, #0                   ; 0205DD80 000059e3
+	strbne   r7, [sb]                 ; 0205DD84 0070c915
+	cmp      r6, r0                   ; 0205DD88 000056e1
+	blo      .loc_0205DCE4            ; 0205DD8C d4ffff3a
+.loc_0205DD90:
+	mov      r0, #1                   ; 0205DD90 0100a0e3
+	add      sp, sp, #0x14            ; 0205DD94 14d08de2
+	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0205DD98 f08fbde8
+	.word    0x021503FC          ; 0205DD9C
+	.word    0x021504DC          ; 0205DDA0
+	; ptr to string "httpresult"
+	.word    0x021504E0          ; 0205DDA4
+	.word    0x021504EC          ; 0205DDA8
+	.word    0x0215042C          ; 0205DDAC
+	.word    0x021504F0          ; 0205DDB0
+	.word    0x021504F4          ; 0205DDB4
+	.word    0x021504F8          ; 0205DDB8
 

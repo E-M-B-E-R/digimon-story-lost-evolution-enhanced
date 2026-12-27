@@ -7,7 +7,7 @@
 Sub_020B90EC::
 ; General logic (not yet identified)
 ; arm at 0x020B90EC, 0x38 bytes
-; calls: TaskFindById, Sub_02079118, TaskGetCurrent
+; calls: TaskFindById, TaskDelete, TaskGetCurrent
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020B90EC 10402de9
@@ -16,20 +16,21 @@ Sub_020B90EC::
 	cmp      r0, #0                   ; 020B90F8 000050e3
 	beq      .loc_020B9114            ; 020B90FC 0400000a
 	bl       TaskFindById             ; 020B9100 1500ffeb
-	bl       Sub_02079118             ; 020B9104 0300ffeb
+	bl       TaskDelete               ; 020B9104 0300ffeb
 	mov      r0, #0                   ; 020B9108 0000a0e3
 	str      r0, [r4, #4]             ; 020B910C 040084e5
 	pop      {r4, pc}                 ; 020B9110 1080bde8
 .loc_020B9114:
 	bl       TaskGetCurrent           ; 020B9114 0900ffeb
-	bl       Sub_02079118             ; 020B9118 fefffeeb
+	bl       TaskDelete               ; 020B9118 fefffeeb
 	pop      {r4, pc}                 ; 020B911C 1080bde8
 	.word    0x0223AC88          ; 020B9120
 
 
-Sub_020B9124::
-; Leaf function (calls nothing)
-; arm at 0x020B9124, 0x34 bytes
+AreaSub_020B9124::
+; Contains a loop
+; arm at 0x020B9124, 0xA0 bytes
+; calls: MsgAllocSlot
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020B9124 38402de9
@@ -45,21 +46,14 @@ Sub_020B9124::
 	strh     r3, [r0, #0x90]          ; 020B914C b039c0e1
 	strh     r3, [r0, #0x92]          ; 020B9150 b239c0e1
 	mov      r4, r3                   ; 020B9154 0340a0e1
-
-
-Sub_020B9158::
-; General logic (not yet identified)
-; arm at 0x020B9158, 0x40 bytes
-; calls: Sub_020B9158, MsgAllocSlot
-; called from 1 known site(s)
-	.arm
+.loc_020B9158:
 	add      r0, r3, #1               ; 020B9158 010083e2
 	lsl      r0, r0, #0x10            ; 020B915C 0008a0e1
 	add      r1, r2, r3               ; 020B9160 031082e0
 	asr      r3, r0, #0x10            ; 020B9164 4038a0e1
 	strb     r4, [r1, #0x194]         ; 020B9168 9441c1e5
 	cmp      r3, #0xe                 ; 020B916C 0e0053e3
-	blt      Sub_020B9158             ; 020B9170 f8ffffba
+	blt      .loc_020B9158            ; 020B9170 f8ffffba
 	ldr      r5, [pc, #0x44]          ; 020B9174 44509fe5
 	mvn      r0, #0                   ; 020B9178 0000e0e3
 	strh     r4, [r5, #0xa2]          ; 020B917C b24ac5e1
@@ -69,14 +63,7 @@ Sub_020B9158::
 	strh     r0, [r5, #0xa8]          ; 020B918C b80ac5e1
 	ldr      r3, [pc, #0x24]          ; 020B9190 24309fe5
 	mov      r5, #0                   ; 020B9194 0050a0e3
-
-
-Sub_020B9198::
-; General logic (not yet identified)
-; arm at 0x020B9198, 0x2C bytes
-; calls: Sub_020B9198
-; called from 1 known site(s)
-	.arm
+.loc_020B9198:
 	add      r0, r4, #1               ; 020B9198 010084e2
 	add      r2, r3, r4, lsl #1       ; 020B919C 842083e0
 	lsl      r1, r0, #0x10            ; 020B91A0 0018a0e1
@@ -84,20 +71,20 @@ Sub_020B9198::
 	asr      r4, r1, #0x10            ; 020B91A8 4148a0e1
 	strh     r5, [r0, #0xaa]          ; 020B91AC ba5ac0e1
 	cmp      r4, #4                   ; 020B91B0 040054e3
-	blt      Sub_020B9198             ; 020B91B4 f7ffffba
+	blt      .loc_020B9198            ; 020B91B4 f7ffffba
 	pop      {r3, r4, r5, pc}         ; 020B91B8 3880bde8
 	.word    0x0223AC94          ; 020B91BC
 	.word    0x0223AD94          ; 020B91C0
 
 
-Sub_020B91C4::
+AreaSub_020B91C4::
 ; Contains a loop
 ; arm at 0x020B91C4, 0x90 bytes
-; calls: Sub_020B9298
+; calls: AreaSub_020B9298
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020B91C4 70402de9
-	bl       Sub_020B9298             ; 020B91C8 320000eb
+	bl       AreaSub_020B9298         ; 020B91C8 320000eb
 	ldr      r1, [pc, #0x7c]          ; 020B91CC 7c109fe5
 	mov      ip, #0                   ; 020B91D0 00c0a0e3
 	ldr      r1, [r1, #0x1b4]         ; 020B91D4 b41191e5
@@ -160,7 +147,7 @@ Sub_020B9254::
 	.word    0x0223AD94          ; 020B9294
 
 
-Sub_020B9298::
+AreaSub_020B9298::
 ; General logic (not yet identified)
 ; arm at 0x020B9298, 0x24 bytes
 ; calls: EventFlagTest
@@ -177,46 +164,62 @@ Sub_020B9298::
 	.word    0x0000016B          ; 020B92B8
 
 
-Sub_020B92BC::
+AreaSub_020B92BC::
 ; General logic (not yet identified)
-; arm at 0x020B92BC, 0x4C bytes
+; arm at 0x020B92BC, 0x34 bytes
 ; calls: TaskCreate
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020B92BC 08402de9
-	; ptr 0x020B92F0
+	; func pointer
 	ldr      r0, [pc, #0x1c]          ; 020B92C0 1c009fe5
 	mov      r1, #0x200               ; 020B92C4 021ca0e3
 	bl       TaskCreate               ; 020B92C8 57fffeeb
-	; ptr 0x020B92F4
+	; func pointer
 	ldr      r2, [pc, #0x14]          ; 020B92CC 14209fe5
 	ldr      r1, [pc, #0x14]          ; 020B92D0 14109fe5
 	str      r2, [r0, #0x10]          ; 020B92D4 102080e5
 	ldr      r0, [r0, #0x14]          ; 020B92D8 140090e5
 	str      r0, [r1]                 ; 020B92DC 000081e5
 	pop      {r3, pc}                 ; 020B92E0 0880bde8
+	; func pointer -> Thunk_020B92F0
 	.word    0x020B92F0          ; 020B92E4
+	; func pointer -> Sub_020B92F4
 	.word    0x020B92F4          ; 020B92E8
 	.word    0x0223AC88          ; 020B92EC
-	.word    0xE12FFF1E          ; 020B92F0
-	.word    0xE59F0008          ; 020B92F4
-	.word    0xE3A01000          ; 020B92F8
-	.word    0xE5801000          ; 020B92FC
-	.word    0xE12FFF1E          ; 020B9300
+
+
+Thunk_020B92F0::
+; Thunk/veneer: forwards control to another routine
+; arm at 0x020B92F0, 0x4 bytes
+; called from 0 known site(s)
+	.arm
+	bx       lr                       ; 020B92F0 1eff2fe1
+
+
+Sub_020B92F4::
+; Leaf function (calls nothing)
+; arm at 0x020B92F4, 0x14 bytes
+; called from 0 known site(s)
+	.arm
+	ldr      r0, [pc, #8]             ; 020B92F4 08009fe5
+	mov      r1, #0                   ; 020B92F8 0010a0e3
+	str      r1, [r0]                 ; 020B92FC 001080e5
+	bx       lr                       ; 020B9300 1eff2fe1
 	.word    0x0223AC88          ; 020B9304
 
 
 Sub_020B9308::
 ; General logic (not yet identified)
 ; arm at 0x020B9308, 0x1C bytes
-; calls: TaskFindById, Sub_02079118
+; calls: TaskFindById, TaskDelete
 ; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020B9308 08402de9
 	ldr      r0, [pc, #0xc]           ; 020B930C 0c009fe5
 	ldr      r0, [r0]                 ; 020B9310 000090e5
 	bl       TaskFindById             ; 020B9314 90fffeeb
-	bl       Sub_02079118             ; 020B9318 7efffeeb
+	bl       TaskDelete               ; 020B9318 7efffeeb
 	pop      {r3, pc}                 ; 020B931C 0880bde8
 	.word    0x0223AC88          ; 020B9320
 
@@ -224,12 +227,12 @@ Sub_020B9308::
 Sub_020B9324::
 ; General logic (not yet identified)
 ; arm at 0x020B9324, 0x58 bytes
-; calls: Thunk_0207A3C0, Sub_020B90EC, Sub_020B9308
+; calls: PadGetPressed, Sub_020B90EC, Sub_020B9308
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020B9324 10402de9
 	mov      r4, #0                   ; 020B9328 0040a0e3
-	bl       Thunk_0207A3C0           ; 020B932C 2304ffeb
+	bl       PadGetPressed            ; 020B932C 2304ffeb
 	ldr      r0, [pc, #0x3c]          ; 020B9330 3c009fe5
 	ldr      r0, [r0, #0x180]         ; 020B9334 800190e5
 	tst      r0, #0x800               ; 020B9338 020b10e3
@@ -362,7 +365,7 @@ Sub_020B9394::
 	mov      r0, r4                   ; 020B94EC 0400a0e1
 	bl       Sub_020BA194             ; 020B94F0 270300eb
 	mov      r0, #0xc                 ; 020B94F4 0c00a0e3
-	bl       Sub_0208BFE0             ; 020B94F8 b84affeb
+	bl       MusicPlay                ; 020B94F8 b84affeb
 	add      sp, sp, #8               ; 020B94FC 08d08de2
 	pop      {r3, r4, r5, r6, r7, pc} ; 020B9500 f880bde8
 	.word    0x0223AC94          ; 020B9504
@@ -371,7 +374,7 @@ Sub_020B9394::
 
 Sub_020B950C::
 ; General logic (not yet identified)
-; arm at 0x020B950C, 0x2C bytes
+; arm at 0x020B950C, 0x1C bytes
 ; calls: Sub_020BA61C, Sub_020B9538, Sub_020B99D0, Sub_020B9AA0, Sub_020BA738
 ; called from 0 known site(s)
 	.arm
@@ -382,17 +385,25 @@ Sub_020B950C::
 	bl       Sub_020B9AA0             ; 020B951C 5f0100eb
 	bl       Sub_020BA738             ; 020B9520 840400eb
 	pop      {r3, pc}                 ; 020B9524 0880bde8
-	.word    0xE59FC004          ; 020B9528
-	.word    0xE3E00000          ; 020B952C
-	.word    0xE12FFF1C          ; 020B9530
-	; func pointer -> Sub_0208C0D0
+
+
+Thunk_020B9528::
+; Thunk/veneer: forwards control to another routine
+; arm at 0x020B9528, 0x10 bytes
+; called from 0 known site(s)
+	.arm
+	; func pointer
+	ldr      ip, [pc, #4]             ; 020B9528 04c09fe5
+	mvn      r0, #0                   ; 020B952C 0000e0e3
+	bx       ip                       ; 020B9530 1cff2fe1
+	; func pointer -> MusicStop
 	.word    0x0208C0D0          ; 020B9534
 
 
 Sub_020B9538::
 ; General logic (not yet identified)
 ; arm at 0x020B9538, 0x198 bytes
-; calls: Sub_020AC6DC, Thunk_0207A3B0, Thunk_0207A3C0, Thunk_0207A3D0, Sub_020B9DA0, Sub_020BA2DC, Sub_020B96D0, Sub_020BA4F0 ...
+; calls: Sub_020AC6DC, PadGetHeld, PadGetPressed, Thunk_0207A3D0, Sub_020B9DA0, Sub_020BA2DC, Sub_020B96D0, Sub_020BA4F0 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020B9538 f84f2de9
@@ -407,9 +418,9 @@ Sub_020B9538::
 	bic      r0, r0, #6               ; 020B955C 0600c0e3
 	bic      r0, r0, #0x10            ; 020B9560 1000c0e3
 	str      r0, [r4, #0x180]         ; 020B9564 800184e5
-	bl       Thunk_0207A3B0           ; 020B9568 9003ffeb
+	bl       PadGetHeld               ; 020B9568 9003ffeb
 	mov      sl, r0                   ; 020B956C 00a0a0e1
-	bl       Thunk_0207A3C0           ; 020B9570 9203ffeb
+	bl       PadGetPressed            ; 020B9570 9203ffeb
 	mov      fp, r0                   ; 020B9574 00b0a0e1
 	bl       Thunk_0207A3D0           ; 020B9578 9403ffeb
 	ldr      r1, [r4, #0x180]         ; 020B957C 801194e5
@@ -508,8 +519,8 @@ Sub_020B9538::
 
 Sub_020B96D0::
 ; General logic (not yet identified)
-; arm at 0x020B96D0, 0x9C bytes
-; calls: Sub_020AC6F0, Sub_020B9D48, Sub_020B976C
+; arm at 0x020B96D0, 0x268 bytes
+; calls: Sub_020AC6F0, Sub_020B9D48, Sub_020AC6DC, BgSetScroll, ObjSetPosition, ObjFlagsClear, ObjFlagsSet
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020B96D0 f84f2de9
@@ -546,38 +557,24 @@ Sub_020B96D0::
 	ldrsh    r3, [r1, #0x88]          ; 020B974C f838d1e1
 	cmp      r3, r4                   ; 020B9750 040053e1
 	strhle   r4, [r1, #0x88]          ; 020B9754 b848c1d1
-	ble      Sub_020B976C             ; 020B9758 030000da
+	ble      .loc_020B976C            ; 020B9758 030000da
 	rsb      r2, r4, #0x100           ; 020B975C 012c64e2
 	sub      r2, r2, fp               ; 020B9760 0b2042e0
 	cmp      r3, r2                   ; 020B9764 020053e1
 	strhge   r2, [r1, #0x88]          ; 020B9768 b828c1a1
-
-
-Sub_020B976C::
-; General logic (not yet identified)
-; arm at 0x020B976C, 0x2C bytes
-; calls: Sub_020B9798
-; called from 1 known site(s)
-	.arm
+.loc_020B976C:
 	ldr      r2, [pc, #0x1bc]         ; 020B976C bc219fe5
 	ldrsh    r1, [sp, #4]             ; 020B9770 f410dde1
 	ldrsh    r4, [r2, #0x8a]          ; 020B9774 fa48d2e1
 	add      r1, r1, r0               ; 020B9778 001081e0
 	cmp      r4, r1                   ; 020B977C 010054e1
 	strhle   r1, [r2, #0x8a]          ; 020B9780 ba18c2d1
-	ble      Sub_020B9798             ; 020B9784 030000da
+	ble      .loc_020B9798            ; 020B9784 030000da
 	sub      r3, sb, r0               ; 020B9788 003049e0
 	sub      r3, r3, r8               ; 020B978C 083043e0
 	cmp      r4, r3                   ; 020B9790 030054e1
 	strhge   r3, [r2, #0x8a]          ; 020B9794 ba38c2a1
-
-
-Sub_020B9798::
-; General logic (not yet identified)
-; arm at 0x020B9798, 0x44 bytes
-; calls: Sub_020B97DC
-; called from 1 known site(s)
-	.arm
+.loc_020B9798:
 	ldr      r2, [pc, #0x190]         ; 020B9798 90219fe5
 	ldrsh    r3, [r2, #0x88]          ; 020B979C f838d2e1
 	strh     r3, [r2, #0x8c]          ; 020B97A0 bc38c2e1
@@ -589,20 +586,13 @@ Sub_020B9798::
 	cmp      r3, r1                   ; 020B97B8 010053e1
 	strhle   r1, [r2, #0x8e]          ; 020B97BC be18c2d1
 	movle    r5, #1                   ; 020B97C0 0150a0d3
-	ble      Sub_020B97DC             ; 020B97C4 040000da
+	ble      .loc_020B97DC            ; 020B97C4 040000da
 	rsb      r0, r0, #0xc0            ; 020B97C8 c00060e2
 	sub      r0, r0, r8               ; 020B97CC 080040e0
 	cmp      r3, r0                   ; 020B97D0 000053e1
 	strhge   r0, [r2, #0x8e]          ; 020B97D4 be08c2a1
 	movge    r5, #2                   ; 020B97D8 0250a0a3
-
-
-Sub_020B97DC::
-; General logic (not yet identified)
-; arm at 0x020B97DC, 0x15C bytes
-; calls: Sub_020AC6DC, Sub_0207FB50, ObjSetPosition, ObjFlagsClear, ObjFlagsSet
-; called from 1 known site(s)
-	.arm
+.loc_020B97DC:
 	sub      r0, sb, #0xc0            ; 020B97DC c00049e2
 	cmp      sl, #0                   ; 020B97E0 00005ae3
 	lsl      r1, r0, #0x10            ; 020B97E4 0018a0e1
@@ -648,17 +638,17 @@ Sub_020B97DC::
 	mov      r0, sb                   ; 020B9878 0900a0e1
 	mov      r1, sb                   ; 020B987C 0910a0e1
 	mov      r2, r5                   ; 020B9880 0520a0e1
-	bl       Sub_0207FB50             ; 020B9884 b118ffeb
+	bl       BgSetScroll              ; 020B9884 b118ffeb
 	ldrsh    r3, [r4, #0xa2]          ; 020B9888 f23ad4e1
 	mov      r0, sb                   ; 020B988C 0900a0e1
 	mov      r1, #2                   ; 020B9890 0210a0e3
 	mov      r2, r5                   ; 020B9894 0520a0e1
-	bl       Sub_0207FB50             ; 020B9898 ac18ffeb
+	bl       BgSetScroll              ; 020B9898 ac18ffeb
 	ldrsh    r3, [r4, #0xa2]          ; 020B989C f23ad4e1
 	mov      r0, sb                   ; 020B98A0 0900a0e1
 	mov      r2, r5                   ; 020B98A4 0520a0e1
 	mov      r1, #3                   ; 020B98A8 0310a0e3
-	bl       Sub_0207FB50             ; 020B98AC a718ffeb
+	bl       BgSetScroll              ; 020B98AC a718ffeb
 .loc_020B98B0:
 	ldrsh    r0, [r4, #0x8c]          ; 020B98B0 fc08d4e1
 	ldrsh    r2, [r4, #0x8e]          ; 020B98B4 fe28d4e1
@@ -701,16 +691,16 @@ Sub_020B97DC::
 Sub_020B9938::
 ; General logic (not yet identified)
 ; arm at 0x020B9938, 0x98 bytes
-; calls: Sub_02084F48, Sub_02084F00
+; calls: ObjGetAnim, ObjSetAnim
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020B9938 70402de9
 	ldr      r4, [pc, #0x88]          ; 020B993C 88409fe5
 	ldr      r0, [r4, #0x6c]          ; 020B9940 6c0094e5
-	bl       Sub_02084F48             ; 020B9944 7f2dffeb
+	bl       ObjGetAnim               ; 020B9944 7f2dffeb
 	mov      r5, r0                   ; 020B9948 0050a0e1
 	ldr      r0, [r4, #0x70]          ; 020B994C 700094e5
-	bl       Sub_02084F48             ; 020B9950 7c2dffeb
+	bl       ObjGetAnim               ; 020B9950 7c2dffeb
 	ldr      r1, [r4, #0x180]         ; 020B9954 801194e5
 	mov      r6, r0                   ; 020B9958 0060a0e1
 	tst      r1, #2                   ; 020B995C 020011e3
@@ -726,7 +716,7 @@ Sub_020B9938::
 	ldr      r0, [r4, #0x6c]          ; 020B9980 6c0094e5
 	mov      r1, #0                   ; 020B9984 0010a0e3
 .loc_020B9988:
-	bl       Sub_02084F00             ; 020B9988 5c2dffeb
+	bl       ObjSetAnim               ; 020B9988 5c2dffeb
 .loc_020B998C:
 	ldr      r0, [pc, #0x38]          ; 020B998C 38009fe5
 	ldr      r1, [r0, #0x180]         ; 020B9990 801190e5
@@ -736,22 +726,23 @@ Sub_020B9938::
 	popne    {r4, r5, r6, pc}         ; 020B99A0 7080bd18
 	ldr      r0, [r0, #0x70]          ; 020B99A4 700090e5
 	mov      r1, #3                   ; 020B99A8 0310a0e3
-	bl       Sub_02084F00             ; 020B99AC 532dffeb
+	bl       ObjSetAnim               ; 020B99AC 532dffeb
 	pop      {r4, r5, r6, pc}         ; 020B99B0 7080bde8
 .loc_020B99B4:
 	cmp      r6, #3                   ; 020B99B4 030056e3
 	popne    {r4, r5, r6, pc}         ; 020B99B8 7080bd18
 	ldr      r0, [r0, #0x70]          ; 020B99BC 700090e5
 	mov      r1, #2                   ; 020B99C0 0210a0e3
-	bl       Sub_02084F00             ; 020B99C4 4d2dffeb
+	bl       ObjSetAnim               ; 020B99C4 4d2dffeb
 	pop      {r4, r5, r6, pc}         ; 020B99C8 7080bde8
 	.word    0x0223AC94          ; 020B99CC
 
 
 Sub_020B99D0::
-; General logic (not yet identified)
-; arm at 0x020B99D0, 0x40 bytes
-; calls: Sub_020B9A3C
+; Uses multiply instructions
+; Contains a loop
+; arm at 0x020B99D0, 0xD0 bytes
+; calls: Thunk_020AC6CC, ObjSetPosition, Sub_020AC72C
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 020B99D0 f0412de9
@@ -766,18 +757,11 @@ Sub_020B99D0::
 	asreq    r6, r0, #0x10            ; 020B99F4 4068a001
 	cmp      r5, #0                   ; 020B99F8 000055e3
 	mov      r4, #0                   ; 020B99FC 0040a0e3
-	ble      Sub_020B9A3C             ; 020B9A00 0d0000da
+	ble      .loc_020B9A3C            ; 020B9A00 0d0000da
 	ldr      r0, [pc, #0x8c]          ; 020B9A04 8c009fe5
 	ldr      r7, [pc, #0x8c]          ; 020B9A08 8c709fe5
 	add      r8, r0, r6, lsl #2       ; 020B9A0C 068180e0
-
-
-Sub_020B9A10::
-; General logic (not yet identified)
-; arm at 0x020B9A10, 0x2C bytes
-; calls: Thunk_020AC6CC, ObjSetPosition, Sub_020B9A10
-; called from 1 known site(s)
-	.arm
+.loc_020B9A10:
 	add      r0, r6, r4               ; 020B9A10 040086e0
 	bl       Thunk_020AC6CC           ; 020B9A14 2ccbffeb
 	ldrsh    r3, [r0, #8]             ; 020B9A18 f830d0e1
@@ -788,15 +772,8 @@ Sub_020B9A10::
 	bl       ObjSetPosition           ; 020B9A2C 0c2dffeb
 	add      r4, r4, #1               ; 020B9A30 014084e2
 	cmp      r4, r5                   ; 020B9A34 050054e1
-	blt      Sub_020B9A10             ; 020B9A38 f4ffffba
-
-
-Sub_020B9A3C::
-; Uses multiply instructions
-; arm at 0x020B9A3C, 0x64 bytes
-; calls: Sub_020AC72C, ObjSetPosition
-; called from 1 known site(s)
-	.arm
+	blt      .loc_020B9A10            ; 020B9A38 f4ffffba
+.loc_020B9A3C:
 	ldr      r5, [pc, #0x54]          ; 020B9A3C 54509fe5
 	ldr      r1, [r5, #0x1bc]         ; 020B9A40 bc1195e5
 	cmn      r1, #1                   ; 020B9A44 010071e3
@@ -825,9 +802,9 @@ Sub_020B9A3C::
 
 
 Sub_020B9AA0::
-; General logic (not yet identified)
-; arm at 0x020B9AA0, 0x14C bytes
-; calls: Sub_020AC6F0, Sub_020B9C00, Sub_02084E94, Sub_020B9BEC, Sub_0208C1D4
+; Contains a loop
+; arm at 0x020B9AA0, 0x1B4 bytes
+; calls: Sub_020AC6F0, ObjGetPosition, SoundEffectPlay
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020B9AA0 f04f2de9
@@ -870,7 +847,7 @@ Sub_020B9AA0::
 	bl       Sub_020AC6F0             ; 020B9B34 edcaffeb
 	mov      sl, r0                   ; 020B9B38 00a0a0e1
 	cmp      r6, #0                   ; 020B9B3C 000056e3
-	ble      Sub_020B9C00             ; 020B9B40 2e0000da
+	ble      .loc_020B9C00            ; 020B9B40 2e0000da
 	ldr      r0, [pc, #0xfc]          ; 020B9B44 fc009fe5
 	add      r4, r0, r4, lsl #2       ; 020B9B48 044180e0
 .loc_020B9B4C:
@@ -878,32 +855,32 @@ Sub_020B9AA0::
 	ldr      r0, [r0, #4]             ; 020B9B50 040090e5
 	add      r1, sp, #4               ; 020B9B54 04108de2
 	add      r2, sp, #8               ; 020B9B58 08208de2
-	bl       Sub_02084E94             ; 020B9B5C cc2cffeb
+	bl       ObjGetPosition           ; 020B9B5C cc2cffeb
 	ldr      r1, [sp, #4]             ; 020B9B60 04109de5
 	ldr      r0, [sp]                 ; 020B9B64 00009de5
 	sub      r0, r1, r0               ; 020B9B68 000041e0
 	cmp      r7, r0                   ; 020B9B6C 000057e1
-	blt      Sub_020B9BEC             ; 020B9B70 1d0000ba
+	blt      .loc_020B9BEC            ; 020B9B70 1d0000ba
 	add      r0, fp, r0               ; 020B9B74 00008be0
 	cmp      r7, r0                   ; 020B9B78 000057e1
-	bgt      Sub_020B9BEC             ; 020B9B7C 1a0000ca
+	bgt      .loc_020B9BEC            ; 020B9B7C 1a0000ca
 	ldr      r0, [sp, #8]             ; 020B9B80 08009de5
 	sub      r0, r0, sb               ; 020B9B84 090040e0
 	cmp      r8, r0                   ; 020B9B88 000058e1
-	blt      Sub_020B9BEC             ; 020B9B8C 160000ba
+	blt      .loc_020B9BEC            ; 020B9B8C 160000ba
 	add      r0, sl, r0               ; 020B9B90 00008ae0
 	cmp      r8, r0                   ; 020B9B94 000058e1
-	bgt      Sub_020B9BEC             ; 020B9B98 130000ca
+	bgt      .loc_020B9BEC            ; 020B9B98 130000ca
 	ldr      r0, [pc, #0xa8]          ; 020B9B9C a8009fe5
 	ldrsh    r2, [r0, #0xa4]          ; 020B9BA0 f42ad0e1
 	ldrsh    r1, [r0, #0xa6]          ; 020B9BA4 f61ad0e1
 	cmp      r1, r2                   ; 020B9BA8 020051e1
 	cmpne    r2, r5                   ; 020B9BAC 05005211
-	beq      Sub_020B9C00             ; 020B9BB0 1200000a
+	beq      .loc_020B9C00            ; 020B9BB0 1200000a
 	ldr      r1, [pc, #0x94]          ; 020B9BB4 94109fe5
 	ldrb     r1, [r1, r5]             ; 020B9BB8 0510d1e7
 	tst      r1, #1                   ; 020B9BBC 010011e3
-	beq      Sub_020B9C00             ; 020B9BC0 0e00000a
+	beq      .loc_020B9C00            ; 020B9BC0 0e00000a
 	strh     r2, [r0, #0xa6]          ; 020B9BC4 b62ac0e1
 	ldr      r1, [pc, #0x78]          ; 020B9BC8 78109fe5
 	strh     r5, [r0, #0xa4]          ; 020B9BCC b45ac0e1
@@ -912,27 +889,15 @@ Sub_020B9AA0::
 	orr      r2, r2, #1               ; 020B9BD8 012082e3
 	orr      r2, r2, #0x100           ; 020B9BDC 012c82e3
 	str      r2, [r1, #0x180]         ; 020B9BE0 802181e5
-	bl       Sub_0208C1D4             ; 020B9BE4 7a49ffeb
-	b        Sub_020B9C00             ; 020B9BE8 040000ea
-
-
-Sub_020B9BEC::
-; Leaf function (calls nothing)
-; arm at 0x020B9BEC, 0x14 bytes
-; called from 1 known site(s)
-	.arm
+	bl       SoundEffectPlay          ; 020B9BE4 7a49ffeb
+	b        .loc_020B9C00            ; 020B9BE8 040000ea
+.loc_020B9BEC:
 	add      r0, r5, #1               ; 020B9BEC 010085e2
 	lsl      r0, r0, #0x10            ; 020B9BF0 0008a0e1
 	cmp      r6, r0, asr #16          ; 020B9BF4 400856e1
 	asr      r5, r0, #0x10            ; 020B9BF8 4058a0e1
 	bgt      .loc_020B9B4C            ; 020B9BFC d2ffffca
-
-
-Sub_020B9C00::
-; Leaf function (calls nothing)
-; arm at 0x020B9C00, 0x54 bytes
-; called from 1 known site(s)
-	.arm
+.loc_020B9C00:
 	cmp      r5, r6                   ; 020B9C00 060055e1
 	addne    sp, sp, #0xc             ; 020B9C04 0cd08d12
 	popne    {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020B9C08 f08fbd18
@@ -957,9 +922,9 @@ Sub_020B9C00::
 
 
 Sub_020B9C54::
-; General logic (not yet identified)
-; arm at 0x020B9C54, 0xD0 bytes
-; calls: Sub_020AC6F0, Sub_020B9D38, Sub_02084E94, Sub_020B9D24
+; Contains a loop
+; arm at 0x020B9C54, 0xF4 bytes
+; calls: Sub_020AC6F0, ObjGetPosition
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020B9C54 f04f2de9
@@ -989,7 +954,7 @@ Sub_020B9C54::
 	mov      r8, r0                   ; 020B9CB4 0080a0e1
 	cmp      r6, #0                   ; 020B9CB8 000056e3
 	mov      r5, #0                   ; 020B9CBC 0050a0e3
-	ble      Sub_020B9D38             ; 020B9CC0 1c0000da
+	ble      .loc_020B9D38            ; 020B9CC0 1c0000da
 	ldr      r0, [pc, #0x78]          ; 020B9CC4 78009fe5
 	add      r4, r0, r4, lsl #2       ; 020B9CC8 044180e0
 .loc_020B9CCC:
@@ -997,43 +962,31 @@ Sub_020B9C54::
 	ldr      r0, [r0, #4]             ; 020B9CD0 040090e5
 	add      r1, sp, #4               ; 020B9CD4 04108de2
 	add      r2, sp, #8               ; 020B9CD8 08208de2
-	bl       Sub_02084E94             ; 020B9CDC 6c2cffeb
+	bl       ObjGetPosition           ; 020B9CDC 6c2cffeb
 	ldr      r1, [sp, #4]             ; 020B9CE0 04109de5
 	ldr      r0, [sp]                 ; 020B9CE4 00009de5
 	sub      r0, r1, r0               ; 020B9CE8 000041e0
 	cmp      sl, r0                   ; 020B9CEC 00005ae1
-	blt      Sub_020B9D24             ; 020B9CF0 0b0000ba
+	blt      .loc_020B9D24            ; 020B9CF0 0b0000ba
 	add      r0, fp, r0               ; 020B9CF4 00008be0
 	cmp      sl, r0                   ; 020B9CF8 00005ae1
-	bgt      Sub_020B9D24             ; 020B9CFC 080000ca
+	bgt      .loc_020B9D24            ; 020B9CFC 080000ca
 	ldr      r0, [sp, #8]             ; 020B9D00 08009de5
 	sub      r0, r0, r7               ; 020B9D04 070040e0
 	cmp      sb, r0                   ; 020B9D08 000059e1
-	blt      Sub_020B9D24             ; 020B9D0C 040000ba
+	blt      .loc_020B9D24            ; 020B9D0C 040000ba
 	add      r0, r8, r0               ; 020B9D10 000088e0
 	cmp      sb, r0                   ; 020B9D14 000059e1
 	addle    sp, sp, #0xc             ; 020B9D18 0cd08dd2
 	movle    r0, r5                   ; 020B9D1C 0500a0d1
 	pople    {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020B9D20 f08fbdd8
-
-
-Sub_020B9D24::
-; Leaf function (calls nothing)
-; arm at 0x020B9D24, 0x14 bytes
-; called from 1 known site(s)
-	.arm
+.loc_020B9D24:
 	add      r0, r5, #1               ; 020B9D24 010085e2
 	lsl      r0, r0, #0x10            ; 020B9D28 0008a0e1
 	cmp      r6, r0, asr #16          ; 020B9D2C 400856e1
 	asr      r5, r0, #0x10            ; 020B9D30 4058a0e1
 	bgt      .loc_020B9CCC            ; 020B9D34 e4ffffca
-
-
-Sub_020B9D38::
-; General logic (not yet identified)
-; arm at 0x020B9D38, 0x10 bytes
-; called from 1 known site(s)
-	.arm
+.loc_020B9D38:
 	mvn      r0, #0                   ; 020B9D38 0000e0e3
 	add      sp, sp, #0xc             ; 020B9D3C 0cd08de2
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 020B9D40 f08fbde8
@@ -1254,7 +1207,7 @@ Sub_020B9F64::
 Sub_020BA01C::
 ; Uses multiply instructions
 ; arm at 0x020BA01C, 0x98 bytes
-; calls: Sub_020AC6F0, Sub_02084E94, Sub_020AC718
+; calls: Sub_020AC6F0, ObjGetPosition, Sub_020AC718
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 020BA01C f0412de9
@@ -1280,7 +1233,7 @@ Sub_020BA01C::
 	ldr      r0, [r1, r2, lsl #2]     ; 020BA06C 020191e7
 	add      r1, sp, #0               ; 020BA070 00108de2
 	add      r2, sp, #4               ; 020BA074 04208de2
-	bl       Sub_02084E94             ; 020BA078 852bffeb
+	bl       ObjGetPosition           ; 020BA078 852bffeb
 	mov      r0, #6                   ; 020BA07C 0600a0e3
 	mul      r0, r8, r0               ; 020BA080 980000e0
 	ldr      r1, [sp]                 ; 020BA084 00109de5
@@ -1300,16 +1253,16 @@ Sub_020BA01C::
 Sub_020BA0B4::
 ; General logic (not yet identified)
 ; arm at 0x020BA0B4, 0xE0 bytes
-; calls: Sub_02084F48, Sub_020850D8, Sub_02084F00
+; calls: ObjGetAnim, ObjGetFlags, ObjSetAnim
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020BA0B4 70402de9
 	ldr      r4, [pc, #0xd0]          ; 020BA0B8 d0409fe5
 	ldr      r0, [r4]                 ; 020BA0BC 000094e5
-	bl       Sub_02084F48             ; 020BA0C0 a02bffeb
+	bl       ObjGetAnim               ; 020BA0C0 a02bffeb
 	mov      r5, r0                   ; 020BA0C4 0050a0e1
 	ldr      r0, [r4]                 ; 020BA0C8 000094e5
-	bl       Sub_020850D8             ; 020BA0CC 012cffeb
+	bl       ObjGetFlags              ; 020BA0CC 012cffeb
 	ldr      r0, [r4, #0x180]         ; 020BA0D0 800194e5
 	mov      r1, #0                   ; 020BA0D4 0010a0e3
 	tst      r0, #8                   ; 020BA0D8 080010e3
@@ -1365,7 +1318,7 @@ Sub_020BA0B4::
 	ldr      r0, [pc, #0xc]           ; 020BA17C 0c009fe5
 	mov      r1, r6                   ; 020BA180 0610a0e1
 	ldr      r0, [r0]                 ; 020BA184 000090e5
-	bl       Sub_02084F00             ; 020BA188 5c2bffeb
+	bl       ObjSetAnim               ; 020BA188 5c2bffeb
 	pop      {r4, r5, r6, pc}         ; 020BA18C 7080bde8
 	.word    0x0223AC94          ; 020BA190
 
@@ -1373,7 +1326,7 @@ Sub_020BA0B4::
 Sub_020BA194::
 ; Contains a loop
 ; arm at 0x020BA194, 0x148 bytes
-; calls: Sub_02084F00, Sub_02084F48
+; calls: ObjSetAnim, ObjGetAnim
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 020BA194 f0472de9
@@ -1403,7 +1356,7 @@ Sub_020BA194::
 	beq      .loc_020BA200            ; 020BA1F0 0200000a
 	ldr      r0, [r7, r6, lsl #2]     ; 020BA1F4 060197e7
 	mov      r1, r8                   ; 020BA1F8 0810a0e1
-	bl       Sub_02084F00             ; 020BA1FC 3f2bffeb
+	bl       ObjSetAnim               ; 020BA1FC 3f2bffeb
 .loc_020BA200:
 	add      r0, r6, #1               ; 020BA200 010086e2
 	lsl      r0, r0, #0x10            ; 020BA204 0008a0e1
@@ -1418,7 +1371,7 @@ Sub_020BA194::
 	beq      .loc_020BA284            ; 020BA224 1600000a
 	add      sl, r7, r6               ; 020BA228 06a087e0
 	ldr      r0, [r5, sl, lsl #2]     ; 020BA22C 0a0195e7
-	bl       Sub_02084F48             ; 020BA230 442bffeb
+	bl       ObjGetAnim               ; 020BA230 442bffeb
 	ldr      r1, [pc, #0x9c]          ; 020BA234 9c109fe5
 	ldrb     r1, [r1, r6]             ; 020BA238 0610d1e7
 	tst      r1, #1                   ; 020BA23C 010011e3
@@ -1441,7 +1394,7 @@ Sub_020BA194::
 	bne      .loc_020BA284            ; 020BA274 0200001a
 	ldr      r0, [r5, sl, lsl #2]     ; 020BA278 0a0195e7
 	mov      r1, sb                   ; 020BA27C 0910a0e1
-	bl       Sub_02084F00             ; 020BA280 1e2bffeb
+	bl       ObjSetAnim               ; 020BA280 1e2bffeb
 .loc_020BA284:
 	mov      r4, #0                   ; 020BA284 0040a0e3
 	sub      r0, r4, #1               ; 020BA288 010044e2
@@ -1449,7 +1402,7 @@ Sub_020BA194::
 	popeq    {r4, r5, r6, r7, r8, sb, sl, pc} ; 020BA290 f087bd08
 	add      r6, r7, r8               ; 020BA294 086087e0
 	ldr      r0, [r5, r6, lsl #2]     ; 020BA298 060195e7
-	bl       Sub_02084F48             ; 020BA29C 292bffeb
+	bl       ObjGetAnim               ; 020BA29C 292bffeb
 	ldr      r1, [pc, #0x30]          ; 020BA2A0 30109fe5
 	ldrb     r1, [r1, r8]             ; 020BA2A4 0810d1e7
 	tst      r1, #1                   ; 020BA2A8 010011e3
@@ -1460,7 +1413,7 @@ Sub_020BA194::
 	popne    {r4, r5, r6, r7, r8, sb, sl, pc} ; 020BA2BC f087bd18
 	ldr      r0, [r5, r6, lsl #2]     ; 020BA2C0 060195e7
 	mov      r1, sb                   ; 020BA2C4 0910a0e1
-	bl       Sub_02084F00             ; 020BA2C8 0c2bffeb
+	bl       ObjSetAnim               ; 020BA2C8 0c2bffeb
 	pop      {r4, r5, r6, r7, r8, sb, sl, pc} ; 020BA2CC f087bde8
 	.word    0x0223AC94          ; 020BA2D0
 	.word    0x0223AD94          ; 020BA2D4
@@ -1470,7 +1423,7 @@ Sub_020BA194::
 Sub_020BA2DC::
 ; General logic (not yet identified)
 ; arm at 0x020BA2DC, 0x158 bytes
-; calls: Sub_02084E94, Sub_020AC6F0
+; calls: ObjGetPosition, Sub_020AC6F0
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 020BA2DC f8432de9
@@ -1491,7 +1444,7 @@ Sub_020BA2DC::
 	add      r2, sp, #4               ; 020BA318 04208de2
 	ldr      r0, [r0, r1, lsl #2]     ; 020BA31C 010190e7
 	add      r1, sp, #0               ; 020BA320 00108de2
-	bl       Sub_02084E94             ; 020BA324 da2affeb
+	bl       ObjGetPosition           ; 020BA324 da2affeb
 	mov      r5, #0xa                 ; 020BA328 0a50a0e3
 	mov      r0, r5                   ; 020BA32C 0500a0e1
 	bl       Sub_020AC6F0             ; 020BA330 eec8ffeb
@@ -1566,7 +1519,7 @@ Sub_020BA2DC::
 Sub_020BA434::
 ; General logic (not yet identified)
 ; arm at 0x020BA434, 0xBC bytes
-; calls: MsgGetString, Sub_02098EC0, Sub_020BA83C
+; calls: MsgGetString, MsgWindowOpen, Sub_020BA83C
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, lr}     ; 020BA434 78402de9
@@ -1605,7 +1558,7 @@ Sub_020BA434::
 	ldr      r1, [sp]                 ; 020BA4B8 00109de5
 	add      r0, sp, #0x10            ; 020BA4BC 10008de2
 	add      r2, sp, #4               ; 020BA4C0 04208de2
-	bl       Sub_02098EC0             ; 020BA4C4 7d7affeb
+	bl       MsgWindowOpen            ; 020BA4C4 7d7affeb
 	ldr      r0, [pc, #0x1c]          ; 020BA4C8 1c009fe5
 	ldr      r1, [r0, #0x180]         ; 020BA4CC 801190e5
 	orr      r1, r1, #0x400           ; 020BA4D0 011b81e3
@@ -1621,7 +1574,7 @@ Sub_020BA434::
 Sub_020BA4F0::
 ; General logic (not yet identified)
 ; arm at 0x020BA4F0, 0x12C bytes
-; calls: Sub_02084F48, Sub_020850D8, Sub_020BA434, Sub_0209AB68, Sub_020BA83C, ScreenEffectStart
+; calls: ObjGetAnim, ObjGetFlags, Sub_020BA434, MsgWindowIsClosed, Sub_020BA83C, ScreenEffectStart
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 020BA4F0 f8402de9
@@ -1630,7 +1583,7 @@ Sub_020BA4F0::
 	tst      r0, #0x800               ; 020BA4FC 020b10e3
 	popne    {r3, r4, r5, r6, r7, pc} ; 020BA500 f880bd18
 	ldr      r0, [r4]                 ; 020BA504 000094e5
-	bl       Sub_02084F48             ; 020BA508 8e2affeb
+	bl       ObjGetAnim               ; 020BA508 8e2affeb
 	ldr      r1, [r4, #0x180]         ; 020BA50C 801194e5
 	mov      r5, r0                   ; 020BA510 0050a0e1
 	tst      r1, #0x20                ; 020BA514 200011e3
@@ -1643,7 +1596,7 @@ Sub_020BA4F0::
 	bne      .loc_020BA54C            ; 020BA530 0500001a
 .loc_020BA534:
 	ldr      r0, [r4]                 ; 020BA534 000094e5
-	bl       Sub_020850D8             ; 020BA538 e62affeb
+	bl       ObjGetFlags              ; 020BA538 e62affeb
 	tst      r0, #0x40                ; 020BA53C 400010e3
 	beq      .loc_020BA54C            ; 020BA540 0100000a
 	bl       Sub_020BA434             ; 020BA544 baffffeb
@@ -1652,7 +1605,7 @@ Sub_020BA4F0::
 	ldr      r0, [r4, #0x180]         ; 020BA54C 800194e5
 	tst      r0, #0x400               ; 020BA550 010b10e3
 	beq      .loc_020BA5D8            ; 020BA554 1f00000a
-	bl       Sub_0209AB68             ; 020BA558 8281ffeb
+	bl       MsgWindowIsClosed        ; 020BA558 8281ffeb
 	cmp      r0, #1                   ; 020BA55C 010050e3
 	bne      .loc_020BA5D8            ; 020BA560 1c00001a
 	ldr      r0, [r4, #0x180]         ; 020BA564 800194e5
@@ -1694,7 +1647,7 @@ Sub_020BA4F0::
 	popne    {r3, r4, r5, r6, r7, pc} ; 020BA5F0 f880bd18
 .loc_020BA5F4:
 	ldr      r0, [r4]                 ; 020BA5F4 000094e5
-	bl       Sub_020850D8             ; 020BA5F8 b62affeb
+	bl       ObjGetFlags              ; 020BA5F8 b62affeb
 	tst      r0, #0x40                ; 020BA5FC 400010e3
 	ldrne    r0, [r4, #0x180]         ; 020BA600 80019415
 	bicne    r0, r0, #0x40            ; 020BA604 4000c013
@@ -1707,8 +1660,8 @@ Sub_020BA4F0::
 
 Sub_020BA61C::
 ; General logic (not yet identified)
-; arm at 0x020BA61C, 0xAC bytes
-; calls: Thunk_0207A3C0, Thunk_0207B3A0, Thunk_0207B3D0, Thunk_0207B3E0, Sub_020AC6F0, Sub_02084E94, Sub_020BA6C8
+; arm at 0x020BA61C, 0x11C bytes
+; calls: PadGetPressed, Thunk_0207B3A0, Thunk_0207B3D0, Thunk_0207B3E0, Sub_020AC6F0, ObjGetPosition, ScreenEffectStart
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 020BA61C f0412de9
@@ -1721,12 +1674,12 @@ Sub_020BA61C::
 	str      r1, [r0, #0x180]         ; 020BA638 801180e5
 	addne    sp, sp, #8               ; 020BA63C 08d08d12
 	popne    {r4, r5, r6, r7, r8, pc} ; 020BA640 f081bd18
-	bl       Thunk_0207A3C0           ; 020BA644 5dfffeeb
+	bl       PadGetPressed            ; 020BA644 5dfffeeb
 	tst      r0, #2                   ; 020BA648 020010e3
 	movne    r7, #1                   ; 020BA64C 0170a013
 	bl       Thunk_0207B3A0           ; 020BA650 5203ffeb
 	cmp      r0, #0                   ; 020BA654 000050e3
-	beq      Sub_020BA6C8             ; 020BA658 1a00000a
+	beq      .loc_020BA6C8            ; 020BA658 1a00000a
 	bl       Thunk_0207B3D0           ; 020BA65C 5b03ffeb
 	mov      r6, r0                   ; 020BA660 0060a0e1
 	bl       Thunk_0207B3E0           ; 020BA664 5d03ffeb
@@ -1741,27 +1694,20 @@ Sub_020BA61C::
 	add      r1, sp, #0               ; 020BA688 00108de2
 	ldr      r0, [r0, #0x10c]         ; 020BA68C 0c0190e5
 	add      r2, sp, #4               ; 020BA690 04208de2
-	bl       Sub_02084E94             ; 020BA694 fe29ffeb
+	bl       ObjGetPosition           ; 020BA694 fe29ffeb
 	ldr      r0, [sp]                 ; 020BA698 00009de5
 	cmp      r6, r0                   ; 020BA69C 000056e1
-	blt      Sub_020BA6C8             ; 020BA6A0 080000ba
+	blt      .loc_020BA6C8            ; 020BA6A0 080000ba
 	add      r0, r0, r8               ; 020BA6A4 080080e0
 	cmp      r6, r0                   ; 020BA6A8 000056e1
-	bgt      Sub_020BA6C8             ; 020BA6AC 050000ca
+	bgt      .loc_020BA6C8            ; 020BA6AC 050000ca
 	ldr      r0, [sp, #4]             ; 020BA6B0 04009de5
 	cmp      r5, r0                   ; 020BA6B4 000055e1
-	blt      Sub_020BA6C8             ; 020BA6B8 020000ba
+	blt      .loc_020BA6C8            ; 020BA6B8 020000ba
 	add      r0, r0, r4               ; 020BA6BC 040080e0
 	cmp      r5, r0                   ; 020BA6C0 000055e1
 	movle    r7, #1                   ; 020BA6C4 0170a0d3
-
-
-Sub_020BA6C8::
-; General logic (not yet identified)
-; arm at 0x020BA6C8, 0x70 bytes
-; calls: ScreenEffectStart
-; called from 1 known site(s)
-	.arm
+.loc_020BA6C8:
 	cmp      r7, #1                   ; 020BA6C8 010057e3
 	addne    sp, sp, #8               ; 020BA6CC 08d08d12
 	popne    {r4, r5, r6, r7, r8, pc} ; 020BA6D0 f081bd18
@@ -1793,9 +1739,9 @@ Sub_020BA6C8::
 
 
 Sub_020BA738::
-; General logic (not yet identified)
-; arm at 0x020BA738, 0x74 bytes
-; calls: Sub_02084E94, Sub_020BA7AC, Sub_020BA7B0
+; Contains a loop
+; arm at 0x020BA738, 0xB8 bytes
+; calls: ObjGetPosition, ObjFlagsClear, ObjFlagsSet
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 020BA738 f84f2de9
@@ -1821,29 +1767,16 @@ Sub_020BA738::
 	ldr      r0, [r7, sl, lsl #2]     ; 020BA784 0a0197e7
 	mov      r1, r6                   ; 020BA788 0610a0e1
 	mov      r2, fp                   ; 020BA78C 0b20a0e1
-	bl       Sub_02084E94             ; 020BA790 bf29ffeb
+	bl       ObjGetPosition           ; 020BA790 bf29ffeb
 	ldr      r0, [sp, #4]             ; 020BA794 04009de5
 	mov      r8, #0                   ; 020BA798 0080a0e3
 	cmp      r0, r4                   ; 020BA79C 040050e1
-	ble      Sub_020BA7AC             ; 020BA7A0 010000da
+	ble      .loc_020BA7AC            ; 020BA7A0 010000da
 	cmp      r0, #0xe0                ; 020BA7A4 e00050e3
-	blt      Sub_020BA7B0             ; 020BA7A8 000000ba
-
-
-Sub_020BA7AC::
-; General logic (not yet identified)
-; arm at 0x020BA7AC, 0x4 bytes
-; called from 1 known site(s)
-	.arm
+	blt      .loc_020BA7B0            ; 020BA7A8 000000ba
+.loc_020BA7AC:
 	mov      r8, #1                   ; 020BA7AC 0180a0e3
-
-
-Sub_020BA7B0::
-; General logic (not yet identified)
-; arm at 0x020BA7B0, 0x40 bytes
-; calls: ObjFlagsClear, ObjFlagsSet
-; called from 1 known site(s)
-	.arm
+.loc_020BA7B0:
 	ldr      r0, [r7, sl, lsl #2]     ; 020BA7B0 0a0197e7
 	mov      r1, r5                   ; 020BA7B4 0510a0e1
 	bl       ObjFlagsClear            ; 020BA7B8 3b2affeb
@@ -1960,7 +1893,7 @@ Sub_020BA8A4::
 Sub_020BA8D8::
 ; General logic (not yet identified)
 ; arm at 0x020BA8D8, 0x3C bytes
-; calls: TaskFindById, Sub_02079118
+; calls: TaskFindById, TaskDelete
 ; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020BA8D8 10402de9
@@ -1974,15 +1907,16 @@ Sub_020BA8D8::
 	orrne    r1, r1, #1               ; 020BA8F8 01108113
 	strne    r1, [r0, #0x2c]          ; 020BA8FC 2c108015
 	popne    {r4, pc}                 ; 020BA900 1080bd18
-	bl       Sub_02079118             ; 020BA904 03fafeeb
+	bl       TaskDelete               ; 020BA904 03fafeeb
 	pop      {r4, pc}                 ; 020BA908 1080bde8
 	.word    0x0223AE60          ; 020BA90C
 	.word    0x0223AE64          ; 020BA910
 
 
 Sub_020BA914::
-; Leaf function (calls nothing)
-; arm at 0x020BA914, 0x18 bytes
+; Contains a loop
+; arm at 0x020BA914, 0x7C bytes
+; calls: Thunk_021108B4, Thunk_020B805C
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020BA914 38402de9
@@ -1991,30 +1925,16 @@ Sub_020BA914::
 	str      r3, [r1, #0x28]          ; 020BA920 283081e5
 	str      r3, [r1, #0x2c]          ; 020BA924 2c3081e5
 	mvn      r2, #0                   ; 020BA928 0020e0e3
-
-
-Sub_020BA92C::
-; General logic (not yet identified)
-; arm at 0x020BA92C, 0x20 bytes
-; calls: Sub_020BA92C
-; called from 1 known site(s)
-	.arm
+.loc_020BA92C:
 	add      r0, r3, #1               ; 020BA92C 010083e2
 	lsl      r0, r0, #0x10            ; 020BA930 0008a0e1
 	str      r2, [r1, r3, lsl #2]     ; 020BA934 032181e7
 	asr      r3, r0, #0x10            ; 020BA938 4038a0e1
 	cmp      r3, #4                   ; 020BA93C 040053e3
-	blt      Sub_020BA92C             ; 020BA940 f9ffffba
+	blt      .loc_020BA92C            ; 020BA940 f9ffffba
 	ldr      r5, [pc, #0x40]          ; 020BA944 40509fe5
 	mov      r4, #0                   ; 020BA948 0040a0e3
-
-
-Sub_020BA94C::
-; General logic (not yet identified)
-; arm at 0x020BA94C, 0x44 bytes
-; calls: Thunk_021108B4, Thunk_020B805C, Sub_020BA94C
-; called from 1 known site(s)
-	.arm
+.loc_020BA94C:
 	mov      r0, r4                   ; 020BA94C 0400a0e1
 	bl       Thunk_021108B4           ; 020BA950 d75701eb
 	ldr      r1, [r5, #0x30]          ; 020BA954 301095e5
@@ -2029,7 +1949,7 @@ Sub_020BA94C::
 	str      r0, [r5, r4, lsl #2]     ; 020BA978 040185e7
 	asr      r4, r1, #0x10            ; 020BA97C 4148a0e1
 	cmp      r4, #2                   ; 020BA980 020054e3
-	blt      Sub_020BA94C             ; 020BA984 f0ffffba
+	blt      .loc_020BA94C            ; 020BA984 f0ffffba
 	pop      {r3, r4, r5, pc}         ; 020BA988 3880bde8
 	.word    0x0223AE64          ; 020BA98C
 
@@ -2037,7 +1957,7 @@ Sub_020BA94C::
 Sub_020BA990::
 ; General logic (not yet identified)
 ; arm at 0x020BA990, 0x98 bytes
-; calls: Sub_020B8A78, Sub_020B8A98, TaskGetCurrent, Sub_02079118
+; calls: Sub_020B8A78, Sub_020B8A98, TaskGetCurrent, TaskDelete
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 020BA990 10402de9
@@ -2077,7 +1997,7 @@ Sub_020BA990::
 	pop      {r4, pc}                 ; 020BAA0C 1080bde8
 .loc_020BAA10:
 	bl       TaskGetCurrent           ; 020BAA10 caf9feeb
-	bl       Sub_02079118             ; 020BAA14 bff9feeb
+	bl       TaskDelete               ; 020BAA14 bff9feeb
 	pop      {r4, pc}                 ; 020BAA18 1080bde8
 	.word    0x0223AE64          ; 020BAA1C
 	.word    0x00002710          ; 020BAA20
@@ -2085,22 +2005,16 @@ Sub_020BA990::
 
 
 Sub_020BAA28::
-; Leaf function (calls nothing)
-; arm at 0x020BAA28, 0x10 bytes
+; Contains a loop
+; arm at 0x020BAA28, 0x50 bytes
+; calls: ObjDestroy
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 020BAA28 70402de9
 	ldr      r5, [pc, #0x3c]          ; 020BAA2C 3c509fe5
 	mov      r6, #0                   ; 020BAA30 0060a0e3
 	mvn      r4, #0                   ; 020BAA34 0040e0e3
-
-
-Sub_020BAA38::
-; General logic (not yet identified)
-; arm at 0x020BAA38, 0x40 bytes
-; calls: ObjDestroy, Sub_020BAA38
-; called from 1 known site(s)
-	.arm
+.loc_020BAA38:
 	ldr      r0, [r5, r6, lsl #2]     ; 020BAA38 060195e7
 	cmp      r0, r4                   ; 020BAA3C 040050e1
 	beq      .loc_020BAA4C            ; 020BAA40 0100000a
@@ -2111,7 +2025,7 @@ Sub_020BAA38::
 	lsl      r0, r0, #0x10            ; 020BAA50 0008a0e1
 	asr      r6, r0, #0x10            ; 020BAA54 4068a0e1
 	cmp      r6, #4                   ; 020BAA58 040056e3
-	blt      Sub_020BAA38             ; 020BAA5C f5ffffba
+	blt      .loc_020BAA38            ; 020BAA5C f5ffffba
 	ldr      r0, [pc, #0xc]           ; 020BAA60 0c009fe5
 	mov      r1, #0                   ; 020BAA64 0010a0e3
 	str      r1, [r0]                 ; 020BAA68 001080e5
@@ -2124,10 +2038,10 @@ Sub_020BAA78::
 ; General logic (not yet identified)
 ; arm at 0x020BAA78, 0x3C bytes
 ; calls: TaskCreate, Sub_020BADB0
-; called from 9 known site(s)
+; called from 12 known site(s)
 	.arm
 	push     {r3, lr}                 ; 020BAA78 08402de9
-	; ptr 0x020BB02C
+	; func pointer
 	ldr      r0, [pc, #0x24]          ; 020BAA7C 24009fe5
 	mov      r1, #0x200               ; 020BAA80 021ca0e3
 	bl       TaskCreate               ; 020BAA84 68f9feeb
@@ -2140,6 +2054,7 @@ Sub_020BAA78::
 	str      r2, [r1, #4]             ; 020BAA9C 042081e5
 	bl       Sub_020BADB0             ; 020BAAA0 c20000eb
 	pop      {r3, pc}                 ; 020BAAA4 0880bde8
+	; func pointer -> Thunk_020BB02C
 	.word    0x020BB02C          ; 020BAAA8
 	; func pointer -> Display_020BB038
 	.word    0x020BB038          ; 020BAAAC
@@ -2149,7 +2064,7 @@ Sub_020BAA78::
 Sub_020BAAB4::
 ; Leaf function (calls nothing)
 ; arm at 0x020BAAB4, 0x1C bytes
-; called from 8 known site(s)
+; called from 11 known site(s)
 	.arm
 	ldr      r0, [pc, #0x10]          ; 020BAAB4 10009fe5
 	ldr      r0, [r0, #4]             ; 020BAAB8 040090e5
@@ -2163,7 +2078,7 @@ Sub_020BAAB4::
 Sub_020BAAD0::
 ; General logic (not yet identified)
 ; arm at 0x020BAAD0, 0x4 bytes
-; called from 11 known site(s)
+; called from 13 known site(s)
 	.arm
 	push     {r0, r1, r2, r3}         ; 020BAAD0 0f002de9
 
@@ -2230,53 +2145,93 @@ Sub_020BAAD4::
 	cmp      lr, #0x25                ; 020BABA8 25005ee3
 	addls    pc, pc, lr, lsl #2       ; 020BABAC 0ef18f90
 	b        .loc_020BAC70            ; 020BABB0 2e0000ea
-	.word    0xEA000024          ; 020BABB4
-	.word    0xEA000023          ; 020BABB8
-	.word    0xEA000022          ; 020BABBC
-	.word    0xEA000021          ; 020BABC0
-	.word    0xEA000020          ; 020BABC4
-	.word    0xEA00001F          ; 020BABC8
-	.word    0xEA00001E          ; 020BABCC
-	.word    0xEA00001D          ; 020BABD0
-	.word    0xEA00001C          ; 020BABD4
-	.word    0xEA00001B          ; 020BABD8
-	.word    0xEA00001A          ; 020BABDC
-	.word    0xEA000019          ; 020BABE0
-	.word    0xEA000018          ; 020BABE4
-	.word    0xEA000017          ; 020BABE8
-	.word    0xEA000016          ; 020BABEC
-	.word    0xEA000015          ; 020BABF0
-	.word    0xEA000014          ; 020BABF4
-	.word    0xEA000013          ; 020BABF8
-	.word    0xEA000012          ; 020BABFC
-	.word    0xEA000011          ; 020BAC00
-	.word    0xEA000010          ; 020BAC04
-	.word    0xEA00000F          ; 020BAC08
-	.word    0xEA00000E          ; 020BAC0C
-	.word    0xEA00000D          ; 020BAC10
-	.word    0xEA00000C          ; 020BAC14
-	.word    0xEA00000B          ; 020BAC18
-	.word    0xEA00000A          ; 020BAC1C
-	.word    0xEA000009          ; 020BAC20
-	.word    0xEA000011          ; 020BAC24
-	.word    0xEA000010          ; 020BAC28
-	.word    0xEA00000F          ; 020BAC2C
-	.word    0xEA00000E          ; 020BAC30
-	.word    0xEA00000D          ; 020BAC34
-	.word    0xEA00000C          ; 020BAC38
-	.word    0xEA00000B          ; 020BAC3C
-	.word    0xEA00000A          ; 020BAC40
-	.word    0xEA000009          ; 020BAC44
-	.word    0xEA000006          ; 020BAC48
-	.word    0xE59DE05C          ; 020BAC4C
-	.word    0xE59D3060          ; 020BAC50
-	.word    0xE782E004          ; 020BAC54
-	.word    0xE59D2064          ; 020BAC58
-	.word    0xE7813004          ; 020BAC5C
-	.word    0xE7862004          ; 020BAC60
-	.word    0xEA000001          ; 020BAC64
-	.word    0xE59D1058          ; 020BAC68
-	.word    0xE7831004          ; 020BAC6C
+.loc_020BABB4:
+	b        .loc_020BAC4C            ; 020BABB4 240000ea
+.loc_020BABB8:
+	b        .loc_020BAC4C            ; 020BABB8 230000ea
+.loc_020BABBC:
+	b        .loc_020BAC4C            ; 020BABBC 220000ea
+.loc_020BABC0:
+	b        .loc_020BAC4C            ; 020BABC0 210000ea
+.loc_020BABC4:
+	b        .loc_020BAC4C            ; 020BABC4 200000ea
+.loc_020BABC8:
+	b        .loc_020BAC4C            ; 020BABC8 1f0000ea
+.loc_020BABCC:
+	b        .loc_020BAC4C            ; 020BABCC 1e0000ea
+.loc_020BABD0:
+	b        .loc_020BAC4C            ; 020BABD0 1d0000ea
+.loc_020BABD4:
+	b        .loc_020BAC4C            ; 020BABD4 1c0000ea
+.loc_020BABD8:
+	b        .loc_020BAC4C            ; 020BABD8 1b0000ea
+.loc_020BABDC:
+	b        .loc_020BAC4C            ; 020BABDC 1a0000ea
+.loc_020BABE0:
+	b        .loc_020BAC4C            ; 020BABE0 190000ea
+.loc_020BABE4:
+	b        .loc_020BAC4C            ; 020BABE4 180000ea
+.loc_020BABE8:
+	b        .loc_020BAC4C            ; 020BABE8 170000ea
+.loc_020BABEC:
+	b        .loc_020BAC4C            ; 020BABEC 160000ea
+.loc_020BABF0:
+	b        .loc_020BAC4C            ; 020BABF0 150000ea
+.loc_020BABF4:
+	b        .loc_020BAC4C            ; 020BABF4 140000ea
+.loc_020BABF8:
+	b        .loc_020BAC4C            ; 020BABF8 130000ea
+.loc_020BABFC:
+	b        .loc_020BAC4C            ; 020BABFC 120000ea
+.loc_020BAC00:
+	b        .loc_020BAC4C            ; 020BAC00 110000ea
+.loc_020BAC04:
+	b        .loc_020BAC4C            ; 020BAC04 100000ea
+.loc_020BAC08:
+	b        .loc_020BAC4C            ; 020BAC08 0f0000ea
+.loc_020BAC0C:
+	b        .loc_020BAC4C            ; 020BAC0C 0e0000ea
+.loc_020BAC10:
+	b        .loc_020BAC4C            ; 020BAC10 0d0000ea
+.loc_020BAC14:
+	b        .loc_020BAC4C            ; 020BAC14 0c0000ea
+.loc_020BAC18:
+	b        .loc_020BAC4C            ; 020BAC18 0b0000ea
+.loc_020BAC1C:
+	b        .loc_020BAC4C            ; 020BAC1C 0a0000ea
+.loc_020BAC20:
+	b        .loc_020BAC4C            ; 020BAC20 090000ea
+.loc_020BAC24:
+	b        .loc_020BAC70            ; 020BAC24 110000ea
+.loc_020BAC28:
+	b        .loc_020BAC70            ; 020BAC28 100000ea
+.loc_020BAC2C:
+	b        .loc_020BAC70            ; 020BAC2C 0f0000ea
+.loc_020BAC30:
+	b        .loc_020BAC70            ; 020BAC30 0e0000ea
+.loc_020BAC34:
+	b        .loc_020BAC70            ; 020BAC34 0d0000ea
+.loc_020BAC38:
+	b        .loc_020BAC70            ; 020BAC38 0c0000ea
+.loc_020BAC3C:
+	b        .loc_020BAC70            ; 020BAC3C 0b0000ea
+.loc_020BAC40:
+	b        .loc_020BAC70            ; 020BAC40 0a0000ea
+.loc_020BAC44:
+	b        .loc_020BAC70            ; 020BAC44 090000ea
+.loc_020BAC48:
+	b        .loc_020BAC68            ; 020BAC48 060000ea
+.loc_020BAC4C:
+	ldr      lr, [sp, #0x5c]          ; 020BAC4C 5ce09de5
+	ldr      r3, [sp, #0x60]          ; 020BAC50 60309de5
+	str      lr, [r2, r4]             ; 020BAC54 04e082e7
+	ldr      r2, [sp, #0x64]          ; 020BAC58 64209de5
+	str      r3, [r1, r4]             ; 020BAC5C 043081e7
+	str      r2, [r6, r4]             ; 020BAC60 042086e7
+	b        .loc_020BAC70            ; 020BAC64 010000ea
+.loc_020BAC68:
+	ldr      r1, [sp, #0x58]          ; 020BAC68 58109de5
+	str      r1, [r3, r4]             ; 020BAC6C 041083e7
 .loc_020BAC70:
 	ldr      lr, [pc, #0x8c]          ; 020BAC70 8ce09fe5
 	mov      r1, #0                   ; 020BAC74 0010a0e3
@@ -2340,7 +2295,7 @@ Sub_020BAD10::
 Sub_020BAD38::
 ; General logic (not yet identified)
 ; arm at 0x020BAD38, 0x78 bytes
-; calls: Sub_020F32F4, Sub_020F330C, 0x020F3330, Sub_020BB3BC
+; calls: Sub_020F32F4, Sub_020F330C, Sub_020F3330, Sub_020BB3BC
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 020BAD38 38402de9
@@ -2366,7 +2321,7 @@ Sub_020BAD38::
 	ldr      r0, [r0]                 ; 020BAD84 000090e5
 	tst      r0, #0x100               ; 020BAD88 010c10e3
 	beq      .loc_020BADA0            ; 020BAD8C 0300000a
-	bl       .loc_020F3330            ; 020BAD90 66e100eb
+	bl       Sub_020F3330             ; 020BAD90 66e100eb
 	cmp      r0, #0                   ; 020BAD94 000050e3
 	beq      .loc_020BADA0            ; 020BAD98 0000000a
 	bl       Sub_020BB3BC             ; 020BAD9C 860100eb
@@ -2378,8 +2333,9 @@ Sub_020BAD38::
 
 
 Sub_020BADB0::
-; Leaf function (calls nothing)
-; arm at 0x020BADB0, 0x18 bytes
+; Contains a loop
+; arm at 0x020BADB0, 0x27C bytes
+; calls: ModeChange, Thunk_0207B418, Thunk_020BB354, Sub_020BAAD0, UiScreenOpenSlot, MusicPlay
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, lr} ; 020BADB0 f8412de9
@@ -2388,14 +2344,7 @@ Sub_020BADB0::
 	mov      r4, #0                   ; 020BADBC 0040a0e3
 	str      r4, [r3]                 ; 020BADC0 004083e5
 	mov      r5, r4                   ; 020BADC4 0450a0e1
-
-
-Sub_020BADC8::
-; Contains a loop
-; arm at 0x020BADC8, 0x270 bytes
-; calls: Sub_020BADC8, ModeChange, Thunk_0207B418, Thunk_020BB354, Sub_020BAAD0, Sub_020BB084, Sub_0208BFE0
-; called from 1 known site(s)
-	.arm
+.loc_020BADC8:
 	add      r2, r3, r4, lsl #1       ; 020BADC8 842083e0
 	strh     r5, [r2, #0xdc]          ; 020BADCC bc5dc2e1
 	add      r1, r4, #1               ; 020BADD0 011084e2
@@ -2406,7 +2355,7 @@ Sub_020BADC8::
 	asr      r4, r1, #0x10            ; 020BADE4 4148a0e1
 	strh     r5, [r2, #0xe6]          ; 020BADE8 b65ec2e1
 	cmp      r4, #2                   ; 020BADEC 020054e3
-	blt      Sub_020BADC8             ; 020BADF0 f4ffffba
+	blt      .loc_020BADC8            ; 020BADF0 f4ffffba
 	cmp      r0, #0                   ; 020BADF4 000050e3
 	bne      .loc_020BAF8C            ; 020BADF8 6300001a
 	ldr      r1, [pc, #0x1f8]         ; 020BADFC f8119fe5
@@ -2526,19 +2475,19 @@ Sub_020BADC8::
 	mov      r0, r4                   ; 020BAFB4 0400a0e1
 	lsl      r1, r1, #0x10            ; 020BAFB8 0118a0e1
 	asr      r1, r1, #0x10            ; 020BAFBC 4118a0e1
-	bl       Sub_020BB084             ; 020BAFC0 2f0000eb
+	bl       UiScreenOpenSlot         ; 020BAFC0 2f0000eb
 	ldr      r1, [r5, #0x84]          ; 020BAFC4 841095e5
 	mov      r0, #1                   ; 020BAFC8 0100a0e3
 	lsl      r1, r1, #0x10            ; 020BAFCC 0118a0e1
 	asr      r1, r1, #0x10            ; 020BAFD0 4118a0e1
-	bl       Sub_020BB084             ; 020BAFD4 2a0000eb
+	bl       UiScreenOpenSlot         ; 020BAFD4 2a0000eb
 	ldr      r0, [r5, #0x90]          ; 020BAFD8 900095e5
 	ldrh     r0, [r0]                 ; 020BAFDC b000d0e1
 	tst      r0, #8                   ; 020BAFE0 080010e3
 	addne    sp, sp, #0xcc            ; 020BAFE4 ccd08d12
 	popne    {r3, r4, r5, r6, r7, r8, pc} ; 020BAFE8 f881bd18
 	mov      r0, r4                   ; 020BAFEC 0400a0e1
-	bl       Sub_0208BFE0             ; 020BAFF0 fa43ffeb
+	bl       MusicPlay                ; 020BAFF0 fa43ffeb
 	add      sp, sp, #0xcc            ; 020BAFF4 ccd08de2
 	pop      {r3, r4, r5, r6, r7, r8, pc} ; 020BAFF8 f881bde8
 	.word    0x0223AEF8          ; 020BAFFC
@@ -2553,8 +2502,16 @@ Sub_020BADC8::
 	.word    0x0223AEBE          ; 020BB020
 	.word    0x0223AEC2          ; 020BB024
 	.word    0x0223AECA          ; 020BB028
-	.word    0xE59FC000          ; 020BB02C
-	.word    0xE12FFF1C          ; 020BB030
+
+
+Thunk_020BB02C::
+; Thunk/veneer: forwards control to another routine
+; arm at 0x020BB02C, 0xC bytes
+; called from 0 known site(s)
+	.arm
+	; func pointer
+	ldr      ip, [pc]                 ; 020BB02C 00c09fe5
+	bx       ip                       ; 020BB030 1cff2fe1
 	; func pointer -> Sub_020BB180
 	.word    0x020BB180          ; 020BB034
 

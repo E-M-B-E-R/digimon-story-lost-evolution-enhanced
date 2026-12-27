@@ -1,0 +1,72 @@
+# Names of event flags: <flag> <name>  or  <first>-<last> <name>.  See docs/flags.md.
+# Area, quest, Key Item, chest and door flags get their name from the data (tools/flags.py); a line here comes first.
+# After a change: `make comments` (names in data/scripts) and `make flags` (docs/flag_list.md).
+
+# ---- battle
+100 battle won
+101 battle lost
+102 cleared before every battle, never set
+103 battle ended without a result (inferred)
+104 back after a lost battle
+192 other wild battle music (0x23)
+
+# ---- system
+105 set by the wireless screens
+106 the player is moving the map picture with the stylus (inferred)
+116 cleared by every map script, never set
+117 a saved game is being resumed
+118 show the name of the place
+119 an item was used in the menu (Gate Disk)
+122 Farm Goods result: low (inferred)
+123 Farm Goods result: middle (inferred)
+124 Farm Goods result: high (inferred)
+125 used by the scenes of overlay 0
+128 used by the Digivolution scene
+130 every Digivolution condition counts as met; never set
+133 used by the Digivolution scene
+134 used by the Digivolution scene
+136 used by the scenes of overlay 0
+151 the player is the girl
+152 a script was loaded
+153 the save was made in a scene of the story
+154 loading the save starts script 0012
+155 used by the battle screen
+190 a DigiReport has arrived
+191 set by code nothing calls
+200 next Digimon gets growth type 0
+201 next Digimon gets growth type 1
+202 next Digimon gets growth type 2
+203 next Digimon gets growth type 3
+204 next Digimon gets growth type 4
+205 next Digimon gets growth type 5
+299 blocks map events, talking and the menu
+1991 blocks map events, talking and the menu
+4999 blocks map events, talking and the menu
+
+# ---- progress
+360 world 0 unlocked
+361 world 1 unlocked
+362 world 2 unlocked
+363 changes the area map
+1000-1031 free for one visit: cleared on entering a map
+1102 story part 1
+1103 story part 2
+1104 story part 3
+1105 story part 4
+1106 story part 5
+1107 story finished
+1121 Tamer Rank 1
+1122 Tamer Rank 2
+1123 Tamer Rank 3
+1124 Tamer Rank 4
+1125 Tamer Rank 5
+1209 opens an entry of the tamer menu
+1210 later wild Digimon in the first areas
+1224 quest counter visited
+
+# ---- this hack (src/enhanced/encounter_items.s)
+4980 has the Key Item increase
+4981 has the Key Item disable
+4982 has the Key Item reset
+4990 wild encounters increased
+4991 wild encounters disabled

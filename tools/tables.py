@@ -96,8 +96,12 @@ def decode_msg_page(page):
     out = []
     for o in offs:
         e = page.index(0, o)
-        out.append(page[o:e].decode("latin1"))
+        out.append(page[o:e].decode("cp932"))
     return out
+
+
+def encode_text(s):
+    return s.encode("cp932")
 
 
 def encode_msg_page(strings):
@@ -107,7 +111,7 @@ def encode_msg_page(strings):
     offs = []
     for s in strings:
         offs.append(head + len(body))
-        b = s.encode("latin1") + b"\0"
+        b = encode_text(s) + b"\0"
         body += b + b"\0" * (-len(b) % 4)
     return struct.pack("<II%dI" % n, 0, n, *offs) + bytes(body)
 

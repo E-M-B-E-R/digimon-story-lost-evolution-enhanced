@@ -4,9 +4,9 @@
 	.text
 
 
-Sub_02264E48::
+CacheMpu_02264E48::
 ; General logic (not yet identified)
-; arm at 0x02264E48, 0x38 bytes
+; arm at 0x02264E48, 0x38 bytes, class: cache_mpu
 ; calls: Ov4DecryptCodeBlocks
 ; called from 0 known site(s)
 	.arm
@@ -27,21 +27,16 @@ Sub_02264E48::
 
 
 CacheInvalidateRange::
-; General logic (not yet identified)
-; arm at 0x02264E80, 0xC bytes
+; Uses CP15 (cache/MPU/TCM control)
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x02264E80, 0x28 bytes, class: cache_mpu
 ; called from 1 known site(s)
 	.arm
 	mov      ip, #0                   ; 02264E80 00c0a0e3
 	add      r1, r1, r0               ; 02264E84 001081e0
 	bic      r0, r0, #0x1f            ; 02264E88 1f00c0e3
-
-
-CacheMpu_02264E8C::
-; Uses CP15 (cache/MPU/TCM control)
-; arm at 0x02264E8C, 0x1C bytes, class: cache_mpu
-; calls: CacheMpu_02264E8C
-; called from 1 known site(s)
-	.arm
+.loc_02264E8C:
 	; CP15 system control (cache/MPU/TCM)
 	mcr      p15, #0, ip, c7, c10, #4 ; 02264E8C 9acf07ee
 	; CP15 system control (cache/MPU/TCM)
@@ -50,13 +45,13 @@ CacheMpu_02264E8C::
 	mcr      p15, #0, r0, c7, c5, #1  ; 02264E94 350f07ee
 	add      r0, r0, #0x20            ; 02264E98 200080e2
 	cmp      r0, r1                   ; 02264E9C 010050e1
-	blt      CacheMpu_02264E8C        ; 02264EA0 f9ffffba
+	blt      .loc_02264E8C            ; 02264EA0 f9ffffba
 	bx       lr                       ; 02264EA4 1eff2fe1
 
 
 Ov4ClassifyBranchWord::
 ; Leaf function (calls nothing)
-; arm at 0x02264EA8, 0x3C bytes
+; arm at 0x02264EA8, 0x3C bytes, class: cache_mpu
 ; called from 1 known site(s)
 	.arm
 	lsr      r0, r0, #0x18            ; 02264EA8 200ca0e1
@@ -78,8 +73,9 @@ Ov4ClassifyBranchWord::
 
 
 Ov4DecryptCodeBlocks::
-; Leaf function (calls nothing)
-; arm at 0x02264EE4, 0x48 bytes
+; Contains a loop
+; arm at 0x02264EE4, 0x1FC bytes, class: cache_mpu
+; calls: Ov4ClassifyBranchWord, CacheInvalidateRange
 ; called from 5 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 02264EE4 f0472de9
@@ -101,14 +97,7 @@ Ov4DecryptCodeBlocks::
 	cmp      r8, r5                   ; 02264F20 050058e1
 	bhs      .loc_02264F9C            ; 02264F24 1c00002a
 	ldr      sl, [pc, #0x94]          ; 02264F28 94a09fe5
-
-
-Sub_02264F2C::
-; General logic (not yet identified)
-; arm at 0x02264F2C, 0x1B4 bytes
-; calls: Ov4ClassifyBranchWord, Sub_02264F2C, CacheInvalidateRange
-; called from 1 known site(s)
-	.arm
+.loc_02264F2C:
 	ldr      r0, [r8]                 ; 02264F2C 000098e5
 	bl       Ov4ClassifyBranchWord    ; 02264F30 dcffffeb
 	cmp      r0, #1                   ; 02264F34 010050e3
@@ -140,7 +129,7 @@ Sub_02264F2C::
 .loc_02264F90:
 	add      r8, r8, #4               ; 02264F90 048088e2
 	cmp      r8, r5                   ; 02264F94 050058e1
-	blo      Sub_02264F2C             ; 02264F98 e3ffff3a
+	blo      .loc_02264F2C            ; 02264F98 e3ffff3a
 .loc_02264F9C:
 	ldr      r0, [sb]                 ; 02264F9C 000099e5
 	mov      r1, r4                   ; 02264FA0 0410a0e1
@@ -225,9 +214,9 @@ Sub_02264F2C::
 	.word    0x02265EA0          ; 022650DC
 
 
-Sub_022650E0::
+CacheMpu_022650E0::
 ; General logic (not yet identified)
-; arm at 0x022650E0, 0x6FC bytes
+; arm at 0x022650E0, 0x6FC bytes, class: cache_mpu
 ; calls: Ov4DecryptCodeBlocks
 ; called from 0 known site(s)
 	.arm

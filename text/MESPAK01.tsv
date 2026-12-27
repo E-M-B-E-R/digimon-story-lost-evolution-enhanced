@@ -1,1450 +1,1546 @@
-0000021C	That's the DigiBase! It's a place \nwe can rest and relax!
-00000258	To the right is Login Mountain, \nand to the left is Packet Coast!
-0000029C	Next to Chip Forest is \nPatch Prairie.
-000002C4	This port takes you to \nLabel Forest.
-000002EC	Loop Swamp is connected to \nNorth Marine.
-00000318	There's a Mine connected to \nLogin Mountain!
-00000348	That's Pallet Amazon! It's the \nentrance to South Bridge.
-00000384	That's the DigiPort to Tamer Town.\nWhy don't you try out online play?
-000003CC	Register Jungle is connected to \nLimit Valley.
-000003FC	To the right is Palace Laboratory, \nand to the left is Limit Valley!
-00000444	That's the Port to Pixel Desert, \nwhich is connected to South Cave.
-00000488	You can go to a place called \nShadow Hell via South Cave!
-000004C4	There's a large hole in GraBo Cave,\nleading to Wizard Temple.
-00000504	To the right is Task Canyon, \nand to the left is Access Glacier!
-00000548	There's a spring in GraBo Marine.\nYou can reach Angler Tunnel through it.
-00000594	It looks like there's a spring \nsomewhere in GraBo Marine!
-000005D0	Angler Tunnel is connected to \nGraBo Marine.
-00000600	That's Wizard Temple! It's \nconnected to GraBo Marine.
-00000638	You can only reach Graphics Board \nCentral through this Port.
-00000678	There appears to be a large hole \nsomewhere in Risk Cave.
-000006B4	There's a Port somewhere inside \nChrome Mine.
-000006E4	It looks like there's a Port \nsomewhere in Class Desert.
-00000720	Where will you go?
-00000734	DigiPort
-00000740	Login Mountain Port
-00000754	Chip Forest Port
-00000768	Label Forest Port
-0000077C	Loop Swamp Port
-0000078C	Magnet Mine Port
-000007A0	Pallet Amazon Port
-000007B4	Tamer Town Port
-000007C4	Register Jungle Port
-000007DC	Limit Valley Port
-000007F0	Pixel Desert Port
-00000804	Shadow Hell Port
-00000818	Task Canyon North Port
-00000830	Task Canyon South Port
-00000848	Thriller Ruins East Port
-00000864	Thriller Ruins West Port
-00000880	Access Glacier South Port
-0000089C	Access Glacier North Port
-000008B8	Proxy Island West Port
-000008D0	Proxy Island East Port
-000008E8	Angler Tunnel Port
-000008FC	Wizard Temple Port
-00000910	Graphics Board Central Port
-0000092C	Risk Factory Port
-00000940	Chrome Mine Port
-00000954	Class Desert Port
-00000968	East City Port
-00000978	West City Port
-0000098C	Residing Species
-000009A0	Go to this Port?
-000009B4	Let's go
-000009C0	I changed my mind
-000009D4	Where will you go?
-00000AB8	Player Name
-00000AC4	Nickname
-00000AD0	Farm Island Name
-00000AE4	Secret Password
-00000AF4	Friend Code
-00000B00	There is a mistake in the Secret \nPassword. Please re-enter and \ntry again.
-00000B4C	Friend Code is incorrect.
-00000B68	Finish entering Friend Code?
-00000B88	Yes
-00000B8C	Not yet
-00000B94	Is this correct?
-00000BA8	Yes
-00000BAC	I changed my mind
-00000BC0	The Protagonist's name is
-00000BDC	Their nickname is
-00000BF0	The Farm Island name is
-00000C08	The Secret Password is
-00000C20	The Friend Code is
-00000C34	New
-00000C38	Continue
-00000C44	Wi-Fi Connection
-00000C58	Back
-00000C60	Attention!
-00000C6C	Starting a new game will
-00000C88	reset the Wi-Fi settings!
-00000CA4	PUSH START BUTTON!
-00000CB8	Are you a boy?\nOr are you a girl?
-00000CDC	So you're a girl,\nand your name is ^P?
-00000D04	Yes
-00000D0C	So you're a boy,\nand your name is ^P?
-00000D34	Shuu
-00000D3C	Kizuna
-00000D44	You've chosen the nickname\n ^1, is that OK?
-00000D70	So you're a ^1.\nIs your name ^0?
-00000D94	boy
-00000D98	girl
-00000DA0	Friends name
-00001034	Buy Items
-00001040	  Buy Equipment
-00001050	Buy Consumable Items
-00001068	Close Menu
-00001074	Sell Items
-00001080	  Sell Equipment
-00001094	Sell Consumable Items
-000010AC	Sell Farm Goods
-000010BC	Sell Bug Plates
-000010CC	Buy this Farm Island for 30000 Bit?
-000010F0	Buy
-000010F4	Don't buy
-00001100	You bought 1 Farm Island.\nPlease give the Island a name.
-0000113C	You don't have enough Bits.
-00001158	You already have 4 Farm Islands, \nyou cannot buy more.
-00001190	Install ^0 Terrain?
-000011A4	Yes, it's good.
-000011B4	No, choose again.
-000011C8	^0 has been installed.
-000011E0	Install ^0 Farm Island BGM Board?
-00001204	Are you done shopping?
-0000121C	Yes
-00001220	Not yet
-00001228	Select the category
-0000123C	Select the category
-00001250	Select the category
-00001264	Select the Equipment you'd like to buy.
-0000128C	Select the Consumable Item you'd like to buy.
-000012BC	Select the Farm Goods you'd like to buy.
-000012E8	Select the Repairing Tool you'd like to buy.
-00001318	Select the Equipment you'd like to sell.
-00001344	Select the Consumable item you'd like to sell.
-00001374	Select the Farm Goods you'd like \nto sell.
-000013A0	Select the Bug Plate you'd like \nto sell.
-000013CC	, how many will you buy?
-000013E8	Is there anything else?
-00001400	Will you buy^1x ^0?
-00001414	You bought ^1x ^0.
-00001428	You don't have enough Bits, \nyou cannot buy this.
-0000145C	You already have 99 of that item, \nyou cannot buy more.
-00001494	You already have 99 of that, \nyou cannot buy more.
-000014C8	You already have 9 of that Farm \nGoods, you cannot buy more.
-00001508	You already own that Repairing\nTool, you can't buy it again.
-00001548	, how many will you sell?
-00001564	Sell ^1x ^0?
-00001574	Sell
-0000157C	Don't sell
-00001588	You sold ^1x ^0.
-0000159C	You do not have enough to sell.
-000015BC	Choose a Terrain Board to install.
-000015E0	Choose a BGM Board to install.
-00001600	Select the Terrain Board you'd \nlike to buy.
-00001630	Select the BGM Board you'd like \nto buy.
-0000165C	Select the category.
-00001674	Buy a Terrain Board
-00001688	Buy a BGM Board
-000016E8	MAX
-000016EC	Will you buy ^0 ^1?
-00001700	You bought ^0 ^1.
-00001714	This Terrain Board is at max level, \nyou cannot buy any more.
-00001754	This BGM Board is at max level, \nyou cannot buy any more.
-00001790	Sell an item.
-000017A0	Buy an item.
-000017B0	     Buy Goods
-000017C0	  Buy Island
-000017D0	  Renovate Island
-000017E4	       Buy Tools
-000017F8	Currently carrying none.
-00001814	Bought ^0.
-00001820	Added ^0 to Key Items.
-00001838	None
-00001840	Max HP
-00001848	Max MP
-00001850	ATK
-00001854	DEF
-00001858	SPD
-0000185C	Mythical EXP
-0000186C	Beast EXP
-00001878	Angel EXP
-00001884	Demon EXP
-00001890	Aquatic EXP
-0000189C	Machine EXP
-000018A8	Bird EXP
-000018B4	Insect EXP
-000018C0	Plant EXP
-000018CC	FND
-000018D0	Bit
-000018D4	Weapon Creation
-000018E4	Armor Creation
-00001A38	DigiPort
-00001A44	Motherboard Continent
-00001A5C	Graphics Board Continent
-00001A78	Heritage Cape
-00001A88	Patch Prairie
-00001A98	Packet Coast
-00001AA8	Login Mountain
-00001AB8	Chip Forest
-00001AC4	Label Forest
-00001AD4	Loop Swamp
-00001AE0	Magnet Mine
-00001AEC	Pallet Amazon
-00001AFC	Register Jungle
-00001B0C	Limit Valley
-00001B1C	Palace Laboratory
-00001B30	Pixel Desert
-00001B40	Shadow Hell
-00001B4C	Task Canyon
-00001B58	Thriller Ruins
-00001B68	Access Glacier
-00001B78	Proxy Island
-00001B88	Graphics Board Central
-00001BA0	Wizard Temple
-00001BB0	Angler Tunnel
-00001BC0	Risk Factory
-00001BD0	Chrome Mine
-00001BDC	Class Desert
-00001BEC	North Marine
-00001BFC	North Cave
-00001C08	South Cave
-00001C14	Graphics Board Cave
-00001C28	Graphics Board Marine
-00001C40	Risk Cave
-00001C4C	Entrance Room
-00001C5C	Private Room
-00001C6C	Yggdrasil Room
-00001C7C	Digibase Front
-00001C8C	Tamer Town
-00001C98	Union Room
-00001CA4	East City
-00001CB0	East Shop
-00001CBC	East Leader Room
-00001CD0	South City
-00001CDC	South Leader Room
-00001CF0	West City
-00001CFC	West Leader Room
-00001D10	West Shop
-00001D1C	North City
-00001D28	North Leader Room
-00001D3C	Central Shop
-00001D4C	Colosseum Lobby
-00001D5C	Audience Gallery
-00001D70	Battle Stage
-00001D80	Digibase Port
-00001D90	Login Mountain Port
-00001DA4	Chip Forest Port
-00001DB8	Label Forest Port
-00001DCC	Loop Swamp Port
-00001DDC	Magnet Mine Port
-00001DF0	Pallet Amazon Port
-00001E04	Tamer Town Port
-00001E14	Register Jungle Port
-00001E2C	Limit Valley Port
-00001E40	Pixel Desert Port
-00001E54	Shadow Hell Port
-00001E68	Task Canyon North Port
-00001E80	Task Canyon South Port
-00001E98	Thriller Ruins East Port
-00001EB4	Thriller Ruins West Port
-00001ED0	Access Glacier South Port
-00001EEC	Access Glacier North Port
-00001F08	Proxy Island West Port
-00001F20	Proxy Island East Port
-00001F38	Angler Tunnel Port
-00001F4C	Wizard Temple Port
-00001F60	Graphics Board Central Port
-00001F7C	Risk Factory Port
-00001F90	Chrome Mine Port
-00001FA4	Class Desert Port
-00002054	^0 is\nhunkering down!
-0000206C	^0 is confused!
-0000207C	^0 has fallen asleep!
-00002094	^0 has become nonsensical!
-000020B0	 Attempting to escape...
-000020E0	 Escape failed!
-000020F0	 Escape successful!
-00002104	Attack
-0000210C	Guard
-00002114	Item
-0000211C	Move
-00002124	Auto
-0000212C	Escape
-00002134	Change
-0000213C	^0 is shivering \nand can't move!
-00002160	^0 can't hear your order!
-0000217C	Switch to a Digimon \nthat can fight.
-000021A4	^0's Offense has\nreturned to normal!
-000021CC	^0's Defense has\nreturned to normal!
-000021F4	^0's Speed has\nreturned to normal!
-00002218	^0 stopped shivering!
-00002230	^0 returned to its senses!
-0000224C	^0 woke up!
-00002258	^0 shook off the poison!
-00002274	^0 ran away!
-00002284	^0's counter disappeared!
-000022A0	No space for the new skill,\nreplace an old one?
-000022D0	Yes
-000022D8	Are you finished?
-000022EC	Yes
-000022F4	Give up
-000022FC	^0 has \nbecome stunned!
-000023B0	Check Quest PC?
-000023C0	Check
-000023C8	Don't check
-000023D4	Turn off Quest PC?
-000023E8	Yes
-000023F0	Accept Quest
-00002400	 Rewards
-0000240C	Conditions
-00002418	Close
-00002420	Abandon current quest \nto accept this quest?
-00002450	Yes
-00002458	An abandoned quest has\nto be restarted, is that okay?
-00002490	That's fine
-0000249C	I changed my mind
-000024B0	You accepted a new Quest.
-000024CC	You accepted a new Quest.
-000024E8	You have already accepted this \nQuest, will you quit?
-00002520	Quit
-00002528	Don't quit
-00002534	If you quit, you will have to restart \nfrom the beginning, is that okay?
-00002580	Quit
-00002588	Don't quit
-00002594	You quit this Quest.
-000025AC	You have already completed this \nQuest.
-000025D4	You have not accepted this \nQuest yet.
-000025FC	Bit
-00002600	Tamer Points
-00002610	Consumable Items
-00002624	Weapons
-0000262C	Armor
-00002634	Farm Goods
-00002640	DigiPlates
-0000264C	Bug Plates
-00002658	Key Items
-00002664	The client Digimon is currently \nbusy, you cannot accept this \nquest.
-000027F0	Close DigiReport?
-00002804	Close
-0000280C	Don't close
-00002818	Party
-00002820	DigiBank
-0000282C	Expedition Team
-0000283C	All Digimon
-00002848	Group
-00002850	Level
-00002858	Species
-00002860	Name
-00002868	Sorting Options
-00002878	Sort by Group
-00002888	Sort by Level
-00002898	Sort by Species
-000028A8	Sort by Name
-000028B8	Close Menu
-000028C4	Move Digimon
-000028D4	Check your Digimon's Information
-000028F8	Convert into Scan Data
-00002910	Erase Data
-0000291C	Cancel training
-0000292C	Cannot move a Digimon that is \ntraining.
-00002958	Cannot remove the last Digimon \nfrom the party.
-00002988	Cannot move a Quest client \nDigimon.
-000029B0	Cannot move a Digimon that is \ncurrently assigned a Task.
-000029EC	Cannot move a DigiEgg into the \nparty.
-00002A14	Cannot add a DigiEgg to the \nExpedition Party.
-00002A44	Digimon is already in the DigiBank.
-00002A68	Cannot move within the same \nFarm Island.
-00002A94	Cannot exchange a Digimon that \nis currently training.
-00002ACC	Digimon is already in the Party.
-00002AF0	Cannot exchange a Party Digimon \nfor a DigiEgg.
-00002B20	Cannot move within the same \nFarm Island.
-00002B4C	Cannot move a currently training \nDigimon into the Party.
-00002B88	Cannot exchange Quest Client \nDigimon.
-00002BB0	Cannot exchange a Digimon \ncurrently assigned a Task.
-00002BE8	Digimon is already in the \nExpedition Party.
-00002C18	Cannot move a currently training \nDigimon into the Party.
-00002C54	Cannot exchange an Expedition \nParty Digimon for a DigiEgg.
-00002C90	Move this Digimon?
-00002CA4	Move
-00002CAC	Don't move
-00002CB8	This Digimon's equipment will be \nremoved, is this OK?
-00002CF0	Yes
-00002CF4	I changed my mind
-00002D08	Digimon was moved.
-00002D1C	Finished moving Digimon?
-00002D38	I'm done
-00002D44	Wait
-00002D4C	All Farms
-00002D70	Erase
-00002D78	Don't erase
-00002D84	DigiEgg will be erased, is that OK?
-00002DA8	You will not be able to recover the \nDigiEgg, are you absolutely sure?
-00002E08	Cannot convert Quest Client \nDigimon to Scan Data.
-00002E3C	Cannot convert Digimon assigned \na Task to Scan Data.
-00002E74	Cannot convert Party Digimon to \nScan Data.
-00002EA0	Convert ^0 to \nScan Data?
-00002EBC	Convert
-00002EC4	Don't convert
-00002ED4	Digimon will be converted, \nis that OK?
-00002EFC	You will not be able to recover \nthe Digimon, are you sure?
-00002F38	\n^0 was converted to \nScan Data. \n
-00002F5C	Training will be cancelled, \nis that OK?
-00002F88	Friends Digimon will be returned, \nis that OK?
-00002FB8	Their training results will also be \ncancelled, is that OK?
-0000302C	Cannot match DigiEgg.
-00003060	This is fine
-00003070	I changed my mind
-00003084	EXP obtained in 1d:
-00003098	Varies (Battle)
-000030A8	^0 EXP
-000030B0	Varies (Expedition)
-000030C4	None
-0000320C	Mythical
-00003218	Beast
-00003220	Angel
-00003228	Demon
-00003230	Water
-00003238	Machine
-00003240	Bird
-00003248	Insect
-00003250	Plant
-00003258	Purchase Price
-00003268	Selling Price
-00003278	On hand
-00003280	Remaining
-0000328C	On hand
-00003294	Equipment
-000032A0	All Digimon
-000032AC	Ongoing Effect
-000032BC	Max Points
-000032C8	Maximum Grade
-000032D8	 Points
-000032E0	Evolution Tree
-000032F0	EXP
-000032F4	Auto
-000032FC	Digimon
-00003304	Farm Goods
-00003310	Terrain Board
-00003320	BGM Board
-0000332C	Body
-00003334	Amount
-00003344	Attribute
-00003350	Effect
-00003358	Category
-00003364	Range
-00003370	Level attained
-00003380	Attack
-00003388	Support
-00003390	Recover
-00003398	Selected Equipment
-000033AC	Selected Consumable Item
-000033C8	Selected Farm Goods
-000033DC	Selected Bug Plate
-000033F0	Evolution Tree Name
-00003404	Amount of EXP attained per day
-00003424	Selected Repairing Tool
-0000343C	Selected Farm Island
-00003454	Selected Skill
-00003464	Selected DigiPlate
-00003478	Farm Goods used for training
-00003498	Equipment created
-000034AC	Maximum HP
-000034B8	ATK
-000034BC	DEF
-000034C0	SPD
-000034C4	FND
-000034C8	EXP Points
-000034D4	Maximum MP
-000034E0	Equipment found
-000034F0	Consumables found
-00003504	Bug Plates found
-00003518	Did not create anything
-00003530	Did not find anything
-00003548	Digimon's Bonds
-00003558	Thankful feelings
-0000356C	Small discovery
-0000357C	Exciting discovery
-00003590	Treasure discovered
-000035A4	Completion level
-000035B8	Learnable Skills
-000035CC	Learned Skills
-000035DC	Power
-000035E4	Range
-000035F0	Choose a skill to master. \nThe listed skill will be forgotten.
-00003630	Choose a skill to replace.
-0000364C	There is nothing to display.
-0000366C	You have no Digimon here.
-000037CC	Using Repairing Tools, you can restore a DigiPlate.
-00003800	Set a DigiPlate in the Evolution Tree.
-00003828	View a Digimon's Evolution Tree.
-0000384C	Digimon will be created using the accumulated scan data.
-00003888	Digivolve or Degenerate a Digimon. 
-000038AC	Select two Digimon, one will be used\nto power up the other one.\n
-000038F0	Return to the Entrance?
-00003908	Yes
-00003910	Choose a Digimon to DigiConvert.
-00003934	    No.
-0000393C	Scan Rate
-00003948	List Order
-00003954	Sort by Scan Rate
-00003968	Sort by Digimon Number
-00003980	Sort by Name
-00003990	Sort by Attribute
-000039A4	Close
-000039AC	Cannot befriend any more Digimon.
-000039D0	Cannot set the DigiPlate into \nthe Evolution Tree.
-00003A04	Need at least 100% Scan Data \nto convert a Digimon.
-00003A38	Perform DigiConvert?
-00003A50	Yes
-00003A54	Let me reconsider
-00003A68	^0's nickname will be ^1, is that OK?
-00003A90	That's good
-00003A9C	Let me reconsider
-00003AB0	Please select a Digimon to digivolve or degenerate.
-00003AE4	A DigiEgg cannot Digivolve.
-00003B00	A Digimon currently involved in a \nQuest cannot be Digivolved.
-00003B40	A Digimon that is currently \ntraining cannot be Digivolved.
-00003B7C	A Digimon that is currently training \ncannot be Digivolved.
-00003BB8	A Digimon currently assigned a \nTask cannot be Digivolved.
-00003BF4	A Digimon that is currently on an \nExpedition cannot be Digivolved.
-00003C38	Digivolution Conditions
-00003C5C	Check Digimon Information
-00003C78	Digivolve selected Digimon
-00003C94	Degenerate selected Digimon
-00003CB0	Digivolve this Digimon?
-00003CC8	Digivolve
-00003CD4	Let me reconsider
-00003CE8	Degenerate this Digimon?
-00003D04	Degenerate
-00003D10	Let me reconsider
-00003D24	If you Digivolve this Digimon, its \nequipment will be removed, is that OK?
-00003D70	That's fine
-00003D7C	Wait
-00003D84	If you degenerate this Digimon, its \nequipment will be removed, is that OK?
-00003DD0	That's fine
-00003DDC	Wait
-00003DE4	Select a Bug Plate
-00003DF8	Manual Repairing
-00003E0C	Auto Repairing
-00003E1C	Currently carrying none.
-00003E38	In order to Load a Digimon, you need at \nleast 2 Digimon.
-00003E74	Select the Main Digimon to power up \nwith Digimon Load.
-00003EAC	Select the Sub Digimon to use to power up with \nDigimon Load.
-00003EEC	You have selected this Digimon \nas the Main Digimon.
-00003F24	You cannot choose a Party Digimon \nto be a Sub Digimon.
-00003F5C	Activate Digimon Load?\n^0 x ^1
-00003F7C	Yes
-00003F84	You will lose the Sub Digimon if \nyou proceed, is that OK?
-00003FC0	That's fine
-00003FCC	Wait
-00003FD4	Performed Digimon Load.\n^0 x ^1
-00003FF4	You cannot Digimon Load a \nDigimon without 100% Friendship.
-00004030	You cannot Digimon Load a \nDigiEgg.
-00004054	You cannot Digimon Load a Quest \nClient Digimon.
-00004088	You cannot Digimon Load a \nDigimon currently training.
-000040C0	You cannot Digimon Load a \nDigimon currently assigned a Task.
-00004100	Main Digimon
-00004110	Sub Digimon
-0000411C	Select a DigiPlate.
-00004130	Select an Evolution Tree.
-0000414C	^0 was revived!
-0000415C	~F3~C1^0~F-~C- was revived!
-00004178	^0 was set!
-000041A4	DigiConvert!
-000041B4	^0 Digivolves to
-000041C8	^0  Degenerates to
-000041DC	^0 Digimon
-000041E8	^0 was born!
-000041F8	^0!
-00004470	Play using wireless communications.
-00004494	Play using Nintendo WFC.
-000044B0	Battle against a player's Digimon.
-000044D4	Create DigiEgg by matching Digimon.
-000044F8	Trade Digimon with another player.
-0000451C	Send Digimon to connected player for training.
-0000454C	Call back a Digimon that is away training.
-00004578	Face off against friends Digimon.
-0000459C	Face off against a strangers \nDigimon.
-000045C4	Meet with a friends Digimon and \ncreate a DigiEgg.
-000045F8	Meet with a strangers Digimon and \ncreate a DigiEgg.
-00004630	Leave the Connection Lobby?
-0000464C	Yes
-00004650	Not yet
-00004658	Are you OK with these settings?
-00004678	Yes, they're good.
-0000468C	No, let me re-enter.
-000046A4	In order to use the Connection Lobby,\nyou need to save first. Save the game?
-000046F4	Save
-000046FC	I changed my mind
-00004710	DS Wireless Communication is \nunable to occur.
-00004740	An error has occurred. Please turn \noff the power and retry.
-00004780	Searching for a link partner...
-000047A0	Waiting for a link partner...
-000047C0	'^0' has been found! Will you begin \nthe connection?
-000047F8	Yes, connect.
-00004808	No, let me re-try.
-0000481C	Awaiting partners reply, \nplease wait.
-00004844	Awaiting partners decision, \nplease wait.
-00004870	Please wait.
-00004880	Connection Error!\nConnection has been terminated.
-000048B4	Connection Error!\nConnection with partner has failed.
-000048EC	The partner has disconnected, \nconnection will now end.
-00004924	End DS Wireless Communications?
-00004944	Yes, finish.
-00004954	No, not yet.
-000049E0	Wi-Fi Connection Settings\nFriend Settings\nChange Tamer Name\nReturn to Title
-00004A2C	This game has no save data.
-00004A48	Return to title screen?
-00004A60	Yes, return.
-00004A70	No, not yet.
-00004A80	Confirm Friend Code\nCheck Friend List\nAdd Friend\nReturn
-00004AB8	Trade via Wireless Communication\nEnter Friend Code\nReturn
-00004AF4	'^0'\nChange Tamer name?
-00004B0C	Tamer name will be '^0', is that OK?
-00004B34	You did not change Tamer name.
-00004B54	Yes
-00004B5C	Without a Wi-Fi connection, your \nFriend Code will not be visible.\n\nWould you like to set up a Wi-Fi \nConnection?
-00004BD0	Your Friend Code.\n'^0'
-00004BE8	'^0'
-00004BF0	Delete friend
-00004C00	Close menu
-00004C0C	Add '^0' to Friend List?
-00004C28	Yes, add friend.
-00004C3C	No, don't add.
-00004C4C	Did not add friend.
-00004C60	Sending your friend information to \n'^0'...
-00004C8C	'^0' was successfully added to \nyour Friend List!
-00004CC0	'^0' has already been registered.
-00004CE4	Failed to add friend.
-00004CFC	No friends registered.
-00004D14	'^0' will be erased! \nOnce erased, it will be gone forever! \nAre you absolutely sure?
-00004D6C	Yes, erase it.
-00004D7C	No, let me reconsider.
-00004D94	'^0' was erased!
-00004DA8	That is your Friend Code.
-00004DC4	Friend Code incorrect.
-00004DDC	Friend Code is already registered.
-00004E00	Please enter friend's name.
-00004E1C	A new Friend was added to the \nFriend List!
-00004E48	You cannot add any more friends! \nIn order to add a new friend, \nyou must first delete one.
-00004EA4	Give up adding a new Friend Code?
-00004EC8	Yes, give up.
-00004ED8	No, don't give up.
-00004EEC	Challenge this member to a battle?
-00004F10	Yes, challenge.
-00004F20	No, find another.
-00005044	Fight with this handicap?
-00005060	Yes, thats fine.
-00005074	No, let me re-choose.
-000050B0	Challenge '^0' to another match?
-000050D4	Yes, challenge again.
-000050EC	No, end communications.
-00005104	A match has been found!
-0000511C	A match was unable to be found. \nEnding communications.
-00005194	You cannot choose yet.
-000051AC	Friend has not been registered in \nFriend List.
-000051DC	There is no Farm, Digimon \nMatching cannot occur.
-00005210	There are no Digimon in the Farm, \nDigimon Matching cannot occur.
-00005254	There are no Digimon in the Farm \nthat can be Matched, Digimon \nMatching cannot occur.
-000052AC	There are no Digimon that can \nbe traded.
-000052D8	There are no Digimon that can \nbe trained.
-00005304	There are too many Digimon, \nyou cannot receive partners \nDigimon.
-00005348	There is a chance the main Wi-Fi \nuser's information will disappear. \nPlease confirm settings in the \nWi-Fi Connection settings before \nattempting to connect.
-000053E8	Connect to Wi-Fi Connection?
-00005408	Wi-Fi Connection will use the \nsystem's pre-set Wi-Fi settings. \nKeep system Wi-Fi settings and \nproceed to Wi-Fi Connection?
-00005488	System User's Wi-Fi settings \nhave been saved to the DS Card. \nPlease use these Wi-Fi connection \nsettings from now own.
-00005504	The Wi-Fi system user data does \nnot match the DS Cart, Wi-Fi \nconnection cannot occur.
-0000555C	Update the Wi-Fi user settings \nsaved to the DS cart?\n\nIf you update the Wi-Fi user \nsettings, the Connection data \nyou have used until this point \nwill be lost.
-00005600	Connected to Wi-Fi Connection, \nUser Information will be updated.\n\nAre you sure about this?
-0000565C	Connecting to Wi-Fi, please wait.
-00005680	You cannot use your current \nTamer Name during Wi-Fi \nConnection. Please change your \nTamer Name.
-000056E4	You will be disconnected from \nWi-Fi, is that OK?
-00005718	Disconnecting from Wi-Fi.
-00005734	Disconnected from Wi-Fi.
-00005750	Yes
-00005758	Unable to connect to Wi-Fi. \nPlease view the guidebook for \nmore details.\n\nError code: ^0
-000057B4	Wi-Fi connection is currently full, \nservice will be disconnected.\nPlease wait a while and try again.\n\nError Code: ^0
-0000582C	Due to being unused for a long \nperiod of time, your Wi-Fi \nconnection ID was deleted. \nPlease view the guidebook for \nmore details.\n\nError Code: ^0
-000058C4	This softwares Wi-Fi connection \nservice has come to an end.\nThank you for playing.\n\nError Code: ^0
-00005928	Unable to find access point. \nPlease move closer to access \npoint and try again.\n\nError Code: ^0
-0000598C	Unable to find a connectable \naccess point.\nPlease check Wi-Fi settings \nbefore re-trying.\n\nError Code: ^0
-000059F8	Unable to connect to the access \npoint as it is currently full. \nPlease wait a while and try again.\n\nError Code: ^0
-00005A6C	Unable to connect to Wi-Fi. \nPlease check your Wi-Fi settings \nbefore re-trying.\n\nError Code: ^0
-00005AD0	No reply received from Player. \nPlayer may have disconnected from\nWi-Fi, or may not be registered \nto Friend List.\n\nError Code: ^0
-00005B54	No reply received from Player.\n\nError Code: ^0
-00005B84	No reply from Player.\n\nError Code: ^0
-00005BAC	A communication error has \noccurred.\n\nError Code: ^0
-00005BE4	Download failed.\n\nError Code: ^0
-00005C08	An error has occurred. Unable \nto use Wi-Fi connection. \nPlease turn off the power and \ntry again.\n\nError Code: ^0
-00005C7C	A connection error has occurred.
-00005CA0	Connection partner has been lost.
-00005CC4	Friend has not been registered in \nFriend List.
-00005CF4	Unable to find a Matching partner.
-00005D18	Friend list was recorded.\n\nYou must provide friends with \nyour new Friend Code.
-00005D68	Searching for Partner...
-00005D84	Searching for Partner...
-00005DA0	Partner found!
-00005DB0	Please wait.
-00005DC0	Waiting for reply from partner.
-00005DE0	Digimon trading has been cancelled.
-00005E04	Trading Digimon.
-00005E18	Sent ^0 to ^1's for training.
-00005E38	Cannot remove Digimon from \ntraining at ^0's.
-00005E68	Digimon has returned from training \nat ^0's.
-00005E98	Trading complete.
-00005EAC	Digimon training has been cancelled.
-00005ED4	Return from training has been \ncancelled.
-00005F00	Connection ended.
-00005F14	Connection ended.
-00005F28	Connection ended.
-00005F3C	Digimon trading had ended.
-00006054	Select a Digimon for Matching. \nYou can confirm by checking the Digimon List.
-000060A4	^0's Farm Islands.\nPlease select the Farm Island \nyou would like to visit.
-000060F0	Exit Matching Digimon?
-00006108	Match ^1 and ^2?
-0000611C	Exit Matching Digimon?
-00006134	Yes
-00006138	Exit
-00006140	Exit
-00006148	Don't exit
-00006154	Choose another
-00006164	Don't exit
-00006170	ATK
-00006174	DEF
-00006178	SPD
-0000617C	Brains
-00006184	Max Level
-00006190	FND
-00006194	Traits
-0000619C	Personality
-000061A8	Type
-000061B0	Resistance
-000061BC	Weakness
-000061C8	Level
-000061D0	Stage
-000061D8	Species
-000061E0	Family
-000061E8	Skill
-000061F0	EXP Points
-000061FC	Next level
-00006210	Close Menu
-0000621C	Menu
-00006224	View own DigiEgg Record.
-00006240	View own Digimon List.
-00006258	Perform Matching
-0000626C	View Family Tree
-00006280	View Stats
-0000628C	List Order
-00006298	Sort by Group
-000062A8	Sort by Level
-000062B8	Sort by Species
-000062C8	Sort by Name
-000062D8	Present Digimon
-000062E8	2nd generation Digimon
-00006300	3rd generation Digimon
-00006318	Tamer
-00006320	You cannot perform Matching with \na DigiEgg.
-00006350	Group
-00006398	Save complete!
-000063A8	Disconnecting from Wi-Fi.
-000063C4	Disconnected from Wi-Fi.
-000063E0	Digimon
-000063E8	Goods
-000063F0	Terrain Board
-00006400	BGM Board
-0000640C	Recommended
-00006418	Cannot perform Matching with \ncurrently training Digimon.
-00006454	Currently have too many Digimon, \nplease decrease the number of \nDigimon.
-000064A0	Cannot perform Matching with \ncurrently training Digimon.
-000064DC	Select a Digimon for Matching.
-00006B54	Talk to Tanemon in Yggdrasil Room.
-00006B78	Search for the Goods at \nChip Forest.
-00006BD4	Tanemon's Important \nLost Goods
-00006BF4	Search Chip Forest for the lost \nFarm Goods!
-00006C24	There are no conditions required \nto accept this Quest.
-00006C5C	Talk to Gomamon in Yggdrasil Room.
-00006C80	Talk to Palmon in Level Forest!
-00006CA0	Use a Skill and find a Leafy Branch!
-00006CC8	Report back to Gomamon in \nYggdrasil Room.
-00006CF4	Gomamon's Test \nof Strength.
-00006D14	When you use a Skill, then I'll \nconsider you a true Tamer!
-00006D50	There are no conditions required \nto accept this Quest.
-00006D88	Talk to Agumon in Yggdrasil Room.
-00006DAC	Talk to Armadillomon at \nLogin Mountain.
-00006DD8	Deliver this Lunchbox to Wormmon \nin Magnet Mine.
-00006E0C	Give these Handmade Cookies to \nAgumon in Yggdrasil Room.
-00006E48	A Digging Digimon and \nAgumon's Lunchbox.
-00006E74	Please deliver this Lunchbox to \nWormmon in Magnet Mine!
-00006EB0	There are no conditions required to \naccept this Quest.
-00006EE8	Talk to Lunamon in Yggdrasil Room.
-00006F0C	Talk to Kamemon at Packet Coast.
-00006F30	Visit Ebidramon in Loop Swamp.
-00006F50	Report to Lunamon in \nYggdrasil Room.
-00006F78	A mysterious shadow in \nLoop Swamp?!
-00006FA0	Please investigate the moving \nshadow in Loop Swamp.
-00006FD8	There are no conditions required to \naccept this Quest.
-00007010	Talk to a "Carefree" Agumon in \nthe Farm.
-0000703C	Lecture Dracmon at Packet Coast!
-00007060	Report to the Client Digimon in \nthe Farm.
-0000708C	Need help with Dracmon!
-000070A4	Dracmon is such a bully, please \ndo something about it.
-000070DC	A "Carefree" Agumon is required \nin the Farm.
-0000710C	Talk to a "Modest" Keramon in \nthe Farm.
-00007138	Hand over the card to Tanemon in \nPacket Coast.
-00007168	One more! Hand over the card to \nKokuwamon.
-00007194	Report to the Client Digimon in \nthe Farm.
-000071C0	Introducing yourself to \nthe local Digimon.
-000071EC	Hand out Business Cards to \n2 different Digimon.
-00007220	A "Modest" Keramon is required \nin the Farm.
-00007250	Talk to a "Carefree" Patamon in \nthe Farm.
-0000727C	Explain the situation to Biyomon \nin Level Forest.
-000072B0	Report to the Client Digimon in \nthe Farm.
-000072DC	Patamon and Biyomon's \nflying match?!
-00007304	Go meet Biyomon in Patamon's \nplace.
-0000732C	A "Carefree" Patamon is required \nin the Farm.
-0000735C	Talk to a "Modest" Gabumon in \nthe Farm.
-00007388	Search for a DigiFlower at \nLogin Mountain!
-000073B4	Report to the client Digimon in \nthe Farm.
-000073E0	Gabumon's Impressive Gift!?
-000073FC	Bring back a blooming flower from \nLogin Mountain.
-00007430	You must complete 4 quests, first.
-00007454	A "Modest" Gabumon is required in \nthe Farm.
-00007484	Talk to a "Cowardly" Gotsumon in \nthe Farm.
-000074B0	Search for a DigiStone at \nMagnet Mine.
-000074D8	Hand over the DigiStone to the \nClient in the Farm!
-0000750C	Power-up! \nGotsumon's DigiStone!
-00007530	If you could... go find a DigiStone \nat Magnet Mine...
-00007568	You must complete 4 quests, first.
-0000758C	A "Cowardly" Gotsumon is required \nin the Farm.
-000075BC	Talk to a "Cowardly" Hawkmon in \nthe Farm.
-000075E8	Are they OK? Search for \nChicchimon at Loop Swamp.
-0000761C	Report to the client Digimon \nin the Farm.
-00007648	Search for lost Chicchimon
-00007664	Chicchimon has become lost! \nCan you find them?
-00007694	You must complete 4 quests, first.
-000076B8	A "Cowardly" Hawkmon is required \nin the Farm.
-000076E8	Talk to a "Modest" Kamemon in \nthe Farm.
-00007714	Search for the pair at Magnet Mine.
-00007738	Gotta save Dorumon! \nPersuade Hookmon!
-00007760	Report to the Client Digimon in \nthe Farm.
-0000778C	The missing duo of friends
-000077A8	The pair have yet to return from \nMagnet Mine...
-000077DC	You must complete 4 quests, first.
-00007800	A "Modest" Kamemon is required \nin the Farm.
-00007830	Talk to a "Wild" Kokuwamon in \nthe Farm.
-0000785C	Find and talk to Lalamon in \nChip Forest.
-000078B8	Return to Lalamon and give them \nthe Sap Branch!
-000078EC	Hand over the Striking Sap to the \nClient Digimon at the farm.
-0000792C	Lalamon's special \nStriking Sap!
-00007950	I want to eat Lalamon's homemade \nStriking Sap!
-00007980	You must complete 4 quests, first.
-000079A4	A "Wild" Kokuwamon is required in \nthe Farm.
-000079D4	Talk to a "Modest" Palmon in \nthe Farm.
-00007A38	Hand over the Beauty Shampoo to \nthe Client Digimon at the Farm.
-00007A7C	The Beauty Shampoo that \neveryone desires?
-00007AA8	Could you go find the \nBeauty Shampoo for me?
-00007AD8	You must complete 4 quests, first.
-00007AFC	A "Modest" Palmon is required in \nthe Farm.
-00007B28	Talk to Tokomon in Yggdrasil Room.
-00007B4C	Challenge Ookuwamon to a battle \nat Login Mountain!
-00007B80	Report to Tokomon in \nYggdrasil Room.
-00007BA8	Defeat the one blocking\nLogin Mountain!
-00007BD0	Please defeat Ookuwamon at \nLogin Mountain!
-00007BFC	There are no conditions required \nto accept this Quest.
-00007C34	Talk to Birdramon in \nYggdrasil Room.
-00007C5C	Meet with Aquillamon at \nLogin Mountain!
-00007C88	Give the Friendship Medal to \nBirdramon in Yggdrasil Room.
-00007CC4	Rival or friend?
-00007CD8	Test my rival, Aquillamon's \nstrength for me!
-00007D08	There are no conditions required to \naccept this Quest.
-00007D40	Talk to Ogremon in Yggdrasil Room.
-00007D64	Hear the details from Tentomon in \nPixel Desert.
-00007D98	Search out a Golden Apple, born \nfrom the sands of the desert!
-00007DD8	Brush the sand off the Apple \nfor Tentomon!
-00007E04	Deliver the apple to Ogremon \nin Yggdrasil Room.
-00007E38	Desert Apple Discovery \nOperation?
-00007E5C	I want to try the Golden Apple \nhidden in Pixel Desert!
-00007E94	There are no conditions required \nto accept this Quest.
-00007ECC	Talk to Salamon in Yggdrasil Room.
-00007EF0	Talk to Salamon again, at \nShadow Hell.
-00007F18	Defeat Cyberdramon and obtain \na Courage Piece!
-00007F48	Defeat MetalGreymon and get \nanother Courage Piece!
-00007F7C	Defeat Volcanomon and get the \nlast Courage Piece!
-00007FB0	Hand over the Courage Piece to \nSalamon at Yggdrasil Room!
-00007FEC	Set your sights at the \nCertificate of Courage!
-0000801C	Please... help me out in collecting \nthe Courage Pieces!
-00008058	There are no conditions required to \naccept this Quest.
-00008090	Talk to a "Carefree" Greymon in \nthe Farm.
-000080BC	Search for Dracmon at \nPalette Amazon!
-000080E4	How suspicious... Search for the \nPurple Stone.
-00008114	Hand over the Purple Stone to \nDracmon.
-0000813C	Report to the client Digimon in \nthe Farm.
-00008168	Once again, it's Dracmon!
-00008184	I've picked another fight with \nDracmon, it seems.
-000081B8	A "Carefree" Greymon is required \nin the Farm.
-000081E8	Clearing 'A request for Dracmon!' \nfirst is required.
-00008220	Talk to a "Carefree" Wizardmon \nin the Farm.
-00008250	Hand over the ??? Medicine to \nAgumon at Register Jungle.
-0000828C	This medicine is super suss... \nGive it to Patamon, too.
-000082C8	I don't know anything about this. \nDon't forget to give it to Calumon!
-00008310	Report to the client Digimon in \nthe Farm.
-0000833C	Wizardmon's Mysterious \nMedicine??
-00008360	I want to test the medicine I made.\nCan you find 3 Digimon to test it on?
-000083AC	A "Carefree" Wizardmon is \nrequired in the Farm.
-000083E0	Talk to a "Wild" Angemon in \nthe Farm.
-00008408	Explain the situation to \nYatagaramon at Login Mountain.
-0000848C	Hand over the DigiPower X to the \nClient Digimon in the Farm.
-000084CC	A message from \nYatagaramon
-000084E8	I broke our promise to train \ntogether! What do I do now?!
-00008524	A "Wild" Angemon is required in \nthe Farm.
-00008550	Talk to a "Modest" Kyubimon in \nthe Farm.
-0000857C	Search for the Kyubi Tails, lost \nsomewhere in Register Jungle!
-000085BC	But how did I lose them... \nPlease find one more for me!
-000085F8	Hand the Kyubi Tails over to the \nClient Digimon in the Farm.
-00008638	They've disappeared? \nSearch for the Kyubi Tails!
-0000866C	My Kyubi Tails have disappeared, \nplease search for them.
-000086A8	A "Modest" Kyubimon is required \nin the Farm.
-000086D8	Talk to a "Wild" Tankmon in \nthe Farm.
-00008700	Take the Tracks back from \nMatadormon at Pixel Desert!
-00008738	What's that?? Try asking \nQuillinmon about it?
-00008768	Hmmm?? Better go back to \nMatadormon!
-00008790	Return the Caterpillar Tracks to \nthe Client Digimon in the Farm.
-000087D4	Tankmon's Treads? \nReturn the Caterpillar Tracks!
-00008808	My Caterpillar Tracks have been \nstolen! Please get them back!
-00008848	A "Wild" Tankmon is required in \nthe Farm.
-00008874	Talk to a "Cool" Peckmon in \nthe Farm.
-0000889C	Search for a Crest Feather at \nLimit Valley!
-000088EC	 \nGo find a Silk Cloth, too!
-0000890C	Deliver the Hat Materials to the \nClient Digimon in the Farm.
-0000894C	The Hat from Peckmon's \ngreat store
-00008970	Could you search for Hat Materials \nat Limit Valley?
-000089A8	A "Cool" Peckmon is required in \nthe Farm.
-000089D4	Talk to a "Selfish" Coelamon in \nthe Farm.
-00008A00	Search for some Lava Drink at \nShadow Hell for me!
-00008A34	Deliver the Lava Drink to the \nClient Digimon in the Farm.
-00008A70	Extreme! Bang! \nLava Drink!
-00008A8C	Bring me some Lava Drink from \nShadow Hell!
-00008AB8	You must complete 10 quests, \nfirst.
-00008AE0	A "Selfish" Coelamon is required in \nthe Farm.
-00008B10	Talk to a "Selfish" Dokugumon in \nthe Farm.
-00008B3C	...Find the Diet Fruit somewhere \nin Palace Laboratory!
-00008B74	Deliver the Diet Fruit to the \nClient Digimon in the Farm.
-00008BB0	I want to become beautiful! \nDokugumon's Diet.
-00008BE0	Search for the Dietary Fruit in \nPalace Laboratory!
-00008C14	You must complete 10 quests, \nfirst.
-00008C3C	A "Selfish" Dokugumon is required \nin the Farm.
-00008C6C	Talk to a "Cool" Ninjamon in \nthe Farm.
-00008C94	A special training course with \nDeputymon at Limit Valley!
-00008CDC	 Report back to the \nClient Digimon in the Farm.
-00008D10	Deputymon's quick draw \nspecial training course!
-00008D44	Could you take my place as \nDeputymon's training partner?
-00008D80	You must complete 10 quests, \nfirst.
-00008DA8	A "Cool" Ninjamon is required \nin the Farm.
-00008DD4	Talk to LadyDevimon in \nYggdrasil Room.
-00008DFC	Inform Myotismon at \nWizard Temple.
-00008E20	LadyDevimon has arrived, find \nthem at Wizard Temple.
-00008E58	This is terrible! Stop LadyDevimon!
-00008E7C	Talk to LadyDevimon in \nYggdrasil Room.
-00008EA4	LadyDevimon's \nMaiden Heart?!
-00008EC4	I want to know how he feels! \nCould you please tell him?!
-00008F00	There are no conditions required \nto accept this Quest.
-00008F38	Talk to Karatenmon in \nYggdrasil Room.
-00008F60	Ask Shurimon at Angler Tunnel \nabout the Recipe.
-00008F94	Search out Piedmon! Will they \nreturn the Recipe?
-00008FE8	Report back to Karatenmon in \nYggdrasil Room.
-00009018	Secret Training! \nTake back the scroll!
-00009040	Our precious scroll has been stolen!
-00009068	There are no conditions required \nto accept this Quest.
-000090A0	Talk to Andromon in \nYggdrasil Room.
-000090C8	Persuade Gigimon at Angler Tunnel!
-000090EC	Puttmon in Angler Tunnel also \nneeds persuading!
-00009120	Check if the pair have made up.
-00009140	Report back to Andromon in \nYggdrasil Room.
-0000916C	The adorable pairs \nbig fight?!
-0000918C	Could you please break up \nPuttmon and Gigimon's fight?
-000091C4	There are no conditions \nrequired to accept this Quest.
-000091FC	Talk to EXTyrannomon in \nYggdrasil Room.
-00009228	Hand over the letter to \nMonzaemon at Task Canyon!
-0000925C	Give the letter to Pandamon \nat Task Canyon.
-0000928C	...Deliver the letter to Monzaemon \nat Task Canyon.
-000092C0	Enough already! Present this letter \nto Pandamon!
-000092F4	Again?! Bring this letter to \nMonzaemon!
-00009320	...R-report back to EXTyrannomon \nin Yggdrasil Room.
-00009358	What's the important \nmatter? The three's letter.
-0000938C	I'd like to find out the contents \nof the letter I accidently lost.
-000093D0	There are no conditions required \nto accept this Quest.
-00009408	Talk to a "Carefree" MetalGreymon \nin the Farm.
-00009438	Capture Dracmon at \nAccess Glacier!
-0000945C	Jeez! Capture Dracmon once again!
-00009480	Report back to the Client Digimon \nin the Farm.
-000094B0	This time for sure! \nDracmon!
-000094D0	This guy sure is persistent!
-000094F0	A "Carefree" MetalGreymon is \nrequired in the Farm.
-00009524	Clearing 'Once again, \nit's Dracmon!' first is required.
-00009560	Talk to a "Selfish" Lucemon FM \nin the Farm.
-00009590	It's freezing! Go find some \nIce Shavings at Access Glacier!
-000095EC	 \nSearch for a Giant Iceberg!
-0000960C	Bring the ingredients for \nShaved Ice to the Client Digimon.
-0000964C	Making Shaved Ice from a \nGiant Iceberg?!
-00009678	I want to try Shaved Ice made \nfrom the ice at Access Glacier!
-000096B8	A "Selfish" Lucemon FM is \nrequired in the Farm.
-000096EC	Talk to a "Cowardly" Piximon in \nthe Farm.
-00009718	Find a Ruby Ring at Wizard Temple!
-0000973C	Will it shine once polished? \nTry find an Onyx Ring, too!
-00009778	This one is my favourite! \nSearch for a Diamond Ring!
-000097B0	Hand over the three Rings to \nthe Client Digimon in the Farm.
-000097F0	Find the three Rings!
-00009808	Excuse me... I'd like you to find \nthree Rings for me...
-00009844	You must complete 15 quests, \nfirst.
-0000986C	A "Cowardly" Piximon is required \nin the Farm.
-0000989C	Talk to a "Cool" WereGarurumon \nin the Farm.
-000098CC	Hmmm... You've gotta capture \nthat fake at Thriller Ruins!
-00009908	We were mistaken! This time for \nsure, you'll catch them!
-00009944	Report back to the Client Digimon \nin the Farm.
-00009974	The search for the fake \nWereGarurumon?!
-000099A0	It seems a fake me has appeared \nat Thriller Ruins... Could you check?
-000099E8	You must complete 15 quests, \nfirst.
-00009A10	A "Cool" WereGarurumon is \nrequired in the Farm.
-00009A44	Talk to a "Cool" MetalMamemon \nin the Farm.
-00009A70	Try asking Beelzemon in \nAngler Tunnel.
-00009A98	Search for Beelzemon's Shotgun! \nCan you find it??
-00009ACC	You did it! Return the Shotgun \nto Beelzemon.
-00009AFC	Report back to the Client Digimon \nin the Farm.
-00009B2C	The Shotgun that\nBeelzemon longs for!
-00009B54	Return the Shotgun to Beelzemon, \nwaiting in Angler Tunnel.
-00009B90	A "Cool" MetalMamemon is \nrequired in the Farm.
-00009BC0	Talk to a "Modest" Laylamon \nin the Farm.
-00009BEC	Bring back some Beauty Soap \nfrom Task Canyon!
-00009C1C	Treatment ingredients? \nSearch for some Red Soap.
-00009C74	Deliver the Beauty Soap to the \nClient Digimon in the Farm!
-00009CB0	The Beauty Soap that\neveryone desires?
-00009CD8	Could you please bring back some \nBeauty Soap from Task Canyon?
-00009D18	A "Modest" Laylamon is required \nin the Farm.
-00009D48	Clearing 'The Beauty Shampoo \nthat everyone desires?' required.
-00009D88	Talk to a "Selfish" Mermaidmon \nin the Farm.
-00009DB8	Talk to Mummymon at \nGraphics Board Central.
-00009DE8	Hand over the letter to the \nClient Digimon in the Farm.
-00009E24	Sending a reply! \nMermaidmon's feelings!
-00009E50	I'd like to reply to Mummymon \nat Graphics Board Central.
-00009E8C	You must complete 15 quests first.
-00009EB0	A "Selfish" Mermaidmon is \nrequired in the Farm.
-00009EE4	Talk to a "Wild" Shadramon in \nthe Farm.
-00009F10	Meet with AncientSphynxmon in \nShadow Hell!
-00009F3C	Training Menu! \nFight Antylamon!
-00009F60	Keep blazing forward! \nFight SuperStarmon!
-00009F8C	You're on fire!\nNext up is Sakuyamon!
-00009FB4	The last stage! \nAncientSphynxmon!
-0000A018	Mega Training Menu?!
-0000A030	Please test out the Training Menu \nI came up with in Shadow Hell!
-0000A074	A "Wild" Shadramon is required \nin the Farm.
-0000A0A4	Clearing 'Set your sights of the \nCertificate of Courage!' is required.
-0000A0EC	Talk to a "Carefree" Buraimon \nin the Farm.
-0000A118	Search for Chicchimon at \nProxy Island!
-0000A140	We're one big family! Search \nfor Chronomon Holy Mode!
-0000A178	There's four altogether? \nSearch for Yokomon!
-0000A1A8	There's still one left! \nSearch for Butenmon!
-0000A1D8	Report back to the Client Digimon \nin the Farm.
-0000A208	The big family gathering? \nChicchimon's family.
-0000A238	I'd like for you to gather \nmy family together in Proxy Island.
-0000A278	A "Carefree" Buraimon is required \nin the Farm.
-0000A2A8	Clearing 'Search for Chicchimon, \nwho's lost it's way!' required.
-0000A2EC	Talk to a "Carefree" WarGreymon \nin the Farm.
-0000A31C	Search out Dracmon at Graphics \nBoard Central!
-0000A34C	Look for both Dracmon and \nGrandracmon!
-0000A374	Report back to the Client Digimon \nin the Farm.
-0000A3A4	The final battle! Dracmon!
-0000A3C0	Dracmon's demeanor is a little \ndifferent than usual...
-0000A3F8	A "Carefree" WarGreymon is \nrequired in the Farm.
-0000A42C	Clearing 'This time for sure! \nDracmon!' required.
-0000A460	Talk to a "Cowardly" Lilithmon in \nthe Farm.
-0000A490	Investigate the rumors at \nChrome Mine!
-0000A4B8	What is going on? \nFollow Cherubimon Virtue!
-0000A4E8	Huuuuh?? Follow 'Cherubimon \nVirtue'??!
-0000A510	Report back to the Client Digimon \nin the Farm.
-0000A540	Unravel the mystery of the \nDopple-Digimon!
-0000A56C	A mysterious Dopple-Digimon has \nappeared at Chrome Mine... Scary.
-0000A5B0	A "Cowardly" Lilithmon is required \nin the Farm.
-0000A5E4	Talk to a "Selfish" Anubismon in \nthe Farm.
-0000A610	Search for a Gem Fragment at \nClass Desert!
-0000A63C	It's strangely eerie... Search for \na Golden Shard!
-0000A670	Where could they be? Showdown \nwith the culprit!
-0000A6A4	Report back to the Client Digimon \nin the Farm.
-0000A6D4	A Phantom? The \nGrave-Robbing culprit!
-0000A6FC	It's unforgivable! Please go \ncapture the culprit!
-0000A730	A "Selfish" Anubismon is required \nin the Farm.
-0000A760	Talk to a "Cowardly" MetalGarurumon \nin the Farm.
-0000A794	Fight! Talk to Chronamon at \nPalace Laboratory!
-0000A7C4	Report back to the Client Digimon \nin the Farm.
-0000A7F4	Sun and Moon's \nspecial training!
-0000A818	Apollomon and Dianamon \nwant to give us special training...
-0000A854	A "Cowardly" MetalGarurumon is \nrequired in the Farm.
-0000A88C	Talk to a "Modest" Ebemon in \nthe Farm.
-0000A8B4	Search for the DigiShip \nat Proxy Island.
-0000A8E0	Could there be other Tamers...? \nTalk with SlashAngemon!
-0000A91C	What is this fragment? \nTry asking Justimon about it!
-0000A954	Report back to the Client Digimon \nin the Farm.
-0000A984	The shooting star is \nactually a DigiShip?!
-0000A9B0	Check out the DigiShip-like object \nthat fell onto Proxy Island!
-0000A9F4	A "Modest" Ebemon is required \nin the Farm.
-0000AA20	Talk to a "Selfish" AncientIrismon \nin the Farm.
-0000AA94	Report back to the Client Digimon \nin the Farm.
-0000AAC4	... Could you get some Hot Spring \nWater at Chrome Mine for me?
-0000AB28	 \nSearch for the Bath Salt!
-0000AB44	Hand over the items to the Client \nDigimon in the Farm.
-0000AB7C	A great discovery! \nThe Chrome Hot Springs!
-0000ABA8	I want to enjoy the Chrome Mine \nHot Springs! Find them for me!
-0000ABE8	A "Selfish" AncientIrismon is \nrequired in the Farm.
-0000AC20	Talk to a "Wild" JumboGamemon \nin the Farm.
-0000AC84	The Digimon covered in sparkling \ngold! Continue onwards!
-0000ACC0	Keep going! \nFurther onwards!
-0000ACE0	Final Showdown with  \nthe Golden Digimon!
-0000AD0C	Report back to the Client Digimon \nin the Farm.
-0000AD3C	The desert legend of the Golden\nclad Digimon.
-0000AD6C	Investigate the Golden \nDigimon at Class Desert!
-0000ADA0	A "Wild" JumboGamemon is \nrequired in the Farm.
-0000ADD0	Talk to a "Cool" TigerVespamon \nin the Farm.
-0000AE00	Meet with MagnaAngemon at \nHeritage Cape!
-0000AE2C	Find Map Piece A somewhere \nin Pallet Amazon!
-0000AE5C	Search for Map Piece B at \nPalace Laboratory!
-0000AE8C	Look for Map Piece C at \nAngler Tunnel!
-0000AEB4	Seek out Map Piece D at \nProxy Island!
-0000AEDC	Hand over the collected Map Pieces \nto MagnaAngemon!
-0000AF14	Give the completed Digi World Map \nto the Client Digimon in the Farm!
-0000AF5C	Create a map by exploring \nthe world!
-0000AF84	I'd like to complete a map of all \nthe locations with water...
-0000AFC4	A "Cool" TigerVespamon is \nrequired in the Farm.
-0000AFF8	Talk to a "Wild" Rosemon Burst \nMode in the Farm.
-0000B02C	Fight the familiar trio in \nShadow Hell!
-0000B058	Fight the trio one by one! \nFirst, the young girl!
-0000B08C	Fight the trio one by one! \nNext, the leader!
-0000B0BC	Fight the trio one by one! \nLastly, the green one!
-0000B0F0	Report back to the Client in \nthe Farm.
-0000B118	Battles, battles \nand more battles!
-0000B13C	Do you dare to take on my \nchallenge?!
-0000B164	A "Wild" Rosemon BM is \nrequired in the Farm.
-0000B194	Clearing 'Mega Training Menu?!' \nfirst is required.
-0000B1C8	Clearing Legend Tamer Battle \nis required.
-0000B1F4	Talk to UlforceVeedramon \nin Yggdrasil Room.
-0000B224	Accept the trial at \nDigiBase Front!
-0000B24C	Search for the Blue Patch at \nPatch Prairie.
-0000B27C	Report back to UlforceVeedramon \nin Yggdrasil Room.
-0000B2B0	Password Quest:\nUlforceVeedramon!
-0000B2D4	Everything will be decided in \nan instant!
-0000B300	Have Blue USB.
-0000B310	Talk to Craniamon in Yggdrasil \nRoom.
-0000B338	Accept the trial being offered at \nDigiBase Front!
-0000B36C	Search for the Black Patch at \nNorth Cave.
-0000B398	Report back to Craniamon in \nYggdrasil Room.
-0000B3C8	Password Quest:\nCraniamon!
-0000B3E4	Victory is decided by the \nresilience of the body!
-0000B418	Have Black USB.
-0000B428	Talk to Examon in Yggdrasil Room.
-0000B44C	Accept the trial being offered at \nDigiBase Front!
-0000B480	Search for the Red Patch at \nLogin Mountain.
-0000B4B0	Report back to Examon in \nYggdrasil Room.
-0000B4DC	Password Quest:\nExamon!
-0000B4F4	A wide variety of attacks is \nnumber one!
-0000B520	Have Red USB.
-0000B530	Talk to Aegisdramon in \nYggdrasil Room.
-0000B558	Accept the trial being offered at \nthe DigiBase Front!
-0000B590	Search for the Yellow Patch at \nNorth Marine.
-0000B5C0	Report back to Aegisdramon \nin Yggdrasil Room.
-0000B5F0	Password Quest:\nAegisdramon!
-0000B610	Real strength lies simply in \nusing powerful attacks!
-0000B648	Have Yellow USB.
-0000BA30	Name
-0000BA38	Gender
-0000BA40	Location
-0000BA50	Tamer Points
-0000BA60	Tamer Rank
-0000BA6C	Quests Completed
-0000BA80	Total Tamer Points
-0000BA94	Digimon Collected
-0000BAA8	Quests Completed
-0000BABC	Digivolution Tree
-0000BAD0	Repairing used
-0000BAE0	Entered DigiLab
-0000BAF0	Performed Matching
-0000BB04	Times saved
-0000BB10	Times ran away
-0000BB20	ATK
-0000BB24	DEF
-0000BB28	SPD
-0000BB2C	ABI
-0000BB30	MAX LVL
-0000BB38	FND
-0000BB3C	Target
-0000BB44	Personality
-0000BB50	Type
-0000BB58	Attribute
-0000BB64	Weakness
-0000BB70	Level
-0000BB78	Stage
-0000BB80	Species
-0000BB88	Family
-0000BB90	Skill
-0000BB98	EXP Points
-0000BBA4	Next level
-0000BBB8	Trait 1
-0000BBC0	Trait 2
-0000BBC8	Trait 3
-0000BBD0	Trait 4
-0000BBD8	Support Skill
-0000BBE8	Skill
-0000BC04	Selected Skill
-0000BC14	Selected weapon
-0000BC24	Selected armor
-0000BC34	Selected ability
-0000BC48	Selected Item
-0000BC58	Selected Farm Goods
-0000BC6C	Selected Bug Plate
-0000BC80	Selected DigiPlate
-0000BC94	Selected Key Item
-0000BCA8	Current Equipment
-0000BCBC	Skill Name
-0000BCC8	Bag
-0000BCCC	Remaining
-0000BCD8	Amount
-0000BCE0	Current stats
-0000BCF0	Equipment
-0000BCFC	Attribute
-0000BD08	Range
-0000BD10	Power
-0000BD20	Type
-0000BD28	Level attained
-0000BD38	Rank
-0000BD40	Purchase Price
-0000BD50	Max Points
-0000BD5C	Top Score
-0000BD68	Evolution Tree
-0000BD78	Currently carrying none.
-0000BD94	Ongoing Effect
-0000BDA4	You cannot complete this \nDigimon's DigiPlate yet.
-0000BDD8	You have not accepted any Quests.
-0000BDFC	^0 Points
-0000BE08	Completion Rate
-0000BE18	Check Bug Plate
-0000BE28	Check DigiPlate
-0000BE38	Check Reward
-0000BE48	Re-sort
-0000BE50	DigiEgg Ranking
-0000BE60	     Made
-0000BE6C	    Max Size
-0000BE7C	List Order
-0000BE88	Matching criteria
-0000BE9C	Digimon Born
-0000BEAC	Digimon Encountered
-0000BEC0	Ally Digimon
-0000BED0	    No
-0000BED8	Scan Rate 
-0000BEE4	Save Information
-0000BEF8	           Save time
-0000BF10	    Play time
-0000BF20	Would you like to save your \ncurrent game?
-0000BF4C	Yes
-0000BFA8	Unable to save.
-0000BFB8	Menu
-0000BFC0	Digimon
-0000BFC8	Item
-0000BFD0	Quest
-0000BFD8	Digifarm
-0000BFE4	Tamer Info
-0000BFF0	DigiEgg Gallery
-0000C000	Digimon Gallery
-0000C010	Save
-0000C018	Select a menu option.
-0000C030	View information and edit the \narrangement of your Digimon
-0000C06C	Select an entry.
-0000C080	Select a skill you'd like to view or move.
-0000C0AC	Swaps the skill order.
-0000C0C4	Please select an equipment category. The strongest \nequipment can be auto-equipped.
-0000C118	Select the Weapon you'd like to equip.
-0000C140	Select the Armor you'd like to equip.
-0000C168	Select the Trait, Skill or Support Skill \nyou'd like to check.
-0000C1A8	Select the item category you'd like to use.
-0000C1D4	Select the item you'd like to use.
-0000C1F8	Select the Digimon you'd like to use it on.
-0000C224	View all weapons currently held.
-0000C248	View all Armor currently held.
-0000C268	View all Farm Goods currently held.
-0000C28C	View all Bug Plates currently held.
-0000C2B0	View all DigiPlates currently held.
-0000C2D4	View all Key Items currently held.
-0000C2F8	Current Quest information.
-0000C314	Select an option to check.
-0000C330	Select a DigiEgg.
-0000C344	Select a Digimon.
-0000C358	Select where to move this Digimon.
-0000C37C	Select a skill to check.
-0000C398	Close Menu
-0000C3A4	View Digimon information
-0000C3C0	Move Digimon
-0000C3D0	Change attack order
-0000C3E4	Equip Weapons
-0000C3F4	Equip Armor
-0000C400	Auto equip
-0000C40C	Remove all equipment
-0000C424	Change weapons
-0000C434	Change armor
-0000C444	Use Item
-0000C450	Sort by Digimon Number
-0000C468	Sort by Name
-0000C478	Sort by Species
-0000C488	Sort by Scan Rate
-0000C49C	Check move order
-0000C4B0	Strength
-0000C4BC	Skills
-0000C4C4	Equipment
-0000C4D0	Traits
-0000C4D8	Digivolution/Degeneration
-0000C4F4	Consumable Items
-0000C508	Weapons
-0000C510	Armor
-0000C518	Farm Goods
-0000C524	Bug Plates
-0000C530	DigiPlates
-0000C53C	Key Items
-0000C548	Tamer Information
-0000C55C	DigiEgg Gallery
-0000C56C	Digimon Gallery
-0000C57C	Owned Digimon
-0000C58C	Boy
-0000C590	Girl
-0000C59C	All Digimon
-0000C5B0	Profile
-0000C5B8	Scan information
-0000C5CC	DigiPlate information
-0000C5E4	View stats
-0000C5F0	Scan Data
-0000C5FC	Habitat
-0000C604	Befriended Tamers
-0000C618	Encountered
-0000C624	Wins
-0000C62C	Unknown
-0000C634	When the path is blocked by rock, \nuse this skill to crush it.
-0000C674	When the path is blocked by a tree, \nuse this skill to cut it.
-0000C6B4	When the path is blocked by ice, \nuse this skill to melt it.
-0000C6F4	Use this skill to dig a hole, \nyou can then go underground.
-0000C730	Use this skill to dive into the water, \nyou can then travel underwater.
-0000C778	Digimon
-0000C780	Farm Goods
-0000C78C	Terrain Board
-0000C79C	BGM Board
-0000C7A8	Recommended
-0000C7B4	Board level
-0000C7C8	There are Digimon on this Farm \nIsland.
-0000C7F0	Summary of Farm Goods set on \nthis Farm Island.
-0000C820	Terrain Board ^0's performance.
-0000C840	BGM Board ^0's performance.
-0000C85C	Amount of EXP gained from this \nFarm Island per day.
-0000C894	Unable to read data, please turn \noff the power and re-insert the \ngame cart.
-0000C8E4	Unable to write data, please turn \noff the power and re-insert the \ngame cart.
-0000C934	Unable to read data, please turn \noff the power and re-insert the \ngame cart.
-0000C984	Cannot trade a Digimon currently \nin the party.
-0000C9B4	Cannot trade a DigiEgg.
-0000C9CC	Cannot trade a Digimon currently \ntraining.
-0000C9F8	Cannot trade a Digimon currently \npart of a Quest.
-0000CA2C	Cannot trade a Digimon currently \nassigned a Task.
-0000CA60	Cannot send a party Digimon \ninto training.
-0000CA8C	Cannot send a DigiEgg into training.
-0000CAB4	You cannot send a currently \ntraining Digimon into training.
-0000CAF4	You cannot send a Digimon \ncurrently part of a Quest into \ntraining.
-0000CB3C	You cannot send a Digimon \ncurrently assigned a Task into \ntraining.
-0000CB84	Select the Digimon you'd like to lead in battle.\nOnly the first 3 Digimon in the party can participate.
-0000CBEC	Send to train.
-0000CBFC	Offer to trade.
-0000CC0C	Trade
-0000CC14	Your Digimon
-0000CC24	Partners Digimon
-0000CC38	Please wait a moment.
-0000CC50	Awaiting connection partners reply.
-0000CC74	Digimon trade cancelled.
-0000CC90	Digimon trade beginning.
-0000CCAC	Digimon sent to train.
-0000CCC4	Currently saving, please do not \nturn off the power.
-0000CCFC	Game saved.
-0000CD08	Unable to send a Digimon to train.
-0000CD2C	Digimon returned from training.
-0000CD4C	Trade complete.
-0000CD5C	Training cancelled.
-0000CD70	Return from training was cancelled.
-0000CD94	Trade ^0 for ^1, is that OK?
-0000CDB4	Yes
-0000CDBC	Continue the trade?
-0000CDD0	Yes
-0000CDD8	Send ^0 out to train?
-0000CDF0	Yes
-0000CDF8	^0 will return from ^1, is that OK?
-0000CE1C	Yes
-0000CE24	Communications will now end, \nis that OK?
-0000CE50	Yes
-0000CE88	Weapons apprenticeship
-0000CEA0	Weapons pupil
-0000CEB0	Weapons proficiency
-0000CEC4	Weapons initiation
-0000CED8	Techniques that require weapons.
-0000CEFC	Armor apprenticeship
-0000CF14	Armor pupil
-0000CF20	Armor proficiency
-0000CF34	Armor initiation
-0000CF48	Techniques that require armor.
-0000CF98	Weapon creation increases \nmaximum HP.
-0000CFC0	Weapon creation increases \nmaximum HP.
-0000CFE8	Weapon creation increases \nmaximum HP.
-0000D010	Weapon creation increases \nmaximum HP.
-0000D038	Weapon creation increases \nmaximum HP.
-0000D060	Armor creation increases \nmaximum MP.
-0000D088	Armor creation increases \nmaximum MP.
-0000D0B0	Armor creation increases\nmaximum MP.
-0000D0D8	Armor creation increases \nmaximum MP.
-0000D100	Armor creation increases \nmaximum MP.
-0000D1A8	HP Chip
-0000D1B0	HP Core Chip
-0000D1C0	MP Chip
-0000D1C8	MP Core Chip
-0000D1D8	Dumbbells
-0000D1E4	Attack Patch
-0000D1F4	Tiny Hammer
-0000D200	Barrier Shield
-0000D210	Speed Watch
-0000D21C	Speed Shoes
-0000D228	Petting gloves
-0000D238	Picture frame
-0000D248	Dragon Capsule
-0000D258	Mythical Supplement
-0000D26C	Animal Capsule
-0000D27C	Beast Supplement
-0000D290	Spirit Capsule
-0000D2A0	Angel Supplement
-0000D2B4	Darkness Capsule
-0000D2C8	Demon Supplement
-0000D2DC	Electric Capsule
-0000D2F0	Machine Supplement
-0000D304	Water Capsule
-0000D314	Aquatic Supplement
-0000D328	Sky Capsule
-0000D334	Bird Supplement
-0000D344	Insect Capsule
-0000D354	Bug Supplement
-0000D364	Grass Capsule
-0000D374	Plant Supplement
-0000D648	Received EXP raised by 25. \nMythical Digimon receive double.
-0000D688	Received EXP raised by 150. \nMythical Digimon receive double.
-0000D6C8	Received EXP raised by 25. \nBeast Digimon receive double.
-0000D704	Received EXP raised by 150.\nBeast Digimon receive double.
-0000D740	Received EXP raised by 25. \nAngel Digimon receive double.
-0000D77C	Received EXP raised by 150. \nAngel Digimon receive double.
-0000D7B8	Received EXP raised by 25. \nDemon Digimon receive double.
-0000D7F4	Received EXP raised by 150. \nDemon Digimon receive double.
-0000D830	Received EXP raised by 25. \nMachine Digimon receive double.
-0000D86C	Received EXP raised by 150. \nMachine Digimon receive double.
-0000D8AC	Received EXP raised by 25. \nAquatic Digimon receive double.
-0000D8E8	Received EXP raised by 150.\nAquatic Digimon receive double.
-0000D924	Received EXP raised by 25. \nBird Digimon receive double.
-0000D960	Received EXP raised by 150. \nBird Digimon receive double.
-0000D99C	Received EXP raised by 25. \nInsect Digimon receive double.
-0000D9D8	Received EXP raised by 150. \nInsect Digimon receive double.
-0000DA14	Received EXP raised by 25. \nPlant Digimon receive double.
-0000DA50	Received EXP raised by 150. \nPlant Digimon receive double.
+# MESPAK01: menu and system text, one page per screen; ids are <page>:<index>
+# <message id> TAB <text>.  Edit, then `make build`.  See tools/text_data.py and docs/text_system.md.
+0:0	That's the DigiBase! It's a place \nwe can rest and relax!
+0:1	To the right is Login Mountain, \nand to the left is Packet Coast!
+0:2	Next to Chip Forest is \nPatch Prairie.
+0:3	This port takes you to \nLabel Forest.
+0:4	Loop Swamp is connected to \nNorth Marine.
+0:5	There's a Mine connected to \nLogin Mountain!
+0:6	That's Pallet Amazon! It's the \nentrance to South Bridge.
+0:7	That's the DigiPort to Tamer Town.\nWhy don't you try out online play?
+0:8	Register Jungle is connected to \nLimit Valley.
+0:9	To the right is Palace Laboratory, \nand to the left is Limit Valley!
+0:10	That's the Port to Pixel Desert, \nwhich is connected to South Cave.
+0:11	You can go to a place called \nShadow Hell via South Cave!
+0:12	There's a large hole in GraBo Cave,\nleading to Wizard Temple.
+0:13	To the right is Task Canyon, \nand to the left is Access Glacier!
+0:14	There's a spring in GraBo Marine.\nYou can reach Angler Tunnel through it.
+0:15	It looks like there's a spring \nsomewhere in GraBo Marine!
+0:16	Angler Tunnel is connected to \nGraBo Marine.
+0:17	That's Wizard Temple! It's \nconnected to GraBo Marine.
+0:18	You can only reach Graphics Board \nCentral through this Port.
+0:19	There appears to be a large hole \nsomewhere in Risk Cave.
+0:20	There's a Port somewhere inside \nChrome Mine.
+0:21	It looks like there's a Port \nsomewhere in Class Desert.
+0:22	Where will you go?
+0:23	DigiPort
+0:24	Login Mountain Port
+0:25	Chip Forest Port
+0:26	Label Forest Port
+0:27	Loop Swamp Port
+0:28	Magnet Mine Port
+0:29	Pallet Amazon Port
+0:30	Tamer Town Port
+0:31	Register Jungle Port
+0:32	Limit Valley Port
+0:33	Pixel Desert Port
+0:34	Shadow Hell Port
+0:35	Task Canyon North Port
+0:36	Task Canyon South Port
+0:37	Thriller Ruins East Port
+0:38	Thriller Ruins West Port
+0:39	Access Glacier South Port
+0:40	Access Glacier North Port
+0:41	Proxy Island West Port
+0:42	Proxy Island East Port
+0:43	Angler Tunnel Port
+0:44	Wizard Temple Port
+0:45	Graphics Board Central Port
+0:46	Risk Factory Port
+0:47	Chrome Mine Port
+0:48	Class Desert Port
+0:49	East City Port
+0:50	West City Port
+0:51	???
+0:52	Residing Species
+0:53	Go to this Port?
+0:54	Let's go
+0:55	I changed my mind
+0:56	Where will you go?
+1:0	Player Name
+1:1	Nickname
+1:2	Farm Island Name
+1:3	Secret Password
+1:4	Friend Code
+1:5	There is a mistake in the Secret \nPassword. Please re-enter and \ntry again.
+1:6	Friend Code is incorrect.
+1:7	Finish entering Friend Code?
+1:8	Yes
+1:9	Not yet
+1:10	Is this correct?
+1:11	Yes
+1:12	I changed my mind
+1:13	The Protagonist's name is
+1:14	Their nickname is
+1:15	The Farm Island name is
+1:16	The Secret Password is
+1:17	The Friend Code is
+1:18	New
+1:19	Continue
+1:20	Wi-Fi Connection
+1:21	Back
+1:22	Attention!
+1:23	Starting a new game will
+1:24	reset the Wi-Fi settings!
+1:25	PUSH START BUTTON!
+1:26	Are you a boy?\nOr are you a girl?
+1:27	So you're a girl,\nand your name is ^P?
+1:28	Yes
+1:29	No
+1:30	So you're a boy,\nand your name is ^P?
+1:31	Shuu
+1:32	Kizuna
+1:33	You've chosen the nickname\n ^1, is that OK?
+1:34	So you're a ^1.\nIs your name ^0?
+1:35	boy
+1:36	girl
+1:37	Friends name
+1:38	７０３０７９９１
+1:39	０２６１９０２０
+1:40	８２６０７９９１
+1:41	１９９７０６２８
+1:42	２００６０６１５
+1:43	２００７０３２９
+1:44	９ＰＴ８４ｆｈ３
+1:45	３Ｋ４ｕｒ８８Ｕ
+1:46	ｏＵＢＢ１８ｍ４
+1:47	４ＲＦＧＨＪＫ４
+1:48	ｈｙＵＫＨＩＵ９
+1:49	Ｄｏｉｊ４９２ｂ
+2:0	Buy Items
+2:1	  Buy Equipment
+2:2	Buy Consumable Items
+2:3	Close Menu
+2:4	Sell Items
+2:5	  Sell Equipment
+2:6	Sell Consumable Items
+2:7	Sell Farm Goods
+2:8	Sell Bug Plates
+2:9	Buy this Farm Island for 30000 Bit?
+2:10	Buy
+2:11	Don't buy
+2:12	You bought 1 Farm Island.\nPlease give the Island a name.
+2:13	You don't have enough Bits.
+2:14	You already have 4 Farm Islands, \nyou cannot buy more.
+2:15	Install ^0 Terrain?
+2:16	Yes, it's good.
+2:17	No, choose again.
+2:18	^0 has been installed.
+2:19	Install ^0 Farm Island BGM Board?
+2:20	Are you done shopping?
+2:21	Yes
+2:22	Not yet
+2:23	Select the category
+2:24	Select the category
+2:25	Select the category
+2:26	Select the Equipment you'd like to buy.
+2:27	Select the Consumable Item you'd like to buy.
+2:28	Select the Farm Goods you'd like to buy.
+2:29	Select the Repairing Tool you'd like to buy.
+2:30	Select the Equipment you'd like to sell.
+2:31	Select the Consumable item you'd like to sell.
+2:32	Select the Farm Goods you'd like \nto sell.
+2:33	Select the Bug Plate you'd like \nto sell.
+2:34	, how many will you buy?
+2:35	Is there anything else?
+2:36	Will you buy^1x ^0?
+2:37	You bought ^1x ^0.
+2:38	You don't have enough Bits, \nyou cannot buy this.
+2:39	You already have 99 of that item, \nyou cannot buy more.
+2:40	You already have 99 of that, \nyou cannot buy more.
+2:41	You already have 9 of that Farm \nGoods, you cannot buy more.
+2:42	You already own that Repairing\nTool, you can't buy it again.
+2:43	, how many will you sell?
+2:44	Sell ^1x ^0?
+2:45	Sell
+2:46	Don't sell
+2:47	You sold ^1x ^0.
+2:48	You do not have enough to sell.
+2:49	Choose a Terrain Board to install.
+2:50	Choose a BGM Board to install.
+2:51	Select the Terrain Board you'd \nlike to buy.
+2:52	Select the BGM Board you'd like \nto buy.
+2:53	Select the category.
+2:54	Buy a Terrain Board
+2:55	Buy a BGM Board
+2:56	Ｌｖ０
+2:57	Ｌｖ１
+2:58	Ｌｖ２
+2:59	Ｌｖ３
+2:60	Ｌｖ４
+2:61	Ｌｖ５
+2:62	Ｌｖ６
+2:63	Ｌｖ７
+2:64	Ｌｖ８
+2:65	Ｌｖ９
+2:66	MAX
+2:67	Will you buy ^0 ^1?
+2:68	You bought ^0 ^1.
+2:69	This Terrain Board is at max level, \nyou cannot buy any more.
+2:70	This BGM Board is at max level, \nyou cannot buy any more.
+2:71	Sell an item.
+2:72	Buy an item.
+2:73	     Buy Goods
+2:74	  Buy Island
+2:75	  Renovate Island
+2:76	       Buy Tools
+2:77	Currently carrying none.
+2:78	Bought ^0.
+2:79	Added ^0 to Key Items.
+2:80	None
+2:81	Max HP
+2:82	Max MP
+2:83	ATK
+2:84	DEF
+2:85	SPD
+2:86	Mythical EXP
+2:87	Beast EXP
+2:88	Angel EXP
+2:89	Demon EXP
+2:90	Aquatic EXP
+2:91	Machine EXP
+2:92	Bird EXP
+2:93	Insect EXP
+2:94	Plant EXP
+2:95	FND
+2:96	Bit
+2:97	Weapon Creation
+2:98	Armor Creation
+3:0	DigiPort
+3:1	Motherboard Continent
+3:2	Graphics Board Continent
+3:3	Heritage Cape
+3:4	Patch Prairie
+3:5	Packet Coast
+3:6	Login Mountain
+3:7	Chip Forest
+3:8	Label Forest
+3:9	Loop Swamp
+3:10	Magnet Mine
+3:11	Pallet Amazon
+3:12	Register Jungle
+3:13	Limit Valley
+3:14	Palace Laboratory
+3:15	Pixel Desert
+3:16	Shadow Hell
+3:17	Task Canyon
+3:18	Thriller Ruins
+3:19	Access Glacier
+3:20	Proxy Island
+3:21	Graphics Board Central
+3:22	Wizard Temple
+3:23	Angler Tunnel
+3:24	Risk Factory
+3:25	Chrome Mine
+3:26	Class Desert
+3:27	North Marine
+3:28	North Cave
+3:29	South Cave
+3:30	Graphics Board Cave
+3:31	Graphics Board Marine
+3:32	Risk Cave
+3:33	Entrance Room
+3:34	Private Room
+3:35	Yggdrasil Room
+3:36	Digibase Front
+3:37	Tamer Town
+3:38	Union Room
+3:39	East City
+3:40	East Shop
+3:41	East Leader Room
+3:42	South City
+3:43	South Leader Room
+3:44	West City
+3:45	West Leader Room
+3:46	West Shop
+3:47	North City
+3:48	North Leader Room
+3:49	Central Shop
+3:50	Colosseum Lobby
+3:51	Audience Gallery
+3:52	Battle Stage
+3:53	Digibase Port
+3:54	Login Mountain Port
+3:55	Chip Forest Port
+3:56	Label Forest Port
+3:57	Loop Swamp Port
+3:58	Magnet Mine Port
+3:59	Pallet Amazon Port
+3:60	Tamer Town Port
+3:61	Register Jungle Port
+3:62	Limit Valley Port
+3:63	Pixel Desert Port
+3:64	Shadow Hell Port
+3:65	Task Canyon North Port
+3:66	Task Canyon South Port
+3:67	Thriller Ruins East Port
+3:68	Thriller Ruins West Port
+3:69	Access Glacier South Port
+3:70	Access Glacier North Port
+3:71	Proxy Island West Port
+3:72	Proxy Island East Port
+3:73	Angler Tunnel Port
+3:74	Wizard Temple Port
+3:75	Graphics Board Central Port
+3:76	Risk Factory Port
+3:77	Chrome Mine Port
+3:78	Class Desert Port
+4:0	^0 is\nhunkering down!
+4:1	^0 is confused!
+4:2	^0 has fallen asleep!
+4:3	^0 has become nonsensical!
+4:4	 Attempting to escape...
+4:5	...
+4:6	....
+4:7	.....
+4:8	 Escape failed!
+4:9	 Escape successful!
+4:10	Attack
+4:11	Guard
+4:12	Item
+4:13	Move
+4:14	Auto
+4:15	Escape
+4:16	Change
+4:17	^0 is shivering \nand can't move!
+4:18	^0 can't hear your order!
+4:19	Switch to a Digimon \nthat can fight.
+4:20	^0's Offense has\nreturned to normal!
+4:21	^0's Defense has\nreturned to normal!
+4:22	^0's Speed has\nreturned to normal!
+4:23	^0 stopped shivering!
+4:24	^0 returned to its senses!
+4:25	^0 woke up!
+4:26	^0 shook off the poison!
+4:27	^0 ran away!
+4:28	^0's counter disappeared!
+4:29	No space for the new skill,\nreplace an old one?
+4:30	Yes
+4:31	No
+4:32	Are you finished?
+4:33	Yes
+4:34	No
+4:35	Give up
+4:36	^0 has \nbecome stunned!
+5:0	Check Quest PC?
+5:1	Check
+5:2	Don't check
+5:3	Turn off Quest PC?
+5:4	Yes
+5:5	No
+5:6	Accept Quest
+5:7	 Rewards
+5:8	Conditions
+5:9	Close
+5:10	Abandon current quest \nto accept this quest?
+5:11	Yes
+5:12	No
+5:13	An abandoned quest has\nto be restarted, is that okay?
+5:14	That's fine
+5:15	I changed my mind
+5:16	You accepted a new Quest.
+5:17	You accepted a new Quest.
+5:18	You have already accepted this \nQuest, will you quit?
+5:19	Quit
+5:20	Don't quit
+5:21	If you quit, you will have to restart \nfrom the beginning, is that okay?
+5:22	Quit
+5:23	Don't quit
+5:24	You quit this Quest.
+5:25	You have already completed this \nQuest.
+5:26	You have not accepted this \nQuest yet.
+5:27	Bit
+5:28	Tamer Points
+5:29	Consumable Items
+5:30	Weapons
+5:31	Armor
+5:32	Farm Goods
+5:33	DigiPlates
+5:34	Bug Plates
+5:35	Key Items
+5:36	The client Digimon is currently \nbusy, you cannot accept this \nquest.
+6:0	Close DigiReport?
+6:1	Close
+6:2	Don't close
+6:3	Party
+6:4	DigiBank
+6:5	Expedition Team
+6:6	All Digimon
+6:7	Group
+6:8	Level
+6:9	Species
+6:10	Name
+6:11	Sorting Options
+6:12	Sort by Group
+6:13	Sort by Level
+6:14	Sort by Species
+6:15	Sort by Name
+6:16	Close Menu
+6:17	Move Digimon
+6:18	Check your Digimon's Information
+6:19	Convert into Scan Data
+6:20	Erase Data
+6:21	Cancel training
+6:22	Cannot move a Digimon that is \ntraining.
+6:23	Cannot remove the last Digimon \nfrom the party.
+6:24	Cannot move a Quest client \nDigimon.
+6:25	Cannot move a Digimon that is \ncurrently assigned a Task.
+6:26	Cannot move a DigiEgg into the \nparty.
+6:27	Cannot add a DigiEgg to the \nExpedition Party.
+6:28	Digimon is already in the DigiBank.
+6:29	Cannot move within the same \nFarm Island.
+6:30	Cannot exchange a Digimon that \nis currently training.
+6:31	Digimon is already in the Party.
+6:32	Cannot exchange a Party Digimon \nfor a DigiEgg.
+6:33	Cannot move within the same \nFarm Island.
+6:34	Cannot move a currently training \nDigimon into the Party.
+6:35	Cannot exchange Quest Client \nDigimon.
+6:36	Cannot exchange a Digimon \ncurrently assigned a Task.
+6:37	Digimon is already in the \nExpedition Party.
+6:38	Cannot move a currently training \nDigimon into the Party.
+6:39	Cannot exchange an Expedition \nParty Digimon for a DigiEgg.
+6:40	Move this Digimon?
+6:41	Move
+6:42	Don't move
+6:43	This Digimon's equipment will be \nremoved, is this OK?
+6:44	Yes
+6:45	I changed my mind
+6:46	Digimon was moved.
+6:47	Finished moving Digimon?
+6:48	I'm done
+6:49	Wait
+6:50	All Farms
+6:51	Erase DigiEgg? \n「^0」
+6:52	Erase
+6:53	Don't erase
+6:54	DigiEgg will be erased, is that OK?
+6:55	You will not be able to recover the \nDigiEgg, are you absolutely sure?
+6:56	DigiEgg erased. \n「^0」
+6:57	Cannot convert Quest Client \nDigimon to Scan Data.
+6:58	Cannot convert Digimon assigned \na Task to Scan Data.
+6:59	Cannot convert Party Digimon to \nScan Data.
+6:60	Convert ^0 to \nScan Data?
+6:61	Convert
+6:62	Don't convert
+6:63	Digimon will be converted, \nis that OK?
+6:64	You will not be able to recover \nthe Digimon, are you sure?
+6:65	\n^0 was converted to \nScan Data. \n
+6:66	Training will be cancelled, \nis that OK?
+6:67	Friends Digimon will be returned, \nis that OK?
+6:68	Their training results will also be \ncancelled, is that OK?
+6:69	Training cancelled! Friend’s Digimon \nwas returned.
+6:70	Cannot match DigiEgg.
+6:71	Match 「^0」 with　「^1」?
+6:72	This is fine
+6:73	I changed my mind
+6:74	EXP obtained in 1d:
+6:75	Varies (Battle)
+6:76	^0 EXP
+6:77	Varies (Expedition)
+6:78	None
+7:0	Mythical
+7:1	Beast
+7:2	Angel
+7:3	Demon
+7:4	Water
+7:5	Machine
+7:6	Bird
+7:7	Insect
+7:8	Plant
+7:9	Purchase Price
+7:10	Selling Price
+7:11	On hand
+7:12	Remaining
+7:13	On hand
+7:14	Equipment
+7:15	All Digimon
+7:16	Ongoing Effect
+7:17	Max Points
+7:18	Maximum Grade
+7:19	 Points
+7:20	Evolution Tree
+7:21	EXP
+7:22	Auto
+7:23	Digimon
+7:24	Farm Goods
+7:25	Terrain Board
+7:26	BGM Board
+7:27	Body
+7:28	Amount
+7:29	Ｌｖ
+7:30	Attribute
+7:31	Effect
+7:32	Category
+7:33	Range
+7:34	MP
+7:35	Level attained
+7:36	Attack
+7:37	Support
+7:38	Recover
+7:39	Selected Equipment
+7:40	Selected Consumable Item
+7:41	Selected Farm Goods
+7:42	Selected Bug Plate
+7:43	Evolution Tree Name
+7:44	Amount of EXP attained per day
+7:45	Selected Repairing Tool
+7:46	Selected Farm Island
+7:47	Selected Skill
+7:48	Selected DigiPlate
+7:49	Farm Goods used for training
+7:50	Equipment created
+7:51	Maximum HP
+7:52	ATK
+7:53	DEF
+7:54	SPD
+7:55	FND
+7:56	EXP Points
+7:57	Maximum MP
+7:58	Equipment found
+7:59	Consumables found
+7:60	Bug Plates found
+7:61	Did not create anything
+7:62	Did not find anything
+7:63	Digimon's Bonds
+7:64	Thankful feelings
+7:65	Small discovery
+7:66	Exciting discovery
+7:67	Treasure discovered
+7:68	Completion level
+7:69	Learnable Skills
+7:70	Learned Skills
+7:71	Power
+7:72	Range
+7:73	MP
+7:74	Choose a skill to master. \nThe listed skill will be forgotten.
+7:75	Choose a skill to replace.
+7:76	There is nothing to display.
+7:77	You have no Digimon here.
+8:0	Using Repairing Tools, you can restore a DigiPlate.
+8:1	Set a DigiPlate in the Evolution Tree.
+8:2	View a Digimon's Evolution Tree.
+8:3	Digimon will be created using the accumulated scan data.
+8:4	Digivolve or Degenerate a Digimon.\u0020
+8:5	Select two Digimon, one will be used\nto power up the other one.\n
+8:6	Return to the Entrance?
+8:7	Yes
+8:8	No
+8:9	Choose a Digimon to DigiConvert.
+8:10	    No.
+8:11	Scan Rate
+8:12	List Order
+8:13	Sort by Scan Rate
+8:14	Sort by Digimon Number
+8:15	Sort by Name
+8:16	Sort by Attribute
+8:17	Close
+8:18	Cannot befriend any more Digimon.
+8:19	Cannot set the DigiPlate into \nthe Evolution Tree.
+8:20	Need at least 100% Scan Data \nto convert a Digimon.
+8:21	Perform DigiConvert?
+8:22	Yes
+8:23	Let me reconsider
+8:24	^0's nickname will be ^1, is that OK?
+8:25	That's good
+8:26	Let me reconsider
+8:27	Please select a Digimon to digivolve or degenerate.
+8:28	A DigiEgg cannot Digivolve.
+8:29	A Digimon currently involved in a \nQuest cannot be Digivolved.
+8:30	A Digimon that is currently \ntraining cannot be Digivolved.
+8:31	A Digimon that is currently training \ncannot be Digivolved.
+8:32	A Digimon currently assigned a \nTask cannot be Digivolved.
+8:33	A Digimon that is currently on an \nExpedition cannot be Digivolved.
+8:34	Digivolution Conditions
+8:35	????????
+8:36	Check Digimon Information
+8:37	Digivolve selected Digimon
+8:38	Degenerate selected Digimon
+8:39	Digivolve this Digimon?
+8:40	Digivolve
+8:41	Let me reconsider
+8:42	Degenerate this Digimon?
+8:43	Degenerate
+8:44	Let me reconsider
+8:45	If you Digivolve this Digimon, its \nequipment will be removed, is that OK?
+8:46	That's fine
+8:47	Wait
+8:48	If you degenerate this Digimon, its \nequipment will be removed, is that OK?
+8:49	That's fine
+8:50	Wait
+8:51	Select a Bug Plate
+8:52	Manual Repairing
+8:53	Auto Repairing
+8:54	Currently carrying none.
+8:55	In order to Load a Digimon, you need at \nleast 2 Digimon.
+8:56	Select the Main Digimon to power up \nwith Digimon Load.
+8:57	Select the Sub Digimon to use to power up with \nDigimon Load.
+8:58	You have selected this Digimon \nas the Main Digimon.
+8:59	You cannot choose a Party Digimon \nto be a Sub Digimon.
+8:60	Activate Digimon Load?\n^0 x ^1
+8:61	Yes
+8:62	No
+8:63	You will lose the Sub Digimon if \nyou proceed, is that OK?
+8:64	That's fine
+8:65	Wait
+8:66	Performed Digimon Load.\n^0 x ^1
+8:67	You cannot Digimon Load a \nDigimon without 100% Friendship.
+8:68	You cannot Digimon Load a \nDigiEgg.
+8:69	You cannot Digimon Load a Quest \nClient Digimon.
+8:70	You cannot Digimon Load a \nDigimon currently training.
+8:71	You cannot Digimon Load a \nDigimon currently assigned a Task.
+8:72	Main Digimon
+8:73	Sub Digimon
+8:74	Select a DigiPlate.
+8:75	Select an Evolution Tree.
+8:76	^0 was revived!
+8:77	~F3~C1^0~F-~C- was revived!
+8:78	^0 was set!
+9:0	DigiConvert!
+9:1	^0 Digivolves to
+9:2	^0  Degenerates to
+9:3	^0 Digimon
+9:4	^0 was born!
+9:5	^0!
+10:0	Play using wireless communications.
+10:1	Play using Nintendo WFC.
+10:2	Battle against a player's Digimon.
+10:3	Create DigiEgg by matching Digimon.
+10:4	Trade Digimon with another player.
+10:5	Send Digimon to connected player for training.
+10:6	Call back a Digimon that is away training.
+10:7	Face off against friends Digimon.
+10:8	Face off against a strangers \nDigimon.
+10:9	Meet with a friends Digimon and \ncreate a DigiEgg.
+10:10	Meet with a strangers Digimon and \ncreate a DigiEgg.
+10:11	Leave the Connection Lobby?
+10:12	Yes
+10:13	Not yet
+10:14	Are you OK with these settings?
+10:15	Yes, they're good.
+10:16	No, let me re-enter.
+10:17	In order to use the Connection Lobby,\nyou need to save first. Save the game?
+10:18	Save
+10:19	I changed my mind
+10:20	DS Wireless Communication is \nunable to occur.
+10:21	An error has occurred. Please turn \noff the power and retry.
+10:22	Searching for a link partner...
+10:23	Waiting for a link partner...
+10:24	'^0' has been found! Will you begin \nthe connection?
+10:25	Yes, connect.
+10:26	No, let me re-try.
+10:27	Awaiting partners reply, \nplease wait.
+10:28	Awaiting partners decision, \nplease wait.
+10:29	Please wait.
+10:30	Connection Error!\nConnection has been terminated.
+10:31	Connection Error!\nConnection with partner has failed.
+10:32	The partner has disconnected, \nconnection will now end.
+10:33	End DS Wireless Communications?
+10:34	Yes, finish.
+10:35	No, not yet.
+10:36	^0「s Information.\n\nTamer Rank: ^1\nPlay Time: ^2:^3:^4\nTamer Points: ^5\nMatching No: ^6\nBattles Won: ^7\nBattles Lost: ^8
+10:37	Wi-Fi Connection Settings\nFriend Settings\nChange Tamer Name\nReturn to Title
+10:38	This game has no save data.
+10:39	Return to title screen?
+10:40	Yes, return.
+10:41	No, not yet.
+10:42	Confirm Friend Code\nCheck Friend List\nAdd Friend\nReturn
+10:43	Trade via Wireless Communication\nEnter Friend Code\nReturn
+10:44	'^0'\nChange Tamer name?
+10:45	Tamer name will be '^0', is that OK?
+10:46	You did not change Tamer name.
+10:47	Yes
+10:48	No
+10:49	Without a Wi-Fi connection, your \nFriend Code will not be visible.\n\nWould you like to set up a Wi-Fi \nConnection?
+10:50	Your Friend Code.\n'^0'
+10:51	'^0'
+10:52	Delete friend
+10:53	Close menu
+10:54	Add '^0' to Friend List?
+10:55	Yes, add friend.
+10:56	No, don't add.
+10:57	Did not add friend.
+10:58	Sending your friend information to \n'^0'...
+10:59	'^0' was successfully added to \nyour Friend List!
+10:60	'^0' has already been registered.
+10:61	Failed to add friend.
+10:62	No friends registered.
+10:63	'^0' will be erased! \nOnce erased, it will be gone forever! \nAre you absolutely sure?
+10:64	Yes, erase it.
+10:65	No, let me reconsider.
+10:66	'^0' was erased!
+10:67	That is your Friend Code.
+10:68	Friend Code incorrect.
+10:69	Friend Code is already registered.
+10:70	Please enter friend's name.
+10:71	A new Friend was added to the \nFriend List!
+10:72	You cannot add any more friends! \nIn order to add a new friend, \nyou must first delete one.
+10:73	Give up adding a new Friend Code?
+10:74	Yes, give up.
+10:75	No, don't give up.
+10:76	Challenge this member to a battle?
+10:77	Yes, challenge.
+10:78	No, find another.
+10:79	Sending Entry Data。。。\nPlease wait。。。
+10:80	No holding back！ \nFight on at full power！
+10:81	Only hold back a little。。。\nWill it be enough, I wonder。。。
+10:82	Hold back quite a lot。。。\nI won「t lose easily！
+10:83	Completely hold back strength。。。\nThis is also part of training！
+10:84	Fight with this handicap?
+10:85	Yes, thats fine.
+10:86	No, let me re-choose.
+10:87	^0
+10:88	ＷＩＮ　　^1
+10:89	ＬＯＳＥ　^2
+10:90	Challenge '^0' to another match?
+10:91	Yes, challenge again.
+10:92	No, end communications.
+10:93	A match has been found!
+10:94	A match was unable to be found. \nEnding communications.
+10:95	Moving to ^0「s \nFarm Island.
+10:96	Arrived at ^0「s Farm Island!
+10:97	You cannot choose yet.
+10:98	Friend has not been registered in \nFriend List.
+10:99	There is no Farm, Digimon \nMatching cannot occur.
+10:100	There are no Digimon in the Farm, \nDigimon Matching cannot occur.
+10:101	There are no Digimon in the Farm \nthat can be Matched, Digimon \nMatching cannot occur.
+10:102	There are no Digimon that can \nbe traded.
+10:103	There are no Digimon that can \nbe trained.
+10:104	There are too many Digimon, \nyou cannot receive partners \nDigimon.
+10:105	There is a chance the main Wi-Fi \nuser's information will disappear. \nPlease confirm settings in the \nWi-Fi Connection settings before \nattempting to connect.
+10:106	Connect to Wi-Fi Connection?
+10:107	Wi-Fi Connection will use the \nsystem's pre-set Wi-Fi settings. \nKeep system Wi-Fi settings and \nproceed to Wi-Fi Connection?
+10:108	System User's Wi-Fi settings \nhave been saved to the DS Card. \nPlease use these Wi-Fi connection \nsettings from now own.
+10:109	The Wi-Fi system user data does \nnot match the DS Cart, Wi-Fi \nconnection cannot occur.
+10:110	Update the Wi-Fi user settings \nsaved to the DS cart?\n\nIf you update the Wi-Fi user \nsettings, the Connection data \nyou have used until this point \nwill be lost.
+10:111	Connected to Wi-Fi Connection, \nUser Information will be updated.\n\nAre you sure about this?
+10:112	Connecting to Wi-Fi, please wait.
+10:113	You cannot use your current \nTamer Name during Wi-Fi \nConnection. Please change your \nTamer Name.
+10:114	You will be disconnected from \nWi-Fi, is that OK?
+10:115	Disconnecting from Wi-Fi.
+10:116	Disconnected from Wi-Fi.
+10:117	Yes
+10:118	No
+10:119	Unable to connect to Wi-Fi. \nPlease view the guidebook for \nmore details.\n\nError code: ^0
+10:120	Wi-Fi connection is currently full, \nservice will be disconnected.\nPlease wait a while and try again.\n\nError Code: ^0
+10:121	Due to being unused for a long \nperiod of time, your Wi-Fi \nconnection ID was deleted. \nPlease view the guidebook for \nmore details.\n\nError Code: ^0
+10:122	This softwares Wi-Fi connection \nservice has come to an end.\nThank you for playing.\n\nError Code: ^0
+10:123	Unable to find access point. \nPlease move closer to access \npoint and try again.\n\nError Code: ^0
+10:124	Unable to find a connectable \naccess point.\nPlease check Wi-Fi settings \nbefore re-trying.\n\nError Code: ^0
+10:125	Unable to connect to the access \npoint as it is currently full. \nPlease wait a while and try again.\n\nError Code: ^0
+10:126	Unable to connect to Wi-Fi. \nPlease check your Wi-Fi settings \nbefore re-trying.\n\nError Code: ^0
+10:127	No reply received from Player. \nPlayer may have disconnected from\nWi-Fi, or may not be registered \nto Friend List.\n\nError Code: ^0
+10:128	No reply received from Player.\n\nError Code: ^0
+10:129	No reply from Player.\n\nError Code: ^0
+10:130	A communication error has \noccurred.\n\nError Code: ^0
+10:131	Download failed.\n\nError Code: ^0
+10:132	An error has occurred. Unable \nto use Wi-Fi connection. \nPlease turn off the power and \ntry again.\n\nError Code: ^0
+10:133	A connection error has occurred.
+10:134	Connection partner has been lost.
+10:135	Friend has not been registered in \nFriend List.
+10:136	Unable to find a Matching partner.
+10:137	Friend list was recorded.\n\nYou must provide friends with \nyour new Friend Code.
+10:138	Searching for Partner...
+10:139	Searching for Partner...
+10:140	Partner found!
+10:141	Please wait.
+10:142	Waiting for reply from partner.
+10:143	Digimon trading has been cancelled.
+10:144	Trading Digimon.
+10:145	Sent ^0 to ^1's for training.
+10:146	Cannot remove Digimon from \ntraining at ^0's.
+10:147	Digimon has returned from training \nat ^0's.
+10:148	Trading complete.
+10:149	Digimon training has been cancelled.
+10:150	Return from training has been \ncancelled.
+10:151	Connection ended.
+10:152	Connection ended.
+10:153	Connection ended.
+10:154	Digimon trading had ended.
+11:0	Select a Digimon for Matching. \nYou can confirm by checking the Digimon List.
+11:1	^0's Farm Islands.\nPlease select the Farm Island \nyou would like to visit.
+11:2	Exit Matching Digimon?
+11:3	Match ^1 and ^2?
+11:4	Exit Matching Digimon?
+11:5	Yes
+11:6	Exit
+11:7	Exit
+11:8	Don't exit
+11:9	Choose another
+11:10	Don't exit
+11:11	ATK
+11:12	DEF
+11:13	SPD
+11:14	Brains
+11:15	Max Level
+11:16	FND
+11:17	Traits
+11:18	Personality
+11:19	Type
+11:20	Resistance
+11:21	Weakness
+11:22	Level
+11:23	Stage
+11:24	Species
+11:25	Family
+11:26	Skill
+11:27	EXP Points
+11:28	Next level
+11:29	ＥＸＰ
+11:30	Close Menu
+11:31	Menu
+11:32	View own DigiEgg Record.
+11:33	View own Digimon List.
+11:34	Perform Matching
+11:35	View Family Tree
+11:36	View Stats
+11:37	List Order
+11:38	Sort by Group
+11:39	Sort by Level
+11:40	Sort by Species
+11:41	Sort by Name
+11:42	Present Digimon
+11:43	2nd generation Digimon
+11:44	3rd generation Digimon
+11:45	Tamer
+11:46	You cannot perform Matching with \na DigiEgg.
+11:47	Group
+11:48	Currently saving。。。 \nPlease do not turn off the power。。。
+11:49	Save complete!
+11:50	Disconnecting from Wi-Fi.
+11:51	Disconnected from Wi-Fi.
+11:52	Digimon
+11:53	Goods
+11:54	Terrain Board
+11:55	BGM Board
+11:56	Recommended
+11:57	Cannot perform Matching with \ncurrently training Digimon.
+11:58	Currently have too many Digimon, \nplease decrease the number of \nDigimon.
+11:59	Cannot perform Matching with \ncurrently training Digimon.
+11:60	Select a Digimon for Matching.
+12:0	Talk to Tanemon in Yggdrasil Room.
+12:1	Search for the Goods at \nChip Forest.
+12:2	Return the Goods to Tanemon in \nYggdrasil Room ♪
+12:3	Tanemon's Important \nLost Goods
+12:4	Search Chip Forest for the lost \nFarm Goods!
+12:5	There are no conditions required \nto accept this Quest.
+12:6	Talk to Gomamon in Yggdrasil Room.
+12:7	Talk to Palmon in Level Forest!
+12:8	Use a Skill and find a Leafy Branch!
+12:9	Report back to Gomamon in \nYggdrasil Room.
+12:10	Gomamon's Test \nof Strength.
+12:11	When you use a Skill, then I'll \nconsider you a true Tamer!
+12:12	There are no conditions required \nto accept this Quest.
+12:13	Talk to Agumon in Yggdrasil Room.
+12:14	Talk to Armadillomon at \nLogin Mountain.
+12:15	Deliver this Lunchbox to Wormmon \nin Magnet Mine.
+12:16	Give these Handmade Cookies to \nAgumon in Yggdrasil Room.
+12:17	A Digging Digimon and \nAgumon's Lunchbox.
+12:18	Please deliver this Lunchbox to \nWormmon in Magnet Mine!
+12:19	There are no conditions required to \naccept this Quest.
+12:20	Talk to Lunamon in Yggdrasil Room.
+12:21	Talk to Kamemon at Packet Coast.
+12:22	Visit Ebidramon in Loop Swamp.
+12:23	Report to Lunamon in \nYggdrasil Room.
+12:24	A mysterious shadow in \nLoop Swamp?!
+12:25	Please investigate the moving \nshadow in Loop Swamp.
+12:26	There are no conditions required to \naccept this Quest.
+12:27	Talk to a "Carefree" Agumon in \nthe Farm.
+12:28	Lecture Dracmon at Packet Coast!
+12:29	Report to the Client Digimon in \nthe Farm.
+12:30	Need help with Dracmon!
+12:31	Dracmon is such a bully, please \ndo something about it.
+12:32	A "Carefree" Agumon is required \nin the Farm.
+12:33	Talk to a "Modest" Keramon in \nthe Farm.
+12:34	Hand over the card to Tanemon in \nPacket Coast.
+12:35	One more! Hand over the card to \nKokuwamon.
+12:36	Report to the Client Digimon in \nthe Farm.
+12:37	Introducing yourself to \nthe local Digimon.
+12:38	Hand out Business Cards to \n2 different Digimon.
+12:39	A "Modest" Keramon is required \nin the Farm.
+12:40	Talk to a "Carefree" Patamon in \nthe Farm.
+12:41	Explain the situation to Biyomon \nin Level Forest.
+12:42	Report to the Client Digimon in \nthe Farm.
+12:43	Patamon and Biyomon's \nflying match?!
+12:44	Go meet Biyomon in Patamon's \nplace.
+12:45	A "Carefree" Patamon is required \nin the Farm.
+12:46	Talk to a "Modest" Gabumon in \nthe Farm.
+12:47	Search for a DigiFlower at \nLogin Mountain!
+12:48	Report to the client Digimon in \nthe Farm.
+12:49	Gabumon's Impressive Gift!?
+12:50	Bring back a blooming flower from \nLogin Mountain.
+12:51	You must complete 4 quests, first.
+12:52	A "Modest" Gabumon is required in \nthe Farm.
+12:53	Talk to a "Cowardly" Gotsumon in \nthe Farm.
+12:54	Search for a DigiStone at \nMagnet Mine.
+12:55	Hand over the DigiStone to the \nClient in the Farm!
+12:56	Power-up! \nGotsumon's DigiStone!
+12:57	If you could... go find a DigiStone \nat Magnet Mine...
+12:58	You must complete 4 quests, first.
+12:59	A "Cowardly" Gotsumon is required \nin the Farm.
+12:60	Talk to a "Cowardly" Hawkmon in \nthe Farm.
+12:61	Are they OK? Search for \nChicchimon at Loop Swamp.
+12:62	Report to the client Digimon \nin the Farm.
+12:63	Search for lost Chicchimon
+12:64	Chicchimon has become lost! \nCan you find them?
+12:65	You must complete 4 quests, first.
+12:66	A "Cowardly" Hawkmon is required \nin the Farm.
+12:67	Talk to a "Modest" Kamemon in \nthe Farm.
+12:68	Search for the pair at Magnet Mine.
+12:69	Gotta save Dorumon! \nPersuade Hookmon!
+12:70	Report to the Client Digimon in \nthe Farm.
+12:71	The missing duo of friends
+12:72	The pair have yet to return from \nMagnet Mine...
+12:73	You must complete 4 quests, first.
+12:74	A "Modest" Kamemon is required \nin the Farm.
+12:75	Talk to a "Wild" Kokuwamon in \nthe Farm.
+12:76	Find and talk to Lalamon in \nChip Forest.
+12:77	It looks delicious...♪ \nGo find a Sap Branch!
+12:78	Return to Lalamon and give them \nthe Sap Branch!
+12:79	Hand over the Striking Sap to the \nClient Digimon at the farm.
+12:80	Lalamon's special \nStriking Sap!
+12:81	I want to eat Lalamon's homemade \nStriking Sap!
+12:82	You must complete 4 quests, first.
+12:83	A "Wild" Kokuwamon is required in \nthe Farm.
+12:84	Talk to a "Modest" Palmon in \nthe Farm.
+12:85	Sparkling♪ Search for the \nBeauty Shampoo at Level Forest.
+12:86	Hand over the Beauty Shampoo to \nthe Client Digimon at the Farm.
+12:87	The Beauty Shampoo that \neveryone desires?
+12:88	Could you go find the \nBeauty Shampoo for me?
+12:89	You must complete 4 quests, first.
+12:90	A "Modest" Palmon is required in \nthe Farm.
+12:91	Talk to Tokomon in Yggdrasil Room.
+12:92	Challenge Ookuwamon to a battle \nat Login Mountain!
+12:93	Report to Tokomon in \nYggdrasil Room.
+12:94	Defeat the one blocking\nLogin Mountain!
+12:95	Please defeat Ookuwamon at \nLogin Mountain!
+12:96	There are no conditions required \nto accept this Quest.
+12:97	Talk to Birdramon in \nYggdrasil Room.
+12:98	Meet with Aquillamon at \nLogin Mountain!
+12:99	Give the Friendship Medal to \nBirdramon in Yggdrasil Room.
+12:100	Rival or friend?
+12:101	Test my rival, Aquillamon's \nstrength for me!
+12:102	There are no conditions required to \naccept this Quest.
+12:103	Talk to Ogremon in Yggdrasil Room.
+12:104	Hear the details from Tentomon in \nPixel Desert.
+12:105	Search out a Golden Apple, born \nfrom the sands of the desert!
+12:106	Brush the sand off the Apple \nfor Tentomon!
+12:107	Deliver the apple to Ogremon \nin Yggdrasil Room.
+12:108	Desert Apple Discovery \nOperation?
+12:109	I want to try the Golden Apple \nhidden in Pixel Desert!
+12:110	There are no conditions required \nto accept this Quest.
+12:111	Talk to Salamon in Yggdrasil Room.
+12:112	Talk to Salamon again, at \nShadow Hell.
+12:113	Defeat Cyberdramon and obtain \na Courage Piece!
+12:114	Defeat MetalGreymon and get \nanother Courage Piece!
+12:115	Defeat Volcanomon and get the \nlast Courage Piece!
+12:116	Hand over the Courage Piece to \nSalamon at Yggdrasil Room!
+12:117	Set your sights at the \nCertificate of Courage!
+12:118	Please... help me out in collecting \nthe Courage Pieces!
+12:119	There are no conditions required to \naccept this Quest.
+12:120	Talk to a "Carefree" Greymon in \nthe Farm.
+12:121	Search for Dracmon at \nPalette Amazon!
+12:122	How suspicious... Search for the \nPurple Stone.
+12:123	Hand over the Purple Stone to \nDracmon.
+12:124	Report to the client Digimon in \nthe Farm.
+12:125	Once again, it's Dracmon!
+12:126	I've picked another fight with \nDracmon, it seems.
+12:127	A "Carefree" Greymon is required \nin the Farm.
+12:128	Clearing 'A request for Dracmon!' \nfirst is required.
+12:129	Talk to a "Carefree" Wizardmon \nin the Farm.
+12:130	Hand over the ??? Medicine to \nAgumon at Register Jungle.
+12:131	This medicine is super suss... \nGive it to Patamon, too.
+12:132	I don't know anything about this. \nDon't forget to give it to Calumon!
+12:133	Report to the client Digimon in \nthe Farm.
+12:134	Wizardmon's Mysterious \nMedicine??
+12:135	I want to test the medicine I made.\nCan you find 3 Digimon to test it on?
+12:136	A "Carefree" Wizardmon is \nrequired in the Farm.
+12:137	Talk to a "Wild" Angemon in \nthe Farm.
+12:138	Explain the situation to \nYatagaramon at Login Mountain.
+12:139	I don't really get it, but go find \nthe DigiPower X in the meantime♪
+12:140	Hand over the DigiPower X to the \nClient Digimon in the Farm.
+12:141	A message from \nYatagaramon
+12:142	I broke our promise to train \ntogether! What do I do now?!
+12:143	A "Wild" Angemon is required in \nthe Farm.
+12:144	Talk to a "Modest" Kyubimon in \nthe Farm.
+12:145	Search for the Kyubi Tails, lost \nsomewhere in Register Jungle!
+12:146	But how did I lose them... \nPlease find one more for me!
+12:147	Hand the Kyubi Tails over to the \nClient Digimon in the Farm.
+12:148	They've disappeared? \nSearch for the Kyubi Tails!
+12:149	My Kyubi Tails have disappeared, \nplease search for them.
+12:150	A "Modest" Kyubimon is required \nin the Farm.
+12:151	Talk to a "Wild" Tankmon in \nthe Farm.
+12:152	Take the Tracks back from \nMatadormon at Pixel Desert!
+12:153	What's that?? Try asking \nQuillinmon about it?
+12:154	Hmmm?? Better go back to \nMatadormon!
+12:155	Return the Caterpillar Tracks to \nthe Client Digimon in the Farm.
+12:156	Tankmon's Treads? \nReturn the Caterpillar Tracks!
+12:157	My Caterpillar Tracks have been \nstolen! Please get them back!
+12:158	A "Wild" Tankmon is required in \nthe Farm.
+12:159	Talk to a "Cool" Peckmon in \nthe Farm.
+12:160	Search for a Crest Feather at \nLimit Valley!
+12:161	It'd be great if I can make it♪ \nGo find a Silk Cloth, too!
+12:162	Deliver the Hat Materials to the \nClient Digimon in the Farm.
+12:163	The Hat from Peckmon's \ngreat store
+12:164	Could you search for Hat Materials \nat Limit Valley?
+12:165	A "Cool" Peckmon is required in \nthe Farm.
+12:166	Talk to a "Selfish" Coelamon in \nthe Farm.
+12:167	Search for some Lava Drink at \nShadow Hell for me!
+12:168	Deliver the Lava Drink to the \nClient Digimon in the Farm.
+12:169	Extreme! Bang! \nLava Drink!
+12:170	Bring me some Lava Drink from \nShadow Hell!
+12:171	You must complete 10 quests, \nfirst.
+12:172	A "Selfish" Coelamon is required in \nthe Farm.
+12:173	Talk to a "Selfish" Dokugumon in \nthe Farm.
+12:174	...Find the Diet Fruit somewhere \nin Palace Laboratory!
+12:175	Deliver the Diet Fruit to the \nClient Digimon in the Farm.
+12:176	I want to become beautiful! \nDokugumon's Diet.
+12:177	Search for the Dietary Fruit in \nPalace Laboratory!
+12:178	You must complete 10 quests, \nfirst.
+12:179	A "Selfish" Dokugumon is required \nin the Farm.
+12:180	Talk to a "Cool" Ninjamon in \nthe Farm.
+12:181	A special training course with \nDeputymon at Limit Valley!
+12:182	Great work♪ Report back to the \nClient Digimon in the Farm.
+12:183	Deputymon's quick draw \nspecial training course!
+12:184	Could you take my place as \nDeputymon's training partner?
+12:185	You must complete 10 quests, \nfirst.
+12:186	A "Cool" Ninjamon is required \nin the Farm.
+12:187	Talk to LadyDevimon in \nYggdrasil Room.
+12:188	Inform Myotismon at \nWizard Temple.
+12:189	LadyDevimon has arrived, find \nthem at Wizard Temple.
+12:190	This is terrible! Stop LadyDevimon!
+12:191	Talk to LadyDevimon in \nYggdrasil Room.
+12:192	LadyDevimon's \nMaiden Heart?!
+12:193	I want to know how he feels! \nCould you please tell him?!
+12:194	There are no conditions required \nto accept this Quest.
+12:195	Talk to Karatenmon in \nYggdrasil Room.
+12:196	Ask Shurimon at Angler Tunnel \nabout the Recipe.
+12:197	Search out Piedmon! Will they \nreturn the Recipe?
+12:198	Return the Recipe to Shurimon♪
+12:199	Report back to Karatenmon in \nYggdrasil Room.
+12:200	Secret Training! \nTake back the scroll!
+12:201	Our precious scroll has been stolen!
+12:202	There are no conditions required \nto accept this Quest.
+12:203	Talk to Andromon in \nYggdrasil Room.
+12:204	Persuade Gigimon at Angler Tunnel!
+12:205	Puttmon in Angler Tunnel also \nneeds persuading!
+12:206	Check if the pair have made up.
+12:207	Report back to Andromon in \nYggdrasil Room.
+12:208	The adorable pairs \nbig fight?!
+12:209	Could you please break up \nPuttmon and Gigimon's fight?
+12:210	There are no conditions \nrequired to accept this Quest.
+12:211	Talk to EXTyrannomon in \nYggdrasil Room.
+12:212	Hand over the letter to \nMonzaemon at Task Canyon!
+12:213	Give the letter to Pandamon \nat Task Canyon.
+12:214	...Deliver the letter to Monzaemon \nat Task Canyon.
+12:215	Enough already! Present this letter \nto Pandamon!
+12:216	Again?! Bring this letter to \nMonzaemon!
+12:217	...R-report back to EXTyrannomon \nin Yggdrasil Room.
+12:218	What's the important \nmatter? The three's letter.
+12:219	I'd like to find out the contents \nof the letter I accidently lost.
+12:220	There are no conditions required \nto accept this Quest.
+12:221	Talk to a "Carefree" MetalGreymon \nin the Farm.
+12:222	Capture Dracmon at \nAccess Glacier!
+12:223	Jeez! Capture Dracmon once again!
+12:224	Report back to the Client Digimon \nin the Farm.
+12:225	This time for sure! \nDracmon!
+12:226	This guy sure is persistent!
+12:227	A "Carefree" MetalGreymon is \nrequired in the Farm.
+12:228	Clearing 'Once again, \nit's Dracmon!' first is required.
+12:229	Talk to a "Selfish" Lucemon FM \nin the Farm.
+12:230	It's freezing! Go find some \nIce Shavings at Access Glacier!
+12:231	I'd also like to try some!♪ \nSearch for a Giant Iceberg!
+12:232	Bring the ingredients for \nShaved Ice to the Client Digimon.
+12:233	Making Shaved Ice from a \nGiant Iceberg?!
+12:234	I want to try Shaved Ice made \nfrom the ice at Access Glacier!
+12:235	A "Selfish" Lucemon FM is \nrequired in the Farm.
+12:236	Talk to a "Cowardly" Piximon in \nthe Farm.
+12:237	Find a Ruby Ring at Wizard Temple!
+12:238	Will it shine once polished? \nTry find an Onyx Ring, too!
+12:239	This one is my favourite! \nSearch for a Diamond Ring!
+12:240	Hand over the three Rings to \nthe Client Digimon in the Farm.
+12:241	Find the three Rings!
+12:242	Excuse me... I'd like you to find \nthree Rings for me...
+12:243	You must complete 15 quests, \nfirst.
+12:244	A "Cowardly" Piximon is required \nin the Farm.
+12:245	Talk to a "Cool" WereGarurumon \nin the Farm.
+12:246	Hmmm... You've gotta capture \nthat fake at Thriller Ruins!
+12:247	We were mistaken! This time for \nsure, you'll catch them!
+12:248	Report back to the Client Digimon \nin the Farm.
+12:249	The search for the fake \nWereGarurumon?!
+12:250	It seems a fake me has appeared \nat Thriller Ruins... Could you check?
+12:251	You must complete 15 quests, \nfirst.
+12:252	A "Cool" WereGarurumon is \nrequired in the Farm.
+12:253	Talk to a "Cool" MetalMamemon \nin the Farm.
+12:254	Try asking Beelzemon in \nAngler Tunnel.
+12:255	Search for Beelzemon's Shotgun! \nCan you find it??
+12:256	You did it! Return the Shotgun \nto Beelzemon.
+12:257	Report back to the Client Digimon \nin the Farm.
+12:258	The Shotgun that\nBeelzemon longs for!
+12:259	Return the Shotgun to Beelzemon, \nwaiting in Angler Tunnel.
+12:260	A "Cool" MetalMamemon is \nrequired in the Farm.
+12:261	Talk to a "Modest" Laylamon \nin the Farm.
+12:262	Bring back some Beauty Soap \nfrom Task Canyon!
+12:263	Treatment ingredients? \nSearch for some Red Soap.
+12:264	Deliver the Red Soap to Lilymon♪
+12:265	Deliver the Beauty Soap to the \nClient Digimon in the Farm!
+12:266	The Beauty Soap that\neveryone desires?
+12:267	Could you please bring back some \nBeauty Soap from Task Canyon?
+12:268	A "Modest" Laylamon is required \nin the Farm.
+12:269	Clearing 'The Beauty Shampoo \nthat everyone desires?' required.
+12:270	Talk to a "Selfish" Mermaidmon \nin the Farm.
+12:271	Talk to Mummymon at \nGraphics Board Central.
+12:272	Hand over the letter to the \nClient Digimon in the Farm.
+12:273	Sending a reply! \nMermaidmon's feelings!
+12:274	I'd like to reply to Mummymon \nat Graphics Board Central.
+12:275	You must complete 15 quests first.
+12:276	A "Selfish" Mermaidmon is \nrequired in the Farm.
+12:277	Talk to a "Wild" Shadramon in \nthe Farm.
+12:278	Meet with AncientSphynxmon in \nShadow Hell!
+12:279	Training Menu! \nFight Antylamon!
+12:280	Keep blazing forward! \nFight SuperStarmon!
+12:281	You're on fire!\nNext up is Sakuyamon!
+12:282	The last stage! \nAncientSphynxmon!
+12:283	Job well done! Report back to \nthe Client Digimon in the Farm♪
+12:284	Mega Training Menu?!
+12:285	Please test out the Training Menu \nI came up with in Shadow Hell!
+12:286	A "Wild" Shadramon is required \nin the Farm.
+12:287	Clearing 'Set your sights of the \nCertificate of Courage!' is required.
+12:288	Talk to a "Carefree" Buraimon \nin the Farm.
+12:289	Search for Chicchimon at \nProxy Island!
+12:290	We're one big family! Search \nfor Chronomon Holy Mode!
+12:291	There's four altogether? \nSearch for Yokomon!
+12:292	There's still one left! \nSearch for Butenmon!
+12:293	Report back to the Client Digimon \nin the Farm.
+12:294	The big family gathering? \nChicchimon's family.
+12:295	I'd like for you to gather \nmy family together in Proxy Island.
+12:296	A "Carefree" Buraimon is required \nin the Farm.
+12:297	Clearing 'Search for Chicchimon, \nwho's lost it's way!' required.
+12:298	Talk to a "Carefree" WarGreymon \nin the Farm.
+12:299	Search out Dracmon at Graphics \nBoard Central!
+12:300	Look for both Dracmon and \nGrandracmon!
+12:301	Report back to the Client Digimon \nin the Farm.
+12:302	The final battle! Dracmon!
+12:303	Dracmon's demeanor is a little \ndifferent than usual...
+12:304	A "Carefree" WarGreymon is \nrequired in the Farm.
+12:305	Clearing 'This time for sure! \nDracmon!' required.
+12:306	Talk to a "Cowardly" Lilithmon in \nthe Farm.
+12:307	Investigate the rumors at \nChrome Mine!
+12:308	What is going on? \nFollow Cherubimon Virtue!
+12:309	Huuuuh?? Follow 'Cherubimon \nVirtue'??!
+12:310	Report back to the Client Digimon \nin the Farm.
+12:311	Unravel the mystery of the \nDopple-Digimon!
+12:312	A mysterious Dopple-Digimon has \nappeared at Chrome Mine... Scary.
+12:313	A "Cowardly" Lilithmon is required \nin the Farm.
+12:314	Talk to a "Selfish" Anubismon in \nthe Farm.
+12:315	Search for a Gem Fragment at \nClass Desert!
+12:316	It's strangely eerie... Search for \na Golden Shard!
+12:317	Where could they be? Showdown \nwith the culprit!
+12:318	Report back to the Client Digimon \nin the Farm.
+12:319	A Phantom? The \nGrave-Robbing culprit!
+12:320	It's unforgivable! Please go \ncapture the culprit!
+12:321	A "Selfish" Anubismon is required \nin the Farm.
+12:322	Talk to a "Cowardly" MetalGarurumon \nin the Farm.
+12:323	Fight! Talk to Chronamon at \nPalace Laboratory!
+12:324	Report back to the Client Digimon \nin the Farm.
+12:325	Sun and Moon's \nspecial training!
+12:326	Apollomon and Dianamon \nwant to give us special training...
+12:327	A "Cowardly" MetalGarurumon is \nrequired in the Farm.
+12:328	Talk to a "Modest" Ebemon in \nthe Farm.
+12:329	Search for the DigiShip \nat Proxy Island.
+12:330	Could there be other Tamers...? \nTalk with SlashAngemon!
+12:331	What is this fragment? \nTry asking Justimon about it!
+12:332	Report back to the Client Digimon \nin the Farm.
+12:333	The shooting star is \nactually a DigiShip?!
+12:334	Check out the DigiShip-like object \nthat fell onto Proxy Island!
+12:335	A "Modest" Ebemon is required \nin the Farm.
+12:336	Talk to a "Selfish" AncientIrismon \nin the Farm.
+12:337	How wonderful♪bb Search for the \nHot Springs at Chrome Mine♪
+12:338	Report back to the Client Digimon \nin the Farm.
+12:339	... Could you get some Hot Spring \nWater at Chrome Mine for me?
+12:340	The direction of that lovely scent♪ \nSearch for the Bath Salt!
+12:341	Hand over the items to the Client \nDigimon in the Farm.
+12:342	A great discovery! \nThe Chrome Hot Springs!
+12:343	I want to enjoy the Chrome Mine \nHot Springs! Find them for me!
+12:344	A "Selfish" AncientIrismon is \nrequired in the Farm.
+12:345	Talk to a "Wild" JumboGamemon \nin the Farm.
+12:346	How exciting♪ Investigate the \nlegend of Class Desert!
+12:347	The Digimon covered in sparkling \ngold! Continue onwards!
+12:348	Keep going! \nFurther onwards!
+12:349	Final Showdown with  \nthe Golden Digimon!
+12:350	Report back to the Client Digimon \nin the Farm.
+12:351	The desert legend of the Golden\nclad Digimon.
+12:352	Investigate the Golden \nDigimon at Class Desert!
+12:353	A "Wild" JumboGamemon is \nrequired in the Farm.
+12:354	Talk to a "Cool" TigerVespamon \nin the Farm.
+12:355	Meet with MagnaAngemon at \nHeritage Cape!
+12:356	Find Map Piece A somewhere \nin Pallet Amazon!
+12:357	Search for Map Piece B at \nPalace Laboratory!
+12:358	Look for Map Piece C at \nAngler Tunnel!
+12:359	Seek out Map Piece D at \nProxy Island!
+12:360	Hand over the collected Map Pieces \nto MagnaAngemon!
+12:361	Give the completed Digi World Map \nto the Client Digimon in the Farm!
+12:362	Create a map by exploring \nthe world!
+12:363	I'd like to complete a map of all \nthe locations with water...
+12:364	A "Cool" TigerVespamon is \nrequired in the Farm.
+12:365	Talk to a "Wild" Rosemon Burst \nMode in the Farm.
+12:366	Fight the familiar trio in \nShadow Hell!
+12:367	Fight the trio one by one! \nFirst, the young girl!
+12:368	Fight the trio one by one! \nNext, the leader!
+12:369	Fight the trio one by one! \nLastly, the green one!
+12:370	Report back to the Client in \nthe Farm.
+12:371	Battles, battles \nand more battles!
+12:372	Do you dare to take on my \nchallenge?!
+12:373	A "Wild" Rosemon BM is \nrequired in the Farm.
+12:374	Clearing 'Mega Training Menu?!' \nfirst is required.
+12:375	Clearing Legend Tamer Battle \nis required.
+12:376	Talk to UlforceVeedramon \nin Yggdrasil Room.
+12:377	Accept the trial at \nDigiBase Front!
+12:378	Search for the Blue Patch at \nPatch Prairie.
+12:379	Report back to UlforceVeedramon \nin Yggdrasil Room.
+12:380	Password Quest:\nUlforceVeedramon!
+12:381	Everything will be decided in \nan instant!
+12:382	Have Blue USB.
+12:383	Talk to Craniamon in Yggdrasil \nRoom.
+12:384	Accept the trial being offered at \nDigiBase Front!
+12:385	Search for the Black Patch at \nNorth Cave.
+12:386	Report back to Craniamon in \nYggdrasil Room.
+12:387	Password Quest:\nCraniamon!
+12:388	Victory is decided by the \nresilience of the body!
+12:389	Have Black USB.
+12:390	Talk to Examon in Yggdrasil Room.
+12:391	Accept the trial being offered at \nDigiBase Front!
+12:392	Search for the Red Patch at \nLogin Mountain.
+12:393	Report back to Examon in \nYggdrasil Room.
+12:394	Password Quest:\nExamon!
+12:395	A wide variety of attacks is \nnumber one!
+12:396	Have Red USB.
+12:397	Talk to Aegisdramon in \nYggdrasil Room.
+12:398	Accept the trial being offered at \nthe DigiBase Front!
+12:399	Search for the Yellow Patch at \nNorth Marine.
+12:400	Report back to Aegisdramon \nin Yggdrasil Room.
+12:401	Password Quest:\nAegisdramon!
+12:402	Real strength lies simply in \nusing powerful attacks!
+12:403	Have Yellow USB.
+13:0	Name
+13:1	Gender
+13:2	Location
+13:3	￡
+13:4	Tamer Points
+13:5	Tamer Rank
+13:6	Quests Completed
+13:7	Total Tamer Points
+13:8	Digimon Collected
+13:9	Quests Completed
+13:10	Digivolution Tree
+13:11	Repairing used
+13:12	Entered DigiLab
+13:13	Performed Matching
+13:14	Times saved
+13:15	Times ran away
+13:16	ATK
+13:17	DEF
+13:18	SPD
+13:19	ABI
+13:20	MAX LVL
+13:21	FND
+13:22	Target
+13:23	Personality
+13:24	Type
+13:25	Attribute
+13:26	Weakness
+13:27	Level
+13:28	Stage
+13:29	Species
+13:30	Family
+13:31	Skill
+13:32	EXP Points
+13:33	Next level
+13:34	ＥＸＰ
+13:35	Trait 1
+13:36	Trait 2
+13:37	Trait 3
+13:38	Trait 4
+13:39	Support Skill
+13:40	Skill
+13:41	ＨＰ
+13:42	ＭＰ
+13:43	^0
+13:44	Selected Skill
+13:45	Selected weapon
+13:46	Selected armor
+13:47	Selected ability
+13:48	Selected Item
+13:49	Selected Farm Goods
+13:50	Selected Bug Plate
+13:51	Selected DigiPlate
+13:52	Selected Key Item
+13:53	Current Equipment
+13:54	Skill Name
+13:55	Bag
+13:56	Remaining
+13:57	Amount
+13:58	Current stats
+13:59	Equipment
+13:60	Attribute
+13:61	Range
+13:62	Power
+13:63	ＭＰ
+13:64	Type
+13:65	Level attained
+13:66	Rank
+13:67	Purchase Price
+13:68	Max Points
+13:69	Top Score
+13:70	Evolution Tree
+13:71	Currently carrying none.
+13:72	Ongoing Effect
+13:73	You cannot complete this \nDigimon's DigiPlate yet.
+13:74	You have not accepted any Quests.
+13:75	^0 Points
+13:76	Completion Rate
+13:77	Check Bug Plate
+13:78	Check DigiPlate
+13:79	Check Reward
+13:80	Re-sort
+13:81	DigiEgg Ranking
+13:82	     Made
+13:83	    Max Size
+13:84	List Order
+13:85	Matching criteria
+13:86	Digimon Born
+13:87	Digimon Encountered
+13:88	Ally Digimon
+13:89	    No
+13:90	Scan Rate\u0020
+13:91	Save Information
+13:92	           Save time
+13:93	    Play time
+13:94	Would you like to save your \ncurrent game?
+13:95	Yes
+13:96	No
+13:97	Saving。。。\nPlease  do  not  turn  off  the  power。。。
+13:98	You saved your game！
+13:99	Unable to save.
+13:100	Menu
+13:101	Digimon
+13:102	Item
+13:103	Quest
+13:104	Digifarm
+13:105	Tamer Info
+13:106	DigiEgg Gallery
+13:107	Digimon Gallery
+13:108	Save
+13:109	Select a menu option.
+13:110	View information and edit the \narrangement of your Digimon
+13:111	Select an entry.
+13:112	Select a skill you'd like to view or move.
+13:113	Swaps the skill order.
+13:114	Please select an equipment category. The strongest \nequipment can be auto-equipped.
+13:115	Select the Weapon you'd like to equip.
+13:116	Select the Armor you'd like to equip.
+13:117	Select the Trait, Skill or Support Skill \nyou'd like to check.
+13:118	Select the item category you'd like to use.
+13:119	Select the item you'd like to use.
+13:120	Select the Digimon you'd like to use it on.
+13:121	View all weapons currently held.
+13:122	View all Armor currently held.
+13:123	View all Farm Goods currently held.
+13:124	View all Bug Plates currently held.
+13:125	View all DigiPlates currently held.
+13:126	View all Key Items currently held.
+13:127	Current Quest information.
+13:128	Select an option to check.
+13:129	Select a DigiEgg.
+13:130	Select a Digimon.
+13:131	Select where to move this Digimon.
+13:132	Select a skill to check.
+13:133	Close Menu
+13:134	View Digimon information
+13:135	Move Digimon
+13:136	Change attack order
+13:137	Equip Weapons
+13:138	Equip Armor
+13:139	Auto equip
+13:140	Remove all equipment
+13:141	Change weapons
+13:142	Change armor
+13:143	Use Item
+13:144	Sort by Digimon Number
+13:145	Sort by Name
+13:146	Sort by Species
+13:147	Sort by Scan Rate
+13:148	Check move order
+13:149	Strength
+13:150	Skills
+13:151	Equipment
+13:152	Traits
+13:153	Digivolution/Degeneration
+13:154	Consumable Items
+13:155	Weapons
+13:156	Armor
+13:157	Farm Goods
+13:158	Bug Plates
+13:159	DigiPlates
+13:160	Key Items
+13:161	Tamer Information
+13:162	DigiEgg Gallery
+13:163	Digimon Gallery
+13:164	Owned Digimon
+13:165	Boy
+13:166	Girl
+13:167	No
+13:168	All Digimon
+13:169	ｂｉｔ
+13:170	Profile
+13:171	Scan information
+13:172	DigiPlate information
+13:173	View stats
+13:174	Scan Data
+13:175	Habitat
+13:176	Befriended Tamers
+13:177	Encountered
+13:178	Wins
+13:179	Unknown
+13:180	When the path is blocked by rock, \nuse this skill to crush it.
+13:181	When the path is blocked by a tree, \nuse this skill to cut it.
+13:182	When the path is blocked by ice, \nuse this skill to melt it.
+13:183	Use this skill to dig a hole, \nyou can then go underground.
+13:184	Use this skill to dive into the water, \nyou can then travel underwater.
+13:185	Digimon
+13:186	Farm Goods
+13:187	Terrain Board
+13:188	BGM Board
+13:189	Recommended
+13:190	Board level
+13:191	ＭＡＸ
+13:192	There are Digimon on this Farm \nIsland.
+13:193	Summary of Farm Goods set on \nthis Farm Island.
+13:194	Terrain Board ^0's performance.
+13:195	BGM Board ^0's performance.
+13:196	Amount of EXP gained from this \nFarm Island per day.
+13:197	Unable to read data, please turn \noff the power and re-insert the \ngame cart.
+13:198	Unable to write data, please turn \noff the power and re-insert the \ngame cart.
+13:199	Unable to read data, please turn \noff the power and re-insert the \ngame cart.
+13:200	Cannot trade a Digimon currently \nin the party.
+13:201	Cannot trade a DigiEgg.
+13:202	Cannot trade a Digimon currently \ntraining.
+13:203	Cannot trade a Digimon currently \npart of a Quest.
+13:204	Cannot trade a Digimon currently \nassigned a Task.
+13:205	Cannot send a party Digimon \ninto training.
+13:206	Cannot send a DigiEgg into training.
+13:207	You cannot send a currently \ntraining Digimon into training.
+13:208	You cannot send a Digimon \ncurrently part of a Quest into \ntraining.
+13:209	You cannot send a Digimon \ncurrently assigned a Task into \ntraining.
+13:210	Select the Digimon you'd like to lead in battle.\nOnly the first 3 Digimon in the party can participate.
+13:211	Send to train.
+13:212	Offer to trade.
+13:213	Trade
+13:214	Your Digimon
+13:215	Partners Digimon
+13:216	Please wait a moment.
+13:217	Awaiting connection partners reply.
+13:218	Digimon trade cancelled.
+13:219	Digimon trade beginning.
+13:220	Digimon sent to train.
+13:221	Currently saving, please do not \nturn off the power.
+13:222	Game saved.
+13:223	Unable to send a Digimon to train.
+13:224	Digimon returned from training.
+13:225	Trade complete.
+13:226	Training cancelled.
+13:227	Return from training was cancelled.
+13:228	Trade ^0 for ^1, is that OK?
+13:229	Yes
+13:230	No
+13:231	Continue the trade?
+13:232	Yes
+13:233	No
+13:234	Send ^0 out to train?
+13:235	Yes
+13:236	No
+13:237	^0 will return from ^1, is that OK?
+13:238	Yes
+13:239	No
+13:240	Communications will now end, \nis that OK?
+13:241	Yes
+13:242	No
+14:0	Weapons apprenticeship
+14:1	Weapons pupil
+14:2	Weapons proficiency
+14:3	Weapons initiation
+14:4	Techniques that require weapons.
+14:5	Armor apprenticeship
+14:6	Armor pupil
+14:7	Armor proficiency
+14:8	Armor initiation
+14:9	Techniques that require armor.
+15:0	Weapon creation increases \nmaximum HP.
+15:1	Weapon creation increases \nmaximum HP.
+15:2	Weapon creation increases \nmaximum HP.
+15:3	Weapon creation increases \nmaximum HP.
+15:4	Weapon creation increases \nmaximum HP.
+15:5	Armor creation increases \nmaximum MP.
+15:6	Armor creation increases \nmaximum MP.
+15:7	Armor creation increases\nmaximum MP.
+15:8	Armor creation increases \nmaximum MP.
+15:9	Armor creation increases \nmaximum MP.
+16:0	HP Chip
+16:1	HP Core Chip
+16:2	MP Chip
+16:3	MP Core Chip
+16:4	Dumbbells
+16:5	Attack Patch
+16:6	Tiny Hammer
+16:7	Barrier Shield
+16:8	Speed Watch
+16:9	Speed Shoes
+16:10	Petting gloves
+16:11	Picture frame
+16:12	Dragon Capsule
+16:13	Mythical Supplement
+16:14	Animal Capsule
+16:15	Beast Supplement
+16:16	Spirit Capsule
+16:17	Angel Supplement
+16:18	Darkness Capsule
+16:19	Demon Supplement
+16:20	Electric Capsule
+16:21	Machine Supplement
+16:22	Water Capsule
+16:23	Aquatic Supplement
+16:24	Sky Capsule
+16:25	Bird Supplement
+16:26	Insect Capsule
+16:27	Bug Supplement
+16:28	Grass Capsule
+16:29	Plant Supplement
+17:0	Maximum HP raised by 5.\n(～5,000 until MAX)
+17:1	Maximum HP raised by 20.\n(～9,999 until MAX)
+17:2	Maximum MP raised by 5.\n(～5,000 until MAX)
+17:3	Maximum MP raised by 20.\n(～9,999 until MAX)
+17:4	Maximum Attack raised by 1.\n(～500 until MAX)
+17:5	Maximum Attack raised by 4.\n(～999 until MAX)
+17:6	Maximum Defence raised by 1.\n(～500 until MAX)
+17:7	Maximum Defence raised by 4.\n(～999 until MAX)
+17:8	Maximum Speed raised by 1.\n(～500 until MAX)
+17:9	Maximum Speed raised by 4.\n(～999 until MAX)
+17:10	Maximum Friendship raised by 5.\n(～100 until MAX)
+17:11	Maximum Friendship raised by 25.\n(～100 until MAX)
+17:12	Received EXP raised by 25. \nMythical Digimon receive double.
+17:13	Received EXP raised by 150. \nMythical Digimon receive double.
+17:14	Received EXP raised by 25. \nBeast Digimon receive double.
+17:15	Received EXP raised by 150.\nBeast Digimon receive double.
+17:16	Received EXP raised by 25. \nAngel Digimon receive double.
+17:17	Received EXP raised by 150. \nAngel Digimon receive double.
+17:18	Received EXP raised by 25. \nDemon Digimon receive double.
+17:19	Received EXP raised by 150. \nDemon Digimon receive double.
+17:20	Received EXP raised by 25. \nMachine Digimon receive double.
+17:21	Received EXP raised by 150. \nMachine Digimon receive double.
+17:22	Received EXP raised by 25. \nAquatic Digimon receive double.
+17:23	Received EXP raised by 150.\nAquatic Digimon receive double.
+17:24	Received EXP raised by 25. \nBird Digimon receive double.
+17:25	Received EXP raised by 150. \nBird Digimon receive double.
+17:26	Received EXP raised by 25. \nInsect Digimon receive double.
+17:27	Received EXP raised by 150. \nInsect Digimon receive double.
+17:28	Received EXP raised by 25. \nPlant Digimon receive double.
+17:29	Received EXP raised by 150. \nPlant Digimon receive double.

@@ -1579,6 +1579,7 @@
 	.word    0x0226765C          ; 02275714
 	; func pointer -> Sub_02267D6C
 	.word    0x02267D6C          ; 02275718
+	; func pointer -> Sub_02267DBC
 	.word    0x02267DBC          ; 0227571C
 	; func pointer -> Sub_02267E08
 	.word    0x02267E08          ; 02275720
@@ -1592,8 +1593,9 @@
 	.word    0x02268160          ; 02275730
 	; func pointer -> Sub_022681F8
 	.word    0x022681F8          ; 02275734
-	; func pointer -> Sub_02268294
+	; func pointer -> NetSub_02268294
 	.word    0x02268294          ; 02275738
+	; func pointer -> NetSub_02268360
 	.word    0x02268360          ; 0227573C
 	; func pointer -> Sub_02268570
 	.word    0x02268570          ; 02275740
@@ -1646,7 +1648,7 @@
 	.word    0x02269174          ; 022757F0
 	; func pointer -> Sub_022695F4
 	.word    0x022695F4          ; 022757F4
-	; func pointer -> Sub_022691A8
+	; func pointer -> Format_022691A8
 	.word    0x022691A8          ; 022757F8
 	; func pointer -> Sub_022694F4
 	.word    0x022694F4          ; 022757FC
@@ -1659,6 +1661,7 @@
 	.word    0x022695C4          ; 0227580C
 	; func pointer -> Sub_02269668
 	.word    0x02269668          ; 02275810
+	; func pointer -> Sub_02269760
 	.word    0x02269760          ; 02275814
 	; func pointer -> Sub_0226978C
 	.word    0x0226978C          ; 02275818
@@ -1714,6 +1717,7 @@
 	.word    0x6172675F          ; 022758DC
 	.word    0x00006564          ; 022758E0
 	.word    0x00006425          ; 022758E4
+	; func pointer -> Sub_0226A7C0
 	.word    0x0226A7C0          ; 022758E8
 	; func pointer -> Sub_0226A808
 	.word    0x0226A808          ; 022758EC
@@ -1721,6 +1725,7 @@
 	.word    0x0226A874          ; 022758F0
 	; func pointer -> Sub_0226A964
 	.word    0x0226A964          ; 022758F4
+	; func pointer -> Thunk_0226AA48
 	.word    0x0226AA48          ; 022758F8
 	; func pointer -> Sub_0226AAA0
 	.word    0x0226AAA0          ; 022758FC

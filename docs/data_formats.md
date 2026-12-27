@@ -24,22 +24,20 @@ PAK archives to `extracted/pak/<name>/NNNN.<ext>` (git-ignored).
 | `SPR_NCBR.PAK` | 63 | Sprite character banks |
 | `BG_NCLR/NCGR/NSCR.PAK` | 167/214/241 | Background palettes, tiles, screens |
 | `MAP_NCLR/NCGR/NSCR.PAK` | 193/310/349 | Map palettes, tiles, screens |
-| `MAP_COLL.PAK` | 212 | Map collision data (raw) |
-| `MAP_INFO.PAK` | 213 | Map object/exit info, magic `IPAM` ("MAPI") |
+| `MAP_COLL.PAK` | 212 | Walls, one bit per pixel, see `maps.md` |
+| `MAP_INFO.PAK` | 213 | Scenery objects and moving colours, magic `IPAM` ("MAPI"), see `maps.md` |
 | `SCRIPT_DATA_ROM.PAK` | 351 | Event scripts, magic `daeh` ("head") |
 | `STAGE_DATA.PAK` | 115 | Map records, drop rows and per-stage wild encounter tables, see `encounters.md` |
 | `BPLAYER.BIN` | 506 | Battle arena layouts (inferred): u32 count, 7 zero words, then count (x,y) u32 pairs; not tamer teams; no code reference found |
 | `BTLEFFPK.PAK` | 224 | Battle effects; entries are `FRMD` blocks or `NARC` archives |
-| `P2D_DATA.PAK` | 749 | 2D data blocks |
+| `P2D_DATA.PAK` | 749 | DigiPlate pictures, see `graphics.md` |
 | `FONT_NFTR.PAK` | 8 | Fonts (NFTR) |
 | `SUBQUEST.PAK` | 1 | Sub-quest table (u32 values, `0xFFFF` padding) |
-| `MSG/MESPAK00-05.PAK` | 1-45 | Text (see `text_system.md`, dumped to `text/`) |
+| `MSG/MESPAK00-05.PAK` | 1-45 | Text (see `text_system.md`, source in `text/`) |
 
 Files not using the PAK container: `BPDATA.BIN`, `BTLEFF.BIN` (u32 tables), `dwc/utility.bin`
-(WFC overlay), `sound_data.sdat` (standard SDAT) and `NCG_MOVIE/MV000x.bin` (movies).
+(WFC overlay), `sound_data.sdat` (standard SDAT, see `sound.md`) and `NCG_MOVIE/MV000x.bin` (movies).
 
 ## Entry headers
-- `MAP_INFO` entry: `"IPAM"`, `u32 version=1`, then `u8, u8, u16=100, u16 width, u16 height`
-  (the first entry is `128x80`, the others `264x308`), followed by a table of 32-byte records.
 - `SCRIPT_DATA_ROM` entry: `"daeh"`, then u32s `header_size, code_end, file_size`, `10000`,
   `1001`, `6`, `7`, and a count; the body is bytecode with embedded message ids.

@@ -21,7 +21,7 @@ list 1 24 156 193
 #   Novice Dagger, Novice Guard, Novice Shield
 # list 2 at 0x02261232
 list 2 0 1 5 6 12 13 14 15 17 18
-#   Bandage, Bandage ¿, Ether, Ether ¿, Confusion Heal, Paralysis Heal, Antidote, Awakening, Revive, Gate Disk
+#   Bandage, Bandage α, Ether, Ether α, Confusion Heal, Paralysis Heal, Antidote, Awakening, Revive, Gate Disk
 # list 3 at 0x022611E6
 list 3 24 25 156 157 193 194 216
 #   Novice Dagger, Veteran Dagger, Novice Guard, Veteran Guard, Novice Shield, Veteran Shield, Attack Ring
@@ -33,7 +33,7 @@ list 5 885 888 891
 #   Giga Pick, Polymer Clay, Double Cleaner
 # list 6 at 0x02261276
 list 6 1 2 6 7 12 13 14 15 16 17 18
-#   Bandage ¿, Medicine, Ether ¿, MP-Boost, Confusion Heal, Paralysis Heal, Antidote, Awakening, Panacea, Revive, Gate Disk
+#   Bandage α, Medicine, Ether α, MP-Boost, Confusion Heal, Paralysis Heal, Antidote, Awakening, Panacea, Revive, Gate Disk
 # list 7 at 0x02261248
 list 7 25 26 157 158 194 195 213 214 215 216
 #   Veteran Dagger, Elite Dagger, Veteran Guard, Elite Guard, Veteran Shield, Elite Shield, Growth Ring, Affluent Ring, Unkempt Ring, Attack Ring
@@ -42,7 +42,7 @@ list 8 227 230 233 236 239 242 245 248 251 254 257 260 263 266 269 272 277
 #   Belt Machine, Tarot Cards, Large Tree, Cannon, Trampoline, Mobile Phone, Flaming Wheel, Tightrope, Holy Bell, Cursed Box, Solar Panel, Mini-Pond, Highjump, Stump, Wild Strawberry, Weapons House, Armor House
 # list 9 at 0x0226128E
 list 9 2 3 7 8 10 12 13 14 15 16 17 18
-#   Medicine, Medicine ¿, MP-Boost, MP-Boost ¿, Full Restore, Confusion Heal, Paralysis Heal, Antidote, Awakening, Panacea, Revive, Gate Disk
+#   Medicine, Medicine α, MP-Boost, MP-Boost α, Full Restore, Confusion Heal, Paralysis Heal, Antidote, Awakening, Panacea, Revive, Gate Disk
 # list 10 at 0x0226121C
 list 10 26 27 158 159 195 196 213 214 215 216
 #   Elite Dagger, Master Dagger, Elite Guard, Master Guard, Elite Shield, Master Shield, Growth Ring, Affluent Ring, Unkempt Ring, Attack Ring
@@ -51,7 +51,7 @@ list 11 228 231 234 237 240 243 246 249 252 255 258 261 264 267 270 273 278
 #   Treadmill, Pyramid, Giant Rock, Iron Ball, Hamster Wheel, Digital Camera, Fireworks, Circus Tent, Stonehenge, Dark Tower, Pinball, Large Waterfall, Diving Board, Delicious Sap, Treehouse, Weapons Workshop, Armor Workshop
 # list 12 at 0x022612A8
 list 12 2 3 4 7 8 9 10 11 12 13 14 15 16 17 18
-#   Medicine, Medicine ¿, Medicine ¶, MP-Boost, MP-Boost ¿, MP-Boost ¶, Full Restore, Full Restore ¿, Confusion Heal, Paralysis Heal, Antidote, Awakening, Panacea, Revive, Gate Disk
+#   Medicine, Medicine α, Medicine Ω, MP-Boost, MP-Boost α, MP-Boost Ω, Full Restore, Full Restore α, Confusion Heal, Paralysis Heal, Antidote, Awakening, Panacea, Revive, Gate Disk
 # list 13 at 0x0226125E
 list 13 27 33 159 162 196 197 213 214 215 216 217
 #   Master Dagger, Great Dagger, Master Guard, Great Guard, Master Shield, Great Shield, Growth Ring, Affluent Ring, Unkempt Ring, Attack Ring, Holy Ring
@@ -60,7 +60,7 @@ list 14 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 
 #   Scales, Belt Machine, Treadmill, Crystal Ball, Tarot Cards, Pyramid, Sandbag, Large Tree, Giant Rock, Punching Machine, Cannon, Iron Ball, Side Stepping, Trampoline, Hamster Wheel, Keychain, Mobile Phone, Digital Camera, Fiery Road, Flaming Wheel, Fireworks, Balance Ball, Tightrope, Circus Tent, Phonograph, Holy Bell, Stonehenge, Mysterious Jar, Cursed Box, Dark Tower, Computer, Solar Panel, Pinball, Mini-Shower, Mini-Pond, Large Waterfall, Small Birdhouse, Highjump, Diving Board, Tree Climbing, Stump, Delicious Sap, Flower, Wild Strawberry, Treehouse, Weapons Hut, Weapons House, Weapons Workshop, Weapons Factory, Weapons Sanctuary, Armor Hut, Armor House, Armor Workshop, Armor Factory, Armor Sanctuary
 # list 15 at 0x022612C8
 list 15 2 3 4 7 8 9 10 11 12 13 14 15 16 17 18
-#   Medicine, Medicine ¿, Medicine ¶, MP-Boost, MP-Boost ¿, MP-Boost ¶, Full Restore, Full Restore ¿, Confusion Heal, Paralysis Heal, Antidote, Awakening, Panacea, Revive, Gate Disk
+#   Medicine, Medicine α, Medicine Ω, MP-Boost, MP-Boost α, MP-Boost Ω, Full Restore, Full Restore α, Confusion Heal, Paralysis Heal, Antidote, Awakening, Panacea, Revive, Gate Disk
 # list 16 at 0x02261354
 list 16 24 25 26 27 33 156 157 158 159 162 193 194 195 196 197 213 214 215 216 217
 #   Novice Dagger, Veteran Dagger, Elite Dagger, Master Dagger, Great Dagger, Novice Guard, Veteran Guard, Elite Guard, Master Guard, Great Guard, Novice Shield, Veteran Shield, Elite Shield, Master Shield, Great Shield, Growth Ring, Affluent Ring, Unkempt Ring, Attack Ring, Holy Ring

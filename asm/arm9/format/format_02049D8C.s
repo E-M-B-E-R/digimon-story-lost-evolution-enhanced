@@ -241,17 +241,25 @@ Format_02049E0C::
 	cmp      r0, #3                   ; 0204A0AC 030050e3
 	addls    pc, pc, r0, lsl #2       ; 0204A0B0 00f18f90
 	b        .loc_0204A0E4            ; 0204A0B4 0a0000ea
-	.word    0xEA000002          ; 0204A0B8
-	.word    0xEA000005          ; 0204A0BC
-	.word    0xEA000006          ; 0204A0C0
-	.word    0xEA000001          ; 0204A0C4
-	.word    0xE5814018          ; 0204A0C8
-	.word    0xEA000004          ; 0204A0CC
-	.word    0xE5814000          ; 0204A0D0
-	.word    0xEA000002          ; 0204A0D4
-	.word    0xE5814010          ; 0204A0D8
-	.word    0xEA000000          ; 0204A0DC
-	.word    0xE5814014          ; 0204A0E0
+.loc_0204A0B8:
+	b        .loc_0204A0C8            ; 0204A0B8 020000ea
+.loc_0204A0BC:
+	b        .loc_0204A0D8            ; 0204A0BC 050000ea
+.loc_0204A0C0:
+	b        .loc_0204A0E0            ; 0204A0C0 060000ea
+.loc_0204A0C4:
+	b        .loc_0204A0D0            ; 0204A0C4 010000ea
+.loc_0204A0C8:
+	str      r4, [r1, #0x18]          ; 0204A0C8 184081e5
+	b        .loc_0204A0E4            ; 0204A0CC 040000ea
+.loc_0204A0D0:
+	str      r4, [r1]                 ; 0204A0D0 004081e5
+	b        .loc_0204A0E4            ; 0204A0D4 020000ea
+.loc_0204A0D8:
+	str      r4, [r1, #0x10]          ; 0204A0D8 104081e5
+	b        .loc_0204A0E4            ; 0204A0DC 000000ea
+.loc_0204A0E0:
+	str      r4, [r1, #0x14]          ; 0204A0E0 144081e5
 .loc_0204A0E4:
 	bl       Sub_02049CF4             ; 0204A0E4 02ffffeb
 	ldr      r1, [sp, #0x24]          ; 0204A0E8 24109de5

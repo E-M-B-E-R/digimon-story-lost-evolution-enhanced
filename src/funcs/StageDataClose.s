@@ -1,5 +1,5 @@
 @module arm9
-@replace StageDataClose 0x020B3338 0x58 arm
+@replace StageDataClose 0x020B3338 0x58 arm ; unedited 757F8AF0
 	push {r4, lr}
 	ldr r0, Pool_020B3388
 	ldr r4, [r0, #0x10]

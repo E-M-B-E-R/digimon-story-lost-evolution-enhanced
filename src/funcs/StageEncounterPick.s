@@ -1,5 +1,5 @@
 @module arm9
-@replace StageEncounterPick 0x020B3450 0x128 arm
+@replace StageEncounterPick 0x020B3450 0x128 arm ; unedited 0A4F8D47
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	ldr r0, Pool_020B3574
@@ -28,8 +28,8 @@
 	mov r7, r6
 	mov r5, r6
 	cmp r0, #0
-	ble Sub_020B34F8
-Sub_020B34BC:
+	ble .loc_020B34F8
+.loc_020B34BC:
 	mov r0, sl
 	mov r1, r5
 	bl StageEncounterGet
@@ -44,25 +44,25 @@ Sub_020B34BC:
 	add r5, r5, #1
 	addne r7, r7, #1
 	cmp r5, r0
-	blt Sub_020B34BC
-Sub_020B34F8:
+	blt .loc_020B34BC
+.loc_020B34F8:
 	cmp r7, #0
-	beq Sub_020B3534
+	beq .loc_020B3534
 	lsl r0, r6, #0x10
 	lsr r0, r0, #0x10
 	bl RandRange
 	cmp r7, #0
 	mov r2, #0
-	ble Sub_020B3534
-Sub_020B3518:
+	ble .loc_020B3534
+.loc_020B3518:
 	ldr r1, [sb, r2, lsl #2]
 	cmp r0, r1
 	ldrlt fp, [r8, r2, lsl #2]
-	blt Sub_020B3534
+	blt .loc_020B3534
 	add r2, r2, #1
 	cmp r2, r7
-	blt Sub_020B3518
-Sub_020B3534:
+	blt .loc_020B3518
+.loc_020B3534:
 	cmp r8, #0
 	beq .loc_020B3540
 	bl AllocCountDec

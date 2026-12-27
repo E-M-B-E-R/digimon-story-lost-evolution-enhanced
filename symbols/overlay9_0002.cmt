@@ -1,0 +1,15 @@
+# Comments for the listings of this module: <hex address> <text> (see symbols/arm9.cmt).
+
+# ---- battle ----
+02251478 battle_calc_damage: (attack - defense) x stage factor + equipment %, 1..9999.  Formula: docs/battle.md.
+02251250 battle_calc_attack: attack side of the damage formula (docs/battle.md).
+0225138C battle_calc_defense: defense side of the damage formula (docs/battle.md).
+022510A8 battle_roll_hit(attacker, target, skill): 1 = hit.  A confused attacker has 50%.
+02251784 battle_roll_critical(attacker, skill): 1 = critical hit.
+022587F4 battle_action_hit: damage of one attack for each target; doubles critical hits, halves for a guarded place, 10000 = miss.
+02258B98 battle_action_effect: turns one effect of a skill into battle steps.  Effect types: docs/skills.md.
+022575F8 battle_step_add(step, side, ...): adds a step to the list that the battle plays.  Steps: docs/battle.md.
+02256BD4 unit_check_can_act: stun, paralysis, sleep, confusion, and not obeying below a friendship of 50.
+0225357C battle_write_back: HP, MP and friendship of the party back into the save data.
+0224FC08 battle_random: next of 64 numbers at 0x0225F9DC, which battle_random_fill makes.
+022503F4 battle_get_targets(side, filter): bit mask.  Filter 0 alive, 1 fainted, 3 all, 4 confused, 5 paralysed, 6 poisoned, 7 asleep.

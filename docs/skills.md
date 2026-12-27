@@ -2,9 +2,14 @@
 
 650 records of 0x1E bytes (15 u16 words) at ARM9 `0x0212D9C0`; the table ends exactly at the species stat table
 (`0x021325EC`). The record pointer table `0x02153850` is filled at boot by `0x020ACA00`
-(`0x0212D9C0 + 30 * id`) and read by `0x020AC828`. Skill ids are the ones in enemy records (`data/enemies.txt`
-words 13-16) and the species stats. `data/skills.txt` (`tools/skill_data.py export`) lists every record with its
-name; `make build` applies edits.
+(`0x0212D9C0 + 30 * id`) and read by `0x020AC828`. Skill ids are the ones in enemy records (`data/enemies.txt`)
+and the species stats. `data/skills.txt` (`tools/skill_data.py export`) lists every record with its
+name and named fields (`docs/data_tables.md`); `make build` applies edits.
+
+Field names in `data/skills.txt`: `unk_00` (word 0), `mp_cost` (1), `element` and `kind` (2), `effect_a_type`,
+`effect_a_subtype`, `effect_a_value` (3-4), `effect_b_*` (5-6), `flags` (7), `duration` and `accuracy` (8), `critical_bonus`,
+`stun_chance` (9), `knock_back_chance`, `unk_15` (10), `use_msg_1`, `use_msg_2` (11-12), `name_msg` (13), `description_msg` (14).
+Type 255 is written -1. Files made before these names existed (`unk_10`, `unk_12` to `unk_14`) still work.
 
 Byte offsets read by the overlay 2 accessors (`asm/overlay9_0002/unknown/unknown_0223BC00.s`,
 0x0223EB58-0x0223EDB8):
@@ -19,9 +24,9 @@ Byte offsets read by the overlay 2 accessors (`asm/overlay9_0002/unknown/unknown
 | 5 | +0xA, +0xB | s8, s8 | effect B: type, sub-type (type 255 = none) |
 | 6 | +0xC | s16 | effect B value |
 | 7 | +0xE | u16 | flags, see below |
-| 8 | +0x10, +0x11 | u8, u8 | +0x11 is accuracy in percent (95-130, 255 = heals; boot-verified: Ice Blast with 0 always missed, Frothy Spit at 95 missed now and then), read by `0x022510A8` through `0x0223ED28`. +0x10 is 0 or 2, unknown |
-| 9 | +0x12, +0x13 | u8, u8 | +0x12 is 0/5/8/9/10, +0x13 is 0-7. Accessors `0x0223EDA0` / `0x0223ED68` exist but have no direct callers. Unknown |
-| 10 | +0x14 | u8 | 0 except 6 skills (20-50, boss moves). Accessor `0x0223ED84`, no direct callers |
+| 8 | +0x10, +0x11 | u8, u8 | +0x11 is accuracy in percent (95-130, 255 = heals; boot-verified: Ice Blast with 0 always missed, Frothy Spit at 95 missed now and then), read by `0x022510A8` through `0x0223ED28`. +0x10 is how many turns a change or status lasts (from the code) |
+| 9 | +0x12, +0x13 | u8, u8 | chance of a critical hit in percent, added to the normal chance (`0x0223EDA0`, checked against the code); chance to stun in percent (`0x0223ED68`), reduced by the target's stun resistance |
+| 10 | +0x14 | u8 | chance in percent to knock the target back, so that a reserve Digimon takes its place (`0x0223ED84`). 0 except on 11 skills |
 | 11-12 | +0x16.. | | message ids (use text) |
 | 13 | +0x1A | s16 | name message id (969 + id) |
 | 14 | +0x1C | | description message id |
@@ -32,18 +37,25 @@ target. Bits 4-7 are read by `0x0223EBF0` (value 0 or 1, set on all-target skill
 items). Bits 8-10 are read by `0x0223ED44`; non-zero marks a support skill, and the battle code at `0x022578F4`
 takes a different path for it than for attacks.
 
-Effect types seen (type, sub-type -> value), from the names of the skills that use them:
-* Effect A, support skills: (3,1) attack up, (4,1) guard up, (5,1) speed up, (6,1) counter stance, (15,1) revive
-  (value = percent); (12,0) HP restore and (13,0) MP/status restore (value = amount, 300-3000); (1,0) and (2,0)
-  are small positive values on whip/bind skills (status-like).
-* Effect B on attacks (a rider on the damage): (3,1) / (4,1) / (5,1) with a negative value lower the target's
-  attack / guard / speed by that percent; (7,0) 80-200; (8..11,0) 300-900 are status ailment style values
-  (chance-like); (14,1) and (16,1) value 255 on the healing skills.
-* Boot-tested: effect B (3,1) on an enemy attack shows the attack-down graphic on the target, and the target's
-  "Offense has returned to normal" message appears at the start of its next turn. Setting +0x12=99, +0x13=7,
-  +0x14=99 or the sub-type to 9 did not lengthen it, so the duration is not stored in those bytes (probably fixed
-  in the battle code). The -90 value could therefore not be measured and stays unconfirmed.
-* Attack-skill effect A is (0,0) with the value as the damage power (boot-verified).
+Effect types, from `battle_action_effect` (`0x02258B98`):
+
+| Type | | Value |
+|---|---|---|
+| 0 | damage | power |
+| 1, 2 | damage, and the user gets part of it back as HP (1) or MP (2) | power |
+| 3, 4, 5 | change attack, defense, speed | percent, negative lowers |
+| 6 | counter stance | |
+| 7 | instant death | chance in 1/1000 |
+| 8, 9, 10, 11 | confusion, poison, paralysis, sleep | chance in 1/1000 |
+| 12, 13 | restore HP, MP | amount |
+| 14, 16 | cure a status, cure poison | |
+| 15 | revive | percent of the highest HP |
+
+Resistances lower the chances of types 7 to 11. As effect B a type is added to the damage of effect A.
+
+* Boot-verified: type 0 with the value as power; effect B (3,1) on an enemy attack shows the attack-down graphic, and "Offense has returned to
+  normal" appears at the start of the target's next turn.
+* The formulas for damage, hits and critical hits are in [battle](battle.md).
 
 Each skill has two effect slots. The battle action builder (`0x02257A04`, `0x02257B38`) loops i = 0, 1 and calls
 the accessors `0x0223EC18` (+6 / +0xA), `0x0223EC44` (+7 / +0xB) and `0x0223EC70` (+8 / +0xC) with i, then
@@ -52,8 +64,4 @@ offset added.
 
 Boot tests (enemy id 0 set to use skill 1, one word changed at a time):
 * skill 1 word 4 (3) = 999: the enemy's attack was a critical hit with maximum damage.
-* skill 2 word 4 (30) = 999 with the enemy on skill 1 only: normal damage, so the enemy uses only the skill id it is
-  given and a skill record edit only affects that skill.
-* Earlier tests used the same bytes (skill 2 words 0, 1, 4) and seemed to change the fight (always hit, 1 damage).
-  They are superseded: the always-hit result was probably luck, and the 1 damage result for words 1 = 24/999 is
-  unexplained, so word 1 is not labelled.
+* skill 2 word 4 (30) = 999 with the enemy on skill 1 only: normal damage, so an edit of a skill record affects only that skill.

@@ -1,4 +1,4 @@
-; wifi_hw/wifi_hw_0239FDF0.s  0x0239FDF0-0x023A1464  (wifi_hw)
+; wifi_hw/wifi_hw_0239FDF0.s  0x0239FDF0-0x023A16E8  (wifi_hw)
 ; WiFi hardware access. Categories are heuristic.
 
 	.text
@@ -81,7 +81,7 @@ WifiHw_0239FE28::
 
 WifiHw_0239FECC::
 ; General logic (not yet identified)
-; arm at 0x0239FECC, 0x7C bytes, class: wifi_hw
+; arm at 0x0239FECC, 0x54 bytes, class: wifi_hw
 ; calls: WifiHw_0239AFE4
 ; called from 0 known site(s)
 	.arm
@@ -107,23 +107,30 @@ WifiHw_0239FECC::
 	pop      {r3, r4, r5, lr}         ; 0239FF14 3840bde8
 	bx       lr                       ; 0239FF18 1eff2fe1
 	.word    0x0380FFF4          ; 0239FF1C
-	.word    0xE59F001C          ; 0239FF20
-	.word    0xE3A02002          ; 0239FF24
-	.word    0xE1C120B2          ; 0239FF28
-	.word    0xE5902000          ; 0239FF2C
-	.word    0xE3A00000          ; 0239FF30
-	.word    0xE2822C03          ; 0239FF34
-	.word    0xE1D224BC          ; 0239FF38
-	.word    0xE1C120B6          ; 0239FF3C
-	.word    0xE12FFF1E          ; 0239FF40
+
+
+WifiHw_0239FF20::
+; Leaf function (calls nothing)
+; arm at 0x0239FF20, 0x28 bytes, class: wifi_hw
+; called from 0 known site(s)
+	.arm
+	ldr      r0, [pc, #0x1c]          ; 0239FF20 1c009fe5
+	mov      r2, #2                   ; 0239FF24 0220a0e3
+	strh     r2, [r1, #2]             ; 0239FF28 b220c1e1
+	ldr      r2, [r0]                 ; 0239FF2C 002090e5
+	mov      r0, #0                   ; 0239FF30 0000a0e3
+	add      r2, r2, #0x300           ; 0239FF34 032c82e2
+	ldrh     r2, [r2, #0x4c]          ; 0239FF38 bc24d2e1
+	strh     r2, [r1, #6]             ; 0239FF3C b620c1e1
+	bx       lr                       ; 0239FF40 1eff2fe1
 	.word    0x0380FFF4          ; 0239FF44
 
 
 WifiHw_0239FF48::
 ; Accesses hardware: WiFi hardware
 ; Contains a loop
-; arm at 0x0239FF48, 0x3B8 bytes, class: wifi_hw
-; calls: Sub_023A59F4, Sub_023A5B30, WifiHw_0239B3FC, WifiHw_0239B420, Thunk_0239B7CC, Sub_0239B85C
+; arm at 0x0239FF48, 0x33C bytes, class: wifi_hw
+; calls: Sub_023A59F4, Sub_023A5B30, WifiHw_0239B3FC, WifiHw_0239B420, Thunk_0239B7CC, WifiHw_0239A770, Sub_0239B85C
 ; called from 0 known site(s)
 	.arm
 	push     {r2, r3, r4, r5, r6, r7, r8, sb, sl, lr} ; 0239FF48 fc472de9
@@ -193,102 +200,130 @@ WifiHw_0239FF48::
 	.word    0x00080008          ; 023A0044
 	.word    0x009C0008          ; 023A0048
 	.word    0x009A009C          ; 023A004C
-	.word    0xE3A00011          ; 023A0050
-	.word    0xE1C900B8          ; 023A0054
-	.word    0xE1D701B6          ; 023A0058
-	.word    0xE3A01001          ; 023A005C
-	.word    0xEBFFE9C2          ; 023A0060
-	.word    0xE59F11EC          ; 023A0064
-	.word    0xE3A02902          ; 023A0068
-	.word    0xE59F01E8          ; 023A006C
-	.word    0xE1C120B0          ; 023A0070
-	.word    0xEBFFEDD4          ; 023A0074
-	.word    0xE1D711B4          ; 023A0078
-	.word    0xE3A00002          ; 023A007C
-	.word    0xE1C911B6          ; 023A0080
-	.word    0xEBFFECDC          ; 023A0084
-	.word    0xE58D0000          ; 023A0088
-	.word    0xE1D711B2          ; 023A008C
-	.word    0xE59F21C8          ; 023A0090
-	.word    0xE3510001          ; 023A0094
-	.word    0x93800010          ; 023A0098
-	.word    0x958D0000          ; 023A009C
-	.word    0xE1D701B4          ; 023A00A0
-	.word    0xE1C200B0          ; 023A00A4
-	.word    0xE1D701B2          ; 023A00A8
-	.word    0xE3500001          ; 023A00AC
-	.word    0x059D1000          ; 023A00B0
-	.word    0x03A00003          ; 023A00B4
-	.word    0x03811020          ; 023A00B8
-	.word    0x058D1000          ; 023A00BC
-	.word    0x014200B2          ; 023A00C0
-	.word    0x114200B2          ; 023A00C4
-	.word    0xE59D1000          ; 023A00C8
-	.word    0xE3A00002          ; 023A00CC
-	.word    0xEBFFECD2          ; 023A00D0
-	.word    0xE59F1188          ; 023A00D4
-	.word    0xE59F0188          ; 023A00D8
-	.word    0xE1C010B0          ; 023A00DC
-	.word    0xEA000057          ; 023A00E0
-	.word    0xE59F0164          ; 023A00E4
-	.word    0xE5900000          ; 023A00E8
-	.word    0xE2806FD1          ; 023A00EC
-	.word    0xEB4022CB          ; 023A00F0
-	.word    0xEB40239B          ; 023A00F4
-	.word    0xE1A00004          ; 023A00F8
-	.word    0xEBFFECBE          ; 023A00FC
-	.word    0xE1C60ABC          ; 023A0100
-	.word    0xE1D701B2          ; 023A0104
-	.word    0xE3500004          ; 023A0108
-	.word    0x1A000002          ; 023A010C
-	.word    0xE1A00004          ; 023A0110
-	.word    0xE3A01000          ; 023A0114
-	.word    0xEBFFECC0          ; 023A0118
-	.word    0xE59F9148          ; 023A011C
-	.word    0xE3A0A000          ; 023A0120
-	.word    0xE1A0000A          ; 023A0124
-	.word    0xE1A01009          ; 023A0128
-	.word    0xE3A0200C          ; 023A012C
-	.word    0xEB403934          ; 023A0130
-	.word    0xE3A00014          ; 023A0134
-	.word    0xE1C900B8          ; 023A0138
-	.word    0xE3A00E7D          ; 023A013C
-	.word    0xE1C900BA          ; 023A0140
-	.word    0xE59F1124          ; 023A0144
-	.word    0xE59F0124          ; 023A0148
-	.word    0xE289200C          ; 023A014C
-	.word    0xE28AA002          ; 023A0150
-	.word    0xE15A0000          ; 023A0154
-	.word    0xE0C210B2          ; 023A0158
-	.word    0x3AFFFFFB          ; 023A015C
-	.word    0xE59FA104          ; 023A0160
-	.word    0xE3A00008          ; 023A0164
-	.word    0xE1CA00BC          ; 023A0168
-	.word    0xE59F9104          ; 023A016C
-	.word    0xE3A00012          ; 023A0170
-	.word    0xE1C940B0          ; 023A0174
-	.word    0xE1C600B8          ; 023A0178
-	.word    0xE1C651B8          ; 023A017C
-	.word    0xE1D701B6          ; 023A0180
-	.word    0xE1A01005          ; 023A0184
-	.word    0xEBFFE978          ; 023A0188
-	.word    0xE59F00C8          ; 023A018C
-	.word    0xE2491F55          ; 023A0190
-	.word    0xE3A02902          ; 023A0194
-	.word    0xE1C120B0          ; 023A0198
-	.word    0xEBFFED8A          ; 023A019C
-	.word    0xE59F10D4          ; 023A01A0
-	.word    0xE2650901          ; 023A01A4
-	.word    0xE1C180B0          ; 023A01A8
-	.word    0xE00A0000          ; 023A01AC
-	.word    0xE14150BE          ; 023A01B0
-	.word    0xE1A00780          ; 023A01B4
-	.word    0xE1A00820          ; 023A01B8
-	.word    0xE1C159BC          ; 023A01BC
-	.word    0xE3800902          ; 023A01C0
-	.word    0xE1C108BE          ; 023A01C4
-	.word    0xEA00001D          ; 023A01C8
+.loc_023A0050:
+	mov      r0, #0x11                ; 023A0050 1100a0e3
+	strh     r0, [sb, #8]             ; 023A0054 b800c9e1
+	ldrh     r0, [r7, #0x16]          ; 023A0058 b601d7e1
+	mov      r1, #1                   ; 023A005C 0110a0e3
+	bl       WifiHw_0239A770          ; 023A0060 c2e9ffeb
+	; HW: WiFi hardware
+	ldr      r1, [pc, #0x1ec]         ; 023A0064 ec119fe5
+	mov      r2, #0x8000              ; 023A0068 0229a0e3
+	ldr      r0, [pc, #0x1e8]         ; 023A006C e8019fe5
+	; HW: WiFi hardware
+	strh     r2, [r1]                 ; 023A0070 b020c1e1
+	bl       Thunk_0239B7CC           ; 023A0074 d4edffeb
+	ldrh     r1, [r7, #0x14]          ; 023A0078 b411d7e1
+	mov      r0, #2                   ; 023A007C 0200a0e3
+	strh     r1, [sb, #0x16]          ; 023A0080 b611c9e1
+	bl       WifiHw_0239B3FC          ; 023A0084 dcecffeb
+	str      r0, [sp]                 ; 023A0088 00008de5
+	ldrh     r1, [r7, #0x12]          ; 023A008C b211d7e1
+	; HW: WiFi hardware
+	ldr      r2, [pc, #0x1c8]         ; 023A0090 c8219fe5
+	cmp      r1, #1                   ; 023A0094 010051e3
+	orrls    r0, r0, #0x10            ; 023A0098 10008093
+	strls    r0, [sp]                 ; 023A009C 00008d95
+	ldrh     r0, [r7, #0x14]          ; 023A00A0 b401d7e1
+	; HW: WiFi hardware
+	strh     r0, [r2]                 ; 023A00A4 b000c2e1
+	ldrh     r0, [r7, #0x12]          ; 023A00A8 b201d7e1
+	cmp      r0, #1                   ; 023A00AC 010050e3
+	ldreq    r1, [sp]                 ; 023A00B0 00109d05
+	moveq    r0, #3                   ; 023A00B4 0300a003
+	orreq    r1, r1, #0x20            ; 023A00B8 20108103
+	streq    r1, [sp]                 ; 023A00BC 00108d05
+	; HW: WiFi hardware
+	strheq   r0, [r2, #-2]            ; 023A00C0 b2004201
+	; HW: WiFi hardware
+	strhne   r0, [r2, #-2]            ; 023A00C4 b2004211
+	ldr      r1, [sp]                 ; 023A00C8 00109de5
+	mov      r0, #2                   ; 023A00CC 0200a0e3
+	bl       WifiHw_0239B420          ; 023A00D0 d2ecffeb
+	ldr      r1, [pc, #0x188]         ; 023A00D4 88119fe5
+	; HW: WiFi hardware
+	ldr      r0, [pc, #0x188]         ; 023A00D8 88019fe5
+	; HW: WiFi hardware
+	strh     r1, [r0]                 ; 023A00DC b010c0e1
+	b        .loc_023A0244            ; 023A00E0 570000ea
+.loc_023A00E4:
+	ldr      r0, [pc, #0x164]         ; 023A00E4 64019fe5
+	ldr      r0, [r0]                 ; 023A00E8 000090e5
+	add      r6, r0, #0x344           ; 023A00EC d16f80e2
+	bl       #0x33a8c24               ; 023A00F0 cb2240eb
+	bl       #0x33a8f68               ; 023A00F4 9b2340eb
+	mov      r0, r4                   ; 023A00F8 0400a0e1
+	bl       WifiHw_0239B3FC          ; 023A00FC beecffeb
+	strh     r0, [r6, #0xac]          ; 023A0100 bc0ac6e1
+	ldrh     r0, [r7, #0x12]          ; 023A0104 b201d7e1
+	cmp      r0, #4                   ; 023A0108 040050e3
+	bne      .loc_023A011C            ; 023A010C 0200001a
+	mov      r0, r4                   ; 023A0110 0400a0e1
+	mov      r1, #0                   ; 023A0114 0010a0e3
+	bl       WifiHw_0239B420          ; 023A0118 c0ecffeb
+.loc_023A011C:
+	; HW: WiFi hardware
+	ldr      sb, [pc, #0x148]         ; 023A011C 48919fe5
+	mov      sl, #0                   ; 023A0120 00a0a0e3
+	mov      r0, sl                   ; 023A0124 0a00a0e1
+	; HW: WiFi hardware
+	mov      r1, sb                   ; 023A0128 0910a0e1
+	mov      r2, #0xc                 ; 023A012C 0c20a0e3
+	bl       #0x33ae608               ; 023A0130 343940eb
+	mov      r0, #0x14                ; 023A0134 1400a0e3
+	; HW: WiFi hardware
+	strh     r0, [sb, #8]             ; 023A0138 b800c9e1
+	mov      r0, #0x7d0               ; 023A013C 7d0ea0e3
+	; HW: WiFi hardware
+	strh     r0, [sb, #0xa]           ; 023A0140 ba00c9e1
+	ldr      r1, [pc, #0x124]         ; 023A0144 24119fe5
+	ldr      r0, [pc, #0x124]         ; 023A0148 24019fe5
+	; HW: WiFi hardware
+	add      r2, sb, #0xc             ; 023A014C 0c2089e2
+.loc_023A0150:
+	add      sl, sl, #2               ; 023A0150 02a08ae2
+	cmp      sl, r0                   ; 023A0154 00005ae1
+	; HW: WiFi hardware
+	strh     r1, [r2], #2             ; 023A0158 b210c2e0
+	blo      .loc_023A0150            ; 023A015C fbffff3a
+	; HW: WiFi hardware
+	ldr      sl, [pc, #0x104]         ; 023A0160 04a19fe5
+	mov      r0, #8                   ; 023A0164 0800a0e3
+	; HW: WiFi hardware
+	strh     r0, [sl, #0xc]           ; 023A0168 bc00cae1
+	; HW: WiFi hardware
+	ldr      sb, [pc, #0x104]         ; 023A016C 04919fe5
+	mov      r0, #0x12                ; 023A0170 1200a0e3
+	; HW: WiFi hardware
+	strh     r4, [sb]                 ; 023A0174 b040c9e1
+	strh     r0, [r6, #8]             ; 023A0178 b800c6e1
+	strh     r5, [r6, #0x18]          ; 023A017C b851c6e1
+	ldrh     r0, [r7, #0x16]          ; 023A0180 b601d7e1
+	mov      r1, r5                   ; 023A0184 0510a0e1
+	bl       WifiHw_0239A770          ; 023A0188 78e9ffeb
+	ldr      r0, [pc, #0xc8]          ; 023A018C c8009fe5
+	sub      r1, sb, #0x154           ; 023A0190 551f49e2
+	mov      r2, #0x8000              ; 023A0194 0229a0e3
+	strh     r2, [r1]                 ; 023A0198 b020c1e1
+	bl       Thunk_0239B7CC           ; 023A019C 8aedffeb
+	; HW: WiFi hardware
+	ldr      r1, [pc, #0xd4]          ; 023A01A0 d4109fe5
+	rsb      r0, r5, #0x4000          ; 023A01A4 010965e2
+	; HW: WiFi hardware
+	strh     r8, [r1]                 ; 023A01A8 b080c1e1
+	and      r0, sl, r0               ; 023A01AC 00000ae0
+	; HW: WiFi hardware
+	strh     r5, [r1, #-0xe]          ; 023A01B0 be5041e1
+	lsl      r0, r0, #0xf             ; 023A01B4 8007a0e1
+	lsr      r0, r0, #0x10            ; 023A01B8 2008a0e1
+	; HW: WiFi hardware
+	strh     r5, [r1, #0x9c]          ; 023A01BC bc59c1e1
+	orr      r0, r0, #0x8000          ; 023A01C0 020980e3
+	; HW: WiFi hardware
+	strh     r0, [r1, #0x8e]          ; 023A01C4 be08c1e1
+	b        .loc_023A0244            ; 023A01C8 1d0000ea
 .loc_023A01CC:
+	; HW: WiFi hardware
 	ldrh     r0, [sb, #8]             ; 023A01CC b800d9e1
 	cmp      r0, #0x11                ; 023A01D0 110050e3
 	bne      .loc_023A020C            ; 023A01D4 0c00001a
@@ -314,12 +349,14 @@ WifiHw_0239FF48::
 	bne      .loc_023A0234            ; 023A0210 0700001a
 	; HW: WiFi hardware
 	ldr      r1, [pc, #0x64]          ; 023A0214 64109fe5
+	; HW: WiFi hardware
 	strh     r6, [sb, #0x18]          ; 023A0218 b861c9e1
 .loc_023A021C:
 	; HW: WiFi hardware
 	ldrh     r0, [r1]                 ; 023A021C b000d1e1
 	cmp      r0, #0                   ; 023A0220 000050e3
 	bne      .loc_023A021C            ; 023A0224 fcffff1a
+	; HW: WiFi hardware
 	ldrh     r1, [sb, #0xac]          ; 023A0228 bc1ad9e1
 	mov      r0, #6                   ; 023A022C 0600a0e3
 	b        .loc_023A0204            ; 023A0230 f3ffffea
@@ -328,6 +365,7 @@ WifiHw_0239FF48::
 	b        .loc_023A0248            ; 023A0238 020000ea
 .loc_023A023C:
 	mov      r0, #0x10                ; 023A023C 1000a0e3
+	; HW: WiFi hardware
 	strh     r0, [sb, #8]             ; 023A0240 b800c9e1
 .loc_023A0244:
 	mov      r0, #0                   ; 023A0244 0000a0e3
@@ -354,33 +392,55 @@ WifiHw_0239FF48::
 	.word    0x04808012          ; 023A027C
 	; HW: WiFi hardware
 	.word    0x04808004          ; 023A0280
-	.word    0xE59F0064          ; 023A0284
-	.word    0xE5900000          ; 023A0288
-	.word    0xE2800C03          ; 023A028C
-	.word    0xE1D005BC          ; 023A0290
-	.word    0xE3500000          ; 023A0294
-	.word    0x0A000008          ; 023A0298
-	.word    0xE59F0050          ; 023A029C
-	.word    0xE3A02000          ; 023A02A0
-	.word    0xE1C020B0          ; 023A02A4
-	.word    0xE59F1048          ; 023A02A8
-	.word    0xE1C020B4          ; 023A02AC
-	.word    0xE1D100B0          ; 023A02B0
-	.word    0xE3800902          ; 023A02B4
-	.word    0xE1C100B0          ; 023A02B8
-	.word    0xE12FFF1E          ; 023A02BC
-	.word    0xE59F2034          ; 023A02C0
-	.word    0xE3A03001          ; 023A02C4
-	.word    0xE1C230B0          ; 023A02C8
-	.word    0xE3A01000          ; 023A02CC
-	.word    0xE1421AB8          ; 023A02D0
-	.word    0xE3A00002          ; 023A02D4
-	.word    0xE14209BA          ; 023A02D8
-	.word    0xE2630801          ; 023A02DC
-	.word    0xE14209BC          ; 023A02E0
-	.word    0xE1C21EB8          ; 023A02E4
-	.word    0xE14216BC          ; 023A02E8
-	.word    0xE12FFF1E          ; 023A02EC
+
+
+WifiHw_023A0284::
+; Accesses hardware: WiFi hardware
+; Leaf function (calls nothing)
+; arm at 0x023A0284, 0x7C bytes, class: wifi_hw
+; called from 0 known site(s)
+	.arm
+	ldr      r0, [pc, #0x64]          ; 023A0284 64009fe5
+	ldr      r0, [r0]                 ; 023A0288 000090e5
+	add      r0, r0, #0x300           ; 023A028C 030c80e2
+	ldrh     r0, [r0, #0x5c]          ; 023A0290 bc05d0e1
+	cmp      r0, #0                   ; 023A0294 000050e3
+	beq      .loc_023A02C0            ; 023A0298 0800000a
+	; HW: WiFi hardware
+	ldr      r0, [pc, #0x50]          ; 023A029C 50009fe5
+	mov      r2, #0                   ; 023A02A0 0020a0e3
+	; HW: WiFi hardware
+	strh     r2, [r0]                 ; 023A02A4 b020c0e1
+	; HW: WiFi hardware
+	ldr      r1, [pc, #0x48]          ; 023A02A8 48109fe5
+	; HW: WiFi hardware
+	strh     r2, [r0, #4]             ; 023A02AC b420c0e1
+	; HW: WiFi hardware
+	ldrh     r0, [r1]                 ; 023A02B0 b000d1e1
+	orr      r0, r0, #0x8000          ; 023A02B4 020980e3
+	; HW: WiFi hardware
+	strh     r0, [r1]                 ; 023A02B8 b000c1e1
+	bx       lr                       ; 023A02BC 1eff2fe1
+.loc_023A02C0:
+	; HW: WiFi hardware
+	ldr      r2, [pc, #0x34]          ; 023A02C0 34209fe5
+	mov      r3, #1                   ; 023A02C4 0130a0e3
+	; HW: WiFi hardware
+	strh     r3, [r2]                 ; 023A02C8 b030c2e1
+	mov      r1, #0                   ; 023A02CC 0010a0e3
+	; HW: WiFi hardware
+	strh     r1, [r2, #-0xa8]         ; 023A02D0 b81a42e1
+	mov      r0, #2                   ; 023A02D4 0200a0e3
+	; HW: WiFi hardware
+	strh     r0, [r2, #-0x9a]         ; 023A02D8 ba0942e1
+	rsb      r0, r3, #0x10000         ; 023A02DC 010863e2
+	; HW: WiFi hardware
+	strh     r0, [r2, #-0x9c]         ; 023A02E0 bc0942e1
+	; HW: WiFi hardware
+	strh     r1, [r2, #0xe8]          ; 023A02E4 b81ec2e1
+	; HW: WiFi hardware
+	strh     r1, [r2, #-0x6c]         ; 023A02E8 bc1642e1
+	bx       lr                       ; 023A02EC 1eff2fe1
 	.word    0x0380FFF4          ; 023A02F0
 	; HW: WiFi hardware
 	.word    0x04804000          ; 023A02F4
@@ -693,9 +753,11 @@ WifiHw_023A0544::
 
 
 WifiHw_023A06E8::
+; Accesses hardware: WiFi hardware
+; Uses multiply instructions
 ; Contains a loop
-; arm at 0x023A06E8, 0x16C bytes, class: wifi_hw
-; calls: WifiHw_023A0854
+; arm at 0x023A06E8, 0x4B4 bytes, class: wifi_hw
+; calls: Sub_0239AF6C, WifiHw_0239AFE4, Sub_0239BA78
 ; called from 0 known site(s)
 	.arm
 	push     {r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 023A06E8 fe4f2de9
@@ -769,7 +831,7 @@ WifiHw_023A06E8::
 	lsr      r0, r0, #2               ; 023A07EC 2001a0e1
 	strh     r2, [r5, #0xe]           ; 023A07F0 be20c5e1
 	cmp      r0, #0x10000             ; 023A07F4 010850e3
-	bls      WifiHw_023A0854          ; 023A07F8 1500009a
+	bls      .loc_023A0854            ; 023A07F8 1500009a
 	mov      r0, #5                   ; 023A07FC 0500a0e3
 	b        .loc_023A0B70            ; 023A0800 da0000ea
 .loc_023A0804:
@@ -793,16 +855,7 @@ WifiHw_023A06E8::
 	strh     r1, [sl, #0x14]          ; 023A0848 b411cae1
 	add      r1, r2, #0xea            ; 023A084C ea1082e2
 	strh     r1, [r5, #0xe]           ; 023A0850 be10c5e1
-
-
-WifiHw_023A0854::
-; Accesses hardware: WiFi hardware
-; Uses multiply instructions
-; Contains a loop
-; arm at 0x023A0854, 0x348 bytes, class: wifi_hw
-; calls: Sub_0239AF6C, WifiHw_0239AFE4, Sub_0239BA78
-; called from 1 known site(s)
-	.arm
+.loc_023A0854:
 	add      r0, r0, #9               ; 023A0854 090080e2
 	bic      fp, r0, #1               ; 023A0858 01b0c0e3
 	mul      r0, fp, r8               ; 023A085C 9b0800e0
@@ -1121,10 +1174,9 @@ Sub_023A0C48::
 
 Sub_023A0C80::
 ; Uses multiply instructions
-; Contains a loop
-; arm at 0x023A0C80, 0x1B8 bytes
-; calls: Sub_023A1004, Sub_0239CDB8, Sub_0239CDD8, Sub_023A0C48, WifiHw_0239C9AC, WifiHw_0239AB0C, WifiHw_023A0EA8, Sub_0239CEC4 ...
-; called from 10 known site(s)
+; arm at 0x023A0C80, 0xD4 bytes
+; calls: Sub_023A1004
+; called from 9 known site(s)
 	.arm
 	push     {r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 023A0C80 fe4f2de9
 	ldr      r1, [pc, #0x210]         ; 023A0C84 10129fe5
@@ -1182,7 +1234,15 @@ Sub_023A0C80::
 	ldr      r2, [r5, #0x10]          ; 023A0D48 102095e5
 	mov      lr, pc                   ; 023A0D4C 0fe0a0e1
 	bx       r2                       ; 023A0D50 12ff2fe1
-	.word    0xEAFFFFE2          ; 023A0D54
+
+
+WifiHw_023A0D54::
+; Accesses hardware: WiFi hardware
+; arm at 0x023A0D54, 0x154 bytes, class: wifi_hw
+; calls: Sub_0239CDB8, Sub_0239CDD8, Sub_023A0C48, WifiHw_0239C9AC, WifiHw_0239AB0C, WifiHw_023A0EA8, Sub_0239CEC4
+; called from 0 known site(s)
+	.arm
+	b        .loc_023A0CE4            ; 023A0D54 e2ffffea
 .loc_023A0D58:
 	cmp      sl, #0                   ; 023A0D58 00005ae3
 	beq      .loc_023A0D78            ; 023A0D5C 0500000a
@@ -1228,7 +1288,7 @@ Sub_023A0C80::
 	bl       WifiHw_023A0EA8          ; 023A0DF0 2c0000eb
 	ldrh     r0, [fp, #0xc]           ; 023A0DF4 bc00dbe1
 	cmp      r0, #1                   ; 023A0DF8 010050e3
-	bne      WifiHw_023A0E38          ; 023A0DFC 0d00001a
+	bne      .loc_023A0E38            ; 023A0DFC 0d00001a
 	cmp      sb, #0                   ; 023A0E00 000059e3
 	bne      .loc_023A0E14            ; 023A0E04 0200001a
 	ldrh     r0, [r6, #8]             ; 023A0E08 b800d6e1
@@ -1236,23 +1296,16 @@ Sub_023A0C80::
 	bhi      .loc_023A0E2C            ; 023A0E10 0500008a
 .loc_023A0E14:
 	cmp      sb, #0                   ; 023A0E14 000059e3
-	beq      WifiHw_023A0E38          ; 023A0E18 0600000a
+	beq      .loc_023A0E38            ; 023A0E18 0600000a
 	mov      r0, sb                   ; 023A0E1C 0900a0e1
 	bl       Sub_0239CEC4             ; 023A0E20 27f0ffeb
 	cmp      r0, #1                   ; 023A0E24 010050e3
-	bls      WifiHw_023A0E38          ; 023A0E28 0200009a
+	bls      .loc_023A0E38            ; 023A0E28 0200009a
 .loc_023A0E2C:
 	ldrh     r0, [r4, #0xc]           ; 023A0E2C bc00d4e1
 	orr      r0, r0, #0x2000          ; 023A0E30 020a80e3
 	strh     r0, [r4, #0xc]           ; 023A0E34 bc00c4e1
-
-
-WifiHw_023A0E38::
-; Accesses hardware: WiFi hardware
-; Leaf function (calls nothing)
-; arm at 0x023A0E38, 0x70 bytes, class: wifi_hw
-; called from 1 known site(s)
-	.arm
+.loc_023A0E38:
 	ldr      r1, [pc, #0x60]          ; 023A0E38 60109fe5
 	; HW: WiFi hardware
 	ldr      r0, [pc, #0x60]          ; 023A0E3C 60009fe5
@@ -1542,7 +1595,7 @@ Sub_023A1084::
 
 Sub_023A11E4::
 ; Contains a loop
-; arm at 0x023A11E4, 0x280 bytes
+; arm at 0x023A11E4, 0x4A0 bytes
 ; calls: Sub_0239CDF8, Sub_0239CB74, WifiHw_0239CA18, Sub_0239E8EC, Sub_0239CDB8, Sub_0239E9DC, Sub_0239EAD4, WifiHw_0239CD38 ...
 ; called from 1 known site(s)
 	.arm
@@ -1708,16 +1761,202 @@ Sub_023A11E4::
 	mov      r0, r4                   ; 023A142C 0400a0e1
 	bl       Sub_0239CDB8             ; 023A1430 60eeffeb
 	cmp      r0, #0x30                ; 023A1434 300050e3
-	bls      WifiHw_023A14B8          ; 023A1438 1e00009a
+	bls      .loc_023A14B8            ; 023A1438 1e00009a
 	lsl      r0, r4, #0x10            ; 023A143C 0408a0e1
 	lsr      r0, r0, #0x10            ; 023A1440 2008a0e1
 	mov      r1, #0x30                ; 023A1444 3010a0e3
 	bl       WifiHw_0239CA18          ; 023A1448 72edffeb
-	b        WifiHw_023A14B8          ; 023A144C 190000ea
+	b        .loc_023A14B8            ; 023A144C 190000ea
 .loc_023A1450:
 	ldrh     r0, [r6, #0x18]          ; 023A1450 b801d6e1
 	tst      r0, #1                   ; 023A1454 010010e3
-	beq      WifiHw_023A14B8          ; 023A1458 1600000a
+	beq      .loc_023A14B8            ; 023A1458 1600000a
 	mov      r4, #1                   ; 023A145C 0140a0e3
 	b        .loc_023A1488            ; 023A1460 080000ea
+.loc_023A1464:
+	mov      r0, r4                   ; 023A1464 0400a0e1
+	bl       Sub_0239CDB8             ; 023A1468 52eeffeb
+	cmp      r0, #0x30                ; 023A146C 300050e3
+	bls      .loc_023A1484            ; 023A1470 0300009a
+	lsl      r0, r4, #0x10            ; 023A1474 0408a0e1
+	mov      r1, #0x30                ; 023A1478 3010a0e3
+	lsr      r0, r0, #0x10            ; 023A147C 2008a0e1
+	bl       WifiHw_0239CA18          ; 023A1480 64edffeb
+.loc_023A1484:
+	add      r4, r4, #1               ; 023A1484 014084e2
+.loc_023A1488:
+	ldr      r0, [fp]                 ; 023A1488 00009be5
+	add      r0, r0, #0x300           ; 023A148C 030c80e2
+	ldrh     r0, [r0, #0x22]          ; 023A1490 b202d0e1
+	cmp      r4, r0                   ; 023A1494 000054e1
+	blo      .loc_023A1464            ; 023A1498 f1ffff3a
+	b        .loc_023A14B8            ; 023A149C 050000ea
+.loc_023A14A0:
+	ldrh     r0, [r8, #8]             ; 023A14A0 b800d8e1
+	cmp      r0, #0x30                ; 023A14A4 300050e3
+	bls      .loc_023A14B8            ; 023A14A8 0200009a
+	mov      r0, #0x30                ; 023A14AC 3000a0e3
+	bl       #0x33a9004               ; 023A14B0 d31e40eb
+	bl       WifiHw_0239AE80          ; 023A14B4 71e6ffeb
+.loc_023A14B8:
+	ldrh     r0, [sb]                 ; 023A14B8 b000d9e1
+	cmp      r0, #0x71                ; 023A14BC 710050e3
+	ldreq    r0, [sb, #4]             ; 023A14C0 04009905
+	cmpeq    r6, r0                   ; 023A14C4 00005601
+	bne      .loc_023A163C            ; 023A14C8 5b00001a
+	ldrh     r0, [r6, #8]             ; 023A14CC b800d6e1
+	tst      r0, #2                   ; 023A14D0 020010e3
+	ldreq    r1, [sb, #0x1c]          ; 023A14D4 1c109905
+	moveq    r0, #0                   ; 023A14D8 0000a003
+	strheq   r0, [r1, #4]             ; 023A14DC b400c101
+	ldrne    r0, [sb, #0x1c]          ; 023A14E0 1c009915
+	movne    r1, #0xc                 ; 023A14E4 0c10a013
+	strhne   r1, [r0, #4]             ; 023A14E8 b410c011
+	mov      r0, #0                   ; 023A14EC 0000a0e3
+	strh     r0, [sb]                 ; 023A14F0 b000c9e1
+	bl       Sub_0239E890             ; 023A14F4 e5f4ffeb
+	b        .loc_023A163C            ; 023A14F8 4f0000ea
+.loc_023A14FC:
+	ldrh     r0, [r8, #0xc]           ; 023A14FC bc00d8e1
+	cmp      r0, #1                   ; 023A1500 010050e3
+	bne      .loc_023A1584            ; 023A1504 1e00001a
+	cmp      r4, #0                   ; 023A1508 000054e3
+	beq      .loc_023A1534            ; 023A150C 0800000a
+	mov      r0, r4                   ; 023A1510 0400a0e1
+	bl       Sub_0239CDB8             ; 023A1514 27eeffeb
+	cmp      r0, #0x20                ; 023A1518 200050e3
+	bls      .loc_023A159C            ; 023A151C 1e00009a
+	lsl      r0, r4, #0x10            ; 023A1520 0408a0e1
+	lsr      r0, r0, #0x10            ; 023A1524 2008a0e1
+	mov      r1, #0x20                ; 023A1528 2010a0e3
+	bl       WifiHw_0239CA18          ; 023A152C 39edffeb
+	b        .loc_023A159C            ; 023A1530 190000ea
+.loc_023A1534:
+	ldrh     r0, [r6, #0x18]          ; 023A1534 b801d6e1
+	tst      r0, #1                   ; 023A1538 010010e3
+	beq      .loc_023A159C            ; 023A153C 1600000a
+	mov      r7, #1                   ; 023A1540 0170a0e3
+	b        .loc_023A156C            ; 023A1544 080000ea
+.loc_023A1548:
+	mov      r0, r7                   ; 023A1548 0700a0e1
+	bl       Sub_0239CDB8             ; 023A154C 19eeffeb
+	cmp      r0, #0x20                ; 023A1550 200050e3
+	bls      .loc_023A1568            ; 023A1554 0300009a
+	lsl      r0, r7, #0x10            ; 023A1558 0708a0e1
+	lsr      r0, r0, #0x10            ; 023A155C 2008a0e1
+	mov      r1, #0x20                ; 023A1560 2010a0e3
+	bl       WifiHw_0239CA18          ; 023A1564 2bedffeb
+.loc_023A1568:
+	add      r7, r7, #1               ; 023A1568 017087e2
+.loc_023A156C:
+	ldr      r0, [fp]                 ; 023A156C 00009be5
+	add      r0, r0, #0x300           ; 023A1570 030c80e2
+	ldrh     r0, [r0, #0x22]          ; 023A1574 b202d0e1
+	cmp      r7, r0                   ; 023A1578 000057e1
+	blo      .loc_023A1548            ; 023A157C f1ffff3a
+	b        .loc_023A159C            ; 023A1580 050000ea
+.loc_023A1584:
+	ldrh     r0, [r8, #8]             ; 023A1584 b800d8e1
+	cmp      r0, #0x20                ; 023A1588 200050e3
+	bls      .loc_023A159C            ; 023A158C 0200009a
+	mov      r0, #0x20                ; 023A1590 2000a0e3
+	bl       #0x33a9004               ; 023A1594 9a1e40eb
+	bl       WifiHw_0239AE80          ; 023A1598 38e6ffeb
+.loc_023A159C:
+	ldrh     r0, [sb]                 ; 023A159C b000d9e1
+	cmp      r0, #0x41                ; 023A15A0 410050e3
+	ldreq    r0, [sb, #4]             ; 023A15A4 04009905
+	cmpeq    r6, r0                   ; 023A15A8 00005601
+	bne      .loc_023A15DC            ; 023A15AC 0a00001a
+	ldrh     r0, [r6, #8]             ; 023A15B0 b800d6e1
+	tst      r0, #2                   ; 023A15B4 020010e3
+	ldreq    r1, [sb, #0x1c]          ; 023A15B8 1c109905
+	moveq    r0, #0                   ; 023A15BC 0000a003
+	strheq   r0, [r1, #4]             ; 023A15C0 b400c101
+	ldrne    r0, [sb, #0x1c]          ; 023A15C4 1c009915
+	movne    r1, #0xc                 ; 023A15C8 0c10a013
+	strhne   r1, [r0, #4]             ; 023A15CC b410c011
+	mov      r0, #0                   ; 023A15D0 0000a0e3
+	strh     r0, [sb]                 ; 023A15D4 b000c9e1
+	bl       Sub_0239E890             ; 023A15D8 acf4ffeb
+.loc_023A15DC:
+	ldrh     r0, [r6]                 ; 023A15DC b000d6e1
+	cmp      r0, #1                   ; 023A15E0 010050e3
+	bne      .loc_023A1628            ; 023A15E4 0f00001a
+	cmp      r4, #0                   ; 023A15E8 000054e3
+	beq      .loc_023A161C            ; 023A15EC 0a00000a
+	ldr      r0, [fp]                 ; 023A15F0 00009be5
+	lsl      r2, r4, #0x10            ; 023A15F4 0428a0e1
+	add      r1, r0, #0x500           ; 023A15F8 051c80e2
+	mov      r0, #1                   ; 023A15FC 0100a0e3
+	mvn      r0, r0, lsl r4           ; 023A1600 1004e0e1
+	ldrh     r3, [r1, #0x38]          ; 023A1604 b833d1e1
+	lsl      r0, r0, #0x10            ; 023A1608 0008a0e1
+	and      r3, r3, r0, lsr #16      ; 023A160C 203803e0
+	lsr      r0, r2, #0x10            ; 023A1610 2208a0e1
+	strh     r3, [r1, #0x38]          ; 023A1614 b833c1e1
+	bl       WifiHw_0239D1E4          ; 023A1618 f1eeffeb
+.loc_023A161C:
+	add      r0, r6, #0x18            ; 023A161C 180086e2
+	mov      r1, #1                   ; 023A1620 0110a0e3
+	b        .loc_023A1638            ; 023A1624 030000ea
+.loc_023A1628:
+	cmp      r0, #2                   ; 023A1628 020050e3
+	bne      .loc_023A163C            ; 023A162C 0200001a
+	ldrh     r1, [r6, #0x2c]          ; 023A1630 bc12d6e1
+	add      r0, r6, #0x18            ; 023A1634 180086e2
+.loc_023A1638:
+	bl       Sub_0239E964             ; 023A1638 c9f4ffeb
+.loc_023A163C:
+	mov      r0, r6                   ; 023A163C 0600a0e1
+	bl       WifiHw_0239C9AC          ; 023A1640 d9ecffeb
+	mov      r0, sl                   ; 023A1644 0a00a0e1
+	sub      r1, r6, #0x10            ; 023A1648 101046e2
+	bl       #0x33a8760               ; 023A164C 431c40eb
+	ldr      r0, [fp]                 ; 023A1650 00009be5
+	cmp      r5, #0                   ; 023A1654 000055e3
+	add      r1, r0, #0x400           ; 023A1658 011b80e2
+	mov      r0, #0                   ; 023A165C 0000a0e3
+	strh     r0, [r1, #0x40]          ; 023A1660 b004c1e1
+	ldrhne   r0, [sl, #8]             ; 023A1664 b800da11
+	cmpne    r0, #0                   ; 023A1668 00005013
+	beq      .loc_023A1678            ; 023A166C 0100000a
+	mov      r0, #1                   ; 023A1670 0100a0e3
+	bl       Sub_023A0C80             ; 023A1674 81fdffeb
+.loc_023A1678:
+	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 023A1678 f84fbde8
+	bx       lr                       ; 023A167C 1eff2fe1
+	.word    0x0380FFF4          ; 023A1680
+
+
+Sub_023A1684::
+; Leaf function (calls nothing)
+; arm at 0x023A1684, 0x64 bytes
+; called from 0 known site(s)
+	.arm
+	ldr      r2, [pc, #0x58]          ; 023A1684 58209fe5
+	ldrh     r1, [r0, #4]             ; 023A1688 b410d0e1
+	ldr      r3, [r2]                 ; 023A168C 003092e5
+	and      r1, r1, #0xff            ; 023A1690 ff1001e2
+	ldr      r2, [r3, #0x548]         ; 023A1694 482593e5
+	add      r1, r2, r1               ; 023A1698 011082e0
+	str      r1, [r3, #0x548]         ; 023A169C 481583e5
+	ldrh     r0, [r0]                 ; 023A16A0 b000d0e1
+	mov      r1, #0                   ; 023A16A4 0010a0e3
+	tst      r0, #2                   ; 023A16A8 020010e3
+	ldreq    r0, [r3, #0x540]         ; 023A16AC 40059305
+	addeq    r0, r0, #1               ; 023A16B0 01008002
+	streq    r0, [r3, #0x540]         ; 023A16B4 40058305
+	ldreq    r0, [r3, #0x550]         ; 023A16B8 50059305
+	addeq    r0, r0, #1               ; 023A16BC 01008002
+	streq    r0, [r3, #0x550]         ; 023A16C0 50058305
+	ldrne    r0, [r3, #0x544]         ; 023A16C4 44059315
+	addne    r0, r0, #1               ; 023A16C8 01008012
+	strne    r0, [r3, #0x544]         ; 023A16CC 44058315
+	ldr      r0, [pc, #0xc]           ; 023A16D0 0c009fe5
+	ldr      r0, [r0]                 ; 023A16D4 000090e5
+	add      r0, r0, #0x400           ; 023A16D8 010b80e2
+	strh     r1, [r0, #0x54]          ; 023A16DC b415c0e1
+	bx       lr                       ; 023A16E0 1eff2fe1
+	.word    0x0380FFF4          ; 023A16E4
 

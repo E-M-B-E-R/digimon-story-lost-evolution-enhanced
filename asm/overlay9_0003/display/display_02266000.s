@@ -28,7 +28,7 @@ Display_02266000::
 	cmp      r0, #0                   ; 02266038 000050e3
 	popgt    {r4, r5, r6, pc}         ; 0226603C 7080bdc8
 	mov      r0, #1                   ; 02266040 0100a0e3
-	bl       Sub_0208AA18             ; 02266044 7392f8eb
+	bl       OverlayLoad              ; 02266044 7392f8eb
 	add      r0, r4, #0x28            ; 02266048 280084e2
 	bl       Irq_02079688             ; 0226604C 8d4df8eb
 	mov      r5, #0                   ; 02266050 0050a0e3
@@ -52,7 +52,7 @@ Display_02266000::
 	poplt    {r4, r5, r6, pc}         ; 02266094 7080bdb8
 	mov      r6, #0                   ; 02266098 0060a0e3
 	mov      r0, r6                   ; 0226609C 0600a0e1
-	bl       Sub_0208AA18             ; 022660A0 5c92f8eb
+	bl       OverlayLoad              ; 022660A0 5c92f8eb
 	mov      r5, #1                   ; 022660A4 0150a0e3
 	mov      r0, r5                   ; 022660A8 0500a0e1
 	bl       Power_0200EBBC           ; 022660AC c2a2f6eb
@@ -74,7 +74,7 @@ Display_02266000::
 	orr      r1, r1, #0x10000         ; 022660E0 011881e3
 	; HW: Engine B display regs
 	str      r1, [r2]                 ; 022660E4 001082e5
-	bl       Sub_02079118             ; 022660E8 0a4cf8eb
+	bl       TaskDelete               ; 022660E8 0a4cf8eb
 	pop      {r4, r5, r6, pc}         ; 022660EC 7080bde8
 	; HW: Engine B display regs
 	.word    0x04001000          ; 022660F0
@@ -97,7 +97,7 @@ Sub_022660F4::
 	ldr      r0, [r4, #0x34]          ; 02266114 340094e5
 	cmp      r0, #0                   ; 02266118 000050e3
 	poplt    {r4, pc}                 ; 0226611C 1080bdb8
-	bl       Sub_0208BFE0             ; 02266120 ae97f8eb
+	bl       MusicPlay                ; 02266120 ae97f8eb
 	pop      {r4, pc}                 ; 02266124 1080bde8
 	.word    0x022782A0          ; 02266128
 
@@ -126,7 +126,7 @@ Sub_0226612C::
 	add      r0, r5, #4               ; 02266164 040085e2
 	bl       Sub_0205B53C             ; 02266168 f3d4f7eb
 	add      r0, r5, #4               ; 0226616C 040085e2
-	bl       #0x205b20c               ; 02266170 25d4f7eb
+	bl       Thunk_0205B20C           ; 02266170 25d4f7eb
 	mov      r4, #0                   ; 02266174 0040a0e3
 	mov      r1, r4                   ; 02266178 0410a0e1
 	add      r0, r5, #0x44            ; 0226617C 440085e2
@@ -146,7 +146,7 @@ Sub_0226612C::
 Sub_022661AC::
 ; Leaf function (calls nothing)
 ; arm at 0x022661AC, 0x2C bytes
-; called from 4 known site(s)
+; called from 5 known site(s)
 	.arm
 	push     {r4, lr}                 ; 022661AC 10402de9
 	mov      r4, r0                   ; 022661B0 0040a0e1
@@ -155,16 +155,16 @@ Sub_022661AC::
 	moveq    r0, #0                   ; 022661BC 0000a003
 	popeq    {r4, pc}                 ; 022661C0 1080bd08
 	add      r0, r4, #4               ; 022661C4 040084e2
-	bl       #0x205b1e8               ; 022661C8 06d4f7eb
+	bl       Thunk_0205B1E8           ; 022661C8 06d4f7eb
 	add      r0, r4, #4               ; 022661CC 040084e2
 	bl       Sub_0205B0B4             ; 022661D0 b7d3f7eb
 	pop      {r4, pc}                 ; 022661D4 1080bde8
 
 
-NetSub_022661D8::
+Thunk_022661D8::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x022661D8, 0x10 bytes
-; called from 1 known site(s)
+; called from 2 known site(s)
 	.arm
 	; func pointer
 	ldr      ip, [pc, #4]             ; 022661D8 04c09fe5
@@ -229,7 +229,7 @@ NetSub_02266228::
 
 Sub_02266258::
 ; General logic (not yet identified)
-; arm at 0x02266258, 0x44 bytes
+; arm at 0x02266258, 0x28 bytes
 ; calls: Sub_022661AC
 ; called from 3 known site(s)
 	.arm
@@ -243,13 +243,20 @@ Sub_02266258::
 	add      r0, r4, #4               ; 02266274 040084e2
 	bl       Sub_0205B2C0             ; 02266278 10d4f7eb
 	pop      {r4, pc}                 ; 0226627C 1080bde8
-	.word    0xE5901000          ; 02266280
-	.word    0xE3110102          ; 02266284
-	.word    0x03A00000          ; 02266288
-	.word    0x13811001          ; 0226628C
-	.word    0x15801000          ; 02266290
-	.word    0x13A00001          ; 02266294
-	.word    0xE12FFF1E          ; 02266298
+
+
+Sub_02266280::
+; Leaf function (calls nothing)
+; arm at 0x02266280, 0x1C bytes
+; called from 1 known site(s)
+	.arm
+	ldr      r1, [r0]                 ; 02266280 001090e5
+	tst      r1, #0x80000000          ; 02266284 020111e3
+	moveq    r0, #0                   ; 02266288 0000a003
+	orrne    r1, r1, #1               ; 0226628C 01108113
+	strne    r1, [r0]                 ; 02266290 00108015
+	movne    r0, #1                   ; 02266294 0100a013
+	bx       lr                       ; 02266298 1eff2fe1
 
 
 Sub_0226629C::
@@ -264,7 +271,7 @@ Sub_0226629C::
 	moveq    r0, #0                   ; 022662AC 0000a003
 	popeq    {r4, pc}                 ; 022662B0 1080bd08
 	add      r0, r4, #4               ; 022662B4 040084e2
-	bl       #0x205b1e8               ; 022662B8 cad3f7eb
+	bl       Thunk_0205B1E8           ; 022662B8 cad3f7eb
 	cmp      r0, #0                   ; 022662BC 000050e3
 	movne    r0, #1                   ; 022662C0 0100a013
 	popne    {r4, pc}                 ; 022662C4 1080bd18
@@ -286,7 +293,7 @@ Sub_022662DC::
 	tst      r0, #0x80000000          ; 022662E8 020110e3
 	popeq    {r4, pc}                 ; 022662EC 1080bd08
 	add      r0, r4, #4               ; 022662F0 040084e2
-	bl       #0x205b20c               ; 022662F4 c4d3f7eb
+	bl       Thunk_0205B20C           ; 022662F4 c4d3f7eb
 	ldr      r0, [r4]                 ; 022662F8 000094e5
 	bic      r0, r0, #1               ; 022662FC 0100c0e3
 	str      r0, [r4]                 ; 02266300 000084e5
@@ -294,8 +301,9 @@ Sub_022662DC::
 
 
 Sub_02266308::
-; General logic (not yet identified)
-; arm at 0x02266308, 0x98 bytes
+; Uses multiply instructions
+; Contains a loop
+; arm at 0x02266308, 0xEC bytes
 ; calls: Sub_02266258
 ; called from 0 known site(s)
 	.arm
@@ -318,7 +326,7 @@ Sub_02266308::
 	mov      r1, r5                   ; 02266344 0510a0e1
 	mov      r2, r4                   ; 02266348 0420a0e1
 	add      r0, r6, #4               ; 0226634C 040086e2
-	bl       #0x205acd0               ; 02266350 5ed2f7eb
+	bl       Sub_0205ACD0             ; 02266350 5ed2f7eb
 	cmp      r0, #0                   ; 02266354 000050e3
 	addeq    sp, sp, #0xc             ; 02266358 0cd08d02
 	mvneq    r0, #2                   ; 0226635C 0200e003
@@ -338,14 +346,7 @@ Sub_02266308::
 	mov      r8, sb                   ; 02266394 0980a0e1
 	add      r6, r6, #0x44            ; 02266398 446086e2
 	mov      r4, #0xc                 ; 0226639C 0c40a0e3
-
-
-Sub_022663A0::
-; Uses multiply instructions
-; arm at 0x022663A0, 0x54 bytes
-; calls: Sub_022663A0
-; called from 1 known site(s)
-	.arm
+.loc_022663A0:
 	mul      r5, r8, r4               ; 022663A0 980405e0
 	add      r0, r6, r5               ; 022663A4 050086e0
 	bl       Sub_0205B074             ; 022663A8 31d3f7eb
@@ -362,7 +363,7 @@ Sub_022663A0::
 .loc_022663D4:
 	add      r8, r8, #1               ; 022663D4 018088e2
 	cmp      r8, #0x10                ; 022663D8 100058e3
-	blt      Sub_022663A0             ; 022663DC efffffba
+	blt      .loc_022663A0            ; 022663DC efffffba
 	mvn      r0, #1                   ; 022663E0 0100e0e3
 	cmp      sb, #0x10                ; 022663E4 100059e3
 	movne    r0, #0                   ; 022663E8 0000a013
@@ -379,8 +380,10 @@ Sub_022663F4::
 
 
 Sub_022663F8::
+; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x022663F8, 0x3C bytes
+; Contains a loop
+; arm at 0x022663F8, 0x168 bytes
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 022663F8 f84f2de9
@@ -398,14 +401,7 @@ Sub_022663F8::
 	mov      r4, sb                   ; 02266428 0940a0e1
 	add      r7, sl, #0x44            ; 0226642C 44708ae2
 	mov      r5, #0xc                 ; 02266430 0c50a0e3
-
-
-Sub_02266434::
-; Uses multiply instructions
-; arm at 0x02266434, 0x12C bytes
-; calls: Sub_02266434
-; called from 1 known site(s)
-	.arm
+.loc_02266434:
 	mul      r6, r8, r5               ; 02266434 980506e0
 	add      r0, r7, r6               ; 02266438 060087e0
 	bl       Sub_0205B074             ; 0226643C 0cd3f7eb
@@ -448,7 +444,7 @@ Sub_02266434::
 .loc_022664C8:
 	add      r8, r8, #1               ; 022664C8 018088e2
 	cmp      r8, #0x10                ; 022664CC 100058e3
-	blt      Sub_02266434             ; 022664D0 d7ffffba
+	blt      .loc_02266434            ; 022664D0 d7ffffba
 	mvn      r0, #0                   ; 022664D4 0000e0e3
 	cmp      sb, r0                   ; 022664D8 000059e1
 	subeq    r0, r0, #1               ; 022664DC 01004002
@@ -512,7 +508,7 @@ Sub_02266560::
 	mov      r1, r7                   ; 022665A0 0710a0e1
 	mov      r2, r6                   ; 022665A4 0620a0e1
 	add      r0, r8, #4               ; 022665A8 040088e2
-	bl       #0x205acd0               ; 022665AC c7d1f7eb
+	bl       Sub_0205ACD0             ; 022665AC c7d1f7eb
 	cmp      r0, #0                   ; 022665B0 000050e3
 	addeq    sp, sp, #0x10            ; 022665B4 10d08d02
 	mvneq    r0, #2                   ; 022665B8 0200e003
@@ -530,39 +526,36 @@ Sub_02266560::
 	pop      {r4, r5, r6, r7, r8, pc} ; 022665E8 f081bde8
 
 
-Sub_022665EC::
+Memcpy_022665EC::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
+; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x022665EC, 0x14 bytes
-; called from 1 known site(s)
+; Contains a loop
+; arm at 0x022665EC, 0x38 bytes, class: memcpy
+; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 022665EC f8402de9
 	mov      r7, #0                   ; 022665F0 0070a0e3
 	mov      r6, r7                   ; 022665F4 0760a0e1
 	add      r5, r0, #0x44            ; 022665F8 445080e2
 	mov      r4, #0xc                 ; 022665FC 0c40a0e3
-
-
-Sub_02266600::
-; Uses multiply instructions
-; arm at 0x02266600, 0x24 bytes
-; calls: Sub_02266600
-; called from 1 known site(s)
-	.arm
+.loc_02266600:
 	mla      r0, r7, r4, r5           ; 02266600 975420e0
 	bl       Sub_0205B074             ; 02266604 9ad2f7eb
 	cmp      r0, #0                   ; 02266608 000050e3
 	add      r7, r7, #1               ; 0226660C 017087e2
 	addne    r6, r6, #1               ; 02266610 01608612
 	cmp      r7, #0x10                ; 02266614 100057e3
-	blt      Sub_02266600             ; 02266618 f8ffffba
+	blt      .loc_02266600            ; 02266618 f8ffffba
 	mov      r0, r6                   ; 0226661C 0600a0e1
 	pop      {r3, r4, r5, r6, r7, pc} ; 02266620 f880bde8
 
 
 Sub_02266624::
-; General logic (not yet identified)
-; arm at 0x02266624, 0x24 bytes
-; calls: Sub_02266648
+; Uses multiply instructions
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x02266624, 0xD0 bytes
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 02266624 f0472de9
@@ -571,18 +564,11 @@ Sub_02266624::
 	mov      r8, #0xc                 ; 02266630 0c80a0e3
 	bmi      .loc_02266640            ; 02266634 0100004a
 	cmp      r4, #0x10                ; 02266638 100054e3
-	blt      Sub_02266648             ; 0226663C 010000ba
+	blt      .loc_02266648            ; 0226663C 010000ba
 .loc_02266640:
 	mov      r0, #0                   ; 02266640 0000a0e3
 	pop      {r4, r5, r6, r7, r8, sb, sl, pc} ; 02266644 f087bde8
-
-
-Sub_02266648::
-; Uses multiply instructions
-; Leaf function (calls nothing)
-; arm at 0x02266648, 0x3C bytes
-; called from 1 known site(s)
-	.arm
+.loc_02266648:
 	mul      r6, r4, r8               ; 02266648 940806e0
 	add      r0, r5, #0x44            ; 0226664C 440085e2
 	add      r0, r0, r6               ; 02266650 060080e0
@@ -598,14 +584,7 @@ Sub_02266648::
 	add      sb, r5, #0x44            ; 02266678 449085e2
 	add      r7, r5, #0x104           ; 0226667C 417f85e2
 	mov      r6, #0x20                ; 02266680 2060a0e3
-
-
-Sub_02266684::
-; Uses multiply instructions
-; arm at 0x02266684, 0x70 bytes
-; calls: Sub_02266684
-; called from 1 known site(s)
-	.arm
+.loc_02266684:
 	add      sl, r4, #1               ; 02266684 01a084e2
 	mla      r0, sl, r8, sb           ; 02266688 9a9820e0
 	mla      r1, r4, r8, sb           ; 0226668C 949821e0
@@ -617,7 +596,7 @@ Sub_02266684::
 	bl       MiCpuCopy8               ; 022666A4 9586f6eb
 	add      r4, r4, #1               ; 022666A8 014084e2
 	cmp      r4, #0xf                 ; 022666AC 0f0054e3
-	blt      Sub_02266684             ; 022666B0 f3ffffba
+	blt      .loc_02266684            ; 022666B0 f3ffffba
 .loc_022666B4:
 	add      r0, r5, #0x44            ; 022666B4 440085e2
 	mov      r2, #0xc                 ; 022666B8 0c20a0e3
@@ -662,9 +641,9 @@ Sub_02266708::
 
 
 Sub_0226671C::
-; General logic (not yet identified)
-; arm at 0x0226671C, 0x24 bytes
-; calls: Sub_02266740
+; Uses multiply instructions
+; Leaf function (calls nothing)
+; arm at 0x0226671C, 0x7C bytes
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0226671C 70402de9
@@ -673,18 +652,11 @@ Sub_0226671C::
 	mov      r6, r2                   ; 02266728 0260a0e1
 	bmi      .loc_02266738            ; 0226672C 0100004a
 	cmp      r5, #0x10                ; 02266730 100055e3
-	blt      Sub_02266740             ; 02266734 010000ba
+	blt      .loc_02266740            ; 02266734 010000ba
 .loc_02266738:
 	mov      r0, #0                   ; 02266738 0000a0e3
 	pop      {r4, r5, r6, pc}         ; 0226673C 7080bde8
-
-
-Sub_02266740::
-; Uses multiply instructions
-; Leaf function (calls nothing)
-; arm at 0x02266740, 0x58 bytes
-; called from 1 known site(s)
-	.arm
+.loc_02266740:
 	add      r1, r4, #0x44            ; 02266740 441084e2
 	mov      r0, #0xc                 ; 02266744 0c00a0e3
 	mla      r0, r5, r0, r1           ; 02266748 951020e0
@@ -728,31 +700,40 @@ Sub_02266798::
 	cmp      r0, #3                   ; 022667C0 030050e3
 	addls    pc, pc, r0, lsl #2       ; 022667C4 00f18f90
 	b        .loc_02266808            ; 022667C8 0e0000ea
-	.word    0xEA000002          ; 022667CC
-	.word    0xEA000003          ; 022667D0
-	.word    0xEA000004          ; 022667D4
-	.word    0xEA000005          ; 022667D8
-	.word    0xE3A06000          ; 022667DC
-	.word    0xEA000008          ; 022667E0
-	.word    0xE3A06001          ; 022667E4
-	.word    0xEA000006          ; 022667E8
-	.word    0xE3A06002          ; 022667EC
-	.word    0xEA000004          ; 022667F0
-	.word    0xE0850004          ; 022667F4
-	.word    0xEBF7D0AA          ; 022667F8
-	.word    0xE3A06004          ; 022667FC
-	.word    0xE3500000          ; 02266800
-	.word    0x03A06003          ; 02266804
+.loc_022667CC:
+	b        .loc_022667DC            ; 022667CC 020000ea
+.loc_022667D0:
+	b        .loc_022667E4            ; 022667D0 030000ea
+.loc_022667D4:
+	b        .loc_022667EC            ; 022667D4 040000ea
+.loc_022667D8:
+	b        .loc_022667F4            ; 022667D8 050000ea
+.loc_022667DC:
+	mov      r6, #0                   ; 022667DC 0060a0e3
+	b        .loc_02266808            ; 022667E0 080000ea
+.loc_022667E4:
+	mov      r6, #1                   ; 022667E4 0160a0e3
+	b        .loc_02266808            ; 022667E8 060000ea
+.loc_022667EC:
+	mov      r6, #2                   ; 022667EC 0260a0e3
+	b        .loc_02266808            ; 022667F0 040000ea
+.loc_022667F4:
+	add      r0, r5, r4               ; 022667F4 040085e0
+	bl       Sub_0205AAA8             ; 022667F8 aad0f7eb
+	mov      r6, #4                   ; 022667FC 0460a0e3
+	cmp      r0, #0                   ; 02266800 000050e3
+	moveq    r6, #3                   ; 02266804 0360a003
 .loc_02266808:
 	mov      r0, r6                   ; 02266808 0600a0e1
 	pop      {r4, r5, r6, pc}         ; 0226680C 7080bde8
 
 
 Sub_02266810::
-; General logic (not yet identified)
-; arm at 0x02266810, 0x2C bytes
+; Uses multiply instructions
+; Contains a loop
+; arm at 0x02266810, 0x18C bytes
 ; calls: Sub_022666F4
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 02266810 f04f2de9
 	sub      sp, sp, #0x14            ; 02266814 14d04de2
@@ -765,14 +746,7 @@ Sub_02266810::
 	mov      sb, r6                   ; 02266830 0690a0e1
 	add      r8, r5, #0x44            ; 02266834 448085e2
 	add      r7, r5, #0x104           ; 02266838 417f85e2
-
-
-Sub_0226683C::
-; Uses multiply instructions
-; arm at 0x0226683C, 0xB4 bytes
-; calls: Sub_0226683C
-; called from 1 known site(s)
-	.arm
+.loc_0226683C:
 	mul      sl, sb, r4               ; 0226683C 99040ae0
 	add      r0, r8, sl               ; 02266840 0a0088e0
 	bl       Sub_0205B074             ; 02266844 0ad2f7eb
@@ -800,7 +774,7 @@ Sub_0226683C::
 .loc_02266894:
 	add      sb, sb, #1               ; 02266894 019089e2
 	cmp      sb, #0x10                ; 02266898 100059e3
-	blt      Sub_0226683C             ; 0226689C e6ffffba
+	blt      .loc_0226683C            ; 0226689C e6ffffba
 	mov      r0, #0                   ; 022668A0 0000a0e3
 	str      r0, [sp, #4]             ; 022668A4 04008de5
 	str      r0, [sp]                 ; 022668A8 00008de5
@@ -822,14 +796,7 @@ Sub_0226683C::
 	add      r7, r5, #0x104           ; 022668E4 417f85e2
 	add      r8, r5, #0x44            ; 022668E8 448085e2
 	add      sl, r7, r0, lsl #5       ; 022668EC 80a287e0
-
-
-Sub_022668F0::
-; Uses multiply instructions
-; arm at 0x022668F0, 0xB4 bytes
-; calls: Sub_022668F0
-; called from 1 known site(s)
-	.arm
+.loc_022668F0:
 	add      r0, r8, r4               ; 022668F0 040088e0
 	bl       Sub_0205B074             ; 022668F4 ded1f7eb
 	cmp      r0, #1                   ; 022668F8 010050e3
@@ -858,7 +825,7 @@ Sub_022668F0::
 .loc_02266954:
 	add      sb, sb, #1               ; 02266954 019089e2
 	cmp      sb, #0x10                ; 02266958 100059e3
-	blt      Sub_022668F0             ; 0226695C e3ffffba
+	blt      .loc_022668F0            ; 0226695C e3ffffba
 .loc_02266960:
 	cmp      sb, #0x10                ; 02266960 100059e3
 	moveq    r0, #1                   ; 02266964 0100a003
@@ -877,15 +844,22 @@ Sub_022668F0::
 	beq      .loc_022668B8            ; 02266990 c8ffff0a
 	add      sp, sp, #0x14            ; 02266994 14d08de2
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 02266998 f08fbde8
-	.word    0xE2800004          ; 0226699C
-	.word    0xE12FFF1E          ; 022669A0
+
+
+Thunk_0226699C::
+; Thunk/veneer: forwards control to another routine
+; arm at 0x0226699C, 0x8 bytes
+; called from 1 known site(s)
+	.arm
+	add      r0, r0, #4               ; 0226699C 040080e2
+	bx       lr                       ; 022669A0 1eff2fe1
 
 
 Sub_022669A4::
 ; Uses multiply instructions
 ; Leaf function (calls nothing)
 ; arm at 0x022669A4, 0x18 bytes
-; called from 1 known site(s)
+; called from 2 known site(s)
 	.arm
 	cmp      r1, #0x10                ; 022669A4 100051e3
 	movhs    r0, #0                   ; 022669A8 0000a023
@@ -935,9 +909,9 @@ Sub_02266A08::
 	push     {r4, lr}                 ; 02266A08 10402de9
 	ldr      r4, [pc, #0x20]          ; 02266A0C 20409fe5
 	ldr      r0, [r4]                 ; 02266A10 000094e5
-	bl       Sub_02079128             ; 02266A14 c349f8eb
+	bl       TaskDeleteById           ; 02266A14 c349f8eb
 	ldr      r0, [r4, #4]             ; 02266A18 040094e5
-	bl       Sub_02079128             ; 02266A1C c149f8eb
+	bl       TaskDeleteById           ; 02266A1C c149f8eb
 	mov      r0, #0                   ; 02266A20 0000a0e3
 	str      r0, [r4]                 ; 02266A24 000084e5
 	str      r0, [r4, #4]             ; 02266A28 040084e5
@@ -1031,16 +1005,17 @@ NetSub_02266AF4::
 ; arm at 0x02266AF4, 0xC bytes
 ; called from 1 known site(s)
 	.arm
-	; ptr 0x02268BDC
+	; func pointer
 	ldr      ip, [pc]                 ; 02266AF4 00c09fe5
 	bx       ip                       ; 02266AF8 1cff2fe1
+	; func pointer -> Sub_02268BDC
 	.word    0x02268BDC          ; 02266AFC
 
 
 Sub_02266B00::
 ; General logic (not yet identified)
 ; arm at 0x02266B00, 0x4 bytes
-; called from 3 known site(s)
+; called from 2 known site(s)
 	.arm
 	push     {r0, r1, r2, r3}         ; 02266B00 0f002de9
 
@@ -1070,7 +1045,7 @@ Sub_02266B3C::
 ; General logic (not yet identified)
 ; arm at 0x02266B3C, 0xE0 bytes
 ; calls: Sub_022671B4, Sub_02267174, Thunk_02267650, Thunk_02268C08
-; called from 3 known site(s)
+; called from 4 known site(s)
 	.arm
 	push     {r4, lr}                 ; 02266B3C 10402de9
 	ldr      r4, [pc, #0xcc]          ; 02266B40 cc409fe5
@@ -1136,10 +1111,10 @@ Sub_02266B3C::
 	.word    0x02275710          ; 02266C18
 
 
-Sub_02266C1C::
+NetSub_02266C1C::
 ; Leaf function (calls nothing)
 ; arm at 0x02266C1C, 0x40 bytes
-; called from 10 known site(s)
+; called from 7 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02266C1C 08402de9
 	; ptr 0x02275710
@@ -1160,10 +1135,10 @@ Sub_02266C1C::
 	.word    0x022782AC          ; 02266C58
 
 
-Sub_02266C5C::
+NetSub_02266C5C::
 ; Leaf function (calls nothing)
 ; arm at 0x02266C5C, 0x14 bytes
-; called from 10 known site(s)
+; called from 7 known site(s)
 	.arm
 	ldr      r0, [pc, #8]             ; 02266C5C 08009fe5
 	ldr      r0, [r0]                 ; 02266C60 000090e5
@@ -1244,7 +1219,7 @@ NetSub_02266CE8::
 	.word    0x022782AC          ; 02266D30
 
 
-Sub_02266D34::
+NetSub_02266D34::
 ; Leaf function (calls nothing)
 ; arm at 0x02266D34, 0x38 bytes
 ; called from 2 known site(s)
@@ -1266,10 +1241,10 @@ Sub_02266D34::
 	.word    0x022782AC          ; 02266D68
 
 
-Sub_02266D6C::
+NetSub_02266D6C::
 ; Leaf function (calls nothing)
 ; arm at 0x02266D6C, 0x40 bytes
-; called from 4 known site(s)
+; called from 3 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02266D6C 08402de9
 	; ptr 0x02275710
@@ -1290,7 +1265,7 @@ Sub_02266D6C::
 	.word    0x022782AC          ; 02266DA8
 
 
-Sub_02266DAC::
+NetSub_02266DAC::
 ; Leaf function (calls nothing)
 ; arm at 0x02266DAC, 0x3C bytes
 ; called from 4 known site(s)
@@ -1316,7 +1291,7 @@ Sub_02266DAC::
 Sub_02266DE8::
 ; Leaf function (calls nothing)
 ; arm at 0x02266DE8, 0x2C bytes
-; called from 1 known site(s)
+; called from 2 known site(s)
 	.arm
 	ldr      r0, [pc, #0x20]          ; 02266DE8 20009fe5
 	ldr      r0, [r0]                 ; 02266DEC 000090e5
@@ -1333,8 +1308,8 @@ Sub_02266DE8::
 
 Sub_02266E14::
 ; Leaf function (calls nothing)
-; arm at 0x02266E14, 0xB0 bytes
-; called from 1 known site(s)
+; arm at 0x02266E14, 0x2C bytes
+; called from 2 known site(s)
 	.arm
 	ldr      r0, [pc, #0x20]          ; 02266E14 20009fe5
 	ldr      r0, [r0]                 ; 02266E18 000090e5
@@ -1347,45 +1322,66 @@ Sub_02266E14::
 	moveq    r0, #0                   ; 02266E34 0000a003
 	bx       lr                       ; 02266E38 1eff2fe1
 	.word    0x022782AC          ; 02266E3C
-	.word    0xE59F0020          ; 02266E40
-	.word    0xE5900000          ; 02266E44
-	.word    0xE3500000          ; 02266E48
-	.word    0x03A00000          ; 02266E4C
-	.word    0x012FFF1E          ; 02266E50
-	.word    0xE5900000          ; 02266E54
-	.word    0xE3100008          ; 02266E58
-	.word    0x13A00001          ; 02266E5C
-	.word    0x03A00000          ; 02266E60
-	.word    0xE12FFF1E          ; 02266E64
+
+
+Sub_02266E40::
+; Leaf function (calls nothing)
+; arm at 0x02266E40, 0x2C bytes
+; called from 0 known site(s)
+	.arm
+	ldr      r0, [pc, #0x20]          ; 02266E40 20009fe5
+	ldr      r0, [r0]                 ; 02266E44 000090e5
+	cmp      r0, #0                   ; 02266E48 000050e3
+	moveq    r0, #0                   ; 02266E4C 0000a003
+	bxeq     lr                       ; 02266E50 1eff2f01
+	ldr      r0, [r0]                 ; 02266E54 000090e5
+	tst      r0, #8                   ; 02266E58 080010e3
+	movne    r0, #1                   ; 02266E5C 0100a013
+	moveq    r0, #0                   ; 02266E60 0000a003
+	bx       lr                       ; 02266E64 1eff2fe1
 	.word    0x022782AC          ; 02266E68
-	.word    0xE59F0020          ; 02266E6C
-	.word    0xE5900000          ; 02266E70
-	.word    0xE3500000          ; 02266E74
-	.word    0x03A00000          ; 02266E78
-	.word    0x012FFF1E          ; 02266E7C
-	.word    0xE5900000          ; 02266E80
-	.word    0xE3100020          ; 02266E84
-	.word    0x13A00001          ; 02266E88
-	.word    0x03A00000          ; 02266E8C
-	.word    0xE12FFF1E          ; 02266E90
+
+
+NetSub_02266E6C::
+; Leaf function (calls nothing)
+; arm at 0x02266E6C, 0x2C bytes
+; called from 1 known site(s)
+	.arm
+	ldr      r0, [pc, #0x20]          ; 02266E6C 20009fe5
+	ldr      r0, [r0]                 ; 02266E70 000090e5
+	cmp      r0, #0                   ; 02266E74 000050e3
+	moveq    r0, #0                   ; 02266E78 0000a003
+	bxeq     lr                       ; 02266E7C 1eff2f01
+	ldr      r0, [r0]                 ; 02266E80 000090e5
+	tst      r0, #0x20                ; 02266E84 200010e3
+	movne    r0, #1                   ; 02266E88 0100a013
+	moveq    r0, #0                   ; 02266E8C 0000a003
+	bx       lr                       ; 02266E90 1eff2fe1
 	.word    0x022782AC          ; 02266E94
-	.word    0xE59F0020          ; 02266E98
-	.word    0xE5900000          ; 02266E9C
-	.word    0xE3500000          ; 02266EA0
-	.word    0x03A00000          ; 02266EA4
-	.word    0x012FFF1E          ; 02266EA8
-	.word    0xE5900000          ; 02266EAC
-	.word    0xE3100040          ; 02266EB0
-	.word    0x13A00001          ; 02266EB4
-	.word    0x03A00000          ; 02266EB8
-	.word    0xE12FFF1E          ; 02266EBC
+
+
+NetSub_02266E98::
+; Leaf function (calls nothing)
+; arm at 0x02266E98, 0x2C bytes
+; called from 1 known site(s)
+	.arm
+	ldr      r0, [pc, #0x20]          ; 02266E98 20009fe5
+	ldr      r0, [r0]                 ; 02266E9C 000090e5
+	cmp      r0, #0                   ; 02266EA0 000050e3
+	moveq    r0, #0                   ; 02266EA4 0000a003
+	bxeq     lr                       ; 02266EA8 1eff2f01
+	ldr      r0, [r0]                 ; 02266EAC 000090e5
+	tst      r0, #0x40                ; 02266EB0 400010e3
+	movne    r0, #1                   ; 02266EB4 0100a013
+	moveq    r0, #0                   ; 02266EB8 0000a003
+	bx       lr                       ; 02266EBC 1eff2fe1
 	.word    0x022782AC          ; 02266EC0
 
 
 Sub_02266EC4::
 ; Leaf function (calls nothing)
 ; arm at 0x02266EC4, 0x48 bytes
-; called from 4 known site(s)
+; called from 5 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02266EC4 08402de9
 	; ptr 0x02275710
@@ -1710,7 +1706,7 @@ Sub_022671B4::
 
 Sub_022671EC::
 ; Leaf function (calls nothing)
-; arm at 0x022671EC, 0x20 bytes
+; arm at 0x022671EC, 0x1C bytes
 ; called from 2 known site(s)
 	.arm
 	ldr      r1, [r0, #0x1c]          ; 022671EC 1c1090e5
@@ -1720,14 +1716,22 @@ Sub_022671EC::
 	str      r2, [r0, #0x1c]          ; 022671FC 1c2080e5
 	mov      r0, r1                   ; 02267200 0100a0e1
 	bx       lr                       ; 02267204 1eff2fe1
-	.word    0xE12FFF1E          ; 02267208
+
+
+Thunk_02267208::
+; Thunk/veneer: forwards control to another routine
+; arm at 0x02267208, 0x4 bytes
+; called from 0 known site(s)
+	.arm
+	bx       lr                       ; 02267208 1eff2fe1
 
 
 Sub_0226720C::
-; General logic (not yet identified)
-; arm at 0x0226720C, 0xA4 bytes
+; Uses multiply instructions
+; Contains a loop
+; arm at 0x0226720C, 0xEC bytes
 ; calls: Sub_02267070
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0226720C 70402de9
 	mov      r4, #0x20                ; 02267210 2040a0e3
@@ -1770,25 +1774,11 @@ Sub_0226720C::
 	str      r0, [r1, #0x398]         ; 022672A4 980381e5
 	mov      r0, #0x28                ; 022672A8 2800a0e3
 	b        .loc_022672E8            ; 022672AC 0d0000ea
-
-
-Thunk_022672B0::
-; Thunk/veneer: forwards control to another routine
-; Uses multiply instructions
-; arm at 0x022672B0, 0xC bytes
-; called from 1 known site(s)
-	.arm
+.loc_022672B0:
 	mul      r2, r5, r0               ; 022672B0 950002e0
 	mov      lr, ip                   ; 022672B4 0ce0a0e1
 	b        .loc_022672DC            ; 022672B8 070000ea
-
-
-Sub_022672BC::
-; General logic (not yet identified)
-; arm at 0x022672BC, 0x3C bytes
-; calls: Sub_022672BC, Thunk_022672B0
-; called from 1 known site(s)
-	.arm
+.loc_022672BC:
 	ldr      r1, [r6, #4]             ; 022672BC 041096e5
 	add      r3, lr, r5, lsl #1       ; 022672C0 85308ee0
 	ldr      r4, [r1, #0x398]         ; 022672C4 984391e5
@@ -1799,19 +1789,21 @@ Sub_022672BC::
 	add      lr, lr, #1               ; 022672D8 01e08ee2
 .loc_022672DC:
 	cmp      lr, #0xa                 ; 022672DC 0a005ee3
-	blt      Sub_022672BC             ; 022672E0 f5ffffba
+	blt      .loc_022672BC            ; 022672E0 f5ffffba
 	add      r5, r5, #1               ; 022672E4 015085e2
 .loc_022672E8:
 	cmp      r5, #2                   ; 022672E8 020055e3
-	blt      Thunk_022672B0           ; 022672EC efffffba
+	blt      .loc_022672B0            ; 022672EC efffffba
 	pop      {r4, r5, r6, pc}         ; 022672F0 7080bde8
 	.word    0x022782C0          ; 022672F4
 
 
-Sub_022672F8::
-; Leaf function (calls nothing)
-; arm at 0x022672F8, 0x1C bytes
-; called from 0 known site(s)
+NetSub_022672F8::
+; Uses multiply instructions
+; Contains a loop
+; arm at 0x022672F8, 0x9C bytes
+; calls: Sub_022670C8
+; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 022672F8 38402de9
 	mov      ip, #0                   ; 022672FC 00c0a0e3
@@ -1820,25 +1812,11 @@ Sub_022672F8::
 	mov      r0, #0x28                ; 02267308 2800a0e3
 	ldr      r1, [pc, #0x7c]          ; 0226730C 7c109fe5
 	b        .loc_02267340            ; 02267310 0a0000ea
-
-
-Thunk_02267314::
-; Thunk/veneer: forwards control to another routine
-; Uses multiply instructions
-; arm at 0x02267314, 0xC bytes
-; called from 1 known site(s)
-	.arm
+.loc_02267314:
 	mul      r3, ip, r0               ; 02267314 9c0003e0
 	mov      lr, r5                   ; 02267318 05e0a0e1
 	b        .loc_02267334            ; 0226731C 040000ea
-
-
-Sub_02267320::
-; General logic (not yet identified)
-; arm at 0x02267320, 0x74 bytes
-; calls: Sub_02267320, Thunk_02267314, Sub_022670C8
-; called from 1 known site(s)
-	.arm
+.loc_02267320:
 	ldr      r2, [r1, #4]             ; 02267320 042091e5
 	add      r2, r2, r3               ; 02267324 032082e0
 	add      r2, r2, lr, lsl #2       ; 02267328 0e2182e0
@@ -1846,11 +1824,11 @@ Sub_02267320::
 	add      lr, lr, #1               ; 02267330 01e08ee2
 .loc_02267334:
 	cmp      lr, #0xa                 ; 02267334 0a005ee3
-	blt      Sub_02267320             ; 02267338 f8ffffba
+	blt      .loc_02267320            ; 02267338 f8ffffba
 	add      ip, ip, #1               ; 0226733C 01c08ce2
 .loc_02267340:
 	cmp      ip, #2                   ; 02267340 02005ce3
-	blt      Thunk_02267314           ; 02267344 f2ffffba
+	blt      .loc_02267314            ; 02267344 f2ffffba
 	ldr      r4, [pc, #0x40]          ; 02267348 40409fe5
 	ldr      r0, [r4, #4]             ; 0226734C 040094e5
 	ldr      r0, [r0, #0x398]         ; 02267350 980390e5
@@ -1872,17 +1850,19 @@ Sub_02267320::
 	.word    0x022782C0          ; 02267390
 
 
-Sub_02267394::
-; General logic (not yet identified)
-; arm at 0x02267394, 0x30 bytes
-; calls: Sub_022673C4
-; called from 0 known site(s)
+NetSub_02267394::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
+; Uses multiply instructions
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x02267394, 0x90 bytes, class: memcpy
+; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 02267394 f0412de9
 	movs     r4, r0                   ; 02267398 0040b0e1
 	bmi      .loc_022673A8            ; 0226739C 0100004a
 	cmp      r4, #4                   ; 022673A0 040054e3
-	blt      Sub_022673C4             ; 022673A4 060000ba
+	blt      .loc_022673C4            ; 022673A4 060000ba
 .loc_022673A8:
 	ldr      r0, [pc, #0x70]          ; 022673A8 70009fe5
 	mov      r1, #0                   ; 022673AC 0010a0e3
@@ -1891,26 +1871,13 @@ Sub_02267394::
 	add      r0, r0, #0x80            ; 022673B8 800080e2
 	bl       MiCpuFill8               ; 022673BC f182f6eb
 	pop      {r4, r5, r6, r7, r8, pc} ; 022673C0 f081bde8
-
-
-Sub_022673C4::
-; Leaf function (calls nothing)
-; arm at 0x022673C4, 0x14 bytes
-; called from 1 known site(s)
-	.arm
+.loc_022673C4:
 	mov      r8, #0xc4                ; 022673C4 c480a0e3
 	ldr      r7, [pc, #0x50]          ; 022673C8 50709fe5
 	mov      r5, r8                   ; 022673CC 0850a0e1
 	mov      r6, r8                   ; 022673D0 0860a0e1
 	b        .loc_022673F8            ; 022673D4 070000ea
-
-
-Sub_022673D8::
-; Uses multiply instructions
-; arm at 0x022673D8, 0x4C bytes
-; calls: Sub_022673D8
-; called from 1 known site(s)
-	.arm
+.loc_022673D8:
 	ldr      r0, [r7, #4]             ; 022673D8 040097e5
 	add      r1, r4, #1               ; 022673DC 011084e2
 	add      r2, r0, #0x80            ; 022673E0 802080e2
@@ -1921,7 +1888,7 @@ Sub_022673D8::
 	add      r4, r4, #1               ; 022673F4 014084e2
 .loc_022673F8:
 	cmp      r4, #3                   ; 022673F8 030054e3
-	blt      Sub_022673D8             ; 022673FC f5ffffba
+	blt      .loc_022673D8            ; 022673FC f5ffffba
 	ldr      r0, [pc, #0x18]          ; 02267400 18009fe5
 	mov      r2, #0xc4                ; 02267404 c420a0e3
 	ldr      r0, [r0, #4]             ; 02267408 040090e5
@@ -1955,9 +1922,12 @@ Sub_02267424::
 	.word    0x022782C0          ; 0226745C
 
 
-Sub_02267460::
+Memcpy_02267460::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
+; Uses multiply instructions
 ; Leaf function (calls nothing)
-; arm at 0x02267460, 0x1C bytes
+; Contains a loop
+; arm at 0x02267460, 0x74 bytes, class: memcpy
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 02267460 38402de9
@@ -1967,14 +1937,7 @@ Sub_02267460::
 	mov      r1, #0xc4                ; 02267470 c410a0e3
 	add      r3, r4, #0x80            ; 02267474 803084e2
 	b        .loc_022674C0            ; 02267478 100000ea
-
-
-Sub_0226747C::
-; Uses multiply instructions
-; arm at 0x0226747C, 0x58 bytes
-; calls: Sub_0226747C
-; called from 1 known site(s)
-	.arm
+.loc_0226747C:
 	mul      r2, ip, r1               ; 0226747C 9c0102e0
 	adds     r5, r3, r2               ; 02267480 025093e0
 	beq      .loc_022674BC            ; 02267484 0c00000a
@@ -1995,15 +1958,17 @@ Sub_0226747C::
 	add      ip, ip, #1               ; 022674BC 01c08ce2
 .loc_022674C0:
 	cmp      ip, #4                   ; 022674C0 04005ce3
-	blt      Sub_0226747C             ; 022674C4 ecffffba
+	blt      .loc_0226747C            ; 022674C4 ecffffba
 	mov      r0, #0                   ; 022674C8 0000a0e3
 	pop      {r3, r4, r5, pc}         ; 022674CC 3880bde8
 	.word    0x022782C0          ; 022674D0
 
 
 Sub_022674D4::
-; Leaf function (calls nothing)
-; arm at 0x022674D4, 0x60 bytes
+; Uses multiply instructions
+; Contains a loop
+; arm at 0x022674D4, 0x120 bytes
+; calls: Sub_02267424, Memcpy_02267460
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 022674D4 f84f2de9
@@ -2030,14 +1995,7 @@ Sub_022674D4::
 	mov      lr, r5                   ; 02267528 05e0a0e1
 	mov      fp, #0xc4                ; 0226752C c4b0a0e3
 	b        .loc_022675DC            ; 02267530 290000ea
-
-
-Sub_02267534::
-; Uses multiply instructions
-; arm at 0x02267534, 0xC0 bytes
-; calls: Sub_02267424, Sub_02267534, Sub_02267460
-; called from 1 known site(s)
-	.arm
+.loc_02267534:
 	mla      r0, r5, fp, r4           ; 02267534 954b20e0
 	ldrb     r8, [r0, #4]             ; 02267538 0480d0e5
 	ldrb     r3, [r1, #4]             ; 0226753C 0430d1e5
@@ -2087,9 +2045,9 @@ Sub_02267534::
 	add      r5, r5, #1               ; 022675D8 015085e2
 .loc_022675DC:
 	cmp      r5, #4                   ; 022675DC 040055e3
-	blt      Sub_02267534             ; 022675E0 d3ffffba
+	blt      .loc_02267534            ; 022675E0 d3ffffba
 	mov      r0, r1                   ; 022675E4 0100a0e1
-	bl       Sub_02267460             ; 022675E8 9cffffeb
+	bl       Memcpy_02267460          ; 022675E8 9cffffeb
 	pop      {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 022675EC f88fbde8
 	.word    0x022782C0          ; 022675F0
 

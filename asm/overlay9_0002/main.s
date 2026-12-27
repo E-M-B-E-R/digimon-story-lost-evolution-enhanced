@@ -2,8 +2,8 @@
 ; Files are grouped into one directory per subsystem.
 
 	.include "unknown/unknown_0223BC00.s"
-	.include "unknown/unknown_02243A6C.s"
-	.include "unknown/unknown_0224B9DC.s"
+	.include "unknown/unknown_022435B8.s"
+	.include "unknown/unknown_022489AC.s"
 	.include "display/display_0224F760.s"
-	.include "unknown/unknown_022577EC.s"
-	.include "data/data_0225EE3C.s"
+	.include "unknown/unknown_02257738.s"
+	.include "data/data_0225EE40.s"

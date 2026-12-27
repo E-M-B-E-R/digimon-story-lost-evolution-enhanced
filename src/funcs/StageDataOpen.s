@@ -1,5 +1,5 @@
 @module arm9
-@replace StageDataOpen 0x020B32F8 0x40 arm
+@replace StageDataOpen 0x020B32F8 0x40 arm ; unedited F07E145B
 	push {r4, lr}
 	ldr r4, Pool_020B3330
 	ldr r0, [r4, #0x10]
@@ -13,7 +13,6 @@
 	ldr r0, Pool_020B3330
 	ldr r1, [r0, #0x14]
 	add r1, r1, #1
-.loc_020B3328:
 	str r1, [r0, #0x14]
 	pop {r4, pc}
 Pool_020B3330:

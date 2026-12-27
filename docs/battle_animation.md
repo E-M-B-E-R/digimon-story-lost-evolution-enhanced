@@ -2,7 +2,7 @@
 
 ## HP / MP bar drain speed
 
-Gauge bars are generic "BAR_" objects (arm9): `Sub_0209AC94` = `bar_set(bar, newTarget, rate)`,
+Gauge bars are generic "BAR_" objects (arm9): `bar_set(bar, newTarget, rate)` (`0x0209AC94`),
 per-frame update at `0x0209B030`. The bar value is 20.12 fixed point and moves by `rate` per
 frame (falling mode subtracts, rising mode adds; a negative rate is treated as 0).
 
@@ -15,23 +15,22 @@ so the bar drains by 1% of the change per frame: about 100 frames (~1.7 s) for a
 amount. Verified from the disassembly (soft-float calls `0x02023CB0` int->float,
 `0x020246D8` multiply, `0x02024358` float->int).
 
-Editable constants (32-bit float literals in the overlay 2 literal pool):
+Constants (32-bit float literals in the overlay 2 literal pool):
 
 | Address | Value | Meaning |
 |---|---|---|
-| `0x022427CC` | `0x3C23D70A` (0.01) | fraction of the change per frame. `0x3CA3D70A` (0.02) = twice as fast, `0x3D23D70A` (0.04) = four times |
-| `0x022427C0` | `0x45800000` (4096.0) | 20.12 scale; leave alone |
+| `0x022427CC` | `0x3C23D70A` (0.01) | fraction of the change per frame |
+| `0x022427C0` | `0x45800000` (4096.0) | 20.12 scale |
 
-The same pair appears at `0x02247E6C`/`0x02247E60` (a second bar-update function in
-`unknown_02243A6C.s`, which also calls `bar_set` at `0x02247C5C`, `0x02247CEC`, `0x02247DE8`), and
-other 0.01 literals sit at `0x0223BE0C`, `0x02251248`, `0x02251748`. Other `bar_set` callers:
-`0x0223BD24`/`0x0223BD6C` (`battle_draw_hp_text_a`), `0x020B8E3C`, `0x02113698`.
-Boot test results: patching only `0x022427CC` did **not** change the bar speed. The bars are driven by
-three updaters that each have their own copy of the literal: `0x02242634` (literal `0x022427CC`),
-`0x02247B9C` (literal `0x02247E6C`) and `0x0223BC4C` (literal `0x0223BE0C`). All three must be
-changed together. A factor of 100.0 makes the bar jump instantly, 0.02 (2x) was too small to notice,
-and 0.1 (10x, `0x3DCCCCCD`) was confirmed visibly faster in a boot test. Use roughly 0.04-0.1 for
-a noticeable speed-up. The copies at `0x02251248`/`0x02251748` are not used by these.
+Three functions of overlay 2 update the bars, each with its own copy of the 0.01:
+
+| Function | Address | 0.01 at |
+|---|---|---|
+| `battle_hp_mp_bar_retarget` | `0x02242634` | `0x022427CC` |
+| `battle_hp_mp_bar_retarget_b` | `0x02247B9C` | `0x02247E6C` (4096.0 at `0x02247E60`) |
+| `battle_draw_hp_text_a` | `0x0223BC4C` | `0x0223BE0C` |
+
+The bars do not use the 0.01 at `0x02251248` and `0x02251748`. Other callers of `bar_set`: `0x020B8E3C`, `0x02113698`.
 
 ## Sprite animation speed (attack / effect animations)
 
@@ -47,19 +46,10 @@ with the standard NNS cell-animation player (`SPR_NANR.PAK` data):
 `obj+0xBC` is the per-object tick, 0x1000 = 1.0 frame per game frame. `obj_create` initialises it
 with `mov r0, #0x1000` at **`0x02084BAC`** (`01 0A A0 E3`). `obj_set_anim_speed`
 (`0x02085648`, `handle, speed`) overwrites it; only the field actor update calls it (every
-frame: 0x1000; the 0x1800 case is never reached), so field actors are unaffected by the default.
-`patches/56_fast_walk.py` uses 0x2000 for the player and followers while they walk.
+frame: 0x1000; its 0x1800 case is never reached, see `docs/field_movement.md`), so field actors are unaffected by the default.
 
-### 2x speed
-Change the word at `0x02084BAC` to `02 0A A0 E3` (`mov r0, #0x2000`). Every sprite animation that
-keeps the default then runs at 2x: battle attack/effect/Digimon animations plus menu and UI sprite
-animations (cursors, icons). Field actors keep their own speed. Other values: `0x1800` = 1.5x,
-`0x4000` = 4x. For battle only, leave the default alone and call
-`obj_set_anim_speed(handle, 0x2000)` after each battle object is created (spawn sites are in
-overlay 2, e.g. the setup around `0x02245874`). Boot test: `build/test_anim2x.nds` (patch not committed).
-
-Not affected: fixed-length waits counted in frames (the 50-frame waits below), HP bar drain, camera
-moves, sound, and BTLEFFPK effect timing (see below). Edit those separately.
+Fixed-length waits counted in frames (below), HP bar drain, camera moves, sound and BTLEFFPK effect timing do not
+use this clock.
 
 ## Other battle timers found
 
@@ -97,71 +87,67 @@ Each `BTLEFFPK.PAK` entry starts with `FRMD`, a u32 frame count at +4 and 12-byt
 tick per frame at `0x0208E104` (`add r0, r0, #1`) and goes to the next frame when
 `duration < ticks >> 1`, so a frame lasts `2 * duration + 2` ticks.
 
-**2x effect speed:** change the word at `0x0208E104` from `01 00 80 E2` to `02 00 80 E2`
-(`add r0, r0, #2`). Scripts stay in step because op 7 waits for the slots to finish.
+Scripts stay in step with the effects because op 7 waits for the slots to finish.
 
-Sprite effects (op 4) are ordinary sprite objects and follow the sprite speed constant at
-`0x02084BAC`. The HP/MP bar drain is three constants (`0x0223BE0C`, `0x022427CC`, `0x02247E6C`, above). Boot test of all three
-(sprite 2x, effect timer 2x, HP bar 0.02): `build/test_effect2x.nds` (patch not committed).
+Sprite effects (op 4) are ordinary sprite objects and follow the sprite speed constant at `0x02084BAC`.
 
-## HP/MP bar speed: the three updaters
+## Effect sprite creation
 
-The three overlay 2 bar updaters are `battle_hp_mp_bar_retarget` (`0x02242634`, literal `0x022427CC`),
-`battle_hp_mp_bar_retarget_b` (`0x02247B9C`, literal `0x02247E6C`) and `battle_draw_hp_text_a`
-(`0x0223BC4C`, literal `0x0223BE0C`). Each stores `0.01` as its own float literal, so a speed change has to
-hit all three. `patches/40_fast_hp_bars.py` sets them to `0.08` (8x faster drain).
-
-## Speeding up only the move effects
-
-`btleff_spawn_sprite` (`0x0208EAFC`) is where BTLEFF op 4 creates an effect sprite: `ObjCreate`
+`btleff_spawn_sprite` (`0x0208EAFC`) is where BTLEFF op 4 creates an effect sprite: `obj_create`
 (`0x020849AC`) at `0x0208EB90`, then the handle is stored in the table at `0x022326B0`
-(`str r0, [r1, r6, lsl #2]` at `0x0208EB98`). Calling `obj_set_anim_speed(handle, 0x2000)` right after the
-create speeds up only effect sprites, whereas the global default at `0x02084BAC` also changes Digimon and UI.
-The FRMD effect timer (`0x0208E104`) is advanced by 2 instead of 1 to speed up the frame-table effects.
-`patches/50_fast_battle_moves.py` does both, using a 32-byte stub in arm9 free space at `0x0214691C`.
+(`str r0, [r1, r6, lsl #2]` at `0x0208EB98`).
+The FRMD frame-table effects use their own timer (`0x0208E104`).
 
-## Battle rewards (traced)
+## Battle rewards
 
-`battle_calc_reward` (overlay 2, `0x02240214`): param 0 returns EXP, param 1 Bits. Loop at `0x02240240`..: per-enemy
-EXP (`[enemy+0x20]`, `0x02240244`) or Bits (`[enemy+0x24]`, `0x0224024C`) is summed, percent bonuses are applied,
-then a flat bonus is added to EXP at `0x022402B0`. The result screen, EXP distribution and Bits payout (callers
-`0x02240358`, `0x02241364`, `0x022413BC`) share it. `patches/70_double_exp.py` multiplies the EXP total by 8 (a helper at the `b` at `0x022402B4`) and `80_double_bits.py` shifts the
-per-enemy Bits left by 1.
+`battle_calc_reward` (`0x02240214`) adds up what a battle gives. Parameter 0 returns EXP, 1 Bits. It sums the EXP (unit+0x20) or Bits
+(unit+0x24) of every enemy, adds the percent bonuses of the equipment (effect 0x17 EXP, 0x16 Bits) and, for EXP, a flat bonus.
 
-## Battle waits (patch 55)
+* `battle_result_setup` (`0x02240304`) stores and awards the EXP.
+* `battle_result_screen` (`0x02240E24`) shows it and pays the Bits.
 
-`patches/55_fast_battle_waits.py` halves the fixed frame waits: the two 50-frame compares (`0x0223C8C4`,
-`0x0223C97C`) become 25, and the four result-screen 6-frame compares (`0x022417DC`, `0x02241824`,
-`0x02241B18`, `0x02241B60`) become 3. Digimon idle sprites are never touched, so they keep speed 0x1000.
+## Battle sequencer
 
-## Enemy death fade (patch 58)
+The battle flow is a list of operations handled through the function table at `0x0225F5A4` (overlay 2, ops
+`0x00`-`0x25`). A handler is called every frame and returns 1 when it is finished, so most battle pauses are a handler
+that waits for an animation or counts down a fixed number of frames.
 
-Enemy battle sprites use a blend value kept in bytes `+0x23C` (current) and `+0x23D` (target), 0..100, of the battle
-display state. `0x02245600` (per frame) steps it toward the target and `0x022455D0` applies it.
+| Op | Handler | Use |
+|---|---|---|
+| `0x06` | `0x0225C7A4` | hit results; waits for the numbers (`0x0225C940`) and the signs (`0x0225C94C`) |
+| `0x0B` | `0x0225D174` | clears unit status byte `+0x74` for the given slots and refreshes the bars |
+| `0x0C` | `0x0225D1E8` | every unit at 0 HP dies |
+| `0x0D` | `0x0225D394` | one unit is removed |
+| `0x0F` | `0x0225D5F0` | a Digimon fades out, changes position and fades back in |
 
-* **Dying / leaving:** `0x022451FC` sets 0 -> 100. The step is +2 at `0x02245658` (50 frames); at 100 the sprite's
-  hidden bit (`+0x23F`) is set. Used by sequencer ops `0x0C` (`0x0225D1E8`, every unit at 0 HP), `0x0D` (`0x0225D394`,
-  one unit) and `0x0F` (`0x0225D5F0`, fade out, change position, fade in).
+## Enemy death fade
+
+Enemy battle sprites use a blend value, 0..100, kept in bytes `+0x23C` (current) and `+0x23D` (target) of the battle
+display state. `0x02245600` steps it toward the target every frame and `0x022455D0` applies it.
+
+* **Vanishing:** `0x022451FC` (`unit bit mask`) sets 0 -> 100. The step is +2 at `0x02245658` (50 frames); at 100 the
+  sprite's bit in the hidden mask (`+0x23F`) is set. Used by ops `0x0C`, `0x0D` and `0x0F`.
 * **Appearing:** `0x02245230` clears the hidden bit and sets 100 -> 0. The step is -2 at `0x022456D0`.
 
-Ops `0x0C` and `0x0D` also wait 60 frames (`0x0225D20C`, `0x0225D3B8`) before removing the turn plate, so the wait has to
-be shortened along with the fade. `patches/58_fast_death.py` halves both. An earlier attempt changed `0x022456D0`, the
-appearing direction, which is why it had no effect on deaths.
+Both steps end on an equality check. Ops `0x0C` and `0x0D` also wait 60 frames
+(`0x0225D20C`, `0x0225D3B8`) before the turn plate is removed.
 
-## Battle UI animations (patch 57)
+## Battle UI animations
 
 `0x0223F32C` (overlay 2) is the per-frame battle UI update; it calls one updater per widget. The UI state is at
 `[0x0225F900]`.
 
-| Widget | Updater | Timing | "Still running" check used by the sequencer |
-|---|---|---|---|
-| Turn-order plates, current-turn panel | `0x022435B8` | plates 4 px/frame, panel 8 px/frame, target marker 25-frame wait | `0x02242158` (count of moving plates, `+0x6FA`) |
-| Pop-up signs (sprite `0x697 + kind`, 44 kinds; 1693 = "ATTACK DOWN!") | `0x022442BC`, spawned by `0x02243F54` | rises 1 px every 2nd frame, 40 frames | `0x02244198` |
-| Damage / heal numbers | task `0x02111994`, spawned by `0x021117BC` | 34-frame bounce, then 30-frame hold | `0x02111918` |
-| HP panels (state `+0x4FC`) and battle menus (state `+0x500`) | `0x022489AC` | 8 px/frame in states `0x65, 0xC8, 0x12D, 0x190, 0x3E9, 0x44C` | `0x02247B2C` |
+| Widget | Updater | Called at | Timing | "Still running" check |
+|---|---|---|---|---|
+| Turn-order plates, current-turn panel | `0x022435B8` | `0x0223F34C` | plates 4 px/frame, panel 8 px/frame, marker 25-frame wait | `0x02242158` (moving count, `+0x6FA`) |
+| Pop-up signs | `0x022442BC` | `0x0223F378` | 1 px up every 2nd frame, about 40 frames | `0x02244198` |
+| HP panels (state `+0x4FC`) and battle menus (state `+0x500`) | `0x022489AC` | `0x0223F348` | panels slide 8 px/frame | `0x02247B2C` |
+| Damage / heal numbers | ARM9 task `0x02111994`, spawned by `0x021117BC` | - | 34-frame bounce, then 30-frame hold | `0x02111918` |
 
-`patches/57_fast_battle_ui.py` runs the first, second and fourth updater twice per frame (plates only while moving,
-panels only in the slide states with no menu active) and doubles the number counter. After a hit the sequencer
-waits for both the numbers and the signs (`0x0225C940`), so they have to be changed together.
-
-Unchanged: text banners at the top of the screen (`0x02246D34`, last argument = 60 frames).
+* **Plates:** 6 records of 0x34 bytes; state at `+0x58C`, x at `+0x590`, y at `+0x594`. State `0x64` drops to its slot
+  (`0x02242CCC`), `0xC8` slides out to the left, `0x12C` drops off the bottom.
+* **Signs:** 5 slots of 0x14 bytes, spawned by `0x02243F54`. The sprite id is `0x697 + kind`, 44 kinds: MISS, CRITICAL!,
+  stat and resistance changes (1693 = "ATTACK DOWN!"), status effects, LEVEL UP!, WEAK, RESIST. The last two do not rise.
+* **HP panels:** the slide states are `0x65, 0xC8, 0x12D, 0x190, 0x3E9, 0x44C`. The same function reads the menu buttons.
+* **Numbers:** the bounce counter is advanced at `0x02111D1C`; the hold is set at `0x02111D5C`.
+* **Text banners** at the top of the screen are drawn by `0x02246D34`; its last argument is the time, normally 60 frames.

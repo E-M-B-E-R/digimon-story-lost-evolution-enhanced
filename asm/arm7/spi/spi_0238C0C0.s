@@ -1,4 +1,4 @@
-; spi/spi_0238C0C0.s  0x0238C0C0-0x0238CE68  (spi)
+; spi/spi_0238C0C0.s  0x0238C0C0-0x0238C9C0  (spi)
 ; SPI bus (touch screen, firmware, power management chip). Categories are heuristic.
 
 	.text
@@ -8,7 +8,7 @@ Spi_0238C0C0::
 ; General logic (not yet identified)
 ; arm at 0x0238C0C0, 0x24 bytes, class: spi
 ; calls: Spi_0238C1B8
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0238C0C0 08402de9
 	add      r0, sp, #0               ; 0238C0C4 00008de2
@@ -23,9 +23,9 @@ Spi_0238C0C0::
 
 Spi_0238C0E4::
 ; General logic (not yet identified)
-; arm at 0x0238C0E4, 0x70 bytes, class: spi
+; arm at 0x0238C0E4, 0x30 bytes, class: spi
 ; calls: Spi_0238C1B8
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0238C0E4 08402de9
 	add      r0, sp, #0               ; 0238C0E8 00008de2
@@ -40,20 +40,36 @@ Spi_0238C0E4::
 .loc_0238C10C:
 	pop      {r3, lr}                 ; 0238C10C 0840bde8
 	bx       lr                       ; 0238C110 1eff2fe1
-	.word    0xE59F2030          ; 0238C114
-	.word    0xE1D200B0          ; 0238C118
-	.word    0xE3100080          ; 0238C11C
-	.word    0x1AFFFFFC          ; 0238C120
-	.word    0xE59F0024          ; 0238C124
-	.word    0xE3A01C81          ; 0238C128
-	.word    0xE1C210B0          ; 0238C12C
-	.word    0xE3A01006          ; 0238C130
-	.word    0xE1C010B0          ; 0238C134
-	.word    0xE2401002          ; 0238C138
-	.word    0xE1D100B0          ; 0238C13C
-	.word    0xE3100080          ; 0238C140
-	.word    0x1AFFFFFC          ; 0238C144
-	.word    0xE12FFF1E          ; 0238C148
+
+
+Spi_0238C114::
+; Accesses hardware: SPI bus (touch/firmware/power)
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x0238C114, 0x40 bytes, class: spi
+; called from 1 known site(s)
+	.arm
+	; HW: SPI bus (touch/firmware/power)
+	ldr      r2, [pc, #0x30]          ; 0238C114 30209fe5
+.loc_0238C118:
+	; HW: SPI bus (touch/firmware/power)
+	ldrh     r0, [r2]                 ; 0238C118 b000d2e1
+	tst      r0, #0x80                ; 0238C11C 800010e3
+	bne      .loc_0238C118            ; 0238C120 fcffff1a
+	; HW: SPI bus (touch/firmware/power)
+	ldr      r0, [pc, #0x24]          ; 0238C124 24009fe5
+	mov      r1, #0x8100              ; 0238C128 811ca0e3
+	; HW: SPI bus (touch/firmware/power)
+	strh     r1, [r2]                 ; 0238C12C b010c2e1
+	mov      r1, #6                   ; 0238C130 0610a0e3
+	; HW: SPI bus (touch/firmware/power)
+	strh     r1, [r0]                 ; 0238C134 b010c0e1
+	sub      r1, r0, #2               ; 0238C138 021040e2
+.loc_0238C13C:
+	ldrh     r0, [r1]                 ; 0238C13C b000d1e1
+	tst      r0, #0x80                ; 0238C140 800010e3
+	bne      .loc_0238C13C            ; 0238C144 fcffff1a
+	bx       lr                       ; 0238C148 1eff2fe1
 	; HW: SPI bus (touch/firmware/power)
 	.word    0x040001C0          ; 0238C14C
 	; HW: SPI bus (touch/firmware/power)
@@ -64,7 +80,7 @@ Spi_0238C154::
 ; Accesses hardware: SPI bus (touch/firmware/power)
 ; Leaf function (calls nothing)
 ; Contains a loop
-; arm at 0x0238C154, 0x64 bytes, class: spi
+; arm at 0x0238C154, 0x24 bytes, class: spi
 ; called from 4 known site(s)
 	.arm
 	; HW: SPI bus (touch/firmware/power)
@@ -80,20 +96,36 @@ Spi_0238C154::
 	bx       lr                       ; 0238C170 1eff2fe1
 	; HW: SPI bus (touch/firmware/power)
 	.word    0x040001C2          ; 0238C174
-	.word    0xE59F2030          ; 0238C178
-	.word    0xE1D200B0          ; 0238C17C
-	.word    0xE3100080          ; 0238C180
-	.word    0x1AFFFFFC          ; 0238C184
-	.word    0xE59F0024          ; 0238C188
-	.word    0xE3A01C81          ; 0238C18C
-	.word    0xE1C210B0          ; 0238C190
-	.word    0xE3A01004          ; 0238C194
-	.word    0xE1C010B0          ; 0238C198
-	.word    0xE2401002          ; 0238C19C
-	.word    0xE1D100B0          ; 0238C1A0
-	.word    0xE3100080          ; 0238C1A4
-	.word    0x1AFFFFFC          ; 0238C1A8
-	.word    0xE12FFF1E          ; 0238C1AC
+
+
+Spi_0238C178::
+; Accesses hardware: SPI bus (touch/firmware/power)
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x0238C178, 0x40 bytes, class: spi
+; called from 1 known site(s)
+	.arm
+	; HW: SPI bus (touch/firmware/power)
+	ldr      r2, [pc, #0x30]          ; 0238C178 30209fe5
+.loc_0238C17C:
+	; HW: SPI bus (touch/firmware/power)
+	ldrh     r0, [r2]                 ; 0238C17C b000d2e1
+	tst      r0, #0x80                ; 0238C180 800010e3
+	bne      .loc_0238C17C            ; 0238C184 fcffff1a
+	; HW: SPI bus (touch/firmware/power)
+	ldr      r0, [pc, #0x24]          ; 0238C188 24009fe5
+	mov      r1, #0x8100              ; 0238C18C 811ca0e3
+	; HW: SPI bus (touch/firmware/power)
+	strh     r1, [r2]                 ; 0238C190 b010c2e1
+	mov      r1, #4                   ; 0238C194 0410a0e3
+	; HW: SPI bus (touch/firmware/power)
+	strh     r1, [r0]                 ; 0238C198 b010c0e1
+	sub      r1, r0, #2               ; 0238C19C 021040e2
+.loc_0238C1A0:
+	ldrh     r0, [r1]                 ; 0238C1A0 b000d1e1
+	tst      r0, #0x80                ; 0238C1A4 800010e3
+	bne      .loc_0238C1A0            ; 0238C1A8 fcffff1a
+	bx       lr                       ; 0238C1AC 1eff2fe1
 	; HW: SPI bus (touch/firmware/power)
 	.word    0x040001C0          ; 0238C1B0
 	; HW: SPI bus (touch/firmware/power)
@@ -105,7 +137,7 @@ Spi_0238C1B8::
 ; Leaf function (calls nothing)
 ; Contains a loop
 ; arm at 0x0238C1B8, 0x68 bytes, class: spi
-; called from 2 known site(s)
+; called from 3 known site(s)
 	.arm
 	; HW: SPI bus (touch/firmware/power)
 	ldr      r3, [pc, #0x58]          ; 0238C1B8 58309fe5
@@ -150,8 +182,8 @@ Spi_0238C1B8::
 FirmwareRead::
 ; Accesses hardware: SPI bus (touch/firmware/power)
 ; Contains a loop
-; arm at 0x0238C220, 0x64 bytes, class: spi
-; calls: FirmwareSub_0238C2FC
+; arm at 0x0238C220, 0xEC bytes, class: spi
+; calls: Spi_0238C30C
 ; called from 2 known site(s)
 	.arm
 	push     {r2, r3, r4, r5, r6, lr} ; 0238C220 7c402de9
@@ -160,7 +192,7 @@ FirmwareRead::
 	mov      r6, r2                   ; 0238C228 0260a0e1
 	cmp      r1, #1                   ; 0238C22C 010051e3
 	mov      r2, #0                   ; 0238C230 0020a0e3
-	blo      FirmwareSub_0238C2FC     ; 0238C234 3000003a
+	blo      .loc_0238C2FC            ; 0238C234 3000003a
 	and      r5, r0, #0xff0000        ; 0238C238 ff5800e2
 	and      r3, r0, #0xff00          ; 0238C23C ff3c00e2
 	lsr      r5, r5, #0x10            ; 0238C240 2558a0e1
@@ -185,62 +217,49 @@ FirmwareRead::
 	mov      lr, #0                   ; 0238C278 00e0a0e3
 	add      r3, sp, #0               ; 0238C27C 00308de2
 	sub      r5, ip, #2               ; 0238C280 02504ce2
-
-
-Spi_0238C284::
-; Contains a loop
-; arm at 0x0238C284, 0x40 bytes, class: spi
-; calls: Spi_0238C284
-; called from 1 known site(s)
-	.arm
+.loc_0238C284:
 	ldrh     r0, [r5]                 ; 0238C284 b000d5e1
 	tst      r0, #0x80                ; 0238C288 800010e3
-	bne      Spi_0238C284             ; 0238C28C fcffff1a
+	bne      .loc_0238C284            ; 0238C28C fcffff1a
 	lsl      r0, lr, #1               ; 0238C290 8e00a0e1
 	ldrh     r0, [r3, r0]             ; 0238C294 b00093e1
 	add      lr, lr, #1               ; 0238C298 01e08ee2
 	and      r0, r0, #0xff            ; 0238C29C ff0000e2
+	; HW: SPI bus (touch/firmware/power)
 	strh     r0, [ip]                 ; 0238C2A0 b000cce1
 	cmp      lr, #3                   ; 0238C2A4 03005ee3
-	blt      Spi_0238C284             ; 0238C2A8 f5ffffba
+	blt      .loc_0238C284            ; 0238C2A8 f5ffffba
 .loc_0238C2AC:
+	; HW: SPI bus (touch/firmware/power)
 	ldrh     r0, [r4]                 ; 0238C2AC b000d4e1
 	tst      r0, #0x80                ; 0238C2B0 800010e3
 	bne      .loc_0238C2AC            ; 0238C2B4 fcffff1a
 	mov      r5, #0                   ; 0238C2B8 0050a0e3
 	sub      r0, r1, #1               ; 0238C2BC 010041e2
 	b        .loc_0238C2E0            ; 0238C2C0 060000ea
-
-
-Spi_0238C2C4::
-; Contains a loop
-; arm at 0x0238C2C4, 0x38 bytes, class: spi
-; calls: Spi_0238C2C4, Spi_0238C30C
-; called from 1 known site(s)
-	.arm
+.loc_0238C2C4:
+	; HW: SPI bus (touch/firmware/power)
 	strh     r2, [r4, #2]             ; 0238C2C4 b220c4e1
 .loc_0238C2C8:
+	; HW: SPI bus (touch/firmware/power)
 	ldrh     r1, [r4]                 ; 0238C2C8 b010d4e1
 	tst      r1, #0x80                ; 0238C2CC 800011e3
 	bne      .loc_0238C2C8            ; 0238C2D0 fcffff1a
+	; HW: SPI bus (touch/firmware/power)
 	ldrh     r1, [r4, #2]             ; 0238C2D4 b210d4e1
 	strb     r1, [r6, r5]             ; 0238C2D8 0510c6e7
 	add      r5, r5, #1               ; 0238C2DC 015085e2
 .loc_0238C2E0:
 	cmp      r5, r0                   ; 0238C2E0 000055e1
-	blo      Spi_0238C2C4             ; 0238C2E4 f6ffff3a
+	blo      .loc_0238C2C4            ; 0238C2E4 f6ffff3a
 	mov      r0, #0x8100              ; 0238C2E8 810ca0e3
+	; HW: SPI bus (touch/firmware/power)
 	strh     r0, [r4]                 ; 0238C2EC b000c4e1
 	bl       Spi_0238C30C             ; 0238C2F0 050000eb
+	; HW: SPI bus (touch/firmware/power)
 	ldrh     r0, [r4, #2]             ; 0238C2F4 b200d4e1
 	strb     r0, [r6, r5]             ; 0238C2F8 0500c6e7
-
-
-FirmwareSub_0238C2FC::
-; Thunk/veneer: forwards control to another routine
-; arm at 0x0238C2FC, 0x10 bytes, class: spi
-; called from 1 known site(s)
-	.arm
+.loc_0238C2FC:
 	pop      {r2, r3, r4, r5, r6, lr} ; 0238C2FC 7c40bde8
 	bx       lr                       ; 0238C300 1eff2fe1
 	; HW: SPI bus (touch/firmware/power)
@@ -254,7 +273,7 @@ Spi_0238C30C::
 ; Leaf function (calls nothing)
 ; Contains a loop
 ; arm at 0x0238C30C, 0x24 bytes, class: spi
-; called from 1 known site(s)
+; called from 2 known site(s)
 	.arm
 	; HW: SPI bus (touch/firmware/power)
 	ldr      r0, [pc, #0x18]          ; 0238C30C 18009fe5
@@ -273,77 +292,96 @@ Spi_0238C30C::
 
 Spi_0238C330::
 ; Accesses hardware: SPI bus (touch/firmware/power)
-; Leaf function (calls nothing)
+; Contains a loop
 ; arm at 0x0238C330, 0x104 bytes, class: spi
-; called from 0 known site(s)
+; calls: Spi_0238C30C
+; called from 1 known site(s)
 	.arm
 	push     {r2, r3, r4, r5, r6, lr} ; 0238C330 7c402de9
 	; HW: SPI bus (touch/firmware/power)
 	ldr      r4, [pc, #0xf0]          ; 0238C334 f0409fe5
-	.thumb
-.loc_0238C338:
-	str      r2, [r0]                 ; 0238C338 0260
-	b        .loc_0238C67E            ; 0238C33A a0e1
-	.word    0xE3510001          ; 0238C33C
-	.word    0xE3A03000          ; 0238C340
-	.word    0x3A000036          ; 0238C344
-	.word    0xE20058FF          ; 0238C348
-	.word    0xE2002CFF          ; 0238C34C
-	.word    0xE1A05825          ; 0238C350
-	.word    0xE1A02422          ; 0238C354
-	.word    0xE20000FF          ; 0238C358
-	.word    0xE1CD50B0          ; 0238C35C
-	.word    0xE1CD20B2          ; 0238C360
-	.word    0xE1CD00B4          ; 0238C364
-	.word    0xE1D400B0          ; 0238C368
-	.word    0xE3100080          ; 0238C36C
-	.word    0x1AFFFFFC          ; 0238C370
-	.word    0xE59FC0B4          ; 0238C374
-	.word    0xE3A00C89          ; 0238C378
-	.word    0xE1C400B0          ; 0238C37C
-	.word    0xE3A0000B          ; 0238C380
-	.word    0xE1CC00B0          ; 0238C384
-	.word    0xE3A0E000          ; 0238C388
-	.word    0xE28D2000          ; 0238C38C
-	.word    0xE24C5002          ; 0238C390
-	.word    0xE1D500B0          ; 0238C394
-	.word    0xE3100080          ; 0238C398
-	.word    0x1AFFFFFC          ; 0238C39C
-	.word    0xE1A0008E          ; 0238C3A0
-	.word    0xE19200B0          ; 0238C3A4
-	.word    0xE28EE001          ; 0238C3A8
-	.word    0xE20000FF          ; 0238C3AC
-	.word    0xE1CC00B0          ; 0238C3B0
-	.word    0xE35E0003          ; 0238C3B4
-	.word    0xBAFFFFF5          ; 0238C3B8
-	.word    0xE1D400B0          ; 0238C3BC
-	.word    0xE3100080          ; 0238C3C0
-	.word    0x1AFFFFFC          ; 0238C3C4
-	.word    0xE59F0060          ; 0238C3C8
-	.word    0xE1C030B0          ; 0238C3CC
-	.word    0xE2402002          ; 0238C3D0
-	.word    0xE1D200B0          ; 0238C3D4
-	.word    0xE3100080          ; 0238C3D8
-	.word    0x1AFFFFFC          ; 0238C3DC
-	.word    0xE3A05000          ; 0238C3E0
-	.word    0xE2410001          ; 0238C3E4
-	.word    0xEA000006          ; 0238C3E8
-	.word    0xE1C430B2          ; 0238C3EC
-	.word    0xE1D410B0          ; 0238C3F0
-	.word    0xE3110080          ; 0238C3F4
-	.word    0x1AFFFFFC          ; 0238C3F8
-	.word    0xE1D410B2          ; 0238C3FC
-	.word    0xE7C61005          ; 0238C400
-	.word    0xE2855001          ; 0238C404
-	.word    0xE1550000          ; 0238C408
-	.word    0x3AFFFFF6          ; 0238C40C
-	.word    0xE3A00C81          ; 0238C410
-	.word    0xE1C400B0          ; 0238C414
-	.word    0xEBFFFFBB          ; 0238C418
-	.word    0xE1D400B2          ; 0238C41C
-	.word    0xE7C60005          ; 0238C420
-	.word    0xE8BD407C          ; 0238C424
-	.word    0xE12FFF1E          ; 0238C428
+	mov      r6, r2                   ; 0238C338 0260a0e1
+	cmp      r1, #1                   ; 0238C33C 010051e3
+	mov      r3, #0                   ; 0238C340 0030a0e3
+	blo      .loc_0238C424            ; 0238C344 3600003a
+	and      r5, r0, #0xff0000        ; 0238C348 ff5800e2
+	and      r2, r0, #0xff00          ; 0238C34C ff2c00e2
+	lsr      r5, r5, #0x10            ; 0238C350 2558a0e1
+	lsr      r2, r2, #8               ; 0238C354 2224a0e1
+	and      r0, r0, #0xff            ; 0238C358 ff0000e2
+	strh     r5, [sp]                 ; 0238C35C b050cde1
+	strh     r2, [sp, #2]             ; 0238C360 b220cde1
+	strh     r0, [sp, #4]             ; 0238C364 b400cde1
+.loc_0238C368:
+	; HW: SPI bus (touch/firmware/power)
+	ldrh     r0, [r4]                 ; 0238C368 b000d4e1
+	tst      r0, #0x80                ; 0238C36C 800010e3
+	bne      .loc_0238C368            ; 0238C370 fcffff1a
+	; HW: SPI bus (touch/firmware/power)
+	ldr      ip, [pc, #0xb4]          ; 0238C374 b4c09fe5
+	mov      r0, #0x8900              ; 0238C378 890ca0e3
+	; HW: SPI bus (touch/firmware/power)
+	strh     r0, [r4]                 ; 0238C37C b000c4e1
+	mov      r0, #0xb                 ; 0238C380 0b00a0e3
+	; HW: SPI bus (touch/firmware/power)
+	strh     r0, [ip]                 ; 0238C384 b000cce1
+	mov      lr, #0                   ; 0238C388 00e0a0e3
+	add      r2, sp, #0               ; 0238C38C 00208de2
+	sub      r5, ip, #2               ; 0238C390 02504ce2
+.loc_0238C394:
+	ldrh     r0, [r5]                 ; 0238C394 b000d5e1
+	tst      r0, #0x80                ; 0238C398 800010e3
+	bne      .loc_0238C394            ; 0238C39C fcffff1a
+	lsl      r0, lr, #1               ; 0238C3A0 8e00a0e1
+	ldrh     r0, [r2, r0]             ; 0238C3A4 b00092e1
+	add      lr, lr, #1               ; 0238C3A8 01e08ee2
+	and      r0, r0, #0xff            ; 0238C3AC ff0000e2
+	; HW: SPI bus (touch/firmware/power)
+	strh     r0, [ip]                 ; 0238C3B0 b000cce1
+	cmp      lr, #3                   ; 0238C3B4 03005ee3
+	blt      .loc_0238C394            ; 0238C3B8 f5ffffba
+.loc_0238C3BC:
+	; HW: SPI bus (touch/firmware/power)
+	ldrh     r0, [r4]                 ; 0238C3BC b000d4e1
+	tst      r0, #0x80                ; 0238C3C0 800010e3
+	bne      .loc_0238C3BC            ; 0238C3C4 fcffff1a
+	; HW: SPI bus (touch/firmware/power)
+	ldr      r0, [pc, #0x60]          ; 0238C3C8 60009fe5
+	; HW: SPI bus (touch/firmware/power)
+	strh     r3, [r0]                 ; 0238C3CC b030c0e1
+	sub      r2, r0, #2               ; 0238C3D0 022040e2
+.loc_0238C3D4:
+	ldrh     r0, [r2]                 ; 0238C3D4 b000d2e1
+	tst      r0, #0x80                ; 0238C3D8 800010e3
+	bne      .loc_0238C3D4            ; 0238C3DC fcffff1a
+	mov      r5, #0                   ; 0238C3E0 0050a0e3
+	sub      r0, r1, #1               ; 0238C3E4 010041e2
+	b        .loc_0238C408            ; 0238C3E8 060000ea
+.loc_0238C3EC:
+	; HW: SPI bus (touch/firmware/power)
+	strh     r3, [r4, #2]             ; 0238C3EC b230c4e1
+.loc_0238C3F0:
+	; HW: SPI bus (touch/firmware/power)
+	ldrh     r1, [r4]                 ; 0238C3F0 b010d4e1
+	tst      r1, #0x80                ; 0238C3F4 800011e3
+	bne      .loc_0238C3F0            ; 0238C3F8 fcffff1a
+	; HW: SPI bus (touch/firmware/power)
+	ldrh     r1, [r4, #2]             ; 0238C3FC b210d4e1
+	strb     r1, [r6, r5]             ; 0238C400 0510c6e7
+	add      r5, r5, #1               ; 0238C404 015085e2
+.loc_0238C408:
+	cmp      r5, r0                   ; 0238C408 000055e1
+	blo      .loc_0238C3EC            ; 0238C40C f6ffff3a
+	mov      r0, #0x8100              ; 0238C410 810ca0e3
+	; HW: SPI bus (touch/firmware/power)
+	strh     r0, [r4]                 ; 0238C414 b000c4e1
+	bl       Spi_0238C30C             ; 0238C418 bbffffeb
+	; HW: SPI bus (touch/firmware/power)
+	ldrh     r0, [r4, #2]             ; 0238C41C b200d4e1
+	strb     r0, [r6, r5]             ; 0238C420 0500c6e7
+.loc_0238C424:
+	pop      {r2, r3, r4, r5, r6, lr} ; 0238C424 7c40bde8
+	bx       lr                       ; 0238C428 1eff2fe1
 	; HW: SPI bus (touch/firmware/power)
 	.word    0x040001C0          ; 0238C42C
 	; HW: SPI bus (touch/firmware/power)
@@ -353,15 +391,15 @@ Spi_0238C330::
 Spi_0238C434::
 ; Accesses hardware: SPI bus (touch/firmware/power)
 ; Contains a loop
-; arm at 0x0238C434, 0x7C bytes, class: spi
-; calls: Thunk_0238C520
-; called from 0 known site(s)
+; arm at 0x0238C434, 0xFC bytes, class: spi
+; calls: Spi_0238C154
+; called from 1 known site(s)
 	.arm
 	push     {r1, r2, r3, r4, r5, lr} ; 0238C434 3e402de9
 	; HW: SPI bus (touch/firmware/power)
 	ldr      r3, [pc, #0xe8]          ; 0238C438 e8309fe5
 	cmp      r1, #1                   ; 0238C43C 010051e3
-	blo      Thunk_0238C520           ; 0238C440 3600003a
+	blo      .loc_0238C520            ; 0238C440 3600003a
 	add      r4, r0, r1               ; 0238C444 014080e0
 	sub      r4, r4, #1               ; 0238C448 014044e2
 	lsr      r4, r4, #8               ; 0238C44C 2444a0e1
@@ -394,59 +432,44 @@ Spi_0238C434::
 	mov      r5, #0                   ; 0238C4A4 0050a0e3
 	add      ip, sp, #0               ; 0238C4A8 00c08de2
 	sub      lr, r4, #2               ; 0238C4AC 02e044e2
-
-
-Spi_0238C4B0::
-; Contains a loop
-; arm at 0x0238C4B0, 0x34 bytes, class: spi
-; calls: Spi_0238C4B0
-; called from 1 known site(s)
-	.arm
+.loc_0238C4B0:
 	ldrh     r0, [lr]                 ; 0238C4B0 b000dee1
 	tst      r0, #0x80                ; 0238C4B4 800010e3
-	bne      Spi_0238C4B0             ; 0238C4B8 fcffff1a
+	bne      .loc_0238C4B0            ; 0238C4B8 fcffff1a
 	lsl      r0, r5, #1               ; 0238C4BC 8500a0e1
 	ldrh     r0, [ip, r0]             ; 0238C4C0 b0009ce1
 	add      r5, r5, #1               ; 0238C4C4 015085e2
 	and      r0, r0, #0xff            ; 0238C4C8 ff0000e2
+	; HW: SPI bus (touch/firmware/power)
 	strh     r0, [r4]                 ; 0238C4CC b000c4e1
 	cmp      r5, #3                   ; 0238C4D0 030055e3
-	blt      Spi_0238C4B0             ; 0238C4D4 f5ffffba
+	blt      .loc_0238C4B0            ; 0238C4D4 f5ffffba
 	sub      r1, r1, #1               ; 0238C4D8 011041e2
 	mov      r4, #0                   ; 0238C4DC 0040a0e3
 	b        .loc_0238C4FC            ; 0238C4E0 050000ea
-
-
-Spi_0238C4E4::
-; Contains a loop
-; arm at 0x0238C4E4, 0x3C bytes, class: spi
-; calls: Spi_0238C4E4, Spi_0238C154
-; called from 1 known site(s)
-	.arm
+.loc_0238C4E4:
+	; HW: SPI bus (touch/firmware/power)
 	ldrh     r0, [r3]                 ; 0238C4E4 b000d3e1
 	tst      r0, #0x80                ; 0238C4E8 800010e3
-	bne      Spi_0238C4E4             ; 0238C4EC fcffff1a
+	bne      .loc_0238C4E4            ; 0238C4EC fcffff1a
 	ldrb     r0, [r2, r4]             ; 0238C4F0 0400d2e7
 	add      r4, r4, #1               ; 0238C4F4 014084e2
+	; HW: SPI bus (touch/firmware/power)
 	strh     r0, [r3, #2]             ; 0238C4F8 b200c3e1
 .loc_0238C4FC:
 	cmp      r4, r1                   ; 0238C4FC 010054e1
-	blt      Spi_0238C4E4             ; 0238C500 f7ffffba
+	blt      .loc_0238C4E4            ; 0238C500 f7ffffba
 .loc_0238C504:
+	; HW: SPI bus (touch/firmware/power)
 	ldrh     r0, [r3]                 ; 0238C504 b000d3e1
 	tst      r0, #0x80                ; 0238C508 800010e3
 	bne      .loc_0238C504            ; 0238C50C fcffff1a
 	ldrb     r0, [r2, r4]             ; 0238C510 0400d2e7
 	mov      r1, #0x8100              ; 0238C514 811ca0e3
+	; HW: SPI bus (touch/firmware/power)
 	strh     r1, [r3]                 ; 0238C518 b010c3e1
 	bl       Spi_0238C154             ; 0238C51C 0cffffeb
-
-
-Thunk_0238C520::
-; Thunk/veneer: forwards control to another routine
-; arm at 0x0238C520, 0x10 bytes, class: spi
-; called from 1 known site(s)
-	.arm
+.loc_0238C520:
 	pop      {r1, r2, r3, r4, r5, lr} ; 0238C520 3e40bde8
 	bx       lr                       ; 0238C524 1eff2fe1
 	; HW: SPI bus (touch/firmware/power)
@@ -458,15 +481,15 @@ Thunk_0238C520::
 Spi_0238C530::
 ; Accesses hardware: SPI bus (touch/firmware/power)
 ; Contains a loop
-; arm at 0x0238C530, 0x7C bytes, class: spi
-; calls: Thunk_0238C61C
-; called from 0 known site(s)
+; arm at 0x0238C530, 0xFC bytes, class: spi
+; calls: Spi_0238C154
+; called from 1 known site(s)
 	.arm
 	push     {r1, r2, r3, r4, r5, lr} ; 0238C530 3e402de9
 	; HW: SPI bus (touch/firmware/power)
 	ldr      r3, [pc, #0xe8]          ; 0238C534 e8309fe5
 	cmp      r1, #1                   ; 0238C538 010051e3
-	blo      Thunk_0238C61C           ; 0238C53C 3600003a
+	blo      .loc_0238C61C            ; 0238C53C 3600003a
 	add      r4, r0, r1               ; 0238C540 014080e0
 	sub      r4, r4, #1               ; 0238C544 014044e2
 	lsr      r4, r4, #8               ; 0238C548 2444a0e1
@@ -499,59 +522,44 @@ Spi_0238C530::
 	mov      r5, #0                   ; 0238C5A0 0050a0e3
 	add      ip, sp, #0               ; 0238C5A4 00c08de2
 	sub      lr, r4, #2               ; 0238C5A8 02e044e2
-
-
-Spi_0238C5AC::
-; Contains a loop
-; arm at 0x0238C5AC, 0x34 bytes, class: spi
-; calls: Spi_0238C5AC
-; called from 1 known site(s)
-	.arm
+.loc_0238C5AC:
 	ldrh     r0, [lr]                 ; 0238C5AC b000dee1
 	tst      r0, #0x80                ; 0238C5B0 800010e3
-	bne      Spi_0238C5AC             ; 0238C5B4 fcffff1a
+	bne      .loc_0238C5AC            ; 0238C5B4 fcffff1a
 	lsl      r0, r5, #1               ; 0238C5B8 8500a0e1
 	ldrh     r0, [ip, r0]             ; 0238C5BC b0009ce1
 	add      r5, r5, #1               ; 0238C5C0 015085e2
 	and      r0, r0, #0xff            ; 0238C5C4 ff0000e2
+	; HW: SPI bus (touch/firmware/power)
 	strh     r0, [r4]                 ; 0238C5C8 b000c4e1
 	cmp      r5, #3                   ; 0238C5CC 030055e3
-	blt      Spi_0238C5AC             ; 0238C5D0 f5ffffba
+	blt      .loc_0238C5AC            ; 0238C5D0 f5ffffba
 	sub      r1, r1, #1               ; 0238C5D4 011041e2
 	mov      r4, #0                   ; 0238C5D8 0040a0e3
 	b        .loc_0238C5F8            ; 0238C5DC 050000ea
-
-
-Spi_0238C5E0::
-; Contains a loop
-; arm at 0x0238C5E0, 0x3C bytes, class: spi
-; calls: Spi_0238C5E0, Spi_0238C154
-; called from 1 known site(s)
-	.arm
+.loc_0238C5E0:
+	; HW: SPI bus (touch/firmware/power)
 	ldrh     r0, [r3]                 ; 0238C5E0 b000d3e1
 	tst      r0, #0x80                ; 0238C5E4 800010e3
-	bne      Spi_0238C5E0             ; 0238C5E8 fcffff1a
+	bne      .loc_0238C5E0            ; 0238C5E8 fcffff1a
 	ldrb     r0, [r2, r4]             ; 0238C5EC 0400d2e7
 	add      r4, r4, #1               ; 0238C5F0 014084e2
+	; HW: SPI bus (touch/firmware/power)
 	strh     r0, [r3, #2]             ; 0238C5F4 b200c3e1
 .loc_0238C5F8:
 	cmp      r4, r1                   ; 0238C5F8 010054e1
-	blt      Spi_0238C5E0             ; 0238C5FC f7ffffba
+	blt      .loc_0238C5E0            ; 0238C5FC f7ffffba
 .loc_0238C600:
+	; HW: SPI bus (touch/firmware/power)
 	ldrh     r0, [r3]                 ; 0238C600 b000d3e1
 	tst      r0, #0x80                ; 0238C604 800010e3
 	bne      .loc_0238C600            ; 0238C608 fcffff1a
 	ldrb     r0, [r2, r4]             ; 0238C60C 0400d2e7
 	mov      r1, #0x8100              ; 0238C610 811ca0e3
+	; HW: SPI bus (touch/firmware/power)
 	strh     r1, [r3]                 ; 0238C614 b010c3e1
 	bl       Spi_0238C154             ; 0238C618 cdfeffeb
-
-
-Thunk_0238C61C::
-; Thunk/veneer: forwards control to another routine
-; arm at 0x0238C61C, 0x10 bytes, class: spi
-; called from 1 known site(s)
-	.arm
+.loc_0238C61C:
 	pop      {r1, r2, r3, r4, r5, lr} ; 0238C61C 3e40bde8
 	bx       lr                       ; 0238C620 1eff2fe1
 	; HW: SPI bus (touch/firmware/power)
@@ -565,7 +573,7 @@ Spi_0238C62C::
 ; Contains a loop
 ; arm at 0x0238C62C, 0x84 bytes, class: spi
 ; calls: Spi_0238C154
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0238C62C 70402de9
 	and      r1, r0, #0xff0000        ; 0238C630 ff1800e2
@@ -614,9 +622,9 @@ Spi_0238C62C::
 Spi_0238C6B0::
 ; Accesses hardware: SPI bus (touch/firmware/power)
 ; Contains a loop
-; arm at 0x0238C6B0, 0x20C bytes, class: spi
+; arm at 0x0238C6B0, 0x84 bytes, class: spi
 ; calls: Spi_0238C154
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0238C6B0 70402de9
 	and      r1, r0, #0xff0000        ; 0238C6B4 ff1800e2
@@ -660,122 +668,208 @@ Spi_0238C6B0::
 	.word    0x040001C0          ; 0238C72C
 	; HW: SPI bus (touch/firmware/power)
 	.word    0x040001C2          ; 0238C730
-	.word    0xE59F2030          ; 0238C734
-	.word    0xE1D200B0          ; 0238C738
-	.word    0xE3100080          ; 0238C73C
-	.word    0x1AFFFFFC          ; 0238C740
-	.word    0xE59F0024          ; 0238C744
-	.word    0xE3A01C81          ; 0238C748
-	.word    0xE1C210B0          ; 0238C74C
-	.word    0xE3A010B9          ; 0238C750
-	.word    0xE1C010B0          ; 0238C754
-	.word    0xE2401002          ; 0238C758
-	.word    0xE1D100B0          ; 0238C75C
-	.word    0xE3100080          ; 0238C760
-	.word    0x1AFFFFFC          ; 0238C764
-	.word    0xE12FFF1E          ; 0238C768
+
+
+Spi_0238C734::
+; Accesses hardware: SPI bus (touch/firmware/power)
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x0238C734, 0x40 bytes, class: spi
+; called from 1 known site(s)
+	.arm
+	; HW: SPI bus (touch/firmware/power)
+	ldr      r2, [pc, #0x30]          ; 0238C734 30209fe5
+.loc_0238C738:
+	; HW: SPI bus (touch/firmware/power)
+	ldrh     r0, [r2]                 ; 0238C738 b000d2e1
+	tst      r0, #0x80                ; 0238C73C 800010e3
+	bne      .loc_0238C738            ; 0238C740 fcffff1a
+	; HW: SPI bus (touch/firmware/power)
+	ldr      r0, [pc, #0x24]          ; 0238C744 24009fe5
+	mov      r1, #0x8100              ; 0238C748 811ca0e3
+	; HW: SPI bus (touch/firmware/power)
+	strh     r1, [r2]                 ; 0238C74C b010c2e1
+	mov      r1, #0xb9                ; 0238C750 b910a0e3
+	; HW: SPI bus (touch/firmware/power)
+	strh     r1, [r0]                 ; 0238C754 b010c0e1
+	sub      r1, r0, #2               ; 0238C758 021040e2
+.loc_0238C75C:
+	ldrh     r0, [r1]                 ; 0238C75C b000d1e1
+	tst      r0, #0x80                ; 0238C760 800010e3
+	bne      .loc_0238C75C            ; 0238C764 fcffff1a
+	bx       lr                       ; 0238C768 1eff2fe1
 	; HW: SPI bus (touch/firmware/power)
 	.word    0x040001C0          ; 0238C76C
 	; HW: SPI bus (touch/firmware/power)
 	.word    0x040001C2          ; 0238C770
-	.word    0xE59F2030          ; 0238C774
-	.word    0xE1D200B0          ; 0238C778
-	.word    0xE3100080          ; 0238C77C
-	.word    0x1AFFFFFC          ; 0238C780
-	.word    0xE59F0024          ; 0238C784
-	.word    0xE3A01C81          ; 0238C788
-	.word    0xE1C210B0          ; 0238C78C
-	.word    0xE3A010AB          ; 0238C790
-	.word    0xE1C010B0          ; 0238C794
-	.word    0xE2401002          ; 0238C798
-	.word    0xE1D100B0          ; 0238C79C
-	.word    0xE3100080          ; 0238C7A0
-	.word    0x1AFFFFFC          ; 0238C7A4
-	.word    0xE12FFF1E          ; 0238C7A8
+
+
+Spi_0238C774::
+; Accesses hardware: SPI bus (touch/firmware/power)
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x0238C774, 0x40 bytes, class: spi
+; called from 1 known site(s)
+	.arm
+	; HW: SPI bus (touch/firmware/power)
+	ldr      r2, [pc, #0x30]          ; 0238C774 30209fe5
+.loc_0238C778:
+	; HW: SPI bus (touch/firmware/power)
+	ldrh     r0, [r2]                 ; 0238C778 b000d2e1
+	tst      r0, #0x80                ; 0238C77C 800010e3
+	bne      .loc_0238C778            ; 0238C780 fcffff1a
+	; HW: SPI bus (touch/firmware/power)
+	ldr      r0, [pc, #0x24]          ; 0238C784 24009fe5
+	mov      r1, #0x8100              ; 0238C788 811ca0e3
+	; HW: SPI bus (touch/firmware/power)
+	strh     r1, [r2]                 ; 0238C78C b010c2e1
+	mov      r1, #0xab                ; 0238C790 ab10a0e3
+	; HW: SPI bus (touch/firmware/power)
+	strh     r1, [r0]                 ; 0238C794 b010c0e1
+	sub      r1, r0, #2               ; 0238C798 021040e2
+.loc_0238C79C:
+	ldrh     r0, [r1]                 ; 0238C79C b000d1e1
+	tst      r0, #0x80                ; 0238C7A0 800010e3
+	bne      .loc_0238C79C            ; 0238C7A4 fcffff1a
+	bx       lr                       ; 0238C7A8 1eff2fe1
 	; HW: SPI bus (touch/firmware/power)
 	.word    0x040001C0          ; 0238C7AC
 	; HW: SPI bus (touch/firmware/power)
 	.word    0x040001C2          ; 0238C7B0
-	.word    0xE59F2030          ; 0238C7B4
-	.word    0xE1D200B0          ; 0238C7B8
-	.word    0xE3100080          ; 0238C7BC
-	.word    0x1AFFFFFC          ; 0238C7C0
-	.word    0xE59F0024          ; 0238C7C4
-	.word    0xE3A01C81          ; 0238C7C8
-	.word    0xE1C210B0          ; 0238C7CC
-	.word    0xE3A010C7          ; 0238C7D0
-	.word    0xE1C010B0          ; 0238C7D4
-	.word    0xE2401002          ; 0238C7D8
-	.word    0xE1D100B0          ; 0238C7DC
-	.word    0xE3100080          ; 0238C7E0
-	.word    0x1AFFFFFC          ; 0238C7E4
-	.word    0xE12FFF1E          ; 0238C7E8
+
+
+Spi_0238C7B4::
+; Accesses hardware: SPI bus (touch/firmware/power)
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x0238C7B4, 0x40 bytes, class: spi
+; called from 1 known site(s)
+	.arm
+	; HW: SPI bus (touch/firmware/power)
+	ldr      r2, [pc, #0x30]          ; 0238C7B4 30209fe5
+.loc_0238C7B8:
+	; HW: SPI bus (touch/firmware/power)
+	ldrh     r0, [r2]                 ; 0238C7B8 b000d2e1
+	tst      r0, #0x80                ; 0238C7BC 800010e3
+	bne      .loc_0238C7B8            ; 0238C7C0 fcffff1a
+	; HW: SPI bus (touch/firmware/power)
+	ldr      r0, [pc, #0x24]          ; 0238C7C4 24009fe5
+	mov      r1, #0x8100              ; 0238C7C8 811ca0e3
+	; HW: SPI bus (touch/firmware/power)
+	strh     r1, [r2]                 ; 0238C7CC b010c2e1
+	mov      r1, #0xc7                ; 0238C7D0 c710a0e3
+	; HW: SPI bus (touch/firmware/power)
+	strh     r1, [r0]                 ; 0238C7D4 b010c0e1
+	sub      r1, r0, #2               ; 0238C7D8 021040e2
+.loc_0238C7DC:
+	ldrh     r0, [r1]                 ; 0238C7DC b000d1e1
+	tst      r0, #0x80                ; 0238C7E0 800010e3
+	bne      .loc_0238C7DC            ; 0238C7E4 fcffff1a
+	bx       lr                       ; 0238C7E8 1eff2fe1
 	; HW: SPI bus (touch/firmware/power)
 	.word    0x040001C0          ; 0238C7EC
-	.thumb
-.loc_0238C7F0:
-	lsls     r2, r0, #7               ; 0238C7F0 c201
-	lsls     r0, r0, #0x10            ; 0238C7F2 0004
-	stm      r0!, {r3, r4, r5, r6}    ; 0238C7F4 78c0
-	b        .loc_0238C338            ; 0238C7F6 9fe5
-	.word    0xE59F2078          ; 0238C7F8
-	.word    0xE1D210B0          ; 0238C7FC
-	.word    0xE3110080          ; 0238C800
-	.word    0x1AFFFFFC          ; 0238C804
-	.word    0xE3A01C89          ; 0238C808
-	.word    0xE1C210B0          ; 0238C80C
-	.word    0xE3A0109F          ; 0238C810
-	.word    0xE1CC10B0          ; 0238C814
-	.word    0xE24C2002          ; 0238C818
-	.word    0xE1D210B0          ; 0238C81C
-	.word    0xE3110080          ; 0238C820
-	.word    0x1AFFFFFC          ; 0238C824
-	.word    0xE3A01000          ; 0238C828
-	.word    0xE1CC10B0          ; 0238C82C
-	.word    0xE24C3002          ; 0238C830
-	.word    0xE1D310B0          ; 0238C834
-	.word    0xE3110080          ; 0238C838
-	.word    0x1AFFFFFC          ; 0238C83C
-	.word    0xE1DC20B0          ; 0238C840
-	.word    0xE3A01C81          ; 0238C844
-	.word    0xE5C02000          ; 0238C848
-	.word    0xE1C310B0          ; 0238C84C
-	.word    0xE3A01000          ; 0238C850
-	.word    0xE1CC10B0          ; 0238C854
-	.word    0xE24C2002          ; 0238C858
-	.word    0xE1D210B0          ; 0238C85C
-	.word    0xE3110080          ; 0238C860
-	.word    0x1AFFFFFC          ; 0238C864
-	.word    0xE1DC10B0          ; 0238C868
-	.word    0xE5C01001          ; 0238C86C
-	.word    0xE12FFF1E          ; 0238C870
+	; HW: SPI bus (touch/firmware/power)
+	.word    0x040001C2          ; 0238C7F0
+
+
+Spi_0238C7F4::
+; Accesses hardware: SPI bus (touch/firmware/power)
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x0238C7F4, 0x88 bytes, class: spi
+; called from 1 known site(s)
+	.arm
+	; HW: SPI bus (touch/firmware/power)
+	ldr      ip, [pc, #0x78]          ; 0238C7F4 78c09fe5
+	; HW: SPI bus (touch/firmware/power)
+	ldr      r2, [pc, #0x78]          ; 0238C7F8 78209fe5
+.loc_0238C7FC:
+	; HW: SPI bus (touch/firmware/power)
+	ldrh     r1, [r2]                 ; 0238C7FC b010d2e1
+	tst      r1, #0x80                ; 0238C800 800011e3
+	bne      .loc_0238C7FC            ; 0238C804 fcffff1a
+	mov      r1, #0x8900              ; 0238C808 891ca0e3
+	; HW: SPI bus (touch/firmware/power)
+	strh     r1, [r2]                 ; 0238C80C b010c2e1
+	mov      r1, #0x9f                ; 0238C810 9f10a0e3
+	; HW: SPI bus (touch/firmware/power)
+	strh     r1, [ip]                 ; 0238C814 b010cce1
+	sub      r2, ip, #2               ; 0238C818 02204ce2
+.loc_0238C81C:
+	ldrh     r1, [r2]                 ; 0238C81C b010d2e1
+	tst      r1, #0x80                ; 0238C820 800011e3
+	bne      .loc_0238C81C            ; 0238C824 fcffff1a
+	mov      r1, #0                   ; 0238C828 0010a0e3
+	; HW: SPI bus (touch/firmware/power)
+	strh     r1, [ip]                 ; 0238C82C b010cce1
+	sub      r3, ip, #2               ; 0238C830 02304ce2
+.loc_0238C834:
+	ldrh     r1, [r3]                 ; 0238C834 b010d3e1
+	tst      r1, #0x80                ; 0238C838 800011e3
+	bne      .loc_0238C834            ; 0238C83C fcffff1a
+	; HW: SPI bus (touch/firmware/power)
+	ldrh     r2, [ip]                 ; 0238C840 b020dce1
+	mov      r1, #0x8100              ; 0238C844 811ca0e3
+	strb     r2, [r0]                 ; 0238C848 0020c0e5
+	strh     r1, [r3]                 ; 0238C84C b010c3e1
+	mov      r1, #0                   ; 0238C850 0010a0e3
+	; HW: SPI bus (touch/firmware/power)
+	strh     r1, [ip]                 ; 0238C854 b010cce1
+	sub      r2, ip, #2               ; 0238C858 02204ce2
+.loc_0238C85C:
+	ldrh     r1, [r2]                 ; 0238C85C b010d2e1
+	tst      r1, #0x80                ; 0238C860 800011e3
+	bne      .loc_0238C85C            ; 0238C864 fcffff1a
+	; HW: SPI bus (touch/firmware/power)
+	ldrh     r1, [ip]                 ; 0238C868 b010dce1
+	strb     r1, [r0, #1]             ; 0238C86C 0110c0e5
+	bx       lr                       ; 0238C870 1eff2fe1
 	; HW: SPI bus (touch/firmware/power)
 	.word    0x040001C2          ; 0238C874
 	; HW: SPI bus (touch/firmware/power)
 	.word    0x040001C0          ; 0238C878
-	.word    0xE59F2030          ; 0238C87C
-	.word    0xE1D200B0          ; 0238C880
-	.word    0xE3100080          ; 0238C884
-	.word    0x1AFFFFFC          ; 0238C888
-	.word    0xE59F0024          ; 0238C88C
-	.word    0xE3A01C81          ; 0238C890
-	.word    0xE1C210B0          ; 0238C894
-	.word    0xE3A010FF          ; 0238C898
-	.word    0xE1C010B0          ; 0238C89C
-	.word    0xE2401002          ; 0238C8A0
-	.word    0xE1D100B0          ; 0238C8A4
-	.word    0xE3100080          ; 0238C8A8
-	.word    0x1AFFFFFC          ; 0238C8AC
-	.word    0xE12FFF1E          ; 0238C8B0
+
+
+Spi_0238C87C::
+; Accesses hardware: SPI bus (touch/firmware/power)
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x0238C87C, 0x40 bytes, class: spi
+; called from 1 known site(s)
+	.arm
+	; HW: SPI bus (touch/firmware/power)
+	ldr      r2, [pc, #0x30]          ; 0238C87C 30209fe5
+.loc_0238C880:
+	; HW: SPI bus (touch/firmware/power)
+	ldrh     r0, [r2]                 ; 0238C880 b000d2e1
+	tst      r0, #0x80                ; 0238C884 800010e3
+	bne      .loc_0238C880            ; 0238C888 fcffff1a
+	; HW: SPI bus (touch/firmware/power)
+	ldr      r0, [pc, #0x24]          ; 0238C88C 24009fe5
+	mov      r1, #0x8100              ; 0238C890 811ca0e3
+	; HW: SPI bus (touch/firmware/power)
+	strh     r1, [r2]                 ; 0238C894 b010c2e1
+	mov      r1, #0xff                ; 0238C898 ff10a0e3
+	; HW: SPI bus (touch/firmware/power)
+	strh     r1, [r0]                 ; 0238C89C b010c0e1
+	sub      r1, r0, #2               ; 0238C8A0 021040e2
+.loc_0238C8A4:
+	ldrh     r0, [r1]                 ; 0238C8A4 b000d1e1
+	tst      r0, #0x80                ; 0238C8A8 800010e3
+	bne      .loc_0238C8A4            ; 0238C8AC fcffff1a
+	bx       lr                       ; 0238C8B0 1eff2fe1
 	; HW: SPI bus (touch/firmware/power)
 	.word    0x040001C0          ; 0238C8B4
 	; HW: SPI bus (touch/firmware/power)
 	.word    0x040001C2          ; 0238C8B8
 
 
-Sub_0238C8BC::
-; Leaf function (calls nothing)
-; arm at 0x0238C8BC, 0x20 bytes
+Arm7Sub_0238C8BC::
+; Accesses hardware: SPI bus (touch/firmware/power)
+; Uses multiply instructions
+; Contains a loop
+; arm at 0x0238C8BC, 0xE0 bytes, class: spi
+; calls: Arm7Sub_0238629C, Arm7Sub_02386258, Arm7Sub_02386380, Arm7Sub_02386510, Arm7Sub_0238C99C
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 0238C8BC f0412de9
@@ -786,47 +880,31 @@ Sub_0238C8BC::
 	str      r1, [r0, #0x24]          ; 0238C8D0 241080e5
 	str      r1, [r0, #0x28]          ; 0238C8D4 281080e5
 	mov      r2, r3                   ; 0238C8D8 0320a0e1
-
-
-Irq_0238C8DC::
-; General logic (not yet identified)
-; arm at 0x0238C8DC, 0x34 bytes, class: irq
-; calls: Irq_0238C8DC, Thunk_0238629C, Irq_02386258
-; called from 1 known site(s)
-	.arm
+.loc_0238C8DC:
 	lsl      r1, r3, #1               ; 0238C8DC 8310a0e1
 	add      r3, r3, #1               ; 0238C8E0 013083e2
 	strh     r2, [r0, r1]             ; 0238C8E4 b12080e1
 	cmp      r3, #0x10                ; 0238C8E8 100053e3
-	blt      Irq_0238C8DC             ; 0238C8EC faffffba
-	bl       Thunk_0238629C           ; 0238C8F0 69e6ffeb
+	blt      .loc_0238C8DC            ; 0238C8EC faffffba
+	bl       Arm7Sub_0238629C         ; 0238C8F0 69e6ffeb
 	cmp      r0, #0                   ; 0238C8F4 000050e3
 	bne      .loc_0238C900            ; 0238C8F8 0000001a
-	bl       Irq_02386258             ; 0238C8FC 55e6ffeb
+	bl       Arm7Sub_02386258         ; 0238C8FC 55e6ffeb
 .loc_0238C900:
 	ldr      r7, [pc, #0x7c]          ; 0238C900 7c709fe5
 	ldr      r5, [pc, #0x7c]          ; 0238C904 7c509fe5
 	mov      r8, #0                   ; 0238C908 0080a0e3
 	mov      r4, #0x28                ; 0238C90C 2840a0e3
-
-
-Spi_0238C910::
-; Accesses hardware: SPI bus (touch/firmware/power)
-; Uses multiply instructions
-; Contains a loop
-; arm at 0x0238C910, 0x8C bytes, class: spi
-; calls: Sub_02386380, Sub_02386510, Spi_0238C910, Spi_0238C99C
-; called from 1 known site(s)
-	.arm
+.loc_0238C910:
 	mul      r6, r8, r4               ; 0238C910 980406e0
 	add      r0, r7, r6               ; 0238C914 060087e0
-	bl       Sub_02386380             ; 0238C918 98e6ffeb
+	bl       Arm7Sub_02386380         ; 0238C918 98e6ffeb
 	mov      r1, r5                   ; 0238C91C 0510a0e1
 	add      r0, r7, r6               ; 0238C920 060087e0
-	bl       Sub_02386510             ; 0238C924 f9e6ffeb
+	bl       Arm7Sub_02386510         ; 0238C924 f9e6ffeb
 	add      r8, r8, #1               ; 0238C928 018088e2
 	cmp      r8, #4                   ; 0238C92C 040058e3
-	blt      Spi_0238C910             ; 0238C930 f6ffffba
+	blt      .loc_0238C910            ; 0238C930 f6ffffba
 	; HW: SPI bus (touch/firmware/power)
 	ldr      r2, [pc, #0x50]          ; 0238C934 50209fe5
 .loc_0238C938:
@@ -847,10 +925,10 @@ Spi_0238C910::
 	ldrh     r0, [r4]                 ; 0238C95C b000d4e1
 	tst      r0, #0x80                ; 0238C960 800010e3
 	bne      .loc_0238C95C            ; 0238C964 fcffff1a
-	bl       Spi_0238C99C             ; 0238C968 0b0000eb
+	bl       Arm7Sub_0238C99C         ; 0238C968 0b0000eb
 	ldr      r0, [pc, #0x24]          ; 0238C96C 24009fe5
 	strh     r0, [r4]                 ; 0238C970 b000c4e1
-	bl       Spi_0238C99C             ; 0238C974 080000eb
+	bl       Arm7Sub_0238C99C         ; 0238C974 080000eb
 	pop      {r4, r5, r6, r7, r8, lr} ; 0238C978 f041bde8
 	bx       lr                       ; 0238C97C 1eff2fe1
 	.word    0x03809C08          ; 0238C980
@@ -864,7 +942,7 @@ Spi_0238C910::
 	.word    0x00008201          ; 0238C998
 
 
-Spi_0238C99C::
+Arm7Sub_0238C99C::
 ; Accesses hardware: SPI bus (touch/firmware/power)
 ; Leaf function (calls nothing)
 ; Contains a loop
@@ -884,375 +962,4 @@ Spi_0238C99C::
 	bx       lr                       ; 0238C9B8 1eff2fe1
 	; HW: SPI bus (touch/firmware/power)
 	.word    0x040001C2          ; 0238C9BC
-
-
-Sub_0238C9C0::
-; Leaf function (calls nothing)
-; arm at 0x0238C9C0, 0x1C bytes
-; called from 0 known site(s)
-	.arm
-	push     {r2, r3, r4, r5, r6, lr} ; 0238C9C0 7c402de9
-	tst      r0, #0x2000000           ; 0238C9C4 020410e3
-	mov      r6, #3                   ; 0238C9C8 0360a0e3
-	mov      r3, #0                   ; 0238C9CC 0030a0e3
-	beq      .loc_0238C9F0            ; 0238C9D0 0600000a
-	ldr      r1, [pc, #0x17c]         ; 0238C9D4 7c119fe5
-	mov      r4, r3                   ; 0238C9D8 0340a0e1
-
-
-Sub_0238C9DC::
-; General logic (not yet identified)
-; arm at 0x0238C9DC, 0x184 bytes
-; calls: Sub_0238C9DC, Sub_0238B004
-; called from 1 known site(s)
-	.arm
-	lsl      r2, r4, #1               ; 0238C9DC 8420a0e1
-	add      r4, r4, #1               ; 0238C9E0 014084e2
-	strh     r3, [r1, r2]             ; 0238C9E4 b23081e1
-	cmp      r4, #0x10                ; 0238C9E8 100054e3
-	blt      Sub_0238C9DC             ; 0238C9EC faffffba
-.loc_0238C9F0:
-	ldr      r4, [pc, #0x160]         ; 0238C9F0 60419fe5
-	and      r1, r0, #0xf0000         ; 0238C9F4 0f1800e2
-	lsr      r1, r1, #0x10            ; 0238C9F8 2118a0e1
-	lsl      r1, r1, #1               ; 0238C9FC 8110a0e1
-	strh     r0, [r4, r1]             ; 0238CA00 b10084e1
-	tst      r0, #0x1000000           ; 0238CA04 010410e3
-	beq      .loc_0238CB50            ; 0238CA08 5000000a
-	ldrh     r1, [r4]                 ; 0238CA0C b010d4e1
-	and      r0, r1, #0xff00          ; 0238CA10 ff0c01e2
-	lsl      r0, r0, #8               ; 0238CA14 0004a0e1
-	lsr      r5, r0, #0x10            ; 0238CA18 2058a0e1
-	cmp      r5, #3                   ; 0238CA1C 030055e3
-	bhi      .loc_0238CB44            ; 0238CA20 4700008a
-	add      r0, pc, r5, lsl #1       ; 0238CA24 85008fe0
-	ldrh     r0, [r0, #4]             ; 0238CA28 b400d0e1
-	add      pc, pc, r0               ; 0238CA2C 00f08fe0
-	.word    0x0050002C          ; 0238CA30
-	.word    0x000400CC          ; 0238CA34
-	.word    0xE20100FF          ; 0238CA38
-	.word    0xE1A00800          ; 0238CA3C
-	.word    0xE1B02820          ; 0238CA40
-	.word    0xE3A00003          ; 0238CA44
-	.word    0x1A000000          ; 0238CA48
-	.word    0xEA00001C          ; 0238CA4C
-	.word    0xE5842024          ; 0238CA50
-	.word    0xE3A01000          ; 0238CA54
-	.word    0xE5842028          ; 0238CA58
-	.word    0xEA00003A          ; 0238CA5C
-	.word    0xE3A00000          ; 0238CA60
-	.word    0xE1A01005          ; 0238CA64
-	.word    0xE1A02000          ; 0238CA68
-	.word    0xEBFFF9B1          ; 0238CA6C
-	.word    0xE3500000          ; 0238CA70
-	.word    0x1A000035          ; 0238CA74
-	.word    0xE1A00005          ; 0238CA78
-	.word    0xE3A01004          ; 0238CA7C
-	.word    0xEA000031          ; 0238CA80
-	.word    0xE5940020          ; 0238CA84
-	.word    0xE3500000          ; 0238CA88
-	.word    0x0A000000          ; 0238CA8C
-	.word    0xEA00001D          ; 0238CA90
-	.word    0xE20100FF          ; 0238CA94
-	.word    0xE1A00800          ; 0238CA98
-	.word    0xE1B03820          ; 0238CA9C
-	.word    0x0A000001          ; 0238CAA0
-	.word    0xE3530004          ; 0238CAA4
-	.word    0x9A000000          ; 0238CAA8
-	.word    0xEA000003          ; 0238CAAC
-	.word    0xE1D460B2          ; 0238CAB0
-	.word    0xE59F00A0          ; 0238CAB4
-	.word    0xE1560000          ; 0238CAB8
-	.word    0x3A000002          ; 0238CABC
-	.word    0xE1A00005          ; 0238CAC0
-	.word    0xE3A01002          ; 0238CAC4
-	.word    0xEA00001F          ; 0238CAC8
-	.word    0xE1A01005          ; 0238CACC
-	.word    0xE3A00000          ; 0238CAD0
-	.word    0xE3A02002          ; 0238CAD4
-	.word    0xE58D6000          ; 0238CAD8
-	.word    0xEBFFF995          ; 0238CADC
-	.word    0xE3500000          ; 0238CAE0
-	.word    0x13A00001          ; 0238CAE4
-	.word    0x15840020          ; 0238CAE8
-	.word    0x1A000017          ; 0238CAEC
-	.word    0xE1A00005          ; 0238CAF0
-	.word    0xE3A01004          ; 0238CAF4
-	.word    0xEBFFF941          ; 0238CAF8
-	.word    0xEA000013          ; 0238CAFC
-	.word    0xE5940020          ; 0238CB00
-	.word    0xE3500002          ; 0238CB04
-	.word    0x0A000002          ; 0238CB08
-	.word    0xE1A00005          ; 0238CB0C
-	.word    0xE3A01003          ; 0238CB10
-	.word    0xEA00000C          ; 0238CB14
-	.word    0xE3A00000          ; 0238CB18
-	.word    0xE1A01005          ; 0238CB1C
-	.word    0xE1A02000          ; 0238CB20
-	.word    0xEBFFF983          ; 0238CB24
-	.word    0xE3500000          ; 0238CB28
-	.word    0x15846020          ; 0238CB2C
-	.word    0x1A000006          ; 0238CB30
-	.word    0xE1A00005          ; 0238CB34
-	.word    0xE3A01004          ; 0238CB38
-	.word    0xEBFFF930          ; 0238CB3C
-	.word    0xEA000002          ; 0238CB40
-.loc_0238CB44:
-	mov      r0, r5                   ; 0238CB44 0500a0e1
-	mov      r1, #1                   ; 0238CB48 0110a0e3
-	bl       Sub_0238B004             ; 0238CB4C 2cf9ffeb
-.loc_0238CB50:
-	pop      {r2, r3, r4, r5, r6, lr} ; 0238CB50 7c40bde8
-	bx       lr                       ; 0238CB54 1eff2fe1
-	.word    0x03809C08          ; 0238CB58
-	.word    0x00000107          ; 0238CB5C
-
-
-Sub_0238CB60::
-; General logic (not yet identified)
-; arm at 0x0238CB60, 0x144 bytes
-; calls: OsDisableIrq, Sub_0238B0C8, OsRestoreIrq, Sub_0238B0E4, Spi_0238D154, Sub_0238CCA4
-; called from 0 known site(s)
-	.arm
-	push     {r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0238CB60 fe4f2de9
-	mov      sl, r0                   ; 0238CB64 00a0a0e1
-	ldr      r1, [sl, #4]             ; 0238CB68 04109ae5
-	ldr      r5, [pc, #0x274]         ; 0238CB6C 74529fe5
-	ldr      r6, [pc, #0x274]         ; 0238CB70 74629fe5
-	cmp      r1, #2                   ; 0238CB74 020051e3
-	mov      r7, #3                   ; 0238CB78 0370a0e3
-	mov      r4, #0                   ; 0238CB7C 0040a0e3
-	bhi      .loc_0238CBA0            ; 0238CB80 0600008a
-	cmp      r1, #0                   ; 0238CB84 000051e3
-	beq      .loc_0238CBB0            ; 0238CB88 0800000a
-	cmp      r1, #1                   ; 0238CB8C 010051e3
-	beq      .loc_0238CCF4            ; 0238CB90 5700000a
-	cmp      r1, #2                   ; 0238CB94 020051e3
-	beq      .loc_0238CDA0            ; 0238CB98 8000000a
-	b        .loc_0238CDE0            ; 0238CB9C 8f0000ea
-.loc_0238CBA0:
-	cmp      r1, #0x10                ; 0238CBA0 100051e3
-	ldreq    r0, [r6, #0x20]          ; 0238CBA4 20009605
-	cmpeq    r0, #2                   ; 0238CBA8 02005003
-	bne      .loc_0238CDE0            ; 0238CBAC 8b00001a
-.loc_0238CBB0:
-	bl       OsDisableIrq             ; 0238CBB0 0ae7ffeb
-	mov      r8, r0                   ; 0238CBB4 0080a0e1
-	mov      r0, r4                   ; 0238CBB8 0400a0e1
-	bl       Sub_0238B0C8             ; 0238CBBC 41f9ffeb
-	cmp      r0, #0                   ; 0238CBC0 000050e3
-	bne      .loc_0238CBE4            ; 0238CBC4 0600001a
-	mov      r0, r8                   ; 0238CBC8 0800a0e1
-	bl       OsRestoreIrq             ; 0238CBCC 08e7ffeb
-	ldr      r0, [sl, #4]             ; 0238CBD0 04009ae5
-	mov      r1, #4                   ; 0238CBD4 0410a0e3
-	lsl      r0, r0, #0x10            ; 0238CBD8 0008a0e1
-	lsr      r0, r0, #0x10            ; 0238CBDC 2008a0e1
-	b        .loc_0238CDDC            ; 0238CBE0 7d0000ea
-.loc_0238CBE4:
-	mov      r0, r4                   ; 0238CBE4 0400a0e1
-	bl       Sub_0238B0E4             ; 0238CBE8 3df9ffeb
-	mov      r0, r8                   ; 0238CBEC 0800a0e1
-	bl       OsRestoreIrq             ; 0238CBF0 ffe6ffeb
-	ldr      r1, [r6, #0x24]          ; 0238CBF4 241096e5
-	add      r0, sp, #8               ; 0238CBF8 08008de2
-	add      r2, sp, #4               ; 0238CBFC 04208de2
-	bl       Spi_0238D154             ; 0238CC00 530100eb
-	ldr      r0, [sp, #8]             ; 0238CC04 08009de5
-	ldrh     r3, [sp, #4]             ; 0238CC08 b430dde1
-	lsl      r1, r0, #7               ; 0238CC0C 8013a0e1
-	lsrs     r1, r1, #0x1f            ; 0238CC10 a11fb0e1
-	strbeq   r4, [r5, #1]             ; 0238CC14 0140c505
-	strbeq   r4, [r5]                 ; 0238CC18 0040c505
-	beq      Sub_0238CCA4             ; 0238CC1C 2000000a
-	lsl      r0, r0, #5               ; 0238CC20 8002a0e1
-	lsrs     r0, r0, #0x1e            ; 0238CC24 200fb0e1
-	beq      .loc_0238CC60            ; 0238CC28 0c00000a
-	strb     r4, [r5]                 ; 0238CC2C 0040c5e5
-	ldrb     r0, [r5, #1]             ; 0238CC30 0100d5e5
-	add      r1, r0, #1               ; 0238CC34 011080e2
-	and      r0, r1, #0xff            ; 0238CC38 ff0001e2
-	strb     r1, [r5, #1]             ; 0238CC3C 0110c5e5
-	cmp      r0, #4                   ; 0238CC40 040050e3
-	blo      Sub_0238CCA4             ; 0238CC44 1600003a
-	strb     r4, [r5, #1]             ; 0238CC48 0140c5e5
-	ldr      r0, [r6, #0x24]          ; 0238CC4C 240096e5
-	cmp      r0, #0x23                ; 0238CC50 230050e3
-	addlt    r0, r0, #1               ; 0238CC54 010080b2
-	strlt    r0, [r6, #0x24]          ; 0238CC58 240086b5
-	.thumb
-	movs     r0, r2                   ; 0238CC5C 1000
-	and.w    r0, r0, r1, lsl #16      ; 0238CC5E 00ea0140
-	b        .loc_0238C7F0            ; 0238CC62 c5e5
-	.arm
-	ldr      r2, [r6, #0x24]          ; 0238CC64 242096e5
-	cmp      r3, r2, asr #1           ; 0238CC68 c20053e1
-	strbge   r4, [r5]                 ; 0238CC6C 0040c5a5
-	bge      Sub_0238CCA4             ; 0238CC70 0b0000aa
-	ldrb     r0, [r5]                 ; 0238CC74 0000d5e5
-	add      r1, r0, #1               ; 0238CC78 011080e2
-	and      r0, r1, #0xff            ; 0238CC7C ff0001e2
-	strb     r1, [r5]                 ; 0238CC80 0010c5e5
-	cmp      r0, #4                   ; 0238CC84 040050e3
-	blo      Sub_0238CCA4             ; 0238CC88 0500003a
-	strb     r4, [r5]                 ; 0238CC8C 0040c5e5
-	ldr      r0, [r6, #0x28]          ; 0238CC90 280096e5
-	cmp      r2, r0                   ; 0238CC94 000052e1
-	subgt    r0, r2, #1               ; 0238CC98 010042c2
-	strgt    r0, [r6, #0x24]          ; 0238CC9C 240086c5
-	strbgt   r7, [r5, #1]             ; 0238CCA0 0170c5c5
-
-
-Sub_0238CCA4::
-; Leaf function (calls nothing)
-; thumb at 0x0238CCA4, 0x78 bytes
-; called from 1 known site(s)
-	.thumb
-	lsls     r0, r7, #2               ; 0238CCA4 b800
-	b        .loc_0238D064            ; 0238CCA6 dde1
-	.word    0xE59F1140          ; 0238CCA8
-	.word    0xE1C100B0          ; 0238CCAC
-	.word    0xE1DD00BA          ; 0238CCB0
-	.word    0xE1C100B2          ; 0238CCB4
-	.word    0xE59A0004          ; 0238CCB8
-	.word    0xE3500000          ; 0238CCBC
-	.word    0x1A000003          ; 0238CCC0
-	.word    0xE1A00800          ; 0238CCC4
-	.word    0xE1A00820          ; 0238CCC8
-	.word    0xE3A01000          ; 0238CCCC
-	.word    0xEA000003          ; 0238CCD0
-	.word    0xE59A1008          ; 0238CCD4
-	.word    0xE1A00800          ; 0238CCD8
-	.word    0xE20110FF          ; 0238CCDC
-	.word    0xE1A00820          ; 0238CCE0
-	.word    0xEBFFF8C6          ; 0238CCE4
-	.word    0xE3A00000          ; 0238CCE8
-	.word    0xEBFFF902          ; 0238CCEC
-	.word    0xEA00003A          ; 0238CCF0
-	.arm
-.loc_0238CCF4:
-	ldr      r0, [r6, #0x20]          ; 0238CCF4 200096e5
-	cmp      r0, #1                   ; 0238CCF8 010050e3
-	bne      .loc_0238CD9C            ; 0238CCFC 2600001a
-	ldr      r8, [pc, #0xec]          ; 0238CD00 ec809fe5
-	mov      sb, r4                   ; 0238CD04 0490a0e1
-	ldr      r5, [pc, #0xe8]          ; 0238CD08 e8509fe5
-	mov      r7, #0xd7                ; 0238CD0C d770a0e3
-	mov      fp, #0xa                 ; 0238CD10 0ab0a0e3
-	mov      r4, #0x28                ; 0238CD14 2840a0e3
-	b        .loc_0238CD70            ; 0238CD18 140000ea
-
-
-Display_0238CD1C::
-; Uses multiply instructions
-; arm at 0x0238CD1C, 0x30 bytes, class: display
-; calls: Sub_02383A4C, Display_0238CD4C
-; called from 1 known site(s)
-	.arm
-	mul      r0, sb, r8               ; 0238CD1C 990800e0
-	bl       Sub_02383A4C             ; 0238CD20 49dbffeb
-	ldr      r2, [sl, #0xc]           ; 0238CD24 0c209ae5
-	mov      r1, r8                   ; 0238CD28 0810a0e1
-	add      r0, r2, r0               ; 0238CD2C 000082e0
-	bl       Sub_02383A4C             ; 0238CD30 45dbffeb
-	lsl      r0, r1, #0x10            ; 0238CD34 0108a0e1
-	lsr      r0, r0, #0x10            ; 0238CD38 2008a0e1
-	cmp      r0, #0xc8                ; 0238CD3C c80050e3
-	blo      Display_0238CD4C         ; 0238CD40 0100003a
-	cmp      r0, #0xd7                ; 0238CD44 d70050e3
-	movlo    r0, r7                   ; 0238CD48 0700a031
-
-
-Display_0238CD4C::
-; Uses multiply instructions
-; arm at 0x0238CD4C, 0xB8 bytes, class: display
-; calls: Display_02386424, Display_0238CD1C, Sub_0238B004, Sub_0238657C
-; called from 1 known site(s)
-	.arm
-	add      r1, r6, sb, lsl #1       ; 0238CD4C 891086e0
-	strh     r0, [r1, #0xcc]          ; 0238CD50 bc0cc1e1
-	str      sb, [sp]                 ; 0238CD54 00908de5
-	mla      r0, sb, r4, r5           ; 0238CD58 995420e0
-	ldrsh    r1, [r1, #0xcc]          ; 0238CD5C fc1cd1e1
-	ldr      r3, [pc, #0x94]          ; 0238CD60 94309fe5
-	mov      r2, fp                   ; 0238CD64 0b20a0e1
-	bl       Display_02386424         ; 0238CD68 ade5ffeb
-	add      sb, sb, #1               ; 0238CD6C 019089e2
-.loc_0238CD70:
-	ldr      r1, [sl, #8]             ; 0238CD70 08109ae5
-	cmp      sb, r1                   ; 0238CD74 010059e1
-	blo      Display_0238CD1C         ; 0238CD78 e7ffff3a
-	ldr      r0, [sl, #4]             ; 0238CD7C 04009ae5
-	mov      r1, #0                   ; 0238CD80 0010a0e3
-	lsl      r0, r0, #0x10            ; 0238CD84 0008a0e1
-	lsr      r0, r0, #0x10            ; 0238CD88 2008a0e1
-	bl       Sub_0238B004             ; 0238CD8C 9cf8ffeb
-	mov      r0, #2                   ; 0238CD90 0200a0e3
-	str      r0, [r6, #0x20]          ; 0238CD94 200086e5
-	b        .loc_0238CDE0            ; 0238CD98 100000ea
-.loc_0238CD9C:
-	b        .loc_0238CDD0            ; 0238CD9C 0b0000ea
-.loc_0238CDA0:
-	ldr      r0, [r6, #0x20]          ; 0238CDA0 200096e5
-	cmp      r0, #3                   ; 0238CDA4 030050e3
-	bne      .loc_0238CDD0            ; 0238CDA8 0800001a
-	ldr      r0, [pc, #0x4c]          ; 0238CDAC 4c009fe5
-	bl       Sub_0238657C             ; 0238CDB0 f1e5ffeb
-	ldr      r0, [sl, #4]             ; 0238CDB4 04009ae5
-	mov      r1, r4                   ; 0238CDB8 0410a0e1
-	lsl      r0, r0, #0x10            ; 0238CDBC 0008a0e1
-	lsr      r0, r0, #0x10            ; 0238CDC0 2008a0e1
-	bl       Sub_0238B004             ; 0238CDC4 8ef8ffeb
-	str      r4, [r6, #0x20]          ; 0238CDC8 204086e5
-	b        .loc_0238CDE0            ; 0238CDCC 030000ea
-.loc_0238CDD0:
-	lsl      r0, r1, #0x10            ; 0238CDD0 0108a0e1
-	lsr      r0, r0, #0x10            ; 0238CDD4 2008a0e1
-	mov      r1, r7                   ; 0238CDD8 0710a0e1
-.loc_0238CDDC:
-	bl       Sub_0238B004             ; 0238CDDC 88f8ffeb
-.loc_0238CDE0:
-	pop      {r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0238CDE0 fe4fbde8
-	bx       lr                       ; 0238CDE4 1eff2fe1
-	.word    0x03809C04          ; 0238CDE8
-	.word    0x03809C08          ; 0238CDEC
-	.word    0x02FFFFAA          ; 0238CDF0
-	.word    0x00000107          ; 0238CDF4
-	.word    0x03809C34          ; 0238CDF8
-	.word    0x03804B20          ; 0238CDFC
-	.word    0x54505641          ; 0238CE00
-
-
-Sub_0238CE04::
-; General logic (not yet identified)
-; arm at 0x0238CE04, 0x64 bytes
-; calls: Sub_0238B138, Sub_0238B004
-; called from 0 known site(s)
-	.arm
-	push     {r3, r4, r5, lr}         ; 0238CE04 38402de9
-	mov      r5, r0                   ; 0238CE08 0050a0e1
-	mov      r4, #0x10                ; 0238CE0C 1040a0e3
-	mov      r1, r4                   ; 0238CE10 0410a0e1
-	mov      r3, r5                   ; 0238CE14 0530a0e1
-	mov      r0, #0                   ; 0238CE18 0000a0e3
-	mov      r2, #1                   ; 0238CE1C 0120a0e3
-	bl       Sub_0238B138             ; 0238CE20 c4f8ffeb
-	cmp      r0, #0                   ; 0238CE24 000050e3
-	bne      .loc_0238CE5C            ; 0238CE28 0b00001a
-	ldr      r0, [sp]                 ; 0238CE2C 00009de5
-	ldr      r3, [pc, #0x2c]          ; 0238CE30 2c309fe5
-	bic      r0, r0, #0x6000000       ; 0238CE34 0604c0e3
-	orr      r0, r0, #0x6000000       ; 0238CE38 060480e3
-	str      r0, [sp]                 ; 0238CE3C 00008de5
-	ldrh     r0, [sp]                 ; 0238CE40 b000dde1
-	ldrh     r2, [sp, #2]             ; 0238CE44 b220dde1
-	strh     r0, [r3]                 ; 0238CE48 b000c3e1
-	and      r1, r5, #0xff            ; 0238CE4C ff1005e2
-	mov      r0, r4                   ; 0238CE50 0400a0e1
-	strh     r2, [r3, #2]             ; 0238CE54 b220c3e1
-	bl       Sub_0238B004             ; 0238CE58 69f8ffeb
-.loc_0238CE5C:
-	pop      {r3, r4, r5, lr}         ; 0238CE5C 3840bde8
-	bx       lr                       ; 0238CE60 1eff2fe1
-	.word    0x02FFFFAA          ; 0238CE64
 

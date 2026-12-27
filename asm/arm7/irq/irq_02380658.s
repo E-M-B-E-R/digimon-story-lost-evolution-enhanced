@@ -4,10 +4,10 @@
 	.text
 
 
-Thunk_02380658::
+Arm7Sub_02380658::
 ; Thunk/veneer: forwards control to another routine
 ; arm at 0x02380658, 0xC bytes
-; called from 2 known site(s)
+; called from 1 known site(s)
 	.arm
 	ldr      ip, [pc]                 ; 02380658 00c09fe5
 	bx       ip                       ; 0238065C 1cff2fe1
@@ -24,43 +24,43 @@ Thunk_02380664::
 	.word    0x037FB2DB          ; 0238066C
 
 
-Sub_02380670::
+Arm7Sub_02380670::
 ; General logic (not yet identified)
 ; arm at 0x02380670, 0xBC bytes
-; calls: Sub_023853FC, Sub_02385410, Sub_02385790, Sub_02386AC8, Sub_023854F8, Sub_02385838, OsHaltForever, Sub_0238575C ...
+; calls: Arm7Sub_023853FC, Arm7Sub_02385410, Arm7Sub_02385790, Arm7Sub_02386AC8, Arm7Sub_023854F8, Arm7Sub_02385838, OsHaltForever, Arm7Sub_0238575C ...
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 02380670 38402de9
 	mov      r5, #8                   ; 02380674 0850a0e3
 	mov      r0, r5                   ; 02380678 0500a0e1
-	bl       Sub_023853FC             ; 0238067C 5e1300eb
+	bl       Arm7Sub_023853FC         ; 0238067C 5e1300eb
 	mov      r4, r0                   ; 02380680 0040a0e1
 	mov      r0, r5                   ; 02380684 0500a0e1
-	bl       Sub_02385410             ; 02380688 601300eb
+	bl       Arm7Sub_02385410         ; 02380688 601300eb
 	mov      r1, r0                   ; 0238068C 0010a0e1
 	mov      r0, r5                   ; 02380690 0500a0e1
 	mov      r2, r4                   ; 02380694 0420a0e1
 	mov      r3, #1                   ; 02380698 0130a0e3
-	bl       Sub_02385790             ; 0238069C 3b1400eb
+	bl       Arm7Sub_02385790         ; 0238069C 3b1400eb
 	mov      r4, r0                   ; 023806A0 0040a0e1
 	mov      r0, r5                   ; 023806A4 0500a0e1
-	bl       Sub_023853FC             ; 023806A8 531300eb
+	bl       Arm7Sub_023853FC         ; 023806A8 531300eb
 	sub      r2, r0, r4               ; 023806AC 042040e0
 	mov      r0, r4                   ; 023806B0 0400a0e1
 	mov      r1, #0                   ; 023806B4 0010a0e3
-	bl       Sub_02386AC8             ; 023806B8 021900eb
+	bl       Arm7Sub_02386AC8         ; 023806B8 021900eb
 	mov      r1, r4                   ; 023806BC 0410a0e1
 	mov      r0, r5                   ; 023806C0 0500a0e1
-	bl       Sub_023854F8             ; 023806C4 8b1300eb
+	bl       Arm7Sub_023854F8         ; 023806C4 8b1300eb
 	mov      r0, r5                   ; 023806C8 0500a0e1
-	bl       Sub_023853FC             ; 023806CC 4a1300eb
+	bl       Arm7Sub_023853FC         ; 023806CC 4a1300eb
 	mov      r4, r0                   ; 023806D0 0040a0e1
 	mov      r0, r5                   ; 023806D4 0500a0e1
-	bl       Sub_02385410             ; 023806D8 4c1300eb
+	bl       Arm7Sub_02385410         ; 023806D8 4c1300eb
 	mov      r1, r0                   ; 023806DC 0010a0e1
 	mov      r2, r4                   ; 023806E0 0420a0e1
 	mov      r0, r5                   ; 023806E4 0500a0e1
-	bl       Sub_02385838             ; 023806E8 521400eb
+	bl       Arm7Sub_02385838         ; 023806E8 521400eb
 	movs     r5, r0                   ; 023806EC 0050b0e1
 	bpl      .loc_023806F8            ; 023806F0 0000005a
 	bl       OsHaltForever            ; 023806F4 7b1800eb
@@ -68,10 +68,10 @@ Sub_02380670::
 	mov      r4, #8                   ; 023806F8 0840a0e3
 	mov      r0, r4                   ; 023806FC 0400a0e1
 	mov      r1, r5                   ; 02380700 0510a0e1
-	bl       Sub_0238575C             ; 02380704 141400eb
+	bl       Arm7Sub_0238575C         ; 02380704 141400eb
 	mov      r0, r4                   ; 02380708 0400a0e1
 	mov      r1, r5                   ; 0238070C 0510a0e1
-	bl       Sub_023858D8             ; 02380710 701400eb
+	bl       Arm7Sub_023858D8         ; 02380710 701400eb
 	cmp      r0, #0x2100              ; 02380714 210c50e3
 	bhs      .loc_02380720            ; 02380718 0000002a
 	bl       OsHaltForever            ; 0238071C 711800eb
@@ -101,7 +101,7 @@ Sub_0238072C::
 
 Sub_02380750::
 ; Contains a loop
-; arm at 0x02380750, 0xB8 bytes
+; arm at 0x02380750, 0xA4 bytes
 ; calls: Sub_02384FA0, Irq_02380978, IrqDisableMask, IrqEnableMask, Irq_023808C0
 ; called from 0 known site(s)
 	.arm
@@ -149,8 +149,15 @@ Sub_02380750::
 	ldr      r0, [r0, #0xc0]          ; 023807E8 c00090e5
 	mov      lr, pc                   ; 023807EC 0fe0a0e1
 	bx       r0                       ; 023807F0 10ff2fe1
-	.word    0xE1C891B4          ; 023807F4
-	.word    0xEAFFFFDE          ; 023807F8
+
+
+Thunk_023807F4::
+; Thunk/veneer: forwards control to another routine
+; arm at 0x023807F4, 0x14 bytes
+; called from 0 known site(s)
+	.arm
+	strh     sb, [r8, #0x14]          ; 023807F4 b491c8e1
+	b        .loc_02380778            ; 023807F8 deffffea
 	.word    0x0380FFF4          ; 023807FC
 	.word    0x01000010          ; 02380800
 	.word    0x0000FFFF          ; 02380804
@@ -160,7 +167,7 @@ Irq_02380808::
 ; General logic (not yet identified)
 ; arm at 0x02380808, 0xB8 bytes, class: irq
 ; calls: IrqDisableMask, IrqEnableMask, Sub_02384F14
-; called from 12 known site(s)
+; called from 11 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 02380808 f8402de9
 	ldr      r2, [pc, #0xa4]          ; 0238080C a4209fe5
@@ -525,7 +532,7 @@ Irq_02380BF4::
 
 Irq_02380C60::
 ; General logic (not yet identified)
-; arm at 0x02380C60, 0x94 bytes, class: irq
+; arm at 0x02380C60, 0x8C bytes, class: irq
 ; calls: IrqDisableMask, IrqEnableMask
 ; called from 2 known site(s)
 	.arm
@@ -565,8 +572,15 @@ Irq_02380C60::
 	pop      {r3, r4, r5, lr}         ; 02380CE0 3840bde8
 	bx       lr                       ; 02380CE4 1eff2fe1
 	.word    0x0000BF1D          ; 02380CE8
-	.word    0xE5900004          ; 02380CEC
-	.word    0xE12FFF1E          ; 02380CF0
+
+
+Thunk_02380CEC::
+; Thunk/veneer: forwards control to another routine
+; arm at 0x02380CEC, 0x8 bytes, class: irq
+; called from 0 known site(s)
+	.arm
+	ldr      r0, [r0, #4]             ; 02380CEC 040090e5
+	bx       lr                       ; 02380CF0 1eff2fe1
 
 
 Irq_02380CF4::

@@ -1,0 +1,75 @@
+# Names of music and sounds: music <number> <name>  or  sound <number> <name>.  See docs/sound.md.
+# After a change: `make comments` (names in data/scripts) and `make sound_list` (docs/sound_list.md).
+# From where the game plays them; nobody has compared them with the sound yet. "inferred" marks a weaker guess.
+
+# ---- places
+music 2 Heritage Cape, map 6500
+music 8 DigiBase rooms
+music 9 maps 1040 to 1043
+music 10 Tamer Town
+music 11 East City and West City
+music 13 ports
+music 14 South City and North City
+music 15 Union and leader rooms
+music 16 Risk Factory, map 2528
+music 17 shops
+music 18 Colosseum Lobby
+music 19 Battle Stage
+music 20 prairie and coast
+music 21 mountain and forests
+music 22 Angler Tunnel
+music 23 swamp and jungle
+music 24 Risk Factory
+music 25 glacier and sea
+music 26 Palace Laboratory
+music 27 Pallet Amazon and Proxy Island
+music 28 Shadow Hell
+music 29 valley and canyon
+music 30 mines
+music 31 ruins and temple
+music 32 caves
+music 33 deserts
+music 34 Graphics Board Central
+
+# ---- the rest
+music 1 title screen (inferred)
+music 4 battle won (inferred)
+music 35 wild battle
+music 36 wild battle, second song
+music 37 wild battle, third song
+music 39 story battle (inferred)
+music 40 battles with Giga Devast and Tera Devast
+music 41 Colosseum battle (inferred)
+# table 0x02260B64 of overlay 0: the BGM Boards of the Farm Islands
+music 52 Farm Island: Angel's Song
+music 53 Farm Island: Devil's Song
+music 54 Farm Island: Mythical Song
+music 55 Farm Island: Beast's Song
+music 56 Farm Island: Bird Song
+music 57 Farm Island: Machine Song
+music 58 Farm Island: Ocean's Song
+music 59 Farm Island: Grass Song
+music 60 Farm Island: Bug Song
+
+# ---- sounds
+sound 0 cursor
+sound 1 confirm
+sound 2 cancel
+sound 4 text box opens
+sound 5 menu opens
+sound 10 battle begins
+sound 12 Digimon is defeated
+sound 13 Digimon appears in battle
+sound 17 stat change in battle
+sound 18 stat change or status in battle
+sound 27 DigiReport arrives
+sound 28 jump (inferred)
+sound 32 chest opens
+sound 89 alarm (inferred)
+sound 106 emote
+sound 110 character reacts (inferred)
+sound 114 landing after a jump (inferred)
+sound 124 Bulldoze
+sound 125 Tree Cut
+sound 126 Ice Melt
+sound 127 got an item

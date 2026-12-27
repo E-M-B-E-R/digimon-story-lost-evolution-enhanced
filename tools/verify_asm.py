@@ -31,6 +31,8 @@ def rebuild(moddir):
                 b = struct.pack("<H", int(op, 16))
             elif mn == ".byte":
                 b = bytes([int(op, 16)])
+            elif not raw:
+                return None  # hand-edited instruction
             else:
                 b = bytes.fromhex(raw)
             pieces[int(addr, 16)] = b
@@ -44,7 +46,8 @@ def rebuild(moddir):
     return bytes(out)
 
 
-def main(ex, asm):
+def reference(ex):
+    """{module: decompressed bytes in the original ROM}"""
     hdr = open(os.path.join(ex, "header.bin"), "rb").read()
     arm9 = open(os.path.join(ex, "arm9.bin"), "rb").read()[: struct.unpack_from("<I", hdr, 0x2C)[0]]
     ref = {"arm9": blz_decompress(arm9), "arm7": open(os.path.join(ex, "arm7.bin"), "rb").read()}
@@ -53,6 +56,11 @@ def main(ex, asm):
         oid, *_, comp = struct.unpack_from("<8I", y9, n * 32)
         d = open(os.path.join(ex, "overlays", "overlay9_%04d.bin" % oid), "rb").read()
         ref["overlay9_%04d" % oid] = blz_decompress(d) if comp >> 24 else d
+    return ref
+
+
+def main(ex, asm):
+    ref = reference(ex)
     ok = True
     for name, data in ref.items():
         good = rebuild(os.path.join(asm, name)) == data

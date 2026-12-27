@@ -266,7 +266,7 @@ WifiNet_0205CC00::
 ; General logic (not yet identified)
 ; arm at 0x0205CC00, 0x110 bytes, class: wifi_net
 ; calls: MiCpuFill8, Sub_0205D768, WifiNet_0205D890, Sub_0205D434
-; called from 4 known site(s)
+; called from 3 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0205CC00 f8402de9
 	mov      r6, r1                   ; 0205CC04 0160a0e1
@@ -342,7 +342,7 @@ Sub_0205CD10::
 ; References strings: "Connection" | "close" | "Content-Length"
 ; arm at 0x0205CD10, 0x9C bytes
 ; calls: Sub_0205D4F4, Memcpy_0201ECDC, Strlen, Sub_02004F8C
-; called from 4 known site(s)
+; called from 3 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0205CD10 38402de9
 	sub      sp, sp, #8               ; 0205CD14 08d04de2
@@ -398,7 +398,7 @@ Sub_0205CDAC::
 ; General logic (not yet identified)
 ; arm at 0x0205CDAC, 0xBC bytes
 ; calls: Sub_02005E68, Sub_02005698, Sub_020053CC, Sub_02005764
-; called from 4 known site(s)
+; called from 3 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0205CDAC 70402de9
 	sub      sp, sp, #8               ; 0205CDB0 08d04de2
@@ -480,7 +480,7 @@ Sub_0205CEA8::
 ; General logic (not yet identified)
 ; arm at 0x0205CEA8, 0x78 bytes
 ; calls: Display_020075D8, Sub_020762E8, Sub_02005E8C, Thunk_02005EDC, Sub_02005934
-; called from 2 known site(s)
+; called from 1 known site(s)
 	.arm
 	push     {r4, lr}                 ; 0205CEA8 10402de9
 	mov      r4, r0                   ; 0205CEAC 0040a0e1
@@ -633,8 +633,8 @@ Sub_0205CF8C::
 
 
 Sub_0205D07C::
-; General logic (not yet identified)
-; arm at 0x0205D07C, 0x238 bytes
+; Contains a loop
+; arm at 0x0205D07C, 0x30C bytes
 ; calls: Sub_0205CF20, Sub_0205CF78, Sub_0205433C, MiCpuFill8, Sub_020741A8, WifiNet_02076F34, Sub_020542DC, Sub_0205448C ...
 ; called from 0 known site(s)
 	.arm
@@ -674,7 +674,7 @@ Sub_0205D07C::
 	bl       MiCpuFill8               ; 0205D100 a0abfeeb
 	add      r0, sl, #0x1000          ; 0205D104 010a8ae2
 	ldr      r2, [r0, #0x124]         ; 0205D108 242190e5
-	; ptr 0x0205D75C
+	; func pointer
 	ldr      r3, [pc, #0x264]         ; 0205D10C 64329fe5
 	; ptr 0x021503B8
 	ldr      r0, [pc, #0x264]         ; 0205D110 64029fe5
@@ -713,7 +713,7 @@ Sub_0205D07C::
 	addle    r0, sl, #0x1000          ; 0205D18C 010a8ad2
 	movle    r1, #5                   ; 0205D190 0510a0d3
 	strle    r1, [r0, #0x20]          ; 0205D194 201080d5
-	ble      Timer_0205D35C           ; 0205D198 6f0000da
+	ble      .loc_0205D35C            ; 0205D198 6f0000da
 	bl       Timer_02054DB0           ; 0205D19C 03dfffeb
 	mov      r0, sl                   ; 0205D1A0 0a00a0e1
 	bl       Sub_0205CEA8             ; 0205D1A4 3fffffeb
@@ -721,7 +721,7 @@ Sub_0205D07C::
 	addeq    r0, sl, #0x1000          ; 0205D1AC 010a8a02
 	moveq    r1, #7                   ; 0205D1B0 0710a003
 	streq    r1, [r0, #0x20]          ; 0205D1B4 20108005
-	beq      Timer_0205D35C           ; 0205D1B8 6700000a
+	beq      .loc_0205D35C            ; 0205D1B8 6700000a
 	ldr      r1, [r7]                 ; 0205D1BC 001097e5
 	ldr      r0, [r7, #0xc]           ; 0205D1C0 0c0097e5
 	str      r1, [r7, #4]             ; 0205D1C4 041087e5
@@ -741,19 +741,19 @@ Sub_0205D07C::
 	addeq    r0, sl, #0x1000          ; 0205D1F8 010a8a02
 	moveq    r1, #5                   ; 0205D1FC 0510a003
 	streq    r1, [r0, #0x20]          ; 0205D200 20108005
-	beq      Timer_0205D35C           ; 0205D204 5400000a
+	beq      .loc_0205D35C            ; 0205D204 5400000a
 	bl       Timer_02054D30           ; 0205D208 c8deffeb
 	str      r0, [sp, #0x10]          ; 0205D20C 10008de5
 	cmp      r0, #0                   ; 0205D210 000050e3
-	blt      Timer_0205D338           ; 0205D214 470000ba
-	ble      Timer_0205D2BC           ; 0205D218 270000da
+	blt      .loc_0205D338            ; 0205D214 470000ba
+	ble      .loc_0205D2BC            ; 0205D218 270000da
 	bl       OsGetTick                ; 0205D21C 06a6feeb
 	str      r0, [sp, #8]             ; 0205D220 08008de5
 	add      r0, sp, #0x10            ; 0205D224 10008de2
 	str      r1, [sp, #4]             ; 0205D228 04108de5
-	bl       Timer_020546DC           ; 0205D22C 2addffeb
+	bl       Sub_020546DC             ; 0205D22C 2addffeb
 	cmp      r0, #0                   ; 0205D230 000050e3
-	beq      Timer_0205D338           ; 0205D234 3f00000a
+	beq      .loc_0205D338            ; 0205D234 3f00000a
 	ldmib    r7, {r1, r2}             ; 0205D238 060097e9
 	sub      r2, r2, #1               ; 0205D23C 012042e2
 	ldr      sb, [sp, #0x10]          ; 0205D240 10909de5
@@ -784,41 +784,20 @@ Sub_0205D07C::
 .loc_0205D2A0:
 	ldr      r0, [sp, #0x10]          ; 0205D2A0 10009de5
 	cmp      r0, sb                   ; 0205D2A4 090050e1
-	bls      Timer_0205D2B4           ; 0205D2A8 0100009a
-	bl       Timer_02054890           ; 0205D2AC 77ddffeb
-	b        Timer_0205D338           ; 0205D2B0 200000ea
-
-
-Timer_0205D2B4::
-; General logic (not yet identified)
-; arm at 0x0205D2B4, 0x8 bytes, class: timer
-; calls: Timer_02054890
-; called from 1 known site(s)
-	.arm
+	bls      .loc_0205D2B4            ; 0205D2A8 0100009a
+	bl       Sub_02054890             ; 0205D2AC 77ddffeb
+	b        .loc_0205D338            ; 0205D2B0 200000ea
+.loc_0205D2B4:
 	mov      r0, sb                   ; 0205D2B4 0900a0e1
-	bl       Timer_02054890           ; 0205D2B8 74ddffeb
-
-
-Timer_0205D2BC::
-; General logic (not yet identified)
-; arm at 0x0205D2BC, 0x18 bytes, class: timer
-; calls: Timer_0205D2D4
-; called from 1 known site(s)
-	.arm
+	bl       Sub_02054890             ; 0205D2B8 74ddffeb
+.loc_0205D2BC:
 	ldr      r1, [r4, #0xa6c]         ; 0205D2BC 6c1a94e5
 	cmp      r1, #0                   ; 0205D2C0 000051e3
-	blt      Timer_0205D2D4           ; 0205D2C4 020000ba
+	blt      .loc_0205D2D4            ; 0205D2C4 020000ba
 	ldr      r0, [r4, #0xa70]         ; 0205D2C8 700a94e5
 	cmp      r0, r1                   ; 0205D2CC 010050e1
-	bge      Timer_0205D338           ; 0205D2D0 180000aa
-
-
-Timer_0205D2D4::
-; General logic (not yet identified)
-; arm at 0x0205D2D4, 0x64 bytes, class: timer
-; calls: OsGetTick, Thunk_02023F00, Sub_0205CEA8
-; called from 1 known site(s)
-	.arm
+	bge      .loc_0205D338            ; 0205D2D0 180000aa
+.loc_0205D2D4:
 	bl       OsGetTick                ; 0205D2D4 d8a5feeb
 	ldr      r2, [sp, #8]             ; 0205D2D8 08209de5
 	mov      r3, #0                   ; 0205D2DC 0030a0e3
@@ -835,7 +814,7 @@ Timer_0205D2D4::
 	addhi    r0, sl, #0x1000          ; 0205D308 010a8a82
 	movhi    r1, #6                   ; 0205D30C 0610a083
 	strhi    r1, [r0, #0x20]          ; 0205D310 20108085
-	bhi      Timer_0205D35C           ; 0205D314 1000008a
+	bhi      .loc_0205D35C            ; 0205D314 1000008a
 	mov      r0, sl                   ; 0205D318 0a00a0e1
 	bl       Sub_0205CEA8             ; 0205D31C e1feffeb
 	cmp      r0, #0                   ; 0205D320 000050e3
@@ -843,15 +822,8 @@ Timer_0205D2D4::
 	add      r0, sl, #0x1000          ; 0205D328 010a8ae2
 	mov      r1, #7                   ; 0205D32C 0710a0e3
 	str      r1, [r0, #0x20]          ; 0205D330 201080e5
-	b        Timer_0205D35C           ; 0205D334 080000ea
-
-
-Timer_0205D338::
-; General logic (not yet identified)
-; arm at 0x0205D338, 0x24 bytes, class: timer
-; calls: Timer_0205452C, Timer_02054568, Sub_02054388, Sub_0205429C
-; called from 1 known site(s)
-	.arm
+	b        .loc_0205D35C            ; 0205D334 080000ea
+.loc_0205D338:
 	bl       Timer_0205452C           ; 0205D338 7bdcffeb
 	bl       Timer_02054568           ; 0205D33C 89dcffeb
 	bl       Sub_02054388             ; 0205D340 10dcffeb
@@ -861,14 +833,7 @@ Timer_0205D338::
 	str      r1, [r0, #0x20]          ; 0205D350 201080e5
 	add      sp, sp, #0x14            ; 0205D354 14d08de2
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0205D358 f08fbde8
-
-
-Timer_0205D35C::
-; General logic (not yet identified)
-; arm at 0x0205D35C, 0x2C bytes, class: timer
-; calls: Timer_0205452C, Timer_02054568, Sub_02054388, Sub_0205429C
-; called from 1 known site(s)
-	.arm
+.loc_0205D35C:
 	bl       Timer_0205452C           ; 0205D35C 72dcffeb
 	bl       Timer_02054568           ; 0205D360 80dcffeb
 	bl       Sub_02054388             ; 0205D364 07dcffeb
@@ -876,6 +841,7 @@ Timer_0205D35C::
 	add      sp, sp, #0x14            ; 0205D36C 14d08de2
 	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0205D370 f08fbde8
 	.word    0x0000EA60          ; 0205D374
+	; func pointer -> Thunk_0205D75C
 	.word    0x0205D75C          ; 0205D378
 	.word    0x021503B8          ; 0205D37C
 	.word    0x02164FD8          ; 0205D380
@@ -885,8 +851,8 @@ Timer_0205D35C::
 Sub_0205D388::
 ; General logic (not yet identified)
 ; arm at 0x0205D388, 0xAC bytes
-; calls: Sub_0205DE9C, Sub_0205D7B4, MiCpuFill8
-; called from 7 known site(s)
+; calls: Memcpy_0205DE9C, Sub_0205D7B4, MiCpuFill8
+; called from 6 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0205D388 70402de9
 	movs     r5, r0                   ; 0205D38C 0050b0e1
@@ -896,7 +862,7 @@ Sub_0205D388::
 	add      r1, r5, #0x274           ; 0205D39C 9d1f85e2
 	add      r1, r1, #0x1800          ; 0205D3A0 061b81e2
 	mov      r2, #0x20                ; 0205D3A4 2020a0e3
-	bl       Sub_0205DE9C             ; 0205D3A8 bb0200eb
+	bl       Memcpy_0205DE9C          ; 0205D3A8 bb0200eb
 	add      r1, r5, #0x244           ; 0205D3AC 911f85e2
 	mov      r0, r5                   ; 0205D3B0 0500a0e1
 	add      r1, r1, #0x1800          ; 0205D3B4 061b81e2
@@ -995,8 +961,8 @@ Sub_0205D434::
 
 Sub_0205D4F4::
 ; General logic (not yet identified)
-; arm at 0x0205D4F4, 0x78 bytes
-; calls: Strlen, Sub_0205D56C, Sub_0205D7F0
+; arm at 0x0205D4F4, 0xDC bytes
+; calls: Strlen, Sub_0205D7F0, Memcpy_0201ECDC, Memcpy_0201C5E0, Sub_02004F8C
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 0205D4F4 f8432de9
@@ -1021,7 +987,7 @@ Sub_0205D4F4::
 	add      r0, r4, #1               ; 0205D53C 010084e2
 	sub      r1, r2, r1               ; 0205D540 011042e0
 	cmp      r0, r1                   ; 0205D544 010050e1
-	ble      Sub_0205D56C             ; 0205D548 070000da
+	ble      .loc_0205D56C            ; 0205D548 070000da
 	sub      r2, r4, r1               ; 0205D54C 012044e0
 	mov      r0, r8                   ; 0205D550 0800a0e1
 	mov      r1, r5                   ; 0205D554 0510a0e1
@@ -1030,14 +996,7 @@ Sub_0205D4F4::
 	cmp      r0, #0                   ; 0205D560 000050e3
 	moveq    r0, #1                   ; 0205D564 0100a003
 	popeq    {r3, r4, r5, r6, r7, r8, sb, pc} ; 0205D568 f883bd08
-
-
-Sub_0205D56C::
-; General logic (not yet identified)
-; arm at 0x0205D56C, 0x64 bytes
-; calls: Memcpy_0201ECDC, Strlen, Sub_0201C5E0, Sub_02004F8C
-; called from 1 known site(s)
-	.arm
+.loc_0205D56C:
 	ldr      r0, [r5]                 ; 0205D56C 000095e5
 	; ptr 0x021503FC
 	ldr      r1, [pc, #0x54]          ; 0205D570 54109fe5
@@ -1049,7 +1008,7 @@ Sub_0205D56C::
 	add      r2, r0, #1               ; 0205D588 012080e2
 	add      r0, sb, r4               ; 0205D58C 040089e0
 	mov      r1, sb                   ; 0205D590 0910a0e1
-	bl       Sub_0201C5E0             ; 0205D594 11fcfeeb
+	bl       Memcpy_0201C5E0          ; 0205D594 11fcfeeb
 	; ptr 0x021504A4
 	ldr      r2, [pc, #0x28]          ; 0205D598 28209fe5
 	str      r6, [sp]                 ; 0205D59C 00608de5
@@ -1069,9 +1028,9 @@ Sub_0205D56C::
 
 Format_0205D5D0::
 ; References strings: "&%s="
-; arm at 0x0205D5D0, 0xB0 bytes, class: format
-; calls: Sub_02060CCC, Strlen, Sub_0205D680, Sub_0205D7F0
-; called from 5 known site(s)
+; arm at 0x0205D5D0, 0x108 bytes, class: format
+; calls: Sub_02060CCC, Strlen, Sub_0205D7F0, Sub_02004F8C
+; called from 4 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0205D5D0 f84f2de9
 	mov      sl, r0                   ; 0205D5D4 00a0a0e1
@@ -1108,7 +1067,7 @@ Format_0205D5D0::
 	add      r2, r5, r2               ; 0205D648 022085e0
 	sub      r1, r1, r0               ; 0205D64C 001041e0
 	cmp      r2, r1                   ; 0205D650 010052e1
-	ble      Sub_0205D680             ; 0205D654 090000da
+	ble      .loc_0205D680            ; 0205D654 090000da
 	sub      r2, r2, r1               ; 0205D658 012042e0
 	mov      r0, sl                   ; 0205D65C 0a00a0e1
 	mov      r1, r6                   ; 0205D660 0610a0e1
@@ -1119,14 +1078,7 @@ Format_0205D5D0::
 	popeq    {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0205D674 f88fbd08
 	ldmib    r6, {r0, r1}             ; 0205D678 030096e9
 	sub      r1, r1, r0               ; 0205D67C 001041e0
-
-
-Sub_0205D680::
-; General logic (not yet identified)
-; arm at 0x0205D680, 0x58 bytes
-; calls: Sub_02004F8C, Sub_02060CCC
-; called from 1 known site(s)
-	.arm
+.loc_0205D680:
 	mov      r2, r7                   ; 0205D680 0720a0e1
 	mov      r3, sb                   ; 0205D684 0930a0e1
 	bl       Sub_02004F8C             ; 0205D688 3f9efeeb
@@ -1154,8 +1106,8 @@ Sub_0205D680::
 
 Sub_0205D6D8::
 ; General logic (not yet identified)
-; arm at 0x0205D6D8, 0x58 bytes
-; calls: Strlen, Sub_0205D730, Sub_0205D7F0
+; arm at 0x0205D6D8, 0x84 bytes
+; calls: Strlen, Sub_0205D7F0, Sub_02004F8C
 ; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, lr} ; 0205D6D8 f8402de9
@@ -1169,7 +1121,7 @@ Sub_0205D6D8::
 	ldmib    r5, {r0, r1}             ; 0205D6F8 030095e9
 	sub      r1, r1, r0               ; 0205D6FC 001041e0
 	cmp      r4, r1                   ; 0205D700 010054e1
-	ble      Sub_0205D730             ; 0205D704 090000da
+	ble      .loc_0205D730            ; 0205D704 090000da
 	sub      r2, r4, r1               ; 0205D708 012044e0
 	mov      r0, r7                   ; 0205D70C 0700a0e1
 	mov      r1, r5                   ; 0205D710 0510a0e1
@@ -1180,14 +1132,7 @@ Sub_0205D6D8::
 	popeq    {r3, r4, r5, r6, r7, pc} ; 0205D724 f880bd08
 	ldmib    r5, {r0, r1}             ; 0205D728 030095e9
 	sub      r1, r1, r0               ; 0205D72C 001041e0
-
-
-Sub_0205D730::
-; General logic (not yet identified)
-; arm at 0x0205D730, 0x38 bytes
-; calls: Sub_02004F8C
-; called from 1 known site(s)
-	.arm
+.loc_0205D730:
 	; ptr 0x021504BC
 	ldr      r2, [pc, #0x20]          ; 0205D730 20209fe5
 	mov      r3, r6                   ; 0205D734 0630a0e1
@@ -1200,9 +1145,16 @@ Sub_0205D730::
 	moveq    r0, #0                   ; 0205D750 0000a003
 	pop      {r3, r4, r5, r6, r7, pc} ; 0205D754 f880bde8
 	.word    0x021504BC          ; 0205D758
-	.word    0xE3100902          ; 0205D75C
-	.word    0x13C00902          ; 0205D760
-	.word    0xE12FFF1E          ; 0205D764
+
+
+Thunk_0205D75C::
+; Thunk/veneer: forwards control to another routine
+; arm at 0x0205D75C, 0xC bytes
+; called from 0 known site(s)
+	.arm
+	tst      r0, #0x8000              ; 0205D75C 020910e3
+	bicne    r0, r0, #0x8000          ; 0205D760 0209c013
+	bx       lr                       ; 0205D764 1eff2fe1
 
 
 Sub_0205D768::

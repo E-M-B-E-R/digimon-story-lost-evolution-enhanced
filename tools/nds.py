@@ -12,6 +12,9 @@ import os
 import struct
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import checks  # noqa: E402
+
 
 def u32(d, o):
     return struct.unpack_from("<I", d, o)[0]
@@ -53,7 +56,7 @@ def parse_fnt(d, fnt_off, fnt_size):
 
 
 def extract(rom, out):
-    d = open(rom, "rb").read()
+    d = checks.read_rom(rom)
     os.makedirs(out, exist_ok=True)
     regions = []  # (offset, size, relpath)
 

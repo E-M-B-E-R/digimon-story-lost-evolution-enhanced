@@ -20,6 +20,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import checks  # noqa: E402
 import tables  # noqa: E402
 
 DEFAULT_TXT = os.path.join(ROOT, "data", "quests.txt")
@@ -63,20 +64,23 @@ def apply(rom, txt=DEFAULT_TXT):
     p = rom.pak(PAK_NAME)
     ent = p.entries[0]
     before = bytes(ent)
-    for n, line in enumerate(open(txt), 1):
-        s = line.split("#")[0].split()
-        if not s:
-            continue
-        try:
-            v = [int(x, 0) for x in s]
-            if len(v) != 9 or not 0 <= v[0] < COUNT:
-                raise ValueError
-            o = v[0] * REC
-            struct.pack_into("<3h", ent, o + 0x1C, *v[1:4])
-            struct.pack_into("<3h", ent, o + 0x22, *v[4:7])
-            struct.pack_into("<II", ent, o + 0x28, v[7], v[8])
-        except (ValueError, struct.error):
-            sys.exit("%s:%d: bad line: %s" % (txt, n, line.strip()))
+    rows = checks.Rows(txt)
+    for n, w in rows:
+        with rows.line(n):
+            checks.columns(w, ("quest", "item0", "item1", "item2", "count0", "count1", "count2", "bits", "reward2"))
+            quest = checks.number(w[0], "quest", 0, COUNT - 1)
+            rows.once(n, quest, "quest %d" % quest)
+            items = [checks.number(x, "item", 0, checks.ITEMS - 1, none=-1) for x in w[1:4]]
+            counts = [checks.number(x, "count", 0, 0x7FFF, none=-1) for x in w[4:7]]
+            for i, (item, count) in enumerate(zip(items, counts)):
+                if item >= 0 and count < 1:
+                    raise ValueError("item%d is %d, but count%d is %d" % (i, item, i, count))
+            o = quest * REC
+            struct.pack_into("<3h", ent, o + 0x1C, *items)
+            struct.pack_into("<3h", ent, o + 0x22, *counts)
+            struct.pack_into("<II", ent, o + 0x28, checks.number(w[7], "bits", 0, 0xFFFFFFFF),
+                             checks.number(w[8], "reward2", 0, 0xFFFFFFFF))
+    rows.done()
     return bytes(ent) != before
 
 

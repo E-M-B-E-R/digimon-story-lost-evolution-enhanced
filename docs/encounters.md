@@ -27,45 +27,33 @@ stage table's first two header words **h0** and **h1** (`stage <id> <h0> <h1>` i
   the step value is re-rolled every 100 frames.
 * When the counter reaches 0 the event runs (script op 96 `encounter_start`) and the counter resets.
 * So a battle starts after about `50000 / ((h0 + h1) / 2)` moving frames.  Typical values are h0 70-130 and
-  h1 220-340 (roughly 250-330 frames, i.e. 4-5 seconds of walking at 60 fps).  **Larger h0/h1 = more battles**;
-  scale both by the same factor to change the rate (halve them for twice as many battles, or set them so that
-  `h0 >= h1` or negative to disable the zone).
+  h1 220-340 (roughly 250-330 frames, i.e. 4-5 seconds of walking at 60 fps).  Larger h0/h1 means more
+  battles; `h0 >= h1` or a negative value disables the zone.
+* Frames are counted, not distance (`docs/field_movement.md`).
 * The map records' `group_size` / `group_percent` only set how many enemies join a battle, and the weights in a stage
   table only choose which enemy appears; neither changes how often battles start.
 * The 50000 counter start value is the literal at `0x020AA084` (shared by every map).
 
-Boot-tested: multiplying every stage's h0/h1 by 8 made battles about 8x more frequent while walking.
-
 ## Data layout
 See the header of `tools/encounters.py`.  Summary:
-* entry 0: 265 map records of 16 u32 (map id, default stage, flags, flag conditions, group size, group percent).
+* entry 0: 265 map records of 16 u32 (map id, row of `data/maps.txt`, default stage, place name, music, flags, flag conditions, group size, group percent).
 * entry 1: 247 drop rows, 6 x (chance in 1/1000, item id).
 * entries 2..: stage encounter tables, 7 u32 per record: enemy id, four event-flag conditions,
   weight, drop row.  Records usually come in pairs of sets: one gated on flag 1210 clear and one on 1210 set
   (early-game and later-game enemies for the same stage).
 
-## What this means for randomizing
-* **Wild Digimon:** change the enemy id (record word 0) of the stage tables.  Enemy ids are **not**
-  species ids: they index the enemy record table (`docs/enemies.md`, `data/enemies.txt`), whose word 0 is the species.
-  Ids 428+ are gated by high flags (e.g. 2975): treat them as special/boss enemies and leave them alone.
-* The enemy's species, level, stats and rewards come from its record in `data/enemies.txt`; changing only the
-  enemy id in an encounter table picks a different record, changing the record's species changes every use of it.
+## Which Digimon appear
+* The first number of an encounter row is an **enemy id**, not a species id: a row of `data/enemies.txt` ([enemies](enemies.md)), which holds the
+  species, level, stats and rewards.
+* Changing the enemy id picks another enemy record. Changing the species inside a record changes every place that uses the record.
+* Enemy ids from 428 on depend on late event flags (such as 2975) and are special or boss enemies.
+* Tamer and boss teams are not here but in `data/battles.txt`. `BPLAYER.BIN` does not hold teams either: its entries are lists of x, y pairs that look
+  like places in the battle arena, and no code uses it by name.
 
-## Corrections to earlier assumptions
-* `BPLAYER.BIN` is **not** tamer teams.  Its entries are a count followed by (x,y) pairs, which look like
-  battle-arena cell lists; no code references it by name.
-* Tamer (trainer) opponent teams are not in STAGE_DATA or BPLAYER.  They are most likely set up by scripts
-  or by the battle ops in overlay 2 and are still to be found.
+## Editing
+`data/encounters.txt` (`tools/data_text.py`) holds every map record, drop row and stage table; its comments show the columns and species. A
+stage table can get longer or shorter. New maps, drop rows and stages: [adding_content](adding_content.md).
 
-## Editing (text -> ROM)
-`data/encounters.txt` holds every map record, drop row and stage table as plain numbers with the species
-name as a comment.  Edit it and run `make build`; `tools/build_asm.py` applies it through
-`tools/data_text.py` (same-size or resized tables are both repacked).  Regenerate the file from a fresh
-extract with `.venv/bin/python tools/data_text.py export`.  An unedited file rebuilds the original ROM exactly.
-
-## Step value and item-menu use (traced)
-* At `0x020AA568` the check computes `counter(obj+0x210) -= step(obj+0x214)`; step is re-rolled every 100 frames
-  (`obj+0x218` countdown).  Scaling or zeroing the step is therefore the simplest way to change the rate globally.
-* Field item use: `0x020D4130` (menu state machine) calls `0x020D46A0`; effect kind 10 (Gate Disk) is used at
-  once through `0x020D4704` (consume + event flag 0x77), other kinds go to the Digimon select state.
-* Event flags are bits tested/set/cleared by `0x020AD0DC` / `0x020AD05C` / `0x020AD09C` (limit 5000; scripts use <= 2996).
+## Addresses
+* The check at `0x020AA568` computes `counter(obj+0x210) -= step(obj+0x214)`; `obj+0x218` counts down to the next re-roll.
+* Event flags are bits, tested by `0x020AD0DC`, set by `0x020AD05C` and cleared by `0x020AD09C`. See [flags](flags.md).

@@ -1,39 +1,39 @@
 @module overlay9_0002
-@replace BattleCalcReward 0x02240214 0xF0 arm
+@replace BattleCalcReward 0x02240214 0xF0 arm ; unedited 34FB04F3
 	push {r4, lr}
 	mov r4, #0
 	ldr r3, Pool_022402F8
 	mov r2, r4
-Sub_02240224:
+.loc_02240224:
 	ldrsh r1, [r3, #0x28]
 	cmp r1, #0
-	blt Sub_02240250
+	blt .loc_02240250
 	ldrsb r1, [r3, #0x6e]
 	cmp r1, #0x10
-	bge Sub_02240250
+	bge .loc_02240250
 	cmp r0, #0
 	ldreq r1, [r3, #0x20]
 	addeq r4, r4, r1
 	ldrne r1, [r3, #0x24]
 	addne r4, r4, r1
-Sub_02240250:
+.loc_02240250:
 	add r1, r2, #1
 	lsl r1, r1, #0x10
 	asr r2, r1, #0x10
 	cmp r2, #5
 	add r3, r3, #0x114
-	blt Sub_02240224
+	blt .loc_02240224
 	cmp r0, #0
 	bne .loc_022402B8
 	mov r0, #0x17
-	bl Thunk_022523A0
+	bl BattleSub_022523A0
 	cmp r0, #0
 	mulne r1, r4, r0
 	ldrne r0, Pool_022402FC
 	umullne r0, r2, r1, r0
 	addne r4, r4, r2, lsr #5
 	mov r0, #0x17
-	bl Sub_02252418
+	bl BattleSub_02252418
 	cmp r0, #0
 	mulne r1, r4, r0
 	ldrne r0, Pool_022402FC
@@ -45,14 +45,14 @@ Sub_02240250:
 	b .loc_022402F0
 .loc_022402B8:
 	mov r0, #0x16
-	bl Thunk_022523A0
+	bl BattleSub_022523A0
 	cmp r0, #0
 	mulne r1, r4, r0
 	ldrne r0, Pool_022402FC
 	umullne r0, r2, r1, r0
 	addne r4, r4, r2, lsr #5
 	mov r0, #0x16
-	bl Sub_02252418
+	bl BattleSub_02252418
 	cmp r0, #0
 	mulne r1, r4, r0
 	ldrne r0, Pool_022402FC

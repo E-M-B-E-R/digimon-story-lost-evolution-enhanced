@@ -8,3 +8,7 @@ __pycache__/
 *.lock
 *.lock~
 .vscode/
+# Emulator saves
+*.sav
+*.dsv
+*.ml[0-9]

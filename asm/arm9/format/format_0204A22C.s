@@ -1,4 +1,4 @@
-; format/format_0204A22C.s  0x0204A22C-0x0204B49C  (format)
+; format/format_0204A22C.s  0x0204A22C-0x0204AFD4  (format)
 ; Text formatting (printf-style) helpers. Categories are heuristic.
 
 	.text
@@ -168,9 +168,9 @@ Sub_0204A238::
 
 
 Sub_0204A458::
-; General logic (not yet identified)
-; arm at 0x0204A458, 0x2C bytes
-; calls: ArrayGetCount, Sub_0204A4B0
+; Contains a loop
+; arm at 0x0204A458, 0x64 bytes
+; calls: ArrayGetCount, ArrayGetElement
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0204A458 70402de9
@@ -183,15 +183,8 @@ Sub_0204A458::
 	mov      r5, #0                   ; 0204A474 0050a0e3
 	bl       ArrayGetCount            ; 0204A478 dca5ffeb
 	cmp      r0, #0                   ; 0204A47C 000050e3
-	ble      Sub_0204A4B0             ; 0204A480 0a0000da
-
-
-Sub_0204A484::
-; General logic (not yet identified)
-; arm at 0x0204A484, 0x2C bytes
-; calls: ArrayGetElement, ArrayGetCount, Sub_0204A484
-; called from 1 known site(s)
-	.arm
+	ble      .loc_0204A4B0            ; 0204A480 0a0000da
+.loc_0204A484:
 	ldr      r0, [r4]                 ; 0204A484 000094e5
 	mov      r1, r5                   ; 0204A488 0510a0e1
 	bl       ArrayGetElement          ; 0204A48C d9a5ffeb
@@ -202,14 +195,8 @@ Sub_0204A484::
 	add      r5, r5, #1               ; 0204A4A0 015085e2
 	bl       ArrayGetCount            ; 0204A4A4 d1a5ffeb
 	cmp      r5, r0                   ; 0204A4A8 000055e1
-	blt      Sub_0204A484             ; 0204A4AC f4ffffba
-
-
-Sub_0204A4B0::
-; General logic (not yet identified)
-; arm at 0x0204A4B0, 0xC bytes
-; called from 1 known site(s)
-	.arm
+	blt      .loc_0204A484            ; 0204A4AC f4ffffba
+.loc_0204A4B0:
 	mov      r0, #0                   ; 0204A4B0 0000a0e3
 	pop      {r4, r5, r6, pc}         ; 0204A4B4 7080bde8
 	.word    0x02164AD8          ; 0204A4B8
@@ -261,9 +248,9 @@ Sub_0204A4BC::
 
 
 Sub_0204A54C::
-; General logic (not yet identified)
-; arm at 0x0204A54C, 0x20 bytes
-; calls: ArrayGetCount
+; Contains a loop
+; arm at 0x0204A54C, 0x64 bytes
+; calls: ArrayGetCount, ArrayGetElement, Sub_02033D14
 ; called from 2 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 0204A54C 70402de9
@@ -274,14 +261,7 @@ Sub_0204A54C::
 	bl       ArrayGetCount            ; 0204A560 a2a5ffeb
 	cmp      r0, #0                   ; 0204A564 000050e3
 	pople    {r4, r5, r6, pc}         ; 0204A568 7080bdd8
-
-
-Sub_0204A56C::
-; General logic (not yet identified)
-; arm at 0x0204A56C, 0x44 bytes
-; calls: ArrayGetElement, Thunk_02033D14, ArrayGetCount, Sub_0204A56C
-; called from 1 known site(s)
-	.arm
+.loc_0204A56C:
 	ldr      r0, [r4]                 ; 0204A56C 000094e5
 	mov      r1, r5                   ; 0204A570 0510a0e1
 	bl       ArrayGetElement          ; 0204A574 9fa5ffeb
@@ -290,14 +270,14 @@ Sub_0204A56C::
 	ldr      r0, [pc, #0x24]          ; 0204A580 24009fe5
 	mov      r1, r5                   ; 0204A584 0510a0e1
 	ldr      r0, [r0]                 ; 0204A588 000090e5
-	bl       Thunk_02033D14           ; 0204A58C e0a5ffeb
+	bl       Sub_02033D14             ; 0204A58C e0a5ffeb
 	pop      {r4, r5, r6, pc}         ; 0204A590 7080bde8
 .loc_0204A594:
 	ldr      r0, [r4]                 ; 0204A594 000094e5
 	add      r5, r5, #1               ; 0204A598 015085e2
 	bl       ArrayGetCount            ; 0204A59C 93a5ffeb
 	cmp      r5, r0                   ; 0204A5A0 000055e1
-	blt      Sub_0204A56C             ; 0204A5A4 f0ffffba
+	blt      .loc_0204A56C            ; 0204A5A4 f0ffffba
 	pop      {r4, r5, r6, pc}         ; 0204A5A8 7080bde8
 	.word    0x02164AD8          ; 0204A5AC
 
@@ -542,7 +522,7 @@ Format_0204A87C::
 ; Contains a loop
 ; arm at 0x0204A87C, 0xA0 bytes, class: format
 ; calls: Format_0204B110, Format_0204A6E8, Timer_020358B4
-; called from 4 known site(s)
+; called from 2 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 0204A87C 38402de9
 	mov      r4, r0                   ; 0204A880 0040a0e1
@@ -1101,402 +1081,4 @@ Gamespy_0204AF38::
 	.word    0x0214E428          ; 0204AFCC
 	; ptr to string "natneg3.gs.nintendowifi.net"
 	.word    0x0214E444          ; 0204AFD0
-
-
-Format_0204AFD4::
-; References strings: "Negotiate Socket: %d\n"
-; arm at 0x0204AFD4, 0x13C bytes, class: format
-; calls: Gamespy_0204AF38, Sub_0204A4BC, Sub_02035304, Sub_0204A54C, Format_0204A91C, Sub_02035488, Sub_02035E3C
-; called from 1 known site(s)
-	.arm
-	push     {r4, r5, r6, r7, r8, lr} ; 0204AFD4 f0412de9
-	sub      sp, sp, #0x10            ; 0204AFD8 10d04de2
-	ldr      r4, [pc, #0x124]         ; 0204AFDC 24419fe5
-	mov      r8, r0                   ; 0204AFE0 0080a0e1
-	ldr      r0, [r4]                 ; 0204AFE4 000094e5
-	mov      r7, r1                   ; 0204AFE8 0170a0e1
-	cmp      r0, #1                   ; 0204AFEC 010050e3
-	mov      r4, r2                   ; 0204AFF0 0240a0e1
-	mov      r5, r3                   ; 0204AFF4 0350a0e1
-	addne    sp, sp, #0x10            ; 0204AFF8 10d08d12
-	movne    r0, #2                   ; 0204AFFC 0200a013
-	popne    {r4, r5, r6, r7, r8, pc} ; 0204B000 f081bd18
-	bl       Gamespy_0204AF38         ; 0204B004 cbffffeb
-	cmp      r0, #0                   ; 0204B008 000050e3
-	addeq    sp, sp, #0x10            ; 0204B00C 10d08d02
-	moveq    r0, #3                   ; 0204B010 0300a003
-	popeq    {r4, r5, r6, r7, r8, pc} ; 0204B014 f081bd08
-	bl       Sub_0204A4BC             ; 0204B018 27fdffeb
-	movs     r6, r0                   ; 0204B01C 0060b0e1
-	addeq    sp, sp, #0x10            ; 0204B020 10d08d02
-	moveq    r0, #1                   ; 0204B024 0100a003
-	popeq    {r4, r5, r6, r7, r8, pc} ; 0204B028 f081bd08
-	str      r8, [r6, #4]             ; 0204B02C 048086e5
-	str      r4, [r6, #0xc]           ; 0204B030 0c4086e5
-	str      r7, [r6, #8]             ; 0204B034 087086e5
-	str      r5, [r6, #0x38]          ; 0204B038 385086e5
-	ldr      r0, [sp, #0x28]          ; 0204B03C 28009de5
-	mov      r4, #2                   ; 0204B040 0240a0e3
-	mov      r5, #0                   ; 0204B044 0050a0e3
-	str      r0, [r6, #0x3c]          ; 0204B048 3c0086e5
-	ldr      r3, [sp, #0x2c]          ; 0204B04C 2c309de5
-	mov      r0, r4                   ; 0204B050 0400a0e1
-	mov      r1, r4                   ; 0204B054 0410a0e1
-	mov      r2, r5                   ; 0204B058 0520a0e1
-	str      r3, [r6, #0x40]          ; 0204B05C 403086e5
-	bl       Sub_02035304             ; 0204B060 a7a8ffeb
-	str      r0, [r6]                 ; 0204B064 000086e5
-	str      r5, [r6, #0x24]          ; 0204B068 245086e5
-	strb     r5, [r6, #0x36]          ; 0204B06C 3650c6e5
-	strb     r5, [r6, #0x37]          ; 0204B070 3750c6e5
-	str      r5, [r6, #0x30]          ; 0204B074 305086e5
-	strh     r5, [r6, #0x34]          ; 0204B078 b453c6e1
-	mov      r2, #5                   ; 0204B07C 0520a0e3
-	str      r5, [r6, #0x28]          ; 0204B080 285086e5
-	sub      r1, r2, #6               ; 0204B084 061042e2
-	cmp      r0, r1                   ; 0204B088 010050e1
-	str      r2, [r6, #0x44]          ; 0204B08C 442086e5
-	mov      r0, r6                   ; 0204B090 0600a0e1
-	bne      .loc_0204B0A8            ; 0204B094 0300001a
-	bl       Sub_0204A54C             ; 0204B098 2bfdffeb
-	add      sp, sp, #0x10            ; 0204B09C 10d08de2
-	mov      r0, r4                   ; 0204B0A0 0400a0e1
-	pop      {r4, r5, r6, r7, r8, pc} ; 0204B0A4 f081bde8
-.loc_0204B0A8:
-	bl       Format_0204A91C          ; 0204B0A8 1bfeffeb
-	mov      r4, #8                   ; 0204B0AC 0840a0e3
-	str      r4, [sp, #4]             ; 0204B0B0 04408de5
-	ldr      r0, [r6]                 ; 0204B0B4 000096e5
-	add      r1, sp, #8               ; 0204B0B8 08108de2
-	add      r2, sp, #4               ; 0204B0BC 04208de2
-	bl       Sub_02035488             ; 0204B0C0 f0a8ffeb
-	ldrh     r6, [sp, #0xa]           ; 0204B0C4 ba60dde1
-	; string "Negotiate Socket: %d\n"
-	ldr      r3, [pc, #0x3c]          ; 0204B0C8 3c309fe5
-	mov      r1, r5                   ; 0204B0CC 0510a0e1
-	asr      r0, r6, #8               ; 0204B0D0 4604a0e1
-	and      r2, r0, #0xff            ; 0204B0D4 ff2000e2
-	lsl      r0, r6, #8               ; 0204B0D8 0604a0e1
-	and      r0, r0, #0xff00          ; 0204B0DC ff0c00e2
-	orr      r0, r2, r0               ; 0204B0E0 000082e1
-	lsl      r0, r0, #0x10            ; 0204B0E4 0008a0e1
-	lsr      r6, r0, #0x10            ; 0204B0E8 2068a0e1
-	mov      r2, r4                   ; 0204B0EC 0420a0e1
-	mov      r0, #7                   ; 0204B0F0 0700a0e3
-	str      r6, [sp]                 ; 0204B0F4 00608de5
-	bl       Sub_02035E3C             ; 0204B0F8 4fabffeb
-	mov      r0, r5                   ; 0204B0FC 0500a0e1
-	add      sp, sp, #0x10            ; 0204B100 10d08de2
-	pop      {r4, r5, r6, r7, r8, pc} ; 0204B104 f081bde8
-	.word    0x021642EC          ; 0204B108
-	; ptr to string "Negotiate Socket: %d\n"
-	.word    0x0214E460          ; 0204B10C
-
-
-Format_0204B110::
-; General logic (not yet identified)
-; arm at 0x0204B110, 0x34 bytes, class: format
-; calls: Sub_0204A458, Sub_02035318
-; called from 8 known site(s)
-	.arm
-	push     {r4, lr}                 ; 0204B110 10402de9
-	bl       Sub_0204A458             ; 0204B114 cffcffeb
-	movs     r4, r0                   ; 0204B118 0040b0e1
-	popeq    {r4, pc}                 ; 0204B11C 1080bd08
-	ldr      r0, [r4]                 ; 0204B120 000094e5
-	cmn      r0, #1                   ; 0204B124 010070e3
-	beq      .loc_0204B130            ; 0204B128 0000000a
-	bl       Sub_02035318             ; 0204B12C 79a8ffeb
-.loc_0204B130:
-	mvn      r0, #0                   ; 0204B130 0000e0e3
-	str      r0, [r4]                 ; 0204B134 000084e5
-	mov      r0, #4                   ; 0204B138 0400a0e3
-	str      r0, [r4, #0x10]          ; 0204B13C 100084e5
-	pop      {r4, pc}                 ; 0204B140 1080bde8
-
-
-Format_0204B144::
-; References strings: "Removing canceled negotiator\n" | "RECV SOCKET ERROR: %d\n" | "RETRY FAILED...\n"
-; Contains a loop
-; arm at 0x0204B144, 0x1A4 bytes, class: format
-; calls: Timer_0204ADB8, Sub_02035E3C, Sub_0204A54C, Sub_0203567C, Sub_020353F0, Thunk_020354D0, Format_0204B9F4, Timer_020358B4 ...
-; called from 1 known site(s)
-	.arm
-	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 0204B144 f04f2de9
-	sub      sp, sp, #0x1c            ; 0204B148 1cd04de2
-	ldr      r6, [pc, #0x328]         ; 0204B14C 28639fe5
-	mov      fp, #8                   ; 0204B150 08b0a0e3
-	ldr      r1, [r6, #0x1c]          ; 0204B154 1c1096e5
-	mov      sl, r0                   ; 0204B158 00a0a0e1
-	str      fp, [sp, #0x10]          ; 0204B15C 10b08de5
-	cmp      r1, #0                   ; 0204B160 000051e3
-	mov      r5, #0                   ; 0204B164 0050a0e3
-	beq      .loc_0204B188            ; 0204B168 0600000a
-	; ptr 0x0214E318
-	ldr      r4, [pc, #0x30c]         ; 0204B16C 0c439fe5
-	ldr      r0, [r4, #8]             ; 0204B170 080094e5
-	bl       Timer_0204ADB8           ; 0204B174 0fffffeb
-	str      r0, [r6, #0x1c]          ; 0204B178 1c0086e5
-	ldr      r0, [r4, #4]             ; 0204B17C 040094e5
-	bl       Timer_0204ADB8           ; 0204B180 0cffffeb
-	str      r0, [r6, #0x1c]          ; 0204B184 1c0086e5
-.loc_0204B188:
-	cmp      sl, #0                   ; 0204B188 00005ae3
-	addeq    sp, sp, #0x1c            ; 0204B18C 1cd08d02
-	popeq    {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0204B190 f08fbd08
-	ldr      r0, [sl, #0x10]          ; 0204B194 10009ae5
-	cmp      r0, #4                   ; 0204B198 040050e3
-	bne      .loc_0204B1C4            ; 0204B19C 0800001a
-	; string "Removing canceled negotiator\n"
-	ldr      r3, [pc, #0x2dc]         ; 0204B1A0 dc329fe5
-	mov      r0, #7                   ; 0204B1A4 0700a0e3
-	mov      r1, #2                   ; 0204B1A8 0210a0e3
-	mov      r2, #8                   ; 0204B1AC 0820a0e3
-	bl       Sub_02035E3C             ; 0204B1B0 21abffeb
-	mov      r0, sl                   ; 0204B1B4 0a00a0e1
-	bl       Sub_0204A54C             ; 0204B1B8 e3fcffeb
-	add      sp, sp, #0x1c            ; 0204B1BC 1cd08de2
-	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0204B1C0 f08fbde8
-.loc_0204B1C4:
-	ldr      r0, [sl]                 ; 0204B1C4 00009ae5
-	mvn      r4, #0                   ; 0204B1C8 0040e0e3
-	cmp      r0, r4                   ; 0204B1CC 040050e1
-	beq      .loc_0204B268            ; 0204B1D0 2400000a
-	bl       Sub_0203567C             ; 0204B1D4 28a9ffeb
-	cmp      r0, #0                   ; 0204B1D8 000050e3
-	beq      .loc_0204B268            ; 0204B1DC 2100000a
-	ldr      r7, [pc, #0x2a0]         ; 0204B1E0 a0729fe5
-	add      sb, sp, #0x14            ; 0204B1E4 14908de2
-	add      r8, sp, #0x10            ; 0204B1E8 10808de2
-	mov      r6, #0x200               ; 0204B1EC 026ca0e3
-.loc_0204B1F0:
-	str      sb, [sp]                 ; 0204B1F0 00908de5
-	str      r8, [sp, #4]             ; 0204B1F4 04808de5
-	ldr      r0, [sl]                 ; 0204B1F8 00009ae5
-	mov      r1, r7                   ; 0204B1FC 0710a0e1
-	mov      r2, r6                   ; 0204B200 0620a0e1
-	mov      r3, r5                   ; 0204B204 0530a0e1
-	bl       Sub_020353F0             ; 0204B208 78a8ffeb
-	mov      r1, r0                   ; 0204B20C 0010a0e1
-	cmp      r1, r4                   ; 0204B210 040051e1
-	bne      .loc_0204B23C            ; 0204B214 0800001a
-	ldr      r0, [sl]                 ; 0204B218 00009ae5
-	bl       Thunk_020354D0           ; 0204B21C aba8ffeb
-	str      r0, [sp]                 ; 0204B220 00008de5
-	; string "RECV SOCKET ERROR: %d\n"
-	ldr      r3, [pc, #0x260]         ; 0204B224 60329fe5
-	mov      r1, r5                   ; 0204B228 0510a0e1
-	mov      r0, #7                   ; 0204B22C 0700a0e3
-	mov      r2, #8                   ; 0204B230 0820a0e3
-	bl       Sub_02035E3C             ; 0204B234 00abffeb
-	b        .loc_0204B268            ; 0204B238 0a0000ea
-.loc_0204B23C:
-	mov      r0, r7                   ; 0204B23C 0700a0e1
-	mov      r2, sb                   ; 0204B240 0920a0e1
-	bl       Format_0204B9F4          ; 0204B244 ea0100eb
-	ldr      r0, [sl, #0x10]          ; 0204B248 10009ae5
-	cmp      r0, #4                   ; 0204B24C 040050e3
-	ldrne    r0, [sl]                 ; 0204B250 00009a15
-	cmpne    r0, r4                   ; 0204B254 04005011
-	beq      .loc_0204B268            ; 0204B258 0200000a
-	bl       Sub_0203567C             ; 0204B25C 06a9ffeb
-	cmp      r0, #0                   ; 0204B260 000050e3
-	bne      .loc_0204B1F0            ; 0204B264 e1ffff1a
-.loc_0204B268:
-	ldr      r0, [sl, #0x10]          ; 0204B268 10009ae5
-	cmp      r0, #0                   ; 0204B26C 000050e3
-	beq      .loc_0204B27C            ; 0204B270 0100000a
-	cmp      r0, #2                   ; 0204B274 020050e3
-	bne      Timer_0204B320           ; 0204B278 2800001a
-.loc_0204B27C:
-	bl       Timer_020358B4           ; 0204B27C 8ca9ffeb
-	ldr      r1, [sl, #0x2c]          ; 0204B280 2c109ae5
-	cmp      r0, r1                   ; 0204B284 010050e1
-	bls      Timer_0204B320           ; 0204B288 2400009a
-	ldr      r1, [sl, #0x24]          ; 0204B28C 24109ae5
-	ldr      r0, [sl, #0x28]          ; 0204B290 28009ae5
-	cmp      r1, r0                   ; 0204B294 000051e1
-	ble      Format_0204B2E8          ; 0204B298 120000da
-	; string "RETRY FAILED...\n"
-	ldr      r3, [pc, #0x1ec]         ; 0204B29C ec319fe5
-	mov      r1, r5                   ; 0204B2A0 0510a0e1
-	mov      r0, #7                   ; 0204B2A4 0700a0e3
-	mov      r2, #8                   ; 0204B2A8 0820a0e3
-	bl       Sub_02035E3C             ; 0204B2AC e2aaffeb
-	ldr      r0, [sl, #0x10]          ; 0204B2B0 10009ae5
-	cmp      r0, #0                   ; 0204B2B4 000050e3
-	bne      .loc_0204B2D4            ; 0204B2B8 0500001a
-	mov      r1, #2                   ; 0204B2BC 0210a0e3
-	mov      r0, sl                   ; 0204B2C0 0a00a0e1
-	mov      r3, r5                   ; 0204B2C4 0530a0e1
-	sub      r2, r1, #3               ; 0204B2C8 032041e2
-.loc_0204B2CC:
-	bl       Format_0204A87C          ; 0204B2CC 6afdffeb
-	b        Timer_0204B320           ; 0204B2D0 120000ea
-.loc_0204B2D4:
-	mov      r1, #3                   ; 0204B2D4 0310a0e3
-	mov      r0, sl                   ; 0204B2D8 0a00a0e1
-	mov      r3, r5                   ; 0204B2DC 0530a0e1
-	sub      r2, r1, #4               ; 0204B2E0 042041e2
-	b        .loc_0204B2CC            ; 0204B2E4 f8ffffea
-
-
-Format_0204B2E8::
-; References strings: "[retry]\n"
-; arm at 0x0204B2E8, 0x38 bytes, class: format
-; calls: Format_0204A91C, Format_0204AC60, Sub_02035E3C
-; called from 1 known site(s)
-	.arm
-	ldr      r0, [sl, #0x10]          ; 0204B2E8 10009ae5
-	add      r1, r1, #1               ; 0204B2EC 011081e2
-	cmp      r0, #0                   ; 0204B2F0 000050e3
-	str      r1, [sl, #0x24]          ; 0204B2F4 24108ae5
-	mov      r0, sl                   ; 0204B2F8 0a00a0e1
-	bne      .loc_0204B308            ; 0204B2FC 0100001a
-	bl       Format_0204A91C          ; 0204B300 85fdffeb
-	b        .loc_0204B30C            ; 0204B304 000000ea
-.loc_0204B308:
-	bl       Format_0204AC60          ; 0204B308 54feffeb
-.loc_0204B30C:
-	; string "[retry]\n"
-	ldr      r3, [pc, #0x180]         ; 0204B30C 80319fe5
-	mov      r0, #7                   ; 0204B310 0700a0e3
-	mov      r1, #0                   ; 0204B314 0010a0e3
-	mov      r2, #8                   ; 0204B318 0820a0e3
-	bl       Sub_02035E3C             ; 0204B31C c6aaffeb
-
-
-Timer_0204B320::
-; General logic (not yet identified)
-; arm at 0x0204B320, 0x70 bytes, class: timer
-; calls: Timer_020358B4, Timer_0204B390, Format_0204A87C
-; called from 1 known site(s)
-	.arm
-	ldr      r0, [sl, #0x10]          ; 0204B320 10009ae5
-	cmp      r0, #3                   ; 0204B324 030050e3
-	bne      Timer_0204B390           ; 0204B328 1800001a
-	bl       Timer_020358B4           ; 0204B32C 60a9ffeb
-	ldr      r1, [sl, #0x2c]          ; 0204B330 2c109ae5
-	cmp      r0, r1                   ; 0204B334 010050e1
-	bls      Timer_0204B390           ; 0204B338 1400009a
-	mov      r0, #2                   ; 0204B33C 0200a0e3
-	strb     r0, [sp, #9]             ; 0204B340 0900cde5
-	ldrh     r1, [sl, #0x34]          ; 0204B344 b413dae1
-	sub      r0, r0, #3               ; 0204B348 030040e2
-	add      r3, sp, #8               ; 0204B34C 08308de2
-	asr      r2, r1, #8               ; 0204B350 4124a0e1
-	lsl      r1, r1, #8               ; 0204B354 0114a0e1
-	and      r2, r2, #0xff            ; 0204B358 ff2002e2
-	and      r1, r1, #0xff00          ; 0204B35C ff1c01e2
-	orr      r1, r2, r1               ; 0204B360 011082e1
-	strh     r1, [sp, #0xa]           ; 0204B364 ba10cde1
-	ldr      r1, [sl, #0x30]          ; 0204B368 30109ae5
-	str      r1, [sp, #0xc]           ; 0204B36C 0c108de5
-	ldr      r2, [sl, #4]             ; 0204B370 04209ae5
-	mov      r1, #0                   ; 0204B374 0010a0e3
-	cmp      r2, r0                   ; 0204B378 000052e1
-	bne      .loc_0204B388            ; 0204B37C 0100001a
-	ldr      r2, [sl]                 ; 0204B380 00209ae5
-	b        .loc_0204B388            ; 0204B384 ffffffea
-.loc_0204B388:
-	mov      r0, sl                   ; 0204B388 0a00a0e1
-	bl       Format_0204A87C          ; 0204B38C 3afdffeb
-
-
-Timer_0204B390::
-; General logic (not yet identified)
-; arm at 0x0204B390, 0x30 bytes, class: timer
-; calls: Timer_020358B4, Timer_0204B3C0, Format_0204A87C
-; called from 1 known site(s)
-	.arm
-	ldr      r0, [sl, #0x10]          ; 0204B390 10009ae5
-	cmp      r0, #1                   ; 0204B394 010050e3
-	bne      Timer_0204B3C0           ; 0204B398 0800001a
-	bl       Timer_020358B4           ; 0204B39C 44a9ffeb
-	ldr      r1, [sl, #0x2c]          ; 0204B3A0 2c109ae5
-	cmp      r0, r1                   ; 0204B3A4 010050e1
-	bls      Timer_0204B3C0           ; 0204B3A8 0400009a
-	mov      r1, #1                   ; 0204B3AC 0110a0e3
-	mov      r0, sl                   ; 0204B3B0 0a00a0e1
-	sub      r2, r1, #2               ; 0204B3B4 022041e2
-	mov      r3, #0                   ; 0204B3B8 0030a0e3
-	bl       Format_0204A87C          ; 0204B3BC 2efdffeb
-
-
-Timer_0204B3C0::
-; References strings: "REPORT retry FAILED...\n"
-; arm at 0x0204B3C0, 0x80 bytes, class: timer
-; calls: Timer_020358B4, Sub_0204B440, Sub_02035E3C, Format_0204B110
-; called from 1 known site(s)
-	.arm
-	ldr      r0, [sl, #0x10]          ; 0204B3C0 10009ae5
-	cmp      r0, #5                   ; 0204B3C4 050050e3
-	addne    sp, sp, #0x1c            ; 0204B3C8 1cd08d12
-	popne    {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0204B3CC f08fbd18
-	bl       Timer_020358B4           ; 0204B3D0 37a9ffeb
-	ldr      r1, [sl, #0x2c]          ; 0204B3D4 2c109ae5
-	cmp      r0, r1                   ; 0204B3D8 010050e1
-	addls    sp, sp, #0x1c            ; 0204B3DC 1cd08d92
-	popls    {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0204B3E0 f08fbd98
-	ldr      r1, [sl, #0x24]          ; 0204B3E4 24109ae5
-	ldr      r0, [sl, #0x28]          ; 0204B3E8 28009ae5
-	cmp      r1, r0                   ; 0204B3EC 000051e1
-	ble      Sub_0204B440             ; 0204B3F0 120000da
-	; string "REPORT retry FAILED...\n"
-	ldr      r3, [pc, #0x9c]          ; 0204B3F4 9c309fe5
-	mov      r2, fp                   ; 0204B3F8 0b20a0e1
-	mov      r0, #7                   ; 0204B3FC 0700a0e3
-	mov      r1, #0                   ; 0204B400 0010a0e3
-	bl       Sub_02035E3C             ; 0204B404 8caaffeb
-	ldr      r0, [sl, #0x44]          ; 0204B408 44009ae5
-	ldr      r1, [sl, #0x48]          ; 0204B40C 48109ae5
-	ldr      r3, [sl, #0x40]          ; 0204B410 40309ae5
-	ldr      r4, [sl, #0x3c]          ; 0204B414 3c409ae5
-	add      r2, sl, #0x4c            ; 0204B418 4c208ae2
-	blx      r4                       ; 0204B41C 34ff2fe1
-	ldr      r1, [sl, #4]             ; 0204B420 04109ae5
-	sub      r0, fp, #9               ; 0204B424 09004be2
-	cmp      r1, r0                   ; 0204B428 000051e1
-	streq    r0, [sl]                 ; 0204B42C 00008a05
-	ldr      r0, [sl, #8]             ; 0204B430 08009ae5
-	bl       Format_0204B110          ; 0204B434 35ffffeb
-	add      sp, sp, #0x1c            ; 0204B438 1cd08de2
-	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0204B43C f08fbde8
-
-
-Sub_0204B440::
-; References strings: "[retry]\n"
-; arm at 0x0204B440, 0x5C bytes
-; calls: Format_0204A6E8, Timer_020358B4, Sub_02035E3C
-; called from 1 known site(s)
-	.arm
-	mov      r0, sl                   ; 0204B440 0a00a0e1
-	bl       Format_0204A6E8          ; 0204B444 a7fcffeb
-	ldr      r0, [sl, #0x24]          ; 0204B448 24009ae5
-	add      r0, r0, #1               ; 0204B44C 010080e2
-	str      r0, [sl, #0x24]          ; 0204B450 24008ae5
-	bl       Timer_020358B4           ; 0204B454 16a9ffeb
-	add      r4, r0, #0x3e8           ; 0204B458 fa4f80e2
-	; string "[retry]\n"
-	ldr      r3, [pc, #0x30]          ; 0204B45C 30309fe5
-	mov      r0, #7                   ; 0204B460 0700a0e3
-	mov      r1, #0                   ; 0204B464 0010a0e3
-	mov      r2, #8                   ; 0204B468 0820a0e3
-	str      r4, [sl, #0x2c]          ; 0204B46C 2c408ae5
-	bl       Sub_02035E3C             ; 0204B470 71aaffeb
-	add      sp, sp, #0x1c            ; 0204B474 1cd08de2
-	pop      {r4, r5, r6, r7, r8, sb, sl, fp, pc} ; 0204B478 f08fbde8
-	.word    0x02164AD8          ; 0204B47C
-	.word    0x0214E318          ; 0204B480
-	; ptr to string "Removing canceled negotiator\n"
-	.word    0x0214E478          ; 0204B484
-	.word    0x02164BDC          ; 0204B488
-	; ptr to string "RECV SOCKET ERROR: %d\n"
-	.word    0x0214E498          ; 0204B48C
-	; ptr to string "RETRY FAILED...\n"
-	.word    0x0214E4B0          ; 0204B490
-	; ptr to string "[retry]\n"
-	.word    0x0214E4C4          ; 0204B494
-	; ptr to string "REPORT retry FAILED...\n"
-	.word    0x0214E4D0          ; 0204B498
 

@@ -2,86 +2,43 @@
 """Editable item table (953 x 0x10-byte records at 0x021559B0 in ARM9).
 
 Read through the getter at 0x020AC8E4.  Item ids are the ids used by drop rows, shops and scripts.
+Field meanings: docs/items.md.  File format: tools/records.py.
 
   item_data.py export [extracted_dir] [out.txt]    -> data/items.txt
   item_data.py apply  <rom.nds> <out.nds> [txt]
-
-One line per record:
-  <item id> <8 u16 words>   # name
-Known fields (see docs/items.md): word 0 low byte = category (0-6), word 1 = sub-type/rank (0-6),
-word 2 = name message id, word 3 = description message id, word 4 = looks like a price (unconfirmed),
-word 6 = index into the category's effect table.
-Words 0-1 and 5, 7 are hex/unverified; the rest are decimal.
 """
 import os
-import struct
 import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
-import species_table  # noqa: E402
-import tables  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import records  # noqa: E402
 
-DEFAULT_TXT = os.path.join(ROOT, "data", "items.txt")
-BASE, TABLE, REC_SIZE = species_table.BASE, 0x021559B0, 0x10
-WORDS = REC_SIZE // 2
-RECORDS = 953
-DEC = (1, 2, 3, 4, 6)
+CATEGORIES = ("consumable", "weapon", "guard", "farm_goods", "digiplate", "digiplate_link", "key_item")
 
 
-def fmt(rec, w):
-    cols = ["%d" % v if i in DEC else "0x%04X" % v for i, v in enumerate(w)]
-    return "%d %s" % (rec, " ".join(cols))
+def check(v):
+    import item_effect_data
+    import text_data
+    word, rows = CATEGORIES[v["category"]], item_effect_data.TABLE.layouts[v["category"]].count
+    if v["effect"] >= rows:
+        raise ValueError("effect %d does not exist: data/item_effects.txt has %s 0 to %d" % (v["effect"], word, rows - 1))
+    for field, pack in (("name_msg", 0), ("description_msg", 4)):
+        if v[field] >= text_data.count(pack):
+            raise ValueError("%s %d is not in text/%s.tsv" % (field, v[field], text_data.file_name(pack)))
+    return []
 
 
-def export(ex, out):
-    arm9 = open(os.path.join(ex, "ghidra/arm9_02000000.bin"), "rb").read()
-    names = tables._names(ex)
-    L = ["# Item records (ARM9 0x021559B0, 0x10 bytes each).  <item id> <8 u16 words>  # name",
-         "# Edit, then `make build`.  See tools/item_data.py and docs/items.md."]
-    for rec in range(RECORDS):
-        w = struct.unpack_from("<%dH" % WORDS, arm9, TABLE + rec * REC_SIZE - BASE)
-        name = names[w[2]] if w[2] < len(names) else "?"
-        L.append("%s  # %s" % (fmt(rec, w), name))
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, "w").write("\n".join(L) + "\n")
-    print("wrote %s (%d records)" % (out, RECORDS))
-
-
-def apply(rom, txt=DEFAULT_TXT):
-    if not os.path.exists(txt):
-        return False
-    blob = rom.arm9
-    before = bytes(blob.data)
-    seen = set()
-    for n, line in enumerate(open(txt), 1):
-        s = line.split("#")[0].split()
-        if not s:
-            continue
-        try:
-            rec, w = int(s[0]), [int(x, 0) for x in s[1:]]
-            if not 0 <= rec < RECORDS or rec in seen or len(w) != WORDS:
-                raise ValueError
-            seen.add(rec)
-            blob.write(TABLE + rec * REC_SIZE, struct.pack("<%dH" % WORDS, *w))
-        except (ValueError, struct.error):
-            sys.exit("%s:%d: bad line: %s" % (txt, n, line.strip()))
-    return bytes(blob.data) != before
-
-
-def main(argv):
-    if len(argv) >= 2 and argv[1] == "export":
-        export(argv[2] if len(argv) > 2 else os.path.join(ROOT, "extracted"),
-               argv[3] if len(argv) > 3 else DEFAULT_TXT)
-    elif len(argv) >= 4 and argv[1] == "apply":
-        from rompatch import Rom
-        rom = Rom(argv[2])
-        apply(rom, argv[4] if len(argv) > 4 else DEFAULT_TXT)
-        print("changed:", rom.finish(argv[3]) or "none")
-    else:
-        sys.exit(__doc__)
-
+LAYOUT = records.Layout(
+    "item", 0x021559B0, 0x10, 953,
+    [("category", "u8", CATEGORIES, (0, 6)), ("unk_01", "u8", "hex"), ("unk_02", "u16"),
+     ("name_msg", "u16"), ("description_msg", "u16", "message4"),
+     ("price", "u32"), ("effect", "u16"), ("unk_0E", "u16", "hex")],
+    lambda names, rec, v: names.message(v["name_msg"]), check)
+TABLE = records.File("items", [LAYOUT],
+    ["Item records (ARM9 0x021559B0, 0x10 bytes each).  Fields: docs/items.md.",
+     "name_msg is a message id of text/MESPAK00.tsv; to rename an item, edit its text there.",
+     "effect is the row of the item's category in data/item_effects.txt."])
+export, apply = TABLE.export, TABLE.apply
 
 if __name__ == "__main__":
-    main(sys.argv)
+    TABLE.main(sys.argv, __doc__)

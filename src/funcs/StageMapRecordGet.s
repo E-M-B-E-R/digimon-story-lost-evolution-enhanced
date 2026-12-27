@@ -1,5 +1,5 @@
 @module arm9
-@replace StageMapRecordGet 0x020B3390 0x24 arm
+@replace StageMapRecordGet 0x020B3390 0x24 arm ; unedited 09D68E00
 	push {r3, lr}
 	bl StageMapFindIndex
 	cmn r0, #1

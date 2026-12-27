@@ -6,7 +6,7 @@ Usage: extract_func.py <module> <FunctionName|0xADDR> [out.s]    (default: src/f
 The output is a `@replace` block for tools/hooks.py: plain instructions without byte columns,
 local labels kept, literal-pool loads rewritten as `ldr rN, <pool label>`, pool words that point at a
 known function written as that function's label.  Built unmodified, it reproduces the original
-bytes exactly (`make build` leaves the ROM identical); edit it freely - it may grow (ARM) or
+bytes exactly (`make build` leaves the ROM identical); edit it freely - it may grow or
 shrink.  Needs `make asm` (asm/) first.
 """
 import os
@@ -83,6 +83,9 @@ def read_items(lines, start, addr, end, labels, items, mode):
                     labels.setdefault(a, []).extend(pending)
                     pending = []
                     items.append((a, mn, op or "", rawb, mode))
+            elif lines[i].strip() and lines[i].strip()[0] not in ";.":
+                sys.exit("line %d of the listing was added by hand (%s): the function is already being edited in asm/"
+                         % (i + 1, lines[i].strip()))
         i += 1
 
 
@@ -179,7 +182,8 @@ def extract(moddir, key):
         m, tgt = target(a, mn, op)
         if m:
             out.append("\tldr%s %s, Pool_%08X" % (m.group(1), m.group(2), tgt))
-        elif re.search(r"\bpc\b", op) and not re.match(r"^(push|pop|ldm|stm|bx|ldr)", mn):
+        elif re.search(r"\bpc\b", op) and not re.match(r"^(push|pop|ldm|stm|bx|ldr)", mn) \
+                and not (mode == "arm" and re.match(r"^(pc, pc, \w+, lsl #2|lr, pc)$", op)):
             sys.exit("%s: unsupported PC use at 0x%08X: %s %s" % (name, a, mn, op))
         else:
             m = re.match(r"^\.loc_([0-9A-F]{8})$", op)
@@ -194,29 +198,14 @@ def extract(moddir, key):
             v = word_at[tgt]
             out.append("Pool_%08X:" % tgt)
             out.append("\t.word %s" % (gl[v] if v in gl and v != addr else "0x%08X" % v))
-    inner = {a: nm for a, nm in names.items() if a != addr}
-    ext = 0
-    for mdir in os.listdir(os.path.join(ROOT, "asm")):
-        for path, ls in load_module(os.path.join(ROOT, "asm", mdir)).items():
-            for line in ls:
-                m = LINE.match(line)
-                if not m:
-                    continue
-                here = int(m.group(3), 16)
-                if mdir == os.path.basename(moddir) and addr <= here < addr + size:
-                    continue
-                if m.group(1) == ".word" and int(m.group(2), 16) in inner:
-                    ext += 1
-                elif any(re.search(r"\b%s\b" % re.escape(nm), m.group(2) or "") for nm in inner.values()):
-                    ext += 1
-    return name, mode, addr, size, out, ext, priv
+    return name, mode, addr, size, out, priv
 
 
 def check(moddir, name, addr, size, thumb, body, priv):
     """Refuse output that does not assemble back to the original bytes."""
     import build_asm
     import hooks
-    pieces, syms = build_asm.parse_module(moddir)
+    pieces, syms = build_asm.parse_module(moddir)[0], build_asm.all_labels(os.path.dirname(moddir))
     orig = b"".join(pieces[a] for a in sorted(pieces) if addr <= a < addr + size)
     # the private pool copies are not part of the original: test against the original shared pool
     syms = dict(syms)
@@ -226,7 +215,7 @@ def check(moddir, name, addr, size, thumb, body, priv):
             syms[line[:-1]] = int(m.group(1), 16)
     blk = dict(text="\n".join(body[:priv]), thumb=thumb, where=name)
     try:
-        new = hooks.assemble(blk, addr, syms)
+        new = hooks.assemble(blk, addr, syms, check=False)
     except SystemExit as e:
         sys.exit("%s: extraction does not assemble (%s)" % (name, e))
     if new != orig:
@@ -238,13 +227,15 @@ def main(argv):
     if len(argv) < 3:
         sys.exit(__doc__)
     module, key = argv[1], argv[2]
-    name, mode, addr, size, body, ext, priv = extract(os.path.join(ROOT, "asm", module), key)
+    name, mode, addr, size, body, priv = extract(os.path.join(ROOT, "asm", module), key)
     check(os.path.join(ROOT, "asm", module), name, addr, size, mode == "thumb", body, priv)
     out = argv[3] if len(argv) > 3 else os.path.join(ROOT, "src", "funcs", "%s.s" % name)
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    text = "@module %s\n@replace %s 0x%08X 0x%X %s%s\n%s\n" % (
-        module, name, addr, size, mode, " pinned" if ext else "", "\n".join(body))
+    text = "@module %s\n@replace %s 0x%08X 0x%X %s\n%s\n" % (
+        module, name, addr, size, mode, "\n".join(body))
     open(out, "w").write(text)
+    import hooks
+    hooks.stamp(out)
     print("wrote %s (%d lines)" % (out, len(body)))
 
 

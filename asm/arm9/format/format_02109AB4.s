@@ -8,7 +8,7 @@ Format_02109AB4::
 ; Uses multiply instructions
 ; arm at 0x02109AB4, 0xE4 bytes, class: format
 ; calls: Sub_020DFF58, Format_02109D90
-; called from 1 known site(s)
+; called from 2 known site(s)
 	.arm
 	push     {r4, lr}                 ; 02109AB4 10402de9
 	mov      r4, r0                   ; 02109AB8 0040a0e1
@@ -75,7 +75,7 @@ Format_02109AB4::
 Format_02109B98::
 ; General logic (not yet identified)
 ; arm at 0x02109B98, 0x1F8 bytes, class: format
-; calls: Thunk_02088138, Sub_02087A48, Sub_02088154, Sub_020881FC, Sub_0208D780, ObjCreate, Sub_020CF544, MsgGetStringBank7 ...
+; calls: Thunk_02088138, Sub_02087A48, Sub_02088154, Sub_020881FC, Sub_0208D780, ObjCreate, EvolutionGetLine, MsgGetStringBank7 ...
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 02109B98 f0472de9
@@ -179,7 +179,7 @@ Format_02109B98::
 	str      r0, [r4, #0x54]          ; 02109D18 540084e5
 	ldr      r0, [r4, #0x24]          ; 02109D1C 240094e5
 	ldrsh    r0, [r0]                 ; 02109D20 f000d0e1
-	bl       Sub_020CF544             ; 02109D24 0616ffeb
+	bl       EvolutionGetLine         ; 02109D24 0616ffeb
 	cmp      r0, #0                   ; 02109D28 000050e3
 	addeq    sp, sp, #0x60            ; 02109D2C 60d08d02
 	popeq    {r4, r5, r6, r7, r8, sb, sl, pc} ; 02109D30 f087bd08
@@ -200,7 +200,7 @@ Format_02109B98::
 	bl       Sub_02106018             ; 02109D6C a9f0ffeb
 	mov      r1, r0                   ; 02109D70 0010a0e1
 	ldr      r0, [r4, #0x54]          ; 02109D74 540094e5
-	bl       Sub_02084F00             ; 02109D78 60ecfdeb
+	bl       ObjSetAnim               ; 02109D78 60ecfdeb
 	add      sp, sp, #0x60            ; 02109D7C 60d08de2
 	pop      {r4, r5, r6, r7, r8, sb, sl, pc} ; 02109D80 f087bde8
 	.word    0x021454F0          ; 02109D84
@@ -212,7 +212,7 @@ Format_02109D90::
 ; References strings: "%d%%"
 ; Uses multiply instructions
 ; arm at 0x02109D90, 0x1E0 bytes, class: format
-; calls: SpeciesGetInfo, Sub_020AC8E4, Sub_0208D848, MsgGetStringBank7, Sub_0208D950, Sub_020AD690, Sub_0208D814, Sub_0208D8E0
+; calls: SpeciesGetInfo, ItemGetRecord, Sub_0208D848, MsgGetStringBank7, Sub_0208D950, Sub_020AD690, Sub_0208D814, Sub_0208D8E0
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 02109D90 f04f2de9
@@ -243,7 +243,7 @@ Format_02109D90::
 	ldrshne  r6, [r0, #0xc]           ; 02109DF4 fc60d011
 	b        .loc_02109E38            ; 02109DF8 0e0000ea
 .loc_02109DFC:
-	bl       Sub_020AC8E4             ; 02109DFC b88afeeb
+	bl       ItemGetRecord            ; 02109DFC b88afeeb
 	cmp      r0, #0                   ; 02109E00 000050e3
 	ldrshne  r6, [r0, #4]             ; 02109E04 f460d011
 	ldr      r0, [r5, #4]             ; 02109E08 040095e5
@@ -389,7 +389,7 @@ Sub_02109F70::
 
 Sub_02109FDC::
 ; General logic (not yet identified)
-; arm at 0x02109FDC, 0x40 bytes
+; arm at 0x02109FDC, 0x24 bytes
 ; calls: TaskFindById
 ; called from 2 known site(s)
 	.arm
@@ -402,11 +402,18 @@ Sub_02109FDC::
 	bl       TaskFindById             ; 02109FF4 58bcfdeb
 	pop      {r3, pc}                 ; 02109FF8 0880bde8
 	.word    0x0223BB74          ; 02109FFC
-	.word    0xE3A01000          ; 0210A000
-	.word    0xE5801000          ; 0210A004
-	.word    0xE1C010B8          ; 0210A008
-	.word    0xE1C010BA          ; 0210A00C
-	.word    0xE1C010BC          ; 0210A010
-	.word    0xE1C010BE          ; 0210A014
-	.word    0xE12FFF1E          ; 0210A018
+
+
+Sub_0210A000::
+; Leaf function (calls nothing)
+; arm at 0x0210A000, 0x1C bytes
+; called from 2 known site(s)
+	.arm
+	mov      r1, #0                   ; 0210A000 0010a0e3
+	str      r1, [r0]                 ; 0210A004 001080e5
+	strh     r1, [r0, #8]             ; 0210A008 b810c0e1
+	strh     r1, [r0, #0xa]           ; 0210A00C ba10c0e1
+	strh     r1, [r0, #0xc]           ; 0210A010 bc10c0e1
+	strh     r1, [r0, #0xe]           ; 0210A014 be10c0e1
+	bx       lr                       ; 0210A018 1eff2fe1
 

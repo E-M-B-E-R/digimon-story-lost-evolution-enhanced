@@ -1,5 +1,5 @@
 @module arm9
-@replace StageEncountersFree 0x020B3578 0x44 arm
+@replace StageEncountersFree 0x020B3578 0x44 arm ; unedited BA9DC51C
 	push {r4, lr}
 	ldr r0, Pool_020B35B4
 	ldr r4, [r0, #0xc]

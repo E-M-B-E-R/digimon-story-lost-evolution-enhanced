@@ -1,5 +1,5 @@
 @module arm9
-@replace ScriptOp096EncounterStart 0x020A0360 0xB0 arm
+@replace ScriptOp096EncounterStart 0x020A0360 0xB0 arm ; unedited 10B0B731
 	push {r3, r4, r5, lr}
 	bl ScriptGetContext
 	mov r4, r0
@@ -38,16 +38,16 @@
 	ldr r0, Pool_020A040C
 	mov r1, #1
 	str r3, [r2, #0x18]
-	bl Sub_0209CB28
+	bl ScriptWaitFor
 	bl ScriptClearRunFlag
 	pop {r3, r4, r5, pc}
 Pool_020A03FC:
 	.word 0x022328F0
 Pool_020A0400:
-	.word Sub_020A052C
+	.word EncounterTransitionTask
 Pool_020A0404:
 	.word Sub_020A09A4
 Pool_020A0408:
 	.word 0x4241544C
 Pool_020A040C:
-	.word 0x020A09E8
+	.word Sub_020A09E8

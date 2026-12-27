@@ -1,4 +1,4 @@
-; display/display_0223BC00.s  0x0223BC00-0x02243538  (display)
+; display/display_0223BC00.s  0x0223BC00-0x02243328  (display)
 ; Display engine (2D engine A/B) control: DISPCNT, backgrounds, windows, blending. Categories are heuristic.
 
 	.text
@@ -7,7 +7,7 @@
 Sub_0223BC00::
 ; Leaf function (calls nothing)
 ; thumb at 0x0223BC00, 0x10 bytes
-; called from 10 known site(s)
+; called from 7 known site(s)
 	.thumb
 	push     {r3, lr}                 ; 0223BC00 08b5
 	ldr      r1, [pc, #8]             ; 0223BC02 0249
@@ -21,7 +21,7 @@ Sub_0223BC00::
 Sub_0223BC10::
 ; Leaf function (calls nothing)
 ; thumb at 0x0223BC10, 0x10 bytes
-; called from 11 known site(s)
+; called from 8 known site(s)
 	.thumb
 	push     {r3, lr}                 ; 0223BC10 08b5
 	ldr      r1, [pc, #8]             ; 0223BC12 0249
@@ -34,8 +34,8 @@ Sub_0223BC10::
 
 Sub_0223BC20::
 ; General logic (not yet identified)
-; thumb at 0x0223BC20, 0x50 bytes
-; calls: Sub_0223BC70
+; thumb at 0x0223BC20, 0xF0 bytes
+; calls: Sub_0223C740, Sub_0223BC00, Sub_0223CAE8, Sub_0223BD10, Sub_0223BC10, Thunk_0223DD2C
 ; called from 1 known site(s)
 	.thumb
 	push     {r4, lr}                 ; 0223BC20 10b5
@@ -43,49 +43,42 @@ Sub_0223BC20::
 	adds     r4, r0, #0               ; 0223BC24 041c
 	ldrsh    r0, [r4, r2]             ; 0223BC26 a05e
 	cmp      r0, #0                   ; 0223BC28 0028
-	beq      Sub_0223BC70             ; 0223BC2A 21d0
+	beq      .loc_0223BC70            ; 0223BC2A 21d0
 	movs     r1, #0                   ; 0223BC2C 0021
 	mvns     r1, r1                   ; 0223BC2E c943
 	cmp      r0, r1                   ; 0223BC30 8842
-	blt      Sub_0223BC70             ; 0223BC32 1ddb
+	blt      .loc_0223BC70            ; 0223BC32 1ddb
 	adds     r0, r2, #2               ; 0223BC34 901c
 	ldrsh    r0, [r4, r0]             ; 0223BC36 205e
 	cmp      r0, r1                   ; 0223BC38 8842
-	blt      Sub_0223BC70             ; 0223BC3A 19db
+	blt      .loc_0223BC70            ; 0223BC3A 19db
 	adds     r0, r2, #4               ; 0223BC3C 101d
 	ldrsh    r0, [r4, r0]             ; 0223BC3E 205e
 	cmp      r0, #0                   ; 0223BC40 0028
-	beq      Sub_0223BC70             ; 0223BC42 15d0
+	beq      .loc_0223BC70            ; 0223BC42 15d0
 	cmp      r0, r1                   ; 0223BC44 8842
-	blt      Sub_0223BC70             ; 0223BC46 13db
+	blt      .loc_0223BC70            ; 0223BC46 13db
 	adds     r0, r2, #6               ; 0223BC48 901d
 	ldrsh    r0, [r4, r0]             ; 0223BC4A 205e
 	cmp      r0, r1                   ; 0223BC4C 8842
-	blt      Sub_0223BC70             ; 0223BC4E 0fdb
+	blt      .loc_0223BC70            ; 0223BC4E 0fdb
 	adds     r0, r2, #0               ; 0223BC50 101c
 	adds     r0, #8                   ; 0223BC52 0830
 	ldrsh    r0, [r4, r0]             ; 0223BC54 205e
 	cmp      r0, r1                   ; 0223BC56 8842
-	blt      Sub_0223BC70             ; 0223BC58 0adb
+	blt      .loc_0223BC70            ; 0223BC58 0adb
 	ldrh     r1, [r4, #4]             ; 0223BC5A a188
 	cmp      r1, #0                   ; 0223BC5C 0029
-	beq      Sub_0223BC70             ; 0223BC5E 07d0
+	beq      .loc_0223BC70            ; 0223BC5E 07d0
 	subs     r0, r2, #6               ; 0223BC60 901f
 	cmp      r1, r0                   ; 0223BC62 8142
-	bhi      Sub_0223BC70             ; 0223BC64 04d8
+	bhi      .loc_0223BC70            ; 0223BC64 04d8
 	subs     r0, r1, #1               ; 0223BC66 481e
 	adds     r0, r4, r0               ; 0223BC68 2018
 	ldrb     r0, [r0, #6]             ; 0223BC6A 8079
 	cmp      r0, #0                   ; 0223BC6C 0028
 	beq      .loc_0223BC76            ; 0223BC6E 02d0
-
-
-Sub_0223BC70::
-; General logic (not yet identified)
-; thumb at 0x0223BC70, 0xA0 bytes
-; calls: Sub_0223C740, Sub_0223BC00, Sub_0223CAE8, Sub_0223BD10, Sub_0223BC10, Thunk_0223DD2C
-; called from 1 known site(s)
-	.thumb
+.loc_0223BC70:
 	movs     r1, #0                   ; 0223BC70 0021
 	mvns     r1, r1                   ; 0223BC72 c943
 	b        .loc_0223BC78            ; 0223BC74 00e0
@@ -162,9 +155,10 @@ Sub_0223BC70::
 
 
 Sub_0223BD10::
-; General logic (not yet identified)
-; thumb at 0x0223BD10, 0x154 bytes
-; calls: Sub_0223DC90, Sub_0223C76C, Thunk_0223C7C4, Sub_0223C740, Sub_0223CAE8, Sub_0223BC10, Sub_0223E0C8, Sub_0223C9F8 ...
+; Uses multiply instructions
+; Contains a loop
+; thumb at 0x0223BD10, 0xA18 bytes
+; calls: Sub_0223DC90, Sub_0223C76C, Thunk_0223C7C4, Sub_0223C740, Sub_0223CAE8, Sub_0223BC10, Sub_0223E0C8, WifiAoss_0223C9F8 ...
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223BD10 f8b5
@@ -311,7 +305,7 @@ Sub_0223BD10::
 	pop      {r3, r4, r5, r6, r7, pc} ; 0223BE28 f8bd
 .loc_0223BE2A:
 	ldr      r0, [r5, #4]             ; 0223BE2A 6868
-	bl       Sub_0223C9F8             ; 0223BE2C 00f0e4fd
+	bl       WifiAoss_0223C9F8        ; 0223BE2C 00f0e4fd
 	cmp      r0, #4                   ; 0223BE30 0428
 	bne      .loc_0223BE48            ; 0223BE32 09d1
 	ldr      r1, [pc, #0x240]         ; 0223BE34 9049
@@ -327,7 +321,7 @@ Sub_0223BD10::
 	cmp      r0, #0                   ; 0223BE48 0028
 	beq      .loc_0223BE72            ; 0223BE4A 12d0
 	cmp      r4, r7                   ; 0223BE4C bc42
-	blt      Sub_0223BE64             ; 0223BE4E 09db
+	blt      .loc_0223BE64            ; 0223BE4E 09db
 	ldr      r1, [pc, #0x224]         ; 0223BE50 8949
 	ldr      r0, [sp, #8]             ; 0223BE52 0298
 	movs     r2, #1                   ; 0223BE54 0122
@@ -337,14 +331,7 @@ Sub_0223BD10::
 	add      sp, #0xc8                ; 0223BE5E 32b0
 	mvns     r0, r0                   ; 0223BE60 c043
 	pop      {r3, r4, r5, r6, r7, pc} ; 0223BE62 f8bd
-
-
-Sub_0223BE64::
-; General logic (not yet identified)
-; thumb at 0x0223BE64, 0x74 bytes
-; calls: Thunk_0223E410, Sub_0223CAE8, Sub_0223DC90, WifiAoss_0223CA74, Sub_0223C740, Sub_0223BC00, Sub_0223BF1A
-; called from 1 known site(s)
-	.thumb
+.loc_0223BE64:
 	adds     r0, r6, #0               ; 0223BE64 301c
 	bl       Thunk_0223E410           ; 0223BE66 02f0d3fa
 	adds     r0, r4, #1               ; 0223BE6A 601c
@@ -396,16 +383,9 @@ Sub_0223BE64::
 	ldrsh    r5, [r1, r0]             ; 0223BECE 0d5e
 	movs     r4, #0                   ; 0223BED0 0024
 	cmp      r5, #0                   ; 0223BED2 002d
-	ble      Sub_0223BF1A             ; 0223BED4 21dd
+	ble      .loc_0223BF1A            ; 0223BED4 21dd
 	ldr      r7, [pc, #0x19c]         ; 0223BED6 674f
-
-
-Sub_0223BED8::
-; General logic (not yet identified)
-; thumb at 0x0223BED8, 0x42 bytes
-; calls: Sub_0223E240, Sub_0223C740, Thunk_0223E410, Sub_0223BED8
-; called from 1 known site(s)
-	.thumb
+.loc_0223BED8:
 	ldr      r1, [r7, #0xc]           ; 0223BED8 f968
 	add      r0, sp, #0x74            ; 0223BEDA 1da8
 	bl       Sub_0223E240             ; 0223BEDC 02f0b0f9
@@ -425,11 +405,11 @@ Sub_0223BED8::
 .loc_0223BEFC:
 	cmp      r0, #0                   ; 0223BEFC 0028
 	bne      .loc_0223BF0A            ; 0223BEFE 04d1
-	bne      Sub_0223BF1A             ; 0223BF00 0bd1
+	bne      .loc_0223BF1A            ; 0223BF00 0bd1
 	ldr      r0, [r7, #0xc]           ; 0223BF02 f868
 	ldr      r0, [r0]                 ; 0223BF04 0068
 	cmp      r0, #1                   ; 0223BF06 0128
-	beq      Sub_0223BF1A             ; 0223BF08 07d0
+	beq      .loc_0223BF1A            ; 0223BF08 07d0
 .loc_0223BF0A:
 	adds     r0, r6, #0               ; 0223BF0A 301c
 	bl       Thunk_0223E410           ; 0223BF0C 02f080fa
@@ -437,15 +417,8 @@ Sub_0223BED8::
 	lsls     r0, r0, #0x10            ; 0223BF12 0004
 	asrs     r4, r0, #0x10            ; 0223BF14 0414
 	cmp      r4, r5                   ; 0223BF16 ac42
-	blt      Sub_0223BED8             ; 0223BF18 dedb
-
-
-Sub_0223BF1A::
-; Uses multiply instructions
-; thumb at 0x0223BF1A, 0x238 bytes
-; calls: Sub_0223C740, Sub_0223DBE4, Thunk_0223C7C4, Sub_0223CAB8, Thunk_0223DD18, Thunk_0223DD14, Sub_0223DC90, Sub_0223DD34 ...
-; called from 1 known site(s)
-	.thumb
+	blt      .loc_0223BED8            ; 0223BF18 dedb
+.loc_0223BF1A:
 	add      r0, sp, #0x2c            ; 0223BF1A 0ba8
 	movs     r1, #0x30                ; 0223BF1C 3021
 	ldrsh    r0, [r0, r1]             ; 0223BF1E 405e
@@ -681,7 +654,7 @@ Sub_0223BF1A::
 	pop      {r3, r4, r5, r6, r7, pc} ; 0223C116 f8bd
 .loc_0223C118:
 	ldr      r0, [r5, #4]             ; 0223C118 6868
-	bl       Sub_0223C9F8             ; 0223C11A 00f06dfc
+	bl       WifiAoss_0223C9F8        ; 0223C11A 00f06dfc
 	cmp      r0, #4                   ; 0223C11E 0428
 	bne      .loc_0223C136            ; 0223C120 09d1
 	ldr      r1, [pc, #0x2b4]         ; 0223C122 ad49
@@ -697,7 +670,7 @@ Sub_0223BF1A::
 	cmp      r0, #0                   ; 0223C136 0028
 	beq      .loc_0223C160            ; 0223C138 12d0
 	cmp      r4, r7                   ; 0223C13A bc42
-	blt      Sub_0223C152             ; 0223C13C 09db
+	blt      .loc_0223C152            ; 0223C13C 09db
 	ldr      r1, [pc, #0x298]         ; 0223C13E a649
 	ldr      r0, [sp, #8]             ; 0223C140 0298
 	movs     r2, #1                   ; 0223C142 0122
@@ -707,14 +680,7 @@ Sub_0223BF1A::
 	add      sp, #0xc8                ; 0223C14C 32b0
 	mvns     r0, r0                   ; 0223C14E c043
 	pop      {r3, r4, r5, r6, r7, pc} ; 0223C150 f8bd
-
-
-Sub_0223C152::
-; General logic (not yet identified)
-; thumb at 0x0223C152, 0x5A bytes
-; calls: Thunk_0223E410, Sub_0223C740, Sub_0223BC00, Sub_0223DC90, Sub_0223C1EE
-; called from 1 known site(s)
-	.thumb
+.loc_0223C152:
 	adds     r0, r6, #0               ; 0223C152 301c
 	bl       Thunk_0223E410           ; 0223C154 02f05cf9
 	adds     r0, r4, #1               ; 0223C158 601c
@@ -757,15 +723,8 @@ Sub_0223C152::
 	bl       Sub_0223DC90             ; 0223C1A2 01f075fd
 	movs     r4, #0                   ; 0223C1A6 0024
 	cmp      r7, #0                   ; 0223C1A8 002f
-	ble      Sub_0223C1EE             ; 0223C1AA 20dd
-
-
-Sub_0223C1AC::
-; General logic (not yet identified)
-; thumb at 0x0223C1AC, 0x42 bytes
-; calls: Sub_0223E240, Sub_0223C740, Thunk_0223E410, Sub_0223C1AC
-; called from 1 known site(s)
-	.thumb
+	ble      .loc_0223C1EE            ; 0223C1AA 20dd
+.loc_0223C1AC:
 	ldr      r1, [r5, #0xc]           ; 0223C1AC e968
 	add      r0, sp, #0x74            ; 0223C1AE 1da8
 	bl       Sub_0223E240             ; 0223C1B0 02f046f8
@@ -785,11 +744,11 @@ Sub_0223C1AC::
 .loc_0223C1D0:
 	cmp      r0, #0                   ; 0223C1D0 0028
 	bne      .loc_0223C1DE            ; 0223C1D2 04d1
-	bne      Sub_0223C1EE             ; 0223C1D4 0bd1
+	bne      .loc_0223C1EE            ; 0223C1D4 0bd1
 	ldr      r0, [r5, #0xc]           ; 0223C1D6 e868
 	ldr      r0, [r0]                 ; 0223C1D8 0068
 	cmp      r0, #1                   ; 0223C1DA 0128
-	beq      Sub_0223C1EE             ; 0223C1DC 07d0
+	beq      .loc_0223C1EE            ; 0223C1DC 07d0
 .loc_0223C1DE:
 	adds     r0, r6, #0               ; 0223C1DE 301c
 	bl       Thunk_0223E410           ; 0223C1E0 02f016f9
@@ -797,15 +756,8 @@ Sub_0223C1AC::
 	lsls     r0, r0, #0x10            ; 0223C1E6 0004
 	asrs     r4, r0, #0x10            ; 0223C1E8 0414
 	cmp      r4, r7                   ; 0223C1EA bc42
-	blt      Sub_0223C1AC             ; 0223C1EC dedb
-
-
-Sub_0223C1EE::
-; General logic (not yet identified)
-; thumb at 0x0223C1EE, 0x190 bytes
-; calls: Sub_0223C740, Sub_0223C728, Sub_0223DBE4, Thunk_0223C7C4, Thunk_0223DD18, Thunk_0223DD14, Sub_0223DC90, Sub_0223DD34 ...
-; called from 1 known site(s)
-	.thumb
+	blt      .loc_0223C1AC            ; 0223C1EC dedb
+.loc_0223C1EE:
 	cmp      r4, r7                   ; 0223C1EE bc42
 	bne      .loc_0223C206            ; 0223C1F0 09d1
 	ldr      r1, [pc, #0x1e4]         ; 0223C1F2 7949
@@ -974,7 +926,7 @@ Sub_0223C1EE::
 	movs     r0, #0x2c                ; 0223C350 2c20
 	ldrsh    r0, [r1, r0]             ; 0223C352 085e
 	cmp      r2, r0                   ; 0223C354 8242
-	ble      Sub_0223C37E             ; 0223C356 12dd
+	ble      .loc_0223C37E            ; 0223C356 12dd
 	ldr      r0, [sp, #0x24]          ; 0223C358 0998
 	cmp      r0, #0                   ; 0223C35A 0028
 	bne      .loc_0223C366            ; 0223C35C 03d1
@@ -994,14 +946,7 @@ Sub_0223C1EE::
 	movs     r5, #0                   ; 0223C378 0025
 	mvns     r5, r5                   ; 0223C37A ed43
 	b        .loc_0223C666            ; 0223C37C 73e1
-
-
-Sub_0223C37E::
-; General logic (not yet identified)
-; thumb at 0x0223C37E, 0x138 bytes
-; calls: Thunk_0223E410, Sub_0223DC9C, Bswap16, Sub_0223CB14, Thunk_0223DD2C, Sub_0223DC3C, Sub_0223C740, Sub_0223CAE8 ...
-; called from 1 known site(s)
-	.thumb
+.loc_0223C37E:
 	movs     r0, #0x2e                ; 0223C37E 2e20
 	ldrsh    r0, [r1, r0]             ; 0223C380 085e
 	bl       Thunk_0223E410           ; 0223C382 02f045f8
@@ -1126,7 +1071,7 @@ Sub_0223C37E::
 	pop      {r3, r4, r5, r6, r7, pc} ; 0223C47A f8bd
 .loc_0223C47C:
 	ldr      r0, [r5, #4]             ; 0223C47C 6868
-	bl       Sub_0223C9F8             ; 0223C47E 00f0bbfa
+	bl       WifiAoss_0223C9F8        ; 0223C47E 00f0bbfa
 	cmp      r0, #4                   ; 0223C482 0428
 	bne      .loc_0223C49A            ; 0223C484 09d1
 	ldr      r1, [pc, #0x28c]         ; 0223C486 a349
@@ -1142,7 +1087,7 @@ Sub_0223C37E::
 	cmp      r0, #0                   ; 0223C49A 0028
 	beq      .loc_0223C4C4            ; 0223C49C 12d0
 	cmp      r4, r7                   ; 0223C49E bc42
-	blt      Sub_0223C4B6             ; 0223C4A0 09db
+	blt      .loc_0223C4B6            ; 0223C4A0 09db
 	ldr      r1, [pc, #0x270]         ; 0223C4A2 9c49
 	ldr      r0, [sp, #8]             ; 0223C4A4 0298
 	movs     r2, #1                   ; 0223C4A6 0122
@@ -1152,14 +1097,7 @@ Sub_0223C37E::
 	add      sp, #0xc8                ; 0223C4B0 32b0
 	mvns     r0, r0                   ; 0223C4B2 c043
 	pop      {r3, r4, r5, r6, r7, pc} ; 0223C4B4 f8bd
-
-
-Sub_0223C4B6::
-; General logic (not yet identified)
-; thumb at 0x0223C4B6, 0x46 bytes
-; calls: Thunk_0223E410, Sub_0223BC00, Sub_0223C740, Sub_0223DC90, Sub_0223C53E
-; called from 1 known site(s)
-	.thumb
+.loc_0223C4B6:
 	adds     r0, r6, #0               ; 0223C4B6 301c
 	bl       Thunk_0223E410           ; 0223C4B8 01f0aaff
 	adds     r0, r4, #1               ; 0223C4BC 601c
@@ -1191,16 +1129,9 @@ Sub_0223C4B6::
 	ldrsh    r5, [r1, r0]             ; 0223C4F2 0d5e
 	movs     r4, #0                   ; 0223C4F4 0024
 	cmp      r5, #0                   ; 0223C4F6 002d
-	ble      Sub_0223C53E             ; 0223C4F8 21dd
+	ble      .loc_0223C53E            ; 0223C4F8 21dd
 	ldr      r7, [pc, #0x21c]         ; 0223C4FA 874f
-
-
-Sub_0223C4FC::
-; General logic (not yet identified)
-; thumb at 0x0223C4FC, 0x42 bytes
-; calls: Sub_0223E240, Sub_0223C740, Thunk_0223E410, Sub_0223C4FC
-; called from 1 known site(s)
-	.thumb
+.loc_0223C4FC:
 	ldr      r1, [r7, #0xc]           ; 0223C4FC f968
 	add      r0, sp, #0x74            ; 0223C4FE 1da8
 	bl       Sub_0223E240             ; 0223C500 01f09efe
@@ -1220,11 +1151,11 @@ Sub_0223C4FC::
 .loc_0223C520:
 	cmp      r0, #0                   ; 0223C520 0028
 	bne      .loc_0223C52E            ; 0223C522 04d1
-	bne      Sub_0223C53E             ; 0223C524 0bd1
+	bne      .loc_0223C53E            ; 0223C524 0bd1
 	ldr      r0, [r7, #0xc]           ; 0223C526 f868
 	ldr      r0, [r0]                 ; 0223C528 0068
 	cmp      r0, #1                   ; 0223C52A 0128
-	beq      Sub_0223C53E             ; 0223C52C 07d0
+	beq      .loc_0223C53E            ; 0223C52C 07d0
 .loc_0223C52E:
 	adds     r0, r6, #0               ; 0223C52E 301c
 	bl       Thunk_0223E410           ; 0223C530 01f06eff
@@ -1232,15 +1163,8 @@ Sub_0223C4FC::
 	lsls     r0, r0, #0x10            ; 0223C536 0004
 	asrs     r4, r0, #0x10            ; 0223C538 0414
 	cmp      r4, r5                   ; 0223C53A ac42
-	blt      Sub_0223C4FC             ; 0223C53C dedb
-
-
-Sub_0223C53E::
-; General logic (not yet identified)
-; thumb at 0x0223C53E, 0x11E bytes
-; calls: Sub_0223C740, Sub_0223DBE4, Thunk_0223C7C4, Thunk_0223DD18, Thunk_0223DD14, Sub_0223DC90, Sub_0223DD34, Sub_0223DD5C ...
-; called from 1 known site(s)
-	.thumb
+	blt      .loc_0223C4FC            ; 0223C53C dedb
+.loc_0223C53E:
 	add      r0, sp, #0x2c            ; 0223C53E 0ba8
 	movs     r1, #0x30                ; 0223C540 3021
 	ldrsh    r0, [r0, r1]             ; 0223C542 405e
@@ -1357,7 +1281,7 @@ Sub_0223C53E::
 	ldrsh    r0, [r1, r0]             ; 0223C62E 085e
 	ldr      r2, [sp, #0x50]          ; 0223C630 149a
 	cmp      r2, r0                   ; 0223C632 8242
-	ble      Sub_0223C65C             ; 0223C634 12dd
+	ble      .loc_0223C65C            ; 0223C634 12dd
 	ldr      r0, [sp, #0x20]          ; 0223C636 0898
 	cmp      r0, #0                   ; 0223C638 0028
 	bne      .loc_0223C644            ; 0223C63A 03d1
@@ -1377,14 +1301,7 @@ Sub_0223C53E::
 	movs     r5, #0                   ; 0223C656 0025
 	mvns     r5, r5                   ; 0223C658 ed43
 	b        .loc_0223C666            ; 0223C65A 04e0
-
-
-Sub_0223C65C::
-; General logic (not yet identified)
-; thumb at 0x0223C65C, 0xCC bytes
-; calls: Thunk_0223E410, Thunk_0223DD2C, Sub_0223DC3C, Sub_0223C740, Thunk_0223C7D0, Sub_0223C7DC
-; called from 1 known site(s)
-	.thumb
+.loc_0223C65C:
 	movs     r0, #0x2e                ; 0223C65C 2e20
 	ldrsh    r0, [r1, r0]             ; 0223C65E 085e
 	bl       Thunk_0223E410           ; 0223C660 01f0d6fe
@@ -1432,14 +1349,25 @@ Sub_0223C65C::
 	.word    0x0010000C          ; 0223C6B4
 	.word    0x00200014          ; 0223C6B8
 	.word    0x00180020          ; 0223C6BC
-	.word    0x2203001C          ; 0223C6C0
-	.word    0x2204E008          ; 0223C6C4
-	.word    0x2205E006          ; 0223C6C8
-	.word    0x2207E004          ; 0223C6CC
-	.word    0x2208E002          ; 0223C6D0
-	.hword   0xE000              ; 0223C6D4
+	.hword   0x001C              ; 0223C6C0
+.loc_0223C6C2:
+	movs     r2, #3                   ; 0223C6C2 0322
+	b        .loc_0223C6D8            ; 0223C6C4 08e0
+.loc_0223C6C6:
+	movs     r2, #4                   ; 0223C6C6 0422
+	b        .loc_0223C6D8            ; 0223C6C8 06e0
+.loc_0223C6CA:
+	movs     r2, #5                   ; 0223C6CA 0522
+	b        .loc_0223C6D8            ; 0223C6CC 04e0
+.loc_0223C6CE:
+	movs     r2, #7                   ; 0223C6CE 0722
+	b        .loc_0223C6D8            ; 0223C6D0 02e0
+.loc_0223C6D2:
+	movs     r2, #8                   ; 0223C6D2 0822
+	b        .loc_0223C6D8            ; 0223C6D4 00e0
 .loc_0223C6D6:
 	movs     r2, #0xf                 ; 0223C6D6 0f22
+.loc_0223C6D8:
 	ldr      r1, [pc, #0x38]          ; 0223C6D8 0e49
 	ldr      r0, [sp, #8]             ; 0223C6DA 0298
 	strb     r2, [r0, r1]             ; 0223C6DC 4254
@@ -1476,9 +1404,8 @@ Sub_0223C65C::
 
 
 Sub_0223C728::
-; General logic (not yet identified)
-; thumb at 0x0223C728, 0x16 bytes
-; calls: Thunk_0223C73E
+; Leaf function (calls nothing)
+; thumb at 0x0223C728, 0x18 bytes
 ; called from 1 known site(s)
 	.thumb
 	adds     r2, r0, #0               ; 0223C728 021c
@@ -1489,16 +1416,10 @@ Sub_0223C728::
 	orrs     r0, r2                   ; 0223C732 1043
 	orrs     r1, r2                   ; 0223C734 1143
 	cmp      r0, r1                   ; 0223C736 8842
-	blo      Thunk_0223C73E           ; 0223C738 01d3
+	blo      .loc_0223C73E            ; 0223C738 01d3
 	movs     r0, #1                   ; 0223C73A 0120
 	orrs     r0, r2                   ; 0223C73C 1043
-
-
-Thunk_0223C73E::
-; Thunk/veneer: forwards control to another routine
-; thumb at 0x0223C73E, 0x2 bytes
-; called from 1 known site(s)
-	.thumb
+.loc_0223C73E:
 	bx       lr                       ; 0223C73E 7047
 
 
@@ -1506,7 +1427,7 @@ Sub_0223C740::
 ; General logic (not yet identified)
 ; thumb at 0x0223C740, 0x2C bytes
 ; calls: Sub_0223BC10
-; called from 13 known site(s)
+; called from 2 known site(s)
 	.thumb
 	push     {r3, lr}                 ; 0223C740 08b5
 	ldr      r0, [pc, #0x24]          ; 0223C742 0948
@@ -1579,7 +1500,7 @@ Sub_0223C76C::
 Thunk_0223C7C4::
 ; Thunk/veneer: forwards control to another routine
 ; thumb at 0x0223C7C4, 0xC bytes
-; called from 11 known site(s)
+; called from 8 known site(s)
 	.thumb
 	ldr      r1, [pc, #4]             ; 0223C7C4 0149
 	str      r0, [r1, #0x10]          ; 0223C7C6 0861
@@ -1603,7 +1524,7 @@ Thunk_0223C7D0::
 Sub_0223C7DC::
 ; General logic (not yet identified)
 ; thumb at 0x0223C7DC, 0x1F8 bytes
-; calls: Sub_0223DC90, Sub_0223DC80, Strlen_0223DDB4, Sub_0223C9D4
+; calls: Sub_0223DC90, Sub_0223DC80, Strlen_0223DDB4, Strlen_0223C9D4
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223C7DC f8b5
@@ -1664,7 +1585,7 @@ Sub_0223C7DC::
 	adds     r1, r0, #0               ; 0223C854 011c
 	adds     r0, r6, #0               ; 0223C856 301c
 	adds     r0, #8                   ; 0223C858 0830
-	bl       Sub_0223C9D4             ; 0223C85A 00f0bbf8
+	bl       Strlen_0223C9D4          ; 0223C85A 00f0bbf8
 	cmp      r0, #0                   ; 0223C85E 0028
 	beq      .loc_0223C864            ; 0223C860 00d0
 	b        .loc_0223C9A0            ; 0223C862 9de0
@@ -1713,7 +1634,7 @@ Sub_0223C7DC::
 	adds     r1, r0, #0               ; 0223C8C2 011c
 	adds     r0, r5, #0               ; 0223C8C4 281c
 	adds     r0, #8                   ; 0223C8C6 0830
-	bl       Sub_0223C9D4             ; 0223C8C8 00f084f8
+	bl       Strlen_0223C9D4          ; 0223C8C8 00f084f8
 	cmp      r0, #0                   ; 0223C8CC 0028
 	bne      .loc_0223C9A0            ; 0223C8CE 67d1
 	adds     r0, r5, #0               ; 0223C8D0 281c
@@ -1735,7 +1656,7 @@ Sub_0223C7DC::
 	ldr      r1, [r1, #4]             ; 0223C8F2 4968
 	adds     r0, #0x30                ; 0223C8F4 3030
 	subs     r1, r1, #1               ; 0223C8F6 491e
-	bl       Sub_0223C9D4             ; 0223C8F8 00f06cf8
+	bl       Strlen_0223C9D4          ; 0223C8F8 00f06cf8
 	cmp      r0, #0                   ; 0223C8FC 0028
 	bne      .loc_0223C9A0            ; 0223C8FE 4fd1
 	ldr      r2, [sp, #4]             ; 0223C900 019a
@@ -1751,7 +1672,7 @@ Sub_0223C7DC::
 	adds     r1, r0, #0               ; 0223C918 011c
 	ldr      r0, [sp, #4]             ; 0223C91A 0198
 	adds     r0, #8                   ; 0223C91C 0830
-	bl       Sub_0223C9D4             ; 0223C91E 00f059f8
+	bl       Strlen_0223C9D4          ; 0223C91E 00f059f8
 	cmp      r0, #0                   ; 0223C922 0028
 	bne      .loc_0223C9A0            ; 0223C924 3cd1
 	ldr      r0, [sp, #4]             ; 0223C926 0198
@@ -1774,7 +1695,7 @@ Sub_0223C7DC::
 	ldr      r1, [r1, #4]             ; 0223C94A 4968
 	adds     r0, #0x30                ; 0223C94C 3030
 	subs     r1, r1, #1               ; 0223C94E 491e
-	bl       Sub_0223C9D4             ; 0223C950 00f040f8
+	bl       Strlen_0223C9D4          ; 0223C950 00f040f8
 	cmp      r0, #0                   ; 0223C954 0028
 	bne      .loc_0223C9A0            ; 0223C956 23d1
 	ldr      r2, [sp]                 ; 0223C958 009a
@@ -1790,7 +1711,7 @@ Sub_0223C7DC::
 	adds     r1, r0, #0               ; 0223C970 011c
 	ldr      r0, [sp]                 ; 0223C972 0098
 	adds     r0, #8                   ; 0223C974 0830
-	bl       Sub_0223C9D4             ; 0223C976 00f02df8
+	bl       Strlen_0223C9D4          ; 0223C976 00f02df8
 	cmp      r0, #0                   ; 0223C97A 0028
 	bne      .loc_0223C9A0            ; 0223C97C 10d1
 	ldr      r0, [sp]                 ; 0223C97E 0098
@@ -1829,67 +1750,43 @@ Sub_0223C7DC::
 	.word    0x00000116          ; 0223C9D0
 
 
-Sub_0223C9D4::
-; General logic (not yet identified)
-; thumb at 0x0223C9D4, 0x6 bytes
-; calls: Thunk_0223C9F2
+Strlen_0223C9D4::
+; Small leaf loop that only reads memory (strlen/compare/scan-style)
+; Leaf function (calls nothing)
+; Contains a loop
+; thumb at 0x0223C9D4, 0x24 bytes, class: strlen
 ; called from 1 known site(s)
 	.thumb
 	movs     r3, #0                   ; 0223C9D4 0023
 	cmp      r1, #0                   ; 0223C9D6 0029
-	ble      Thunk_0223C9F2           ; 0223C9D8 0bdd
-
-
-Sub_0223C9DA::
-; General logic (not yet identified)
-; thumb at 0x0223C9DA, 0xC bytes
-; calls: Thunk_0223C9E6, Sub_0223C9EC
-; called from 1 known site(s)
-	.thumb
+	ble      .loc_0223C9F2            ; 0223C9D8 0bdd
+.loc_0223C9DA:
 	ldrb     r2, [r0]                 ; 0223C9DA 0278
 	adds     r0, r0, #1               ; 0223C9DC 401c
 	cmp      r2, #0x20                ; 0223C9DE 202a
-	blo      Thunk_0223C9E6           ; 0223C9E0 01d3
+	blo      .loc_0223C9E6            ; 0223C9E0 01d3
 	cmp      r2, #0x7f                ; 0223C9E2 7f2a
-	bls      Sub_0223C9EC             ; 0223C9E4 02d9
-
-
-Thunk_0223C9E6::
-; Thunk/veneer: forwards control to another routine
-; thumb at 0x0223C9E6, 0x6 bytes
-; called from 1 known site(s)
-	.thumb
+	bls      .loc_0223C9EC            ; 0223C9E4 02d9
+.loc_0223C9E6:
 	movs     r0, #0                   ; 0223C9E6 0020
 	mvns     r0, r0                   ; 0223C9E8 c043
 	bx       lr                       ; 0223C9EA 7047
-
-
-Sub_0223C9EC::
-; General logic (not yet identified)
-; thumb at 0x0223C9EC, 0x6 bytes
-; calls: Sub_0223C9DA
-; called from 1 known site(s)
-	.thumb
+.loc_0223C9EC:
 	adds     r3, r3, #1               ; 0223C9EC 5b1c
 	cmp      r3, r1                   ; 0223C9EE 8b42
-	blt      Sub_0223C9DA             ; 0223C9F0 f3db
-
-
-Thunk_0223C9F2::
-; Thunk/veneer: forwards control to another routine
-; thumb at 0x0223C9F2, 0x6 bytes
-; called from 1 known site(s)
-	.thumb
+	blt      .loc_0223C9DA            ; 0223C9F0 f3db
+.loc_0223C9F2:
 	movs     r0, #0                   ; 0223C9F2 0020
 	bx       lr                       ; 0223C9F4 7047
 	.hword   0x0000              ; 0223C9F6
 
 
-Sub_0223C9F8::
-; General logic (not yet identified)
-; thumb at 0x0223C9F8, 0x20 bytes
-; calls: Sub_0223CA18
-; called from 3 known site(s)
+WifiAoss_0223C9F8::
+; References strings: "ESSID-AOSS"
+; Contains a loop
+; thumb at 0x0223C9F8, 0x7C bytes
+; calls: Strlen_0223DDB4, WifiSub_0223DC60
+; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223C9F8 f8b5
 	sub      sp, #8                   ; 0223C9FA 82b0
@@ -1905,31 +1802,17 @@ Sub_0223C9F8::
 	pop      {r3, r4, r5, r6, r7, pc} ; 0223CA0E f8bd
 .loc_0223CA10:
 	cmp      r0, #0x40                ; 0223CA10 4028
-	bls      Sub_0223CA18             ; 0223CA12 01d9
+	bls      .loc_0223CA18            ; 0223CA12 01d9
 	movs     r0, #0x40                ; 0223CA14 4020
 	str      r0, [sp]                 ; 0223CA16 0090
-
-
-Sub_0223CA18::
-; General logic (not yet identified)
-; thumb at 0x0223CA18, 0xC bytes
-; calls: Sub_0223CA5A
-; called from 1 known site(s)
-	.thumb
+.loc_0223CA18:
 	ldr      r0, [sp]                 ; 0223CA18 0098
 	movs     r7, #0                   ; 0223CA1A 0027
 	cmp      r0, #0                   ; 0223CA1C 0028
-	ble      Sub_0223CA5A             ; 0223CA1E 1cdd
+	ble      .loc_0223CA5A            ; 0223CA1E 1cdd
 	adds     r6, r5, #0               ; 0223CA20 2e1c
 	adds     r6, #8                   ; 0223CA22 0836
-
-
-WifiAoss_0223CA24::
-; References strings: "ESSID-AOSS"
-; thumb at 0x0223CA24, 0x36 bytes
-; calls: Strlen_0223DDB4, Sub_0223DC60, WifiAoss_0223CA24
-; called from 1 known site(s)
-	.thumb
+.loc_0223CA24:
 	ldr      r1, [r5, #0x54]          ; 0223CA24 696d
 	movs     r0, #1                   ; 0223CA26 0120
 	tst      r0, r1                   ; 0223CA28 0842
@@ -1947,7 +1830,7 @@ WifiAoss_0223CA24::
 	; string "ESSID-AOSS"
 	ldr      r1, [pc, #0x2c]          ; 0223CA40 0b49
 	adds     r0, r6, #0               ; 0223CA42 301c
-	bl       Sub_0223DC60             ; 0223CA44 01f00cf9
+	bl       WifiSub_0223DC60         ; 0223CA44 01f00cf9
 	cmp      r0, #0                   ; 0223CA48 0028
 	bne      .loc_0223CA4E            ; 0223CA4A 00d1
 	adds     r4, r4, #1               ; 0223CA4C 641c
@@ -1957,26 +1840,13 @@ WifiAoss_0223CA24::
 	adds     r5, #0x54                ; 0223CA52 5435
 	adds     r6, #0x54                ; 0223CA54 5436
 	cmp      r7, r0                   ; 0223CA56 8742
-	blt      WifiAoss_0223CA24        ; 0223CA58 e4db
-
-
-Sub_0223CA5A::
-; General logic (not yet identified)
-; thumb at 0x0223CA5A, 0x8 bytes
-; calls: Sub_0223CA62
-; called from 1 known site(s)
-	.thumb
+	blt      .loc_0223CA24            ; 0223CA58 e4db
+.loc_0223CA5A:
 	cmp      r4, #1                   ; 0223CA5A 012c
-	ble      Sub_0223CA62             ; 0223CA5C 01dd
+	ble      .loc_0223CA62            ; 0223CA5C 01dd
 	movs     r0, #4                   ; 0223CA5E 0420
 	str      r0, [sp, #4]             ; 0223CA60 0190
-
-
-Sub_0223CA62::
-; Leaf function (calls nothing)
-; thumb at 0x0223CA62, 0x12 bytes
-; called from 1 known site(s)
-	.thumb
+.loc_0223CA62:
 	cmp      r4, #0                   ; 0223CA62 002c
 	bne      .loc_0223CA6A            ; 0223CA64 01d1
 	movs     r0, #5                   ; 0223CA66 0520
@@ -1991,8 +1861,8 @@ Sub_0223CA62::
 
 WifiAoss_0223CA74::
 ; References strings: "ESSID-AOSS" | "MELCO"
-; thumb at 0x0223CA74, 0x2E bytes
-; calls: Strlen_0223DDB4, Sub_0223DC80, WifiAoss_0223CAA2
+; thumb at 0x0223CA74, 0x44 bytes
+; calls: Strlen_0223DDB4, Sub_0223DC80
 ; called from 1 known site(s)
 	.thumb
 	push     {r4, lr}                 ; 0223CA74 10b5
@@ -2014,18 +1884,11 @@ WifiAoss_0223CA74::
 	adds     r2, r0, #0               ; 0223CA94 021c
 	str      r0, [r4, #0x28]          ; 0223CA96 a062
 	cmp      r2, #0xd                 ; 0223CA98 0d2a
-	bls      WifiAoss_0223CAA2        ; 0223CA9A 02d9
+	bls      .loc_0223CAA2            ; 0223CA9A 02d9
 	movs     r0, #0                   ; 0223CA9C 0020
 	mvns     r0, r0                   ; 0223CA9E c043
 	pop      {r4, pc}                 ; 0223CAA0 10bd
-
-
-WifiAoss_0223CAA2::
-; References strings: "MELCO"
-; thumb at 0x0223CAA2, 0x16 bytes
-; calls: Sub_0223DC80
-; called from 1 known site(s)
-	.thumb
+.loc_0223CAA2:
 	adds     r4, #0x2c                ; 0223CAA2 2c34
 	; string "MELCO"
 	ldr      r1, [pc, #0xc]           ; 0223CAA4 0349
@@ -2040,9 +1903,9 @@ WifiAoss_0223CAA2::
 
 
 Sub_0223CAB8::
-; General logic (not yet identified)
-; thumb at 0x0223CAB8, 0xE bytes
-; calls: Sub_0223CAE6
+; Contains a loop
+; thumb at 0x0223CAB8, 0x30 bytes
+; calls: Sub_0223DC80, Sub_0223DDC8, Sub_0223DD5C
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223CAB8 f8b5
@@ -2051,15 +1914,8 @@ Sub_0223CAB8::
 	adds     r7, r2, #0               ; 0223CABE 171c
 	movs     r4, #0                   ; 0223CAC0 0024
 	cmp      r6, #0                   ; 0223CAC2 002e
-	ble      Sub_0223CAE6             ; 0223CAC4 0fdd
-
-
-Sub_0223CAC6::
-; General logic (not yet identified)
-; thumb at 0x0223CAC6, 0x20 bytes
-; calls: Sub_0223DC80, Sub_0223DDC8, Sub_0223DD5C, Sub_0223CAC6
-; called from 1 known site(s)
-	.thumb
+	ble      .loc_0223CAE6            ; 0223CAC4 0fdd
+.loc_0223CAC6:
 	adds     r0, r5, #0               ; 0223CAC6 281c
 	adds     r1, r7, #0               ; 0223CAC8 391c
 	movs     r2, #6                   ; 0223CACA 0622
@@ -2072,14 +1928,8 @@ Sub_0223CAC6::
 	adds     r4, r4, #1               ; 0223CADE 641c
 	adds     r5, #8                   ; 0223CAE0 0835
 	cmp      r4, r6                   ; 0223CAE2 b442
-	blt      Sub_0223CAC6             ; 0223CAE4 efdb
-
-
-Sub_0223CAE6::
-; General logic (not yet identified)
-; thumb at 0x0223CAE6, 0x2 bytes
-; called from 1 known site(s)
-	.thumb
+	blt      .loc_0223CAC6            ; 0223CAE4 efdb
+.loc_0223CAE6:
 	pop      {r3, r4, r5, r6, r7, pc} ; 0223CAE6 f8bd
 
 
@@ -2087,7 +1937,7 @@ Sub_0223CAE8::
 ; General logic (not yet identified)
 ; thumb at 0x0223CAE8, 0x2C bytes
 ; calls: Sub_0223E418
-; called from 5 known site(s)
+; called from 3 known site(s)
 	.thumb
 	push     {r3, lr}                 ; 0223CAE8 08b5
 	movs     r1, #0                   ; 0223CAEA 0021
@@ -2117,8 +1967,8 @@ Sub_0223CAE8::
 
 Sub_0223CB14::
 ; General logic (not yet identified)
-; thumb at 0x0223CB14, 0x48 bytes
-; calls: Bswap16, WifiAoss_0223CE0C, Sub_0223CB5C
+; thumb at 0x0223CB14, 0xA0 bytes
+; calls: Bswap16, WifiAoss_0223CE0C, Sub_0223CBB4, Sub_0223CC90, Sub_0223CD68
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223CB14 f8b5
@@ -2151,20 +2001,13 @@ Sub_0223CB14::
 	adds     r0, #0xc                 ; 0223CB48 0c30
 	bl       WifiAoss_0223CE0C        ; 0223CB4A 00f05ff9
 	cmp      r0, #0                   ; 0223CB4E 0028
-	ble      Sub_0223CB5C             ; 0223CB50 04dd
+	ble      .loc_0223CB5C            ; 0223CB50 04dd
 	ldr      r0, [r4]                 ; 0223CB52 2068
 	adds     r0, r0, #1               ; 0223CB54 401c
 	str      r0, [r4]                 ; 0223CB56 2060
 	adds     r0, r5, #0               ; 0223CB58 281c
 	pop      {r3, r4, r5, r6, r7, pc} ; 0223CB5A f8bd
-
-
-Sub_0223CB5C::
-; General logic (not yet identified)
-; thumb at 0x0223CB5C, 0x58 bytes
-; calls: Bswap16, Sub_0223CBB4, Sub_0223CC90, Sub_0223CD68
-; called from 1 known site(s)
-	.thumb
+.loc_0223CB5C:
 	ldrh     r0, [r7, #6]             ; 0223CB5C f888
 	bl       Bswap16                  ; 0223CB5E 01f01df9
 	ldr      r1, [pc, #0x44]          ; 0223CB62 1149
@@ -2645,8 +2488,9 @@ WifiAoss_0223CE0C::
 
 
 WifiSub_0223CF00::
-; Leaf function (calls nothing)
-; thumb at 0x0223CF00, 0xA bytes
+; Contains a loop
+; thumb at 0x0223CF00, 0x44 bytes
+; calls: WifiSub_0223DC60
 ; called from 1 known site(s)
 	.thumb
 	push     {r4, r5, r6, lr}         ; 0223CF00 70b5
@@ -2654,14 +2498,7 @@ WifiSub_0223CF00::
 	ldr      r6, [pc, #0x38]          ; 0223CF04 0e4e
 	adds     r5, r4, #0               ; 0223CF06 251c
 	adds     r3, r4, #0               ; 0223CF08 231c
-
-
-Sub_0223CF0A::
-; General logic (not yet identified)
-; thumb at 0x0223CF0A, 0x3A bytes
-; calls: Sub_0223CF0A, Sub_0223DC60
-; called from 1 known site(s)
-	.thumb
+.loc_0223CF0A:
 	ldrb     r2, [r6]                 ; 0223CF0A 3278
 	cmp      r2, #0                   ; 0223CF0C 002a
 	beq      .loc_0223CF14            ; 0223CF0E 01d0
@@ -2671,13 +2508,13 @@ Sub_0223CF0A::
 	adds     r3, r3, #1               ; 0223CF14 5b1c
 	adds     r6, r6, #1               ; 0223CF16 761c
 	cmp      r3, #6                   ; 0223CF18 062b
-	blt      Sub_0223CF0A             ; 0223CF1A f6db
+	blt      .loc_0223CF0A            ; 0223CF1A f6db
 .loc_0223CF1C:
 	cmp      r5, #0                   ; 0223CF1C 002d
 	beq      .loc_0223CF30            ; 0223CF1E 07d0
 	ldr      r0, [pc, #0x1c]          ; 0223CF20 0748
 	movs     r2, #6                   ; 0223CF22 0622
-	bl       Sub_0223DC60             ; 0223CF24 00f09cfe
+	bl       WifiSub_0223DC60         ; 0223CF24 00f09cfe
 	cmp      r0, #0                   ; 0223CF28 0028
 	beq      .loc_0223CF3A            ; 0223CF2A 06d0
 	movs     r4, #1                   ; 0223CF2C 0124
@@ -2698,7 +2535,7 @@ Sub_0223CF0A::
 WifiAoss_0223CF44::
 ; References strings: "MELCO"
 ; thumb at 0x0223CF44, 0x4C bytes
-; calls: Strlen_0223DDB4, WifiSub_0223DAB8, Sub_0223DC60, Bswap16
+; calls: Strlen_0223DDB4, WifiSub_0223DAB8, WifiSub_0223DC60, Bswap16
 ; called from 3 known site(s)
 	.thumb
 	push     {r4, r5, r6, lr}         ; 0223CF44 70b5
@@ -2717,7 +2554,7 @@ WifiAoss_0223CF44::
 	adds     r0, r6, #0               ; 0223CF5E 301c
 	adds     r1, r5, #0               ; 0223CF60 291c
 	movs     r2, #6                   ; 0223CF62 0622
-	bl       Sub_0223DC60             ; 0223CF64 00f07cfe
+	bl       WifiSub_0223DC60         ; 0223CF64 00f07cfe
 	cmp      r0, #0                   ; 0223CF68 0028
 	beq      .loc_0223CF70            ; 0223CF6A 01d0
 	subs     r4, r4, #1               ; 0223CF6C 641e
@@ -2741,9 +2578,9 @@ WifiAoss_0223CF44::
 
 
 Sub_0223CF90::
-; General logic (not yet identified)
-; thumb at 0x0223CF90, 0xE0 bytes
-; calls: Sub_0223DC90, Bswap16
+; Contains a loop
+; thumb at 0x0223CF90, 0xBC bytes
+; calls: Sub_0223DC90, Bswap16, Sub_0223DC80, Memcpy_0223D04C, Sub_0223DD74
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223CF90 f8b5
@@ -2757,6 +2594,7 @@ Sub_0223CF90::
 	adds     r7, r5, #0               ; 0223CFA2 2f1c
 	adds     r4, r6, #0               ; 0223CFA4 341c
 	adds     r7, #0x80                ; 0223CFA6 8037
+.loc_0223CFA8:
 	ldrh     r0, [r4, #2]             ; 0223CFA8 6088
 	bl       Bswap16                  ; 0223CFAA 00f0f7fe
 	adds     r2, r0, #0               ; 0223CFAE 021c
@@ -2778,54 +2616,99 @@ Sub_0223CF90::
 	.word    0x0016000C          ; 0223CFCC
 	.word    0x002E0020          ; 0223CFD0
 	.word    0x003E002E          ; 0223CFD4
-	.word    0x1C280050          ; 0223CFD8
-	.word    0xF0001DA1          ; 0223CFDC
-	.word    0xE028FE4F          ; 0223CFE0
-	.word    0x1DA11C38          ; 0223CFE4
-	.word    0xFE4AF000          ; 0223CFE8
-	.word    0x2001E023          ; 0223CFEC
-	.word    0x18280200          ; 0223CFF0
-	.word    0xF0001DA1          ; 0223CFF4
-	.word    0xE01CFE43          ; 0223CFF8
-	.word    0xF00079A0          ; 0223CFFC
-	.word    0x2800FECD          ; 0223D000
-	.word    0x2001DC17          ; 0223D004
-	.word    0xBDF843C0          ; 0223D008
-	.word    0x1C111DA0          ; 0223D00C
-	.word    0xF81CF000          ; 0223D010
-	.word    0xFEAEF000          ; 0223D014
-	.word    0x6348490B          ; 0223D018
-	.word    0x1DA0E00B          ; 0223D01C
-	.word    0xF0001C11          ; 0223D020
-	.word    0xF000F813          ; 0223D024
-	.word    0x4907FEA5          ; 0223D028
-	.word    0xE0026388          ; 0223D02C
+	.hword   0x0050              ; 0223CFD8
+.loc_0223CFDA:
+	adds     r0, r5, #0               ; 0223CFDA 281c
+	adds     r1, r4, #6               ; 0223CFDC a11d
+	bl       Sub_0223DC80             ; 0223CFDE 00f04ffe
+	b        .loc_0223D036            ; 0223CFE2 28e0
+.loc_0223CFE4:
+	adds     r0, r7, #0               ; 0223CFE4 381c
+	adds     r1, r4, #6               ; 0223CFE6 a11d
+	bl       Sub_0223DC80             ; 0223CFE8 00f04afe
+	b        .loc_0223D036            ; 0223CFEC 23e0
+.loc_0223CFEE:
+	movs     r0, #1                   ; 0223CFEE 0120
+	lsls     r0, r0, #8               ; 0223CFF0 0002
+	adds     r0, r5, r0               ; 0223CFF2 2818
+	adds     r1, r4, #6               ; 0223CFF4 a11d
+	bl       Sub_0223DC80             ; 0223CFF6 00f043fe
+	b        .loc_0223D036            ; 0223CFFA 1ce0
+.loc_0223CFFC:
+	ldrb     r0, [r4, #6]             ; 0223CFFC a079
+	bl       Bswap16                  ; 0223CFFE 00f0cdfe
+	cmp      r0, #0                   ; 0223D002 0028
+	bgt      .loc_0223D036            ; 0223D004 17dc
+	movs     r0, #1                   ; 0223D006 0120
+	mvns     r0, r0                   ; 0223D008 c043
+	pop      {r3, r4, r5, r6, r7, pc} ; 0223D00A f8bd
+.loc_0223D00C:
+	adds     r0, r4, #6               ; 0223D00C a01d
+	adds     r1, r2, #0               ; 0223D00E 111c
+	bl       Memcpy_0223D04C          ; 0223D010 00f01cf8
+	bl       Sub_0223DD74             ; 0223D014 00f0aefe
+	ldr      r1, [pc, #0x2c]          ; 0223D018 0b49
+	str      r0, [r1, #0x34]          ; 0223D01A 4863
+	b        .loc_0223D036            ; 0223D01C 0be0
+.loc_0223D01E:
+	adds     r0, r4, #6               ; 0223D01E a01d
+	adds     r1, r2, #0               ; 0223D020 111c
+	bl       Memcpy_0223D04C          ; 0223D022 00f013f8
+	bl       Sub_0223DD74             ; 0223D026 00f0a5fe
+	ldr      r1, [pc, #0x1c]          ; 0223D02A 0749
+	str      r0, [r1, #0x38]          ; 0223D02C 8863
+	b        .loc_0223D036            ; 0223D02E 02e0
 .loc_0223D030:
 	movs     r0, #0                   ; 0223D030 0020
 	mvns     r0, r0                   ; 0223D032 c043
 	pop      {r3, r4, r5, r6, r7, pc} ; 0223D034 f8bd
-	.hword   0x88A0              ; 0223D036
-	.word    0xD0032800          ; 0223D038
-	.word    0xFEAEF000          ; 0223D03C
-	.word    0xE7B11834          ; 0223D040
-	.word    0xBDF82000          ; 0223D044
+.loc_0223D036:
+	ldrh     r0, [r4, #4]             ; 0223D036 a088
+	cmp      r0, #0                   ; 0223D038 0028
+	beq      .loc_0223D044            ; 0223D03A 03d0
+	bl       Bswap16                  ; 0223D03C 00f0aefe
+	adds     r4, r6, r0               ; 0223D040 3418
+	b        .loc_0223CFA8            ; 0223D042 b1e7
+.loc_0223D044:
+	movs     r0, #0                   ; 0223D044 0020
+	pop      {r3, r4, r5, r6, r7, pc} ; 0223D046 f8bd
 	.word    0x02261A40          ; 0223D048
-	.word    0x2300B430          ; 0223D04C
-	.word    0x18851E4A          ; 0223D050
-	.word    0x29001C1C          ; 0223D054
-	.word    0x7828DD06          ; 0223D058
-	.word    0x1C64021A          ; 0223D05C
-	.word    0x18131E6D          ; 0223D060
-	.word    0xDBF8428C          ; 0223D064
-	.word    0xBC301C18          ; 0223D068
-	.word    0x00004770          ; 0223D06C
+
+
+Memcpy_0223D04C::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
+; Leaf function (calls nothing)
+; Contains a loop
+; thumb at 0x0223D04C, 0x24 bytes, class: memcpy
+; called from 1 known site(s)
+	.thumb
+	push     {r4, r5}                 ; 0223D04C 30b4
+	movs     r3, #0                   ; 0223D04E 0023
+	subs     r2, r1, #1               ; 0223D050 4a1e
+	adds     r5, r0, r2               ; 0223D052 8518
+	adds     r4, r3, #0               ; 0223D054 1c1c
+	cmp      r1, #0                   ; 0223D056 0029
+	ble      .loc_0223D068            ; 0223D058 06dd
+.loc_0223D05A:
+	ldrb     r0, [r5]                 ; 0223D05A 2878
+	lsls     r2, r3, #8               ; 0223D05C 1a02
+	adds     r4, r4, #1               ; 0223D05E 641c
+	subs     r5, r5, #1               ; 0223D060 6d1e
+	adds     r3, r2, r0               ; 0223D062 1318
+	cmp      r4, r1                   ; 0223D064 8c42
+	blt      .loc_0223D05A            ; 0223D066 f8db
+.loc_0223D068:
+	adds     r0, r3, #0               ; 0223D068 181c
+	pop      {r4, r5}                 ; 0223D06A 30bc
+	bx       lr                       ; 0223D06C 7047
+	.hword   0x0000              ; 0223D06E
 
 
 Sub_0223D070::
-; General logic (not yet identified)
-; thumb at 0x0223D070, 0x9C bytes
-; calls: Bswap16, Sub_0223D10C
-; called from 0 known site(s)
+; Contains a loop
+; thumb at 0x0223D070, 0x154 bytes
+; calls: Bswap16, Sub_0223DC80
+; called from 1 known site(s)
 	.thumb
 	push     {r4, r5, r6, r7, lr}     ; 0223D070 f0b5
 	sub      sp, #0x14                ; 0223D072 85b0
@@ -2862,7 +2745,7 @@ Sub_0223D070::
 	bgt      .loc_0223D0D0            ; 0223D0B0 0edc
 	adds     r1, r0, #0               ; 0223D0B2 011c
 	subs     r1, #0x10                ; 0223D0B4 1039
-	bmi      Sub_0223D10C             ; 0223D0B6 29d4
+	bmi      .loc_0223D10C            ; 0223D0B6 29d4
 	adds     r1, r1, r1               ; 0223D0B8 4918
 	add      r1, pc                   ; 0223D0BA 7944
 	ldrh     r1, [r1, #6]             ; 0223D0BC c988
@@ -2875,43 +2758,40 @@ Sub_0223D070::
 .loc_0223D0D0:
 	cmp      r0, #0x20                ; 0223D0D0 2028
 	beq      .loc_0223D0F4            ; 0223D0D2 0fd0
-	b        Sub_0223D10C             ; 0223D0D4 1ae0
+	b        .loc_0223D10C            ; 0223D0D4 1ae0
 .loc_0223D0D6:
 	cmp      r0, #0x23                ; 0223D0D6 2328
 	bgt      .loc_0223D0E2            ; 0223D0D8 03dc
 	bge      .loc_0223D0F4            ; 0223D0DA 0bda
 	cmp      r0, #0x22                ; 0223D0DC 2228
 	beq      .loc_0223D0F4            ; 0223D0DE 09d0
-	b        Sub_0223D10C             ; 0223D0E0 14e0
+	b        .loc_0223D10C            ; 0223D0E0 14e0
 .loc_0223D0E2:
 	cmp      r0, #0x25                ; 0223D0E2 2528
 	beq      .loc_0223D100            ; 0223D0E4 0cd0
-	b        Sub_0223D10C             ; 0223D0E6 11e0
-	.word    0xD90F2C05          ; 0223D0E8
-	.word    0xB0052000          ; 0223D0EC
-	.word    0xBDF043C0          ; 0223D0F0
+	b        .loc_0223D10C            ; 0223D0E6 11e0
+.loc_0223D0E8:
+	cmp      r4, #5                   ; 0223D0E8 052c
+	bls      .loc_0223D10C            ; 0223D0EA 0fd9
+	movs     r0, #0                   ; 0223D0EC 0020
+	add      sp, #0x14                ; 0223D0EE 05b0
+	mvns     r0, r0                   ; 0223D0F0 c043
+	pop      {r4, r5, r6, r7, pc}     ; 0223D0F2 f0bd
 .loc_0223D0F4:
 	cmp      r4, #0xd                 ; 0223D0F4 0d2c
-	bls      Sub_0223D10C             ; 0223D0F6 09d9
+	bls      .loc_0223D10C            ; 0223D0F6 09d9
 	movs     r0, #0                   ; 0223D0F8 0020
 	add      sp, #0x14                ; 0223D0FA 05b0
 	mvns     r0, r0                   ; 0223D0FC c043
 	pop      {r4, r5, r6, r7, pc}     ; 0223D0FE f0bd
 .loc_0223D100:
 	cmp      r4, #0x21                ; 0223D100 212c
-	bls      Sub_0223D10C             ; 0223D102 03d9
+	bls      .loc_0223D10C            ; 0223D102 03d9
 	movs     r0, #0                   ; 0223D104 0020
 	add      sp, #0x14                ; 0223D106 05b0
 	mvns     r0, r0                   ; 0223D108 c043
 	pop      {r4, r5, r6, r7, pc}     ; 0223D10A f0bd
-
-
-Sub_0223D10C::
-; General logic (not yet identified)
-; thumb at 0x0223D10C, 0xB8 bytes
-; calls: Sub_0223DC80, Bswap16
-; called from 1 known site(s)
-	.thumb
+.loc_0223D10C:
 	cmp      r0, #0x21                ; 0223D10C 2128
 	bgt      .loc_0223D13A            ; 0223D10E 14dc
 	bge      .loc_0223D15A            ; 0223D110 23da
@@ -3010,10 +2890,10 @@ Sub_0223D10C::
 
 
 Sub_0223D1C4::
-; General logic (not yet identified)
-; thumb at 0x0223D1C4, 0x52 bytes
-; calls: Bswap16, Sub_0223D216
-; called from 0 known site(s)
+; Contains a loop
+; thumb at 0x0223D1C4, 0xB8 bytes
+; calls: Bswap16, Sub_0223DC80
+; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223D1C4 f8b5
 	sub      sp, #8                   ; 0223D1C6 82b0
@@ -3036,38 +2916,31 @@ Sub_0223D1C4::
 	bge      .loc_0223D20A            ; 0223D1E8 0fda
 	cmp      r0, #0x30                ; 0223D1EA 3028
 	beq      .loc_0223D1FE            ; 0223D1EC 07d0
-	b        Sub_0223D216             ; 0223D1EE 12e0
+	b        .loc_0223D216            ; 0223D1EE 12e0
 .loc_0223D1F0:
 	cmp      r0, #0x40                ; 0223D1F0 4028
 	bgt      .loc_0223D1F8            ; 0223D1F2 01dc
 	beq      .loc_0223D1FE            ; 0223D1F4 03d0
-	b        Sub_0223D216             ; 0223D1F6 0ee0
+	b        .loc_0223D216            ; 0223D1F6 0ee0
 .loc_0223D1F8:
 	cmp      r0, #0x45                ; 0223D1F8 4528
 	beq      .loc_0223D20A            ; 0223D1FA 06d0
-	b        Sub_0223D216             ; 0223D1FC 0be0
+	b        .loc_0223D216            ; 0223D1FC 0be0
 .loc_0223D1FE:
 	cmp      r5, #0x40                ; 0223D1FE 402d
-	bls      Sub_0223D216             ; 0223D200 09d9
+	bls      .loc_0223D216            ; 0223D200 09d9
 	movs     r0, #0                   ; 0223D202 0020
 	add      sp, #8                   ; 0223D204 02b0
 	mvns     r0, r0                   ; 0223D206 c043
 	pop      {r3, r4, r5, r6, r7, pc} ; 0223D208 f8bd
 .loc_0223D20A:
 	cmp      r5, #0x21                ; 0223D20A 212d
-	bls      Sub_0223D216             ; 0223D20C 03d9
+	bls      .loc_0223D216            ; 0223D20C 03d9
 	movs     r0, #0                   ; 0223D20E 0020
 	add      sp, #8                   ; 0223D210 02b0
 	mvns     r0, r0                   ; 0223D212 c043
 	pop      {r3, r4, r5, r6, r7, pc} ; 0223D214 f8bd
-
-
-Sub_0223D216::
-; General logic (not yet identified)
-; thumb at 0x0223D216, 0x66 bytes
-; calls: Sub_0223DC80, Bswap16
-; called from 1 known site(s)
-	.thumb
+.loc_0223D216:
 	cmp      r0, #0x35                ; 0223D216 3528
 	bgt      .loc_0223D222            ; 0223D218 03dc
 	bge      .loc_0223D23E            ; 0223D21A 10da
@@ -3130,7 +3003,7 @@ Sub_0223D27C::
 ; General logic (not yet identified)
 ; thumb at 0x0223D27C, 0x30 bytes
 ; calls: Bswap16, Sub_0223DC80
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, lr}         ; 0223D27C 38b5
 	adds     r4, r0, #6               ; 0223D27E 841d
@@ -3162,7 +3035,7 @@ Sub_0223D2AC::
 ; Uses multiply instructions
 ; Contains a loop
 ; thumb at 0x0223D2AC, 0x110 bytes
-; calls: Bswap16
+; calls: Bswap16, Sub_0223D070, Sub_0223D1C4, Sub_0223D27C
 ; called from 1 known site(s)
 	.thumb
 	push     {r4, r5, r6, r7, lr}     ; 0223D2AC f0b5
@@ -3235,30 +3108,51 @@ Sub_0223D2AC::
 	.word    0x00460034          ; 0223D330
 	.word    0x00660066          ; 0223D334
 	.word    0x00580066          ; 0223D338
-	.word    0x1C209904          ; 0223D33C
-	.word    0xFE96F7FF          ; 0223D340
-	.word    0x430D2101          ; 0223D344
-	.word    0x214EE023          ; 0223D348
-	.word    0x1C200089          ; 0223D34C
-	.word    0xF7FF1871          ; 0223D350
-	.word    0x2102FE8D          ; 0223D354
-	.word    0xE01A430D          ; 0223D358
-	.word    0x0089219A          ; 0223D35C
-	.word    0x18711C20          ; 0223D360
-	.word    0xFF2EF7FF          ; 0223D364
-	.word    0x430D2104          ; 0223D368
-	.word    0x21B6E011          ; 0223D36C
-	.word    0x1C200089          ; 0223D370
-	.word    0xF7FF1871          ; 0223D374
-	.word    0x2108FF25          ; 0223D378
-	.word    0xE008430D          ; 0223D37C
-	.word    0x99039A02          ; 0223D380
-	.word    0x18511C20          ; 0223D384
-	.word    0xFF78F7FF          ; 0223D388
-	.hword   0xE001              ; 0223D38C
+.loc_0223D33C:
+	ldr      r1, [sp, #0x10]          ; 0223D33C 0499
+	adds     r0, r4, #0               ; 0223D33E 201c
+	bl       Sub_0223D070             ; 0223D340 fff796fe
+	movs     r1, #1                   ; 0223D344 0121
+	orrs     r5, r1                   ; 0223D346 0d43
+	b        .loc_0223D392            ; 0223D348 23e0
+.loc_0223D34A:
+	movs     r1, #0x4e                ; 0223D34A 4e21
+	lsls     r1, r1, #2               ; 0223D34C 8900
+	adds     r0, r4, #0               ; 0223D34E 201c
+	adds     r1, r6, r1               ; 0223D350 7118
+	bl       Sub_0223D070             ; 0223D352 fff78dfe
+	movs     r1, #2                   ; 0223D356 0221
+	orrs     r5, r1                   ; 0223D358 0d43
+	b        .loc_0223D392            ; 0223D35A 1ae0
+.loc_0223D35C:
+	movs     r1, #0x9a                ; 0223D35C 9a21
+	lsls     r1, r1, #2               ; 0223D35E 8900
+	adds     r0, r4, #0               ; 0223D360 201c
+	adds     r1, r6, r1               ; 0223D362 7118
+	bl       Sub_0223D1C4             ; 0223D364 fff72eff
+	movs     r1, #4                   ; 0223D368 0421
+	orrs     r5, r1                   ; 0223D36A 0d43
+	b        .loc_0223D392            ; 0223D36C 11e0
+.loc_0223D36E:
+	movs     r1, #0xb6                ; 0223D36E b621
+	lsls     r1, r1, #2               ; 0223D370 8900
+	adds     r0, r4, #0               ; 0223D372 201c
+	adds     r1, r6, r1               ; 0223D374 7118
+	bl       Sub_0223D1C4             ; 0223D376 fff725ff
+	movs     r1, #8                   ; 0223D37A 0821
+	orrs     r5, r1                   ; 0223D37C 0d43
+	b        .loc_0223D392            ; 0223D37E 08e0
+.loc_0223D380:
+	ldr      r2, [sp, #8]             ; 0223D380 029a
+	ldr      r1, [sp, #0xc]           ; 0223D382 0399
+	adds     r0, r4, #0               ; 0223D384 201c
+	adds     r1, r2, r1               ; 0223D386 5118
+	bl       Sub_0223D27C             ; 0223D388 fff778ff
+	b        .loc_0223D392            ; 0223D38C 01e0
 .loc_0223D38E:
 	movs     r0, #2                   ; 0223D38E 0220
 	mvns     r0, r0                   ; 0223D390 c043
+.loc_0223D392:
 	cmp      r0, #0                   ; 0223D392 0028
 	bne      .loc_0223D3B0            ; 0223D394 0cd1
 	ldrh     r0, [r4, #2]             ; 0223D396 6088
@@ -4011,7 +3905,8 @@ WifiSub_0223D8C8::
 
 WifiSub_0223D950::
 ; Leaf function (calls nothing)
-; thumb at 0x0223D950, 0x1E bytes
+; Contains a loop
+; thumb at 0x0223D950, 0x64 bytes
 ; called from 2 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223D950 f8b5
@@ -4029,34 +3924,20 @@ WifiSub_0223D950::
 	str      r3, [sp, #0xc]           ; 0223D968 0393
 	adds     r1, r3, #0               ; 0223D96A 191c
 	beq      .loc_0223D978            ; 0223D96C 04d0
-
-
-Sub_0223D96E::
-; General logic (not yet identified)
-; thumb at 0x0223D96E, 0x16 bytes
-; calls: Sub_0223D96E, Sub_0223D9AE
-; called from 1 known site(s)
-	.thumb
+.loc_0223D96E:
 	ldr      r1, [sp, #0xc]           ; 0223D96E 0399
 	strb     r0, [r4, r0]             ; 0223D970 2054
 	adds     r0, r0, #1               ; 0223D972 401c
 	cmp      r0, r1                   ; 0223D974 8842
-	blo      Sub_0223D96E             ; 0223D976 fad3
+	blo      .loc_0223D96E            ; 0223D976 fad3
 .loc_0223D978:
 	ldr      r0, [sp, #0xc]           ; 0223D978 0398
 	movs     r1, #0                   ; 0223D97A 0021
 	adds     r6, r1, #0               ; 0223D97C 0e1c
 	adds     r5, r1, #0               ; 0223D97E 0d1c
 	cmp      r0, #0                   ; 0223D980 0028
-	bls      Sub_0223D9AE             ; 0223D982 14d9
-
-
-Sub_0223D984::
-; General logic (not yet identified)
-; thumb at 0x0223D984, 0x22 bytes
-; calls: Sub_0223D9A6
-; called from 1 known site(s)
-	.thumb
+	bls      .loc_0223D9AE            ; 0223D982 14d9
+.loc_0223D984:
 	ldr      r0, [sp, #4]             ; 0223D984 0198
 	ldrb     r7, [r4, r5]             ; 0223D986 675d
 	ldrb     r0, [r0, r6]             ; 0223D988 805d
@@ -4071,35 +3952,23 @@ Sub_0223D984::
 	strb     r0, [r4, r5]             ; 0223D99C 6055
 	ldr      r0, [sp, #8]             ; 0223D99E 0298
 	cmp      r6, r0                   ; 0223D9A0 8642
-	blo      Sub_0223D9A6             ; 0223D9A2 00d3
+	blo      .loc_0223D9A6            ; 0223D9A2 00d3
 	movs     r6, #0                   ; 0223D9A4 0026
-
-
-Sub_0223D9A6::
-; General logic (not yet identified)
-; thumb at 0x0223D9A6, 0x8 bytes
-; calls: Sub_0223D984
-; called from 1 known site(s)
-	.thumb
+.loc_0223D9A6:
 	ldr      r0, [sp, #0xc]           ; 0223D9A6 0398
 	adds     r5, r5, #1               ; 0223D9A8 6d1c
 	cmp      r5, r0                   ; 0223D9AA 8542
-	blo      Sub_0223D984             ; 0223D9AC ead3
-
-
-Sub_0223D9AE::
-; General logic (not yet identified)
-; thumb at 0x0223D9AE, 0x6 bytes
-; called from 1 known site(s)
-	.thumb
+	blo      .loc_0223D984            ; 0223D9AC ead3
+.loc_0223D9AE:
 	add      sp, #0x10                ; 0223D9AE 04b0
 	pop      {r3, r4, r5, r6, r7, pc} ; 0223D9B0 f8bd
 	.hword   0x0000              ; 0223D9B2
 
 
 WifiSub_0223D9B4::
-; Leaf function (calls nothing)
-; thumb at 0x0223D9B4, 0xE bytes
+; Contains a loop
+; thumb at 0x0223D9B4, 0x2C bytes
+; calls: WifiSub_0223D9E0
 ; called from 2 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223D9B4 f8b5
@@ -4109,16 +3978,9 @@ WifiSub_0223D9B4::
 	adds     r7, r3, #0               ; 0223D9BC 1f1c
 	ldr      r4, [pc, #0x1c]          ; 0223D9BE 074c
 	beq      .loc_0223D9D8            ; 0223D9C0 0ad0
-
-
-Sub_0223D9C2::
-; General logic (not yet identified)
-; thumb at 0x0223D9C2, 0x1E bytes
-; calls: Sub_0223D9E0, Sub_0223D9C2
-; called from 1 known site(s)
-	.thumb
+.loc_0223D9C2:
 	ldr      r0, [sp]                 ; 0223D9C2 0098
-	bl       Sub_0223D9E0             ; 0223D9C4 00f00cf8
+	bl       WifiSub_0223D9E0         ; 0223D9C4 00f00cf8
 	lsls     r0, r0, #0x18            ; 0223D9C8 0006
 	lsrs     r1, r0, #0x18            ; 0223D9CA 010e
 	ldrb     r0, [r6, r4]             ; 0223D9CC 305d
@@ -4126,14 +3988,14 @@ Sub_0223D9C2::
 	strb     r0, [r5, r4]             ; 0223D9D0 2855
 	adds     r4, r4, #1               ; 0223D9D2 641c
 	cmp      r4, r7                   ; 0223D9D4 bc42
-	blo      Sub_0223D9C2             ; 0223D9D6 f4d3
+	blo      .loc_0223D9C2            ; 0223D9D6 f4d3
 .loc_0223D9D8:
 	pop      {r3, r4, r5, r6, r7, pc} ; 0223D9D8 f8bd
 	.hword   0x46C0              ; 0223D9DA
 	.word    0x00000000          ; 0223D9DC
 
 
-Sub_0223D9E0::
+WifiSub_0223D9E0::
 ; Leaf function (calls nothing)
 ; thumb at 0x0223D9E0, 0x40 bytes
 ; called from 1 known site(s)
@@ -4196,9 +4058,9 @@ WifiSub_0223DA20::
 
 
 WifiSub_0223DA48::
-; General logic (not yet identified)
-; thumb at 0x0223DA48, 0x1C bytes
-; calls: Sub_0223DA80, Sub_0223DA7A
+; Contains a loop
+; thumb at 0x0223DA48, 0x38 bytes
+; calls: Memcpy_0223DA80
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223DA48 f8b5
@@ -4210,19 +4072,12 @@ WifiSub_0223DA48::
 	bne      .loc_0223DA5E            ; 0223DA54 03d1
 	adds     r0, r3, #0               ; 0223DA56 181c
 	adds     r1, r6, #0               ; 0223DA58 311c
-	bl       Sub_0223DA80             ; 0223DA5A 00f011f8
+	bl       Memcpy_0223DA80          ; 0223DA5A 00f011f8
 .loc_0223DA5E:
 	movs     r1, #0                   ; 0223DA5E 0021
 	cmp      r4, #0                   ; 0223DA60 002c
-	ble      Sub_0223DA7A             ; 0223DA62 0add
-
-
-Sub_0223DA64::
-; General logic (not yet identified)
-; thumb at 0x0223DA64, 0x16 bytes
-; calls: Sub_0223DA64
-; called from 1 known site(s)
-	.thumb
+	ble      .loc_0223DA7A            ; 0223DA62 0add
+.loc_0223DA64:
 	ldrb     r2, [r7, r1]             ; 0223DA64 7a5c
 	lsrs     r0, r5, #8               ; 0223DA66 280a
 	adds     r1, r1, #1               ; 0223DA68 491c
@@ -4233,22 +4088,18 @@ Sub_0223DA64::
 	adds     r5, r0, #0               ; 0223DA72 051c
 	eors     r5, r2                   ; 0223DA74 5540
 	cmp      r1, r4                   ; 0223DA76 a142
-	blt      Sub_0223DA64             ; 0223DA78 f4db
-
-
-Sub_0223DA7A::
-; General logic (not yet identified)
-; thumb at 0x0223DA7A, 0x6 bytes
-; called from 1 known site(s)
-	.thumb
+	blt      .loc_0223DA64            ; 0223DA78 f4db
+.loc_0223DA7A:
 	adds     r0, r5, #0               ; 0223DA7A 281c
 	pop      {r3, r4, r5, r6, r7, pc} ; 0223DA7C f8bd
 	.hword   0x0000              ; 0223DA7E
 
 
-Sub_0223DA80::
+Memcpy_0223DA80::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Leaf function (calls nothing)
-; thumb at 0x0223DA80, 0xC bytes
+; Contains a loop
+; thumb at 0x0223DA80, 0x38 bytes, class: memcpy
 ; called from 1 known site(s)
 	.thumb
 	push     {r4, r5, r6, r7}         ; 0223DA80 f0b4
@@ -4257,23 +4108,10 @@ Sub_0223DA80::
 	ldr      r4, [pc, #0x2c]          ; 0223DA86 0b4c
 	movs     r0, #0                   ; 0223DA88 0020
 	adds     r3, #0xff                ; 0223DA8A ff33
-
-
-Sub_0223DA8C::
-; General logic (not yet identified)
-; thumb at 0x0223DA8C, 0x4 bytes
-; called from 1 known site(s)
-	.thumb
+.loc_0223DA8C:
 	adds     r7, r0, #0               ; 0223DA8C 071c
 	movs     r2, #0                   ; 0223DA8E 0022
-
-
-Sub_0223DA90::
-; General logic (not yet identified)
-; thumb at 0x0223DA90, 0x28 bytes
-; calls: Sub_0223DA90, Sub_0223DA8C
-; called from 1 known site(s)
-	.thumb
+.loc_0223DA90:
 	adds     r6, r7, #0               ; 0223DA90 3e1c
 	tst      r6, r5                   ; 0223DA92 2e42
 	beq      .loc_0223DA9E            ; 0223DA94 03d0
@@ -4286,11 +4124,11 @@ Sub_0223DA90::
 .loc_0223DAA0:
 	adds     r2, r2, #1               ; 0223DAA0 521c
 	cmp      r2, #8                   ; 0223DAA2 082a
-	blt      Sub_0223DA90             ; 0223DAA4 f4db
+	blt      .loc_0223DA90            ; 0223DAA4 f4db
 	adds     r0, r0, #1               ; 0223DAA6 401c
 	stm      r1!, {r7}                ; 0223DAA8 80c1
 	cmp      r0, r3                   ; 0223DAAA 9842
-	blt      Sub_0223DA8C             ; 0223DAAC eedb
+	blt      .loc_0223DA8C            ; 0223DAAC eedb
 	pop      {r4, r5, r6, r7}         ; 0223DAAE f0bc
 	bx       lr                       ; 0223DAB0 7047
 	.hword   0x46C0              ; 0223DAB2
@@ -4298,9 +4136,9 @@ Sub_0223DA90::
 
 
 WifiSub_0223DAB8::
-; General logic (not yet identified)
-; thumb at 0x0223DAB8, 0x3E bytes
-; calls: Sub_0223BC00, Sub_0223BC10
+; Contains a loop
+; thumb at 0x0223DAB8, 0x7C bytes
+; calls: Sub_0223BC00, Sub_0223BC10, WifiSub_0223DB34, WifiSub_0223DB68, WifiSub_0223DB8C
 ; called from 5 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223DAB8 f8b5
@@ -4333,32 +4171,25 @@ WifiSub_0223DAB8::
 	pop      {r3, r4, r5, r6, r7, pc} ; 0223DAF2 f8bd
 .loc_0223DAF4:
 	movs     r4, #0                   ; 0223DAF4 0024
-
-
-Sub_0223DAF6::
-; General logic (not yet identified)
-; thumb at 0x0223DAF6, 0x3E bytes
-; calls: Sub_0223DB34, Sub_0223DB68, Sub_0223DB8C, Sub_0223DAF6, Sub_0223BC10
-; called from 1 known site(s)
-	.thumb
+.loc_0223DAF6:
 	ldr      r0, [sp, #8]             ; 0223DAF6 0298
 	ldr      r3, [sp, #4]             ; 0223DAF8 019b
 	str      r0, [sp]                 ; 0223DAFA 0090
 	adds     r0, r4, #0               ; 0223DAFC 201c
 	adds     r1, r6, #0               ; 0223DAFE 311c
 	adds     r2, r5, #0               ; 0223DB00 2a1c
-	bl       Sub_0223DB34             ; 0223DB02 00f017f8
+	bl       WifiSub_0223DB34         ; 0223DB02 00f017f8
 	adds     r0, r6, #0               ; 0223DB06 301c
 	adds     r1, r7, #0               ; 0223DB08 391c
 	adds     r2, r5, #0               ; 0223DB0A 2a1c
-	bl       Sub_0223DB68             ; 0223DB0C 00f02cf8
+	bl       WifiSub_0223DB68         ; 0223DB0C 00f02cf8
 	ldr      r2, [sp, #0xc]           ; 0223DB10 039a
 	adds     r0, r7, #0               ; 0223DB12 381c
 	adds     r1, r5, #0               ; 0223DB14 291c
-	bl       Sub_0223DB8C             ; 0223DB16 00f039f8
+	bl       WifiSub_0223DB8C         ; 0223DB16 00f039f8
 	adds     r4, r4, #1               ; 0223DB1A 641c
 	cmp      r4, #2                   ; 0223DB1C 022c
-	blt      Sub_0223DAF6             ; 0223DB1E eadb
+	blt      .loc_0223DAF6            ; 0223DB1E eadb
 	adds     r0, r6, #0               ; 0223DB20 301c
 	bl       Sub_0223BC10             ; 0223DB22 fef775f8
 	ldr      r0, [sp, #0xc]           ; 0223DB26 0398
@@ -4369,10 +4200,11 @@ Sub_0223DAF6::
 	.hword   0x0000              ; 0223DB32
 
 
-Sub_0223DB34::
-; General logic (not yet identified)
-; thumb at 0x0223DB34, 0x1A bytes
-; calls: Sub_0223DB66
+WifiSub_0223DB34::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
+; Leaf function (calls nothing)
+; Contains a loop
+; thumb at 0x0223DB34, 0x34 bytes, class: memcpy
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223DB34 f8b5
@@ -4386,15 +4218,8 @@ Sub_0223DB34::
 	blx      MathSdivSoft             ; 0223DB44 e6f510ea
 	movs     r0, #0                   ; 0223DB48 0020
 	cmp      r4, #0                   ; 0223DB4A 002c
-	ble      Sub_0223DB66             ; 0223DB4C 0bdd
-
-
-Sub_0223DB4E::
-; General logic (not yet identified)
-; thumb at 0x0223DB4E, 0x12 bytes
-; calls: Sub_0223DB60
-; called from 1 known site(s)
-	.thumb
+	ble      .loc_0223DB66            ; 0223DB4C 0bdd
+.loc_0223DB4E:
 	strb     r0, [r5, r0]             ; 0223DB4E 2854
 	ldrsb    r2, [r7, r1]             ; 0223DB50 7a56
 	ldrsb    r3, [r5, r0]             ; 0223DB52 2b56
@@ -4402,33 +4227,21 @@ Sub_0223DB4E::
 	eors     r2, r3                   ; 0223DB56 5a40
 	strb     r2, [r5, r0]             ; 0223DB58 2a54
 	cmp      r1, r6                   ; 0223DB5A b142
-	blt      Sub_0223DB60             ; 0223DB5C 00db
+	blt      .loc_0223DB60            ; 0223DB5C 00db
 	movs     r1, #0                   ; 0223DB5E 0021
-
-
-Sub_0223DB60::
-; General logic (not yet identified)
-; thumb at 0x0223DB60, 0x6 bytes
-; calls: Sub_0223DB4E
-; called from 1 known site(s)
-	.thumb
+.loc_0223DB60:
 	adds     r0, r0, #1               ; 0223DB60 401c
 	cmp      r0, r4                   ; 0223DB62 a042
-	blt      Sub_0223DB4E             ; 0223DB64 f3db
-
-
-Sub_0223DB66::
-; General logic (not yet identified)
-; thumb at 0x0223DB66, 0x2 bytes
-; called from 1 known site(s)
-	.thumb
+	blt      .loc_0223DB4E            ; 0223DB64 f3db
+.loc_0223DB66:
 	pop      {r3, r4, r5, r6, r7, pc} ; 0223DB66 f8bd
 
 
-Sub_0223DB68::
-; General logic (not yet identified)
-; thumb at 0x0223DB68, 0x10 bytes
-; calls: Thunk_0223DB88
+WifiSub_0223DB68::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
+; Leaf function (calls nothing)
+; Contains a loop
+; thumb at 0x0223DB68, 0x24 bytes, class: memcpy
 ; called from 1 known site(s)
 	.thumb
 	push     {r4, r5}                 ; 0223DB68 30b4
@@ -4437,16 +4250,9 @@ Sub_0223DB68::
 	asrs     r4, r3, #1               ; 0223DB6E 5c10
 	movs     r3, #0                   ; 0223DB70 0023
 	cmp      r4, #0                   ; 0223DB72 002c
-	ble      Thunk_0223DB88           ; 0223DB74 08dd
+	ble      .loc_0223DB88            ; 0223DB74 08dd
 	adds     r5, r1, r4               ; 0223DB76 0d19
-
-
-Sub_0223DB78::
-; General logic (not yet identified)
-; thumb at 0x0223DB78, 0x10 bytes
-; calls: Sub_0223DB78
-; called from 1 known site(s)
-	.thumb
+.loc_0223DB78:
 	ldrsb    r1, [r0, r3]             ; 0223DB78 c156
 	ldrb     r2, [r5]                 ; 0223DB7A 2a78
 	adds     r3, r3, #1               ; 0223DB7C 5b1c
@@ -4454,19 +4260,13 @@ Sub_0223DB78::
 	strb     r1, [r5]                 ; 0223DB80 2970
 	adds     r5, r5, #1               ; 0223DB82 6d1c
 	cmp      r3, r4                   ; 0223DB84 a342
-	blt      Sub_0223DB78             ; 0223DB86 f7db
-
-
-Thunk_0223DB88::
-; Thunk/veneer: forwards control to another routine
-; thumb at 0x0223DB88, 0x4 bytes
-; called from 1 known site(s)
-	.thumb
+	blt      .loc_0223DB78            ; 0223DB86 f7db
+.loc_0223DB88:
 	pop      {r4, r5}                 ; 0223DB88 30bc
 	bx       lr                       ; 0223DB8A 7047
 
 
-Sub_0223DB8C::
+WifiSub_0223DB8C::
 ; General logic (not yet identified)
 ; thumb at 0x0223DB8C, 0x30 bytes
 ; calls: Sub_0223DC80
@@ -4496,26 +4296,19 @@ Sub_0223DB8C::
 
 
 Sub_0223DBBC::
-; General logic (not yet identified)
-; thumb at 0x0223DBBC, 0x10 bytes
-; calls: Sub_0223DBCC
+; Leaf function (calls nothing)
+; thumb at 0x0223DBBC, 0x18 bytes
 ; called from 0 known site(s)
 	.thumb
 	push     {r3, lr}                 ; 0223DBBC 08b5
 	cmp      r1, #0                   ; 0223DBBE 0029
-	ble      Sub_0223DBCC             ; 0223DBC0 04dd
+	ble      .loc_0223DBCC            ; 0223DBC0 04dd
 	adds     r0, r1, #0               ; 0223DBC2 081c
 	ldr      r1, [pc, #8]             ; 0223DBC4 0249
 	ldr      r1, [r1]                 ; 0223DBC6 0968
 	blx      r1                       ; 0223DBC8 8847
 	pop      {r3, pc}                 ; 0223DBCA 08bd
-
-
-Sub_0223DBCC::
-; General logic (not yet identified)
-; thumb at 0x0223DBCC, 0x8 bytes
-; called from 1 known site(s)
-	.thumb
+.loc_0223DBCC:
 	movs     r0, #0                   ; 0223DBCC 0020
 	pop      {r3, pc}                 ; 0223DBCE 08bd
 	.word    0x02262820          ; 0223DBD0
@@ -4539,7 +4332,7 @@ Sub_0223DBE4::
 ; Contains a loop
 ; thumb at 0x0223DBE4, 0x58 bytes
 ; calls: Sub_0223DD34
-; called from 3 known site(s)
+; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, lr}         ; 0223DBE4 38b5
 	adds     r5, r1, #0               ; 0223DBE6 0d1c
@@ -4590,7 +4383,7 @@ Sub_0223DC3C::
 ; General logic (not yet identified)
 ; thumb at 0x0223DC3C, 0x24 bytes
 ; calls: Sub_0223E090
-; called from 3 known site(s)
+; called from 1 known site(s)
 	.thumb
 	push     {r3, lr}                 ; 0223DC3C 08b5
 	blx      Thunk_02073C54           ; 0223DC3E 36f60ae8
@@ -4613,10 +4406,11 @@ Sub_0223DC3C::
 	.hword   0x0000              ; 0223DC5E
 
 
-Sub_0223DC60::
+WifiSub_0223DC60::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
+; Leaf function (calls nothing)
 ; Contains a loop
-; thumb at 0x0223DC60, 0x1A bytes
-; calls: Thunk_0223DC7A
+; thumb at 0x0223DC60, 0x20 bytes, class: memcpy
 ; called from 3 known site(s)
 	.thumb
 	push     {r3, r4}                 ; 0223DC60 18b4
@@ -4629,18 +4423,12 @@ Sub_0223DC60::
 	adds     r4, r2, #0               ; 0223DC6A 141c
 	subs     r2, r2, #1               ; 0223DC6C 521e
 	cmp      r4, #0                   ; 0223DC6E 002c
-	ble      Thunk_0223DC7A           ; 0223DC70 03dd
+	ble      .loc_0223DC7A            ; 0223DC70 03dd
 	ldrb     r4, [r0]                 ; 0223DC72 0478
 	ldrb     r3, [r1]                 ; 0223DC74 0b78
 	subs     r3, r4, r3               ; 0223DC76 e31a
 	beq      .loc_0223DC66            ; 0223DC78 f5d0
-
-
-Thunk_0223DC7A::
-; Thunk/veneer: forwards control to another routine
-; thumb at 0x0223DC7A, 0x6 bytes
-; called from 1 known site(s)
-	.thumb
+.loc_0223DC7A:
 	adds     r0, r3, #0               ; 0223DC7A 181c
 	pop      {r3, r4}                 ; 0223DC7C 18bc
 	bx       lr                       ; 0223DC7E 7047
@@ -4664,7 +4452,7 @@ Sub_0223DC80::
 Sub_0223DC90::
 ; Leaf function (calls nothing)
 ; thumb at 0x0223DC90, 0xC bytes
-; called from 16 known site(s)
+; called from 10 known site(s)
 	.thumb
 	; func pointer
 	ldr      r3, [pc, #4]             ; 0223DC90 014b
@@ -4752,7 +4540,7 @@ WifiSub_0223DD04::
 Thunk_0223DD14::
 ; Thunk/veneer: forwards control to another routine
 ; thumb at 0x0223DD14, 0x4 bytes
-; called from 3 known site(s)
+; called from 1 known site(s)
 	.thumb
 	bx       lr                       ; 0223DD14 7047
 	.hword   0x0000              ; 0223DD16
@@ -4761,7 +4549,7 @@ Thunk_0223DD14::
 Thunk_0223DD18::
 ; Thunk/veneer: forwards control to another routine
 ; thumb at 0x0223DD18, 0x8 bytes
-; called from 3 known site(s)
+; called from 1 known site(s)
 	.thumb
 	; func pointer
 	ldr      r3, [pc, #0]             ; 0223DD18 004b
@@ -4772,7 +4560,7 @@ Thunk_0223DD18::
 Thunk_0223DD20::
 ; Thunk/veneer: forwards control to another routine
 ; thumb at 0x0223DD20, 0xC bytes
-; called from 3 known site(s)
+; called from 1 known site(s)
 	.thumb
 	; func pointer
 	ldr      r3, [pc, #4]             ; 0223DD20 014b
@@ -4785,7 +4573,7 @@ Thunk_0223DD20::
 Thunk_0223DD2C::
 ; Thunk/veneer: forwards control to another routine
 ; thumb at 0x0223DD2C, 0x8 bytes
-; called from 4 known site(s)
+; called from 2 known site(s)
 	.thumb
 	; func pointer
 	ldr      r3, [pc, #0]             ; 0223DD2C 004b
@@ -4796,7 +4584,7 @@ Thunk_0223DD2C::
 Sub_0223DD34::
 ; Leaf function (calls nothing)
 ; thumb at 0x0223DD34, 0x28 bytes
-; called from 7 known site(s)
+; called from 5 known site(s)
 	.thumb
 	push     {r4, r5}                 ; 0223DD34 30b4
 	movs     r3, #0xff                ; 0223DD36 ff23
@@ -4823,7 +4611,7 @@ Sub_0223DD34::
 Sub_0223DD5C::
 ; Leaf function (calls nothing)
 ; thumb at 0x0223DD5C, 0x18 bytes
-; called from 11 known site(s)
+; called from 9 known site(s)
 	.thumb
 	asrs     r1, r0, #8               ; 0223DD5C 0112
 	lsls     r1, r1, #0x18            ; 0223DD5E 0906
@@ -4842,7 +4630,7 @@ Sub_0223DD5C::
 Sub_0223DD74::
 ; Leaf function (calls nothing)
 ; thumb at 0x0223DD74, 0x28 bytes
-; called from 3 known site(s)
+; called from 4 known site(s)
 	.thumb
 	push     {r4, r5}                 ; 0223DD74 30b4
 	movs     r3, #0xff                ; 0223DD76 ff23
@@ -4869,7 +4657,7 @@ Sub_0223DD74::
 Bswap16::
 ; Leaf function (calls nothing)
 ; thumb at 0x0223DD9C, 0x18 bytes
-; called from 15 known site(s)
+; called from 12 known site(s)
 	.thumb
 	asrs     r1, r0, #8               ; 0223DD9C 0112
 	lsls     r1, r1, #0x18            ; 0223DD9E 0906
@@ -4992,8 +4780,9 @@ Sub_0223DE44::
 
 Sub_0223DE4C::
 ; Leaf function (calls nothing)
-; thumb at 0x0223DE4C, 0x2E bytes
-; called from 0 known site(s)
+; Contains a loop
+; thumb at 0x0223DE4C, 0x8C bytes
+; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223DE4C f8b5
 	adds     r5, r0, #0               ; 0223DE4E 051c
@@ -5004,27 +4793,20 @@ Sub_0223DE4C::
 	adds     r0, r5, #0               ; 0223DE58 281c
 	adds     r0, #0xc                 ; 0223DE5A 0c30
 	movs     r2, #0x20                ; 0223DE5C 2022
-	blx      Sub_02007EA8             ; 0223DE5E caf524e8
+	blx      Memcpy_02007EA8          ; 0223DE5E caf524e8
 	ldrh     r0, [r5, #0x36]          ; 0223DE62 e88e
 	adds     r1, r4, #0               ; 0223DE64 211c
 	adds     r1, #0x30                ; 0223DE66 3031
 	str      r0, [r4, #0x24]          ; 0223DE68 6062
 	adds     r0, r5, #4               ; 0223DE6A 281d
 	movs     r2, #6                   ; 0223DE6C 0622
-	blx      Sub_02007EA8             ; 0223DE6E caf51ce8
+	blx      Memcpy_02007EA8          ; 0223DE6E caf51ce8
 	movs     r1, #0                   ; 0223DE72 0021
 	; ptr 0x02260538
 	ldr      r2, [pc, #0x5c]          ; 0223DE74 174a
 	adds     r0, r1, #0               ; 0223DE76 081c
 	movs     r6, #0x80                ; 0223DE78 8026
-
-
-Sub_0223DE7A::
-; General logic (not yet identified)
-; thumb at 0x0223DE7A, 0x5E bytes
-; calls: Sub_0223DE7A
-; called from 1 known site(s)
-	.thumb
+.loc_0223DE7A:
 	ldrh     r7, [r5, #0x30]          ; 0223DE7A 2f8e
 	ldrh     r3, [r2]                 ; 0223DE7C 1388
 	tst      r3, r7                   ; 0223DE7E 3b42
@@ -5051,7 +4833,7 @@ Sub_0223DE7A::
 	adds     r0, r0, #1               ; 0223DEA4 401c
 	adds     r2, r2, #4               ; 0223DEA6 121d
 	cmp      r0, #0xc                 ; 0223DEA8 0c28
-	blt      Sub_0223DE7A             ; 0223DEAA e6db
+	blt      .loc_0223DE7A            ; 0223DEAA e6db
 	str      r1, [r4, #0x38]          ; 0223DEAC a163
 	ldrh     r0, [r5, #0x32]          ; 0223DEAE 688e
 	str      r0, [r4, #0x4c]          ; 0223DEB0 e064
@@ -5080,7 +4862,7 @@ Sub_0223DE7A::
 Sub_0223DED8::
 ; Leaf function (calls nothing)
 ; thumb at 0x0223DED8, 0x24 bytes
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, lr}         ; 0223DED8 38b5
 	adds     r5, r0, #0               ; 0223DEDA 051c
@@ -5088,7 +4870,7 @@ Sub_0223DED8::
 	movs     r0, #0                   ; 0223DEDE 0020
 	adds     r1, #0xc                 ; 0223DEE0 0c31
 	movs     r2, #0x20                ; 0223DEE2 2022
-	blx      Sub_02007E90             ; 0223DEE4 c9f5d4ef
+	blx      Memset_02007E90          ; 0223DEE4 c9f5d4ef
 	ldr      r0, [r5]                 ; 0223DEE8 2868
 	adds     r1, r4, #0               ; 0223DEEA 211c
 	strh     r0, [r4, #0xa]           ; 0223DEEC 6081
@@ -5200,10 +4982,13 @@ WifiSub_0223DF34::
 	.word    0x00220022          ; 0223DFBC
 	.word    0x00220022          ; 0223DFC0
 	.word    0x00220022          ; 0223DFC4
-	.word    0x20000022          ; 0223DFC8
-	.hword   0xBDF8              ; 0223DFCC
+	.hword   0x0022              ; 0223DFC8
+.loc_0223DFCA:
+	movs     r0, #0                   ; 0223DFCA 0020
+	pop      {r3, r4, r5, r6, r7, pc} ; 0223DFCC f8bd
 .loc_0223DFCE:
 	movs     r4, #0                   ; 0223DFCE 0024
+.loc_0223DFD0:
 	cmp      r4, #0                   ; 0223DFD0 002c
 	bne      .loc_0223DF8E            ; 0223DFD2 dcd1
 .loc_0223DFD4:
@@ -5271,11 +5056,16 @@ Sub_0223DFF8::
 	.word    0x00340034          ; 0223E054
 	.word    0x00340034          ; 0223E058
 	.word    0x00280034          ; 0223E05C
-	.word    0x240068B0          ; 0223E060
-	.word    0x1C2568F1          ; 0223E064
-	.word    0xE0004788          ; 0223E068
+.loc_0223E060:
+	ldr      r0, [r6, #8]             ; 0223E060 b068
+	movs     r4, #0                   ; 0223E062 0024
+	ldr      r1, [r6, #0xc]           ; 0223E064 f168
+	adds     r5, r4, #0               ; 0223E066 251c
+	blx      r1                       ; 0223E068 8847
+	b        .loc_0223E06E            ; 0223E06A 00e0
 .loc_0223E06C:
 	movs     r4, #0                   ; 0223E06C 0024
+.loc_0223E06E:
 	cmp      r4, #0                   ; 0223E06E 002c
 	bne      .loc_0223E01A            ; 0223E070 d3d1
 	blx      OsDisableIrq             ; 0223E072 c9f540e9
@@ -5329,10 +5119,11 @@ Sub_0223E090::
 
 
 Sub_0223E0C8::
+; Uses multiply instructions
 ; Contains a loop
 ; thumb at 0x0223E0C8, 0x178 bytes
-; calls: Sub_0223E790
-; called from 3 known site(s)
+; calls: Sub_0223E790, Memcpy_0223E74C, Sub_0223E880, Sub_0223DE4C
+; called from 1 known site(s)
 	.thumb
 	push     {r4, r5, r6, r7, lr}     ; 0223E0C8 f0b5
 	sub      sp, #0x44                ; 0223E0CA 91b0
@@ -5387,6 +5178,7 @@ Sub_0223E0C8::
 	add      r0, sp, #0x18            ; 0223E126 06a8
 	adds     r2, r6, #0               ; 0223E128 321c
 	blx      Timer_02006CF8           ; 0223E12A c8f5e6ed
+.loc_0223E12E:
 	ldr      r0, [pc, #0x10c]         ; 0223E12E 4348
 	add      r1, sp, #0x14            ; 0223E130 05a9
 	movs     r2, #1                   ; 0223E132 0122
@@ -5410,43 +5202,83 @@ Sub_0223E0C8::
 	.word    0x00B600B6          ; 0223E164
 	.word    0x00B600B6          ; 0223E168
 	.word    0x006C00B6          ; 0223E16C
-	.word    0x2E000026          ; 0223E170
-	.word    0x2D00D120          ; 0223E174
-	.word    0x1C20D004          ; 0223E178
-	.word    0xF0002140          ; 0223E17C
-	.word    0x1C07FAE5          ; 0223E180
-	.word    0xFB7CF000          ; 0223E184
-	.word    0xD03A2800          ; 0223E188
-	.word    0xE0132601          ; 0223E18C
-	.word    0xD1112E00          ; 0223E190
-	.word    0xDA012D08          ; 0223E194
-	.word    0xE00D1C6D          ; 0223E198
-	.word    0x21401C20          ; 0223E19C
-	.word    0xFAD4F000          ; 0223E1A0
-	.word    0xF0001C07          ; 0223E1A4
-	.word    0x2800FB6B          ; 0223E1A8
-	.word    0x2601D029          ; 0223E1AC
-	.word    0x2000E002          ; 0223E1B0
-	.word    0x90049003          ; 0223E1B4
-	.word    0x28009803          ; 0223E1B8
-	.word    0x2F00D1B7          ; 0223E1BC
-	.word    0x1E79D009          ; 0223E1C0
-	.word    0x43482054          ; 0223E1C4
-	.word    0x30584918          ; 0223E1C8
-	.word    0x47886809          ; 0223E1CC
-	.word    0xD1062800          ; 0223E1D0
-	.word    0x4915E015          ; 0223E1D4
-	.word    0x68092058          ; 0223E1D8
-	.word    0x28004788          ; 0223E1DC
-	.word    0x9901D00F          ; 0223E1E0
-	.word    0x60082600          ; 0223E1E4
-	.word    0x2F006007          ; 0223E1E8
-	.word    0x1D05DD09          ; 0223E1EC
-	.word    0x1C291C20          ; 0223E1F0
-	.word    0xFE2AF7FF          ; 0223E1F4
-	.word    0x34C01C76          ; 0223E1F8
-	.word    0x42BE3554          ; 0223E1FC
-	.hword   0xDBF6              ; 0223E200
+	.hword   0x0026              ; 0223E170
+.loc_0223E172:
+	cmp      r6, #0                   ; 0223E172 002e
+	bne      .loc_0223E1B8            ; 0223E174 20d1
+	cmp      r5, #0                   ; 0223E176 002d
+	beq      .loc_0223E184            ; 0223E178 04d0
+	adds     r0, r4, #0               ; 0223E17A 201c
+	movs     r1, #0x40                ; 0223E17C 4021
+	bl       Memcpy_0223E74C          ; 0223E17E 00f0e5fa
+	adds     r7, r0, #0               ; 0223E182 071c
+.loc_0223E184:
+	bl       Sub_0223E880             ; 0223E184 00f07cfb
+	cmp      r0, #0                   ; 0223E188 0028
+	beq      .loc_0223E202            ; 0223E18A 3ad0
+	movs     r6, #1                   ; 0223E18C 0126
+	b        .loc_0223E1B8            ; 0223E18E 13e0
+.loc_0223E190:
+	cmp      r6, #0                   ; 0223E190 002e
+	bne      .loc_0223E1B8            ; 0223E192 11d1
+	cmp      r5, #8                   ; 0223E194 082d
+	bge      .loc_0223E19C            ; 0223E196 01da
+	adds     r5, r5, #1               ; 0223E198 6d1c
+	b        .loc_0223E1B8            ; 0223E19A 0de0
+.loc_0223E19C:
+	adds     r0, r4, #0               ; 0223E19C 201c
+	movs     r1, #0x40                ; 0223E19E 4021
+	bl       Memcpy_0223E74C          ; 0223E1A0 00f0d4fa
+	adds     r7, r0, #0               ; 0223E1A4 071c
+	bl       Sub_0223E880             ; 0223E1A6 00f06bfb
+	cmp      r0, #0                   ; 0223E1AA 0028
+	beq      .loc_0223E202            ; 0223E1AC 29d0
+	movs     r6, #1                   ; 0223E1AE 0126
+	b        .loc_0223E1B8            ; 0223E1B0 02e0
+.loc_0223E1B2:
+	movs     r0, #0                   ; 0223E1B2 0020
+	str      r0, [sp, #0xc]           ; 0223E1B4 0390
+	str      r0, [sp, #0x10]          ; 0223E1B6 0490
+.loc_0223E1B8:
+	ldr      r0, [sp, #0xc]           ; 0223E1B8 0398
+	cmp      r0, #0                   ; 0223E1BA 0028
+	bne      .loc_0223E12E            ; 0223E1BC b7d1
+	cmp      r7, #0                   ; 0223E1BE 002f
+	beq      .loc_0223E1D6            ; 0223E1C0 09d0
+	subs     r1, r7, #1               ; 0223E1C2 791e
+	movs     r0, #0x54                ; 0223E1C4 5420
+	muls     r0, r1, r0               ; 0223E1C6 4843
+	ldr      r1, [pc, #0x60]          ; 0223E1C8 1849
+	adds     r0, #0x58                ; 0223E1CA 5830
+	ldr      r1, [r1]                 ; 0223E1CC 0968
+	blx      r1                       ; 0223E1CE 8847
+	cmp      r0, #0                   ; 0223E1D0 0028
+	bne      .loc_0223E1E2            ; 0223E1D2 06d1
+	b        .loc_0223E202            ; 0223E1D4 15e0
+.loc_0223E1D6:
+	ldr      r1, [pc, #0x54]          ; 0223E1D6 1549
+	movs     r0, #0x58                ; 0223E1D8 5820
+	ldr      r1, [r1]                 ; 0223E1DA 0968
+	blx      r1                       ; 0223E1DC 8847
+	cmp      r0, #0                   ; 0223E1DE 0028
+	beq      .loc_0223E202            ; 0223E1E0 0fd0
+.loc_0223E1E2:
+	ldr      r1, [sp, #4]             ; 0223E1E2 0199
+	movs     r6, #0                   ; 0223E1E4 0026
+	str      r0, [r1]                 ; 0223E1E6 0860
+	str      r7, [r0]                 ; 0223E1E8 0760
+	cmp      r7, #0                   ; 0223E1EA 002f
+	ble      .loc_0223E202            ; 0223E1EC 09dd
+	adds     r5, r0, #4               ; 0223E1EE 051d
+.loc_0223E1F0:
+	adds     r0, r4, #0               ; 0223E1F0 201c
+	adds     r1, r5, #0               ; 0223E1F2 291c
+	bl       Sub_0223DE4C             ; 0223E1F4 fff72afe
+	adds     r6, r6, #1               ; 0223E1F8 761c
+	adds     r4, #0xc0                ; 0223E1FA c034
+	adds     r5, #0x54                ; 0223E1FC 5435
+	cmp      r6, r7                   ; 0223E1FE be42
+	blt      .loc_0223E1F0            ; 0223E200 f6db
 .loc_0223E202:
 	add      r0, sp, #0x18            ; 0223E202 06a8
 	blx      Timer_02006D64           ; 0223E204 c8f5aeed
@@ -5480,8 +5312,8 @@ Sub_0223E240::
 ; Uses multiply instructions
 ; Contains a loop
 ; thumb at 0x0223E240, 0x1D0 bytes
-; calls: Sub_0223E790, Sub_0223DEFC
-; called from 3 known site(s)
+; calls: Sub_0223E790, Memcpy_0223E74C, Sub_0223DED8, Sub_0223E94C, Sub_0223DEFC
+; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223E240 f8b5
 	sub      sp, #0x40                ; 0223E242 90b0
@@ -5593,42 +5425,81 @@ Sub_0223E240::
 	.word    0x00B400B4          ; 0223E320
 	.word    0x00B400B4          ; 0223E324
 	.word    0x002C0026          ; 0223E328
-	.word    0xD1452E00          ; 0223E32C
-	.word    0xE0432400          ; 0223E330
-	.word    0xD1412E00          ; 0223E334
-	.word    0xF5C8A805          ; 0223E338
-	.word    0x4832ED14          ; 0223E33C
-	.word    0xF0002101          ; 0223E340
-	.word    0x2801FA03          ; 0223E344
-	.word    0x2400D001          ; 0223E348
-	.word    0x492EE036          ; 0223E34C
-	.word    0xF7FF1C38          ; 0223E350
-	.word    0x492DFDC1          ; 0223E354
-	.word    0x89492000          ; 0223E358
-	.word    0x1C40E000          ; 0223E35C
-	.word    0xDBFC4288          ; 0223E360
-	.word    0x49234828          ; 0223E364
-	.word    0xF0001C2A          ; 0223E368
-	.word    0x2800FAEF          ; 0223E36C
-	.word    0x2400D101          ; 0223E370
-	.word    0x2601E022          ; 0223E374
-	.word    0x4923E020          ; 0223E378
-	.word    0xF7FF1C38          ; 0223E37C
-	.word    0x4821FDAB          ; 0223E380
-	.word    0x1C2A491B          ; 0223E384
-	.word    0xFAE0F000          ; 0223E388
-	.word    0xD1152800          ; 0223E38C
-	.word    0xE0132400          ; 0223E390
-	.word    0x94032400          ; 0223E394
-	.word    0x9802E010          ; 0223E398
-	.word    0x90021C40          ; 0223E39C
-	.word    0xDA082803          ; 0223E3A0
-	.word    0x49134818          ; 0223E3A4
-	.word    0xF0001C2A          ; 0223E3A8
-	.word    0x2800FACF          ; 0223E3AC
-	.word    0x2400D104          ; 0223E3B0
-	.word    0x2400E002          ; 0223E3B4
-	.hword   0xE000              ; 0223E3B8
+.loc_0223E32C:
+	cmp      r6, #0                   ; 0223E32C 002e
+	bne      .loc_0223E3BC            ; 0223E32E 45d1
+	movs     r4, #0                   ; 0223E330 0024
+.loc_0223E332:
+	b        .loc_0223E3BC            ; 0223E332 43e0
+.loc_0223E334:
+	cmp      r6, #0                   ; 0223E334 002e
+	bne      .loc_0223E3BC            ; 0223E336 41d1
+	add      r0, sp, #0x14            ; 0223E338 05a8
+	blx      Timer_02006D64           ; 0223E33A c8f514ed
+	ldr      r0, [pc, #0xc8]          ; 0223E33E 3248
+	movs     r1, #1                   ; 0223E340 0121
+	bl       Memcpy_0223E74C          ; 0223E342 00f003fa
+	cmp      r0, #1                   ; 0223E346 0128
+	beq      .loc_0223E34E            ; 0223E348 01d0
+	movs     r4, #0                   ; 0223E34A 0024
+	b        .loc_0223E3BC            ; 0223E34C 36e0
+.loc_0223E34E:
+	ldr      r1, [pc, #0xb8]          ; 0223E34E 2e49
+	adds     r0, r7, #0               ; 0223E350 381c
+	bl       Sub_0223DED8             ; 0223E352 fff7c1fd
+	ldr      r1, [pc, #0xb4]          ; 0223E356 2d49
+	movs     r0, #0                   ; 0223E358 0020
+	ldrh     r1, [r1, #0xa]           ; 0223E35A 4989
+	b        .loc_0223E360            ; 0223E35C 00e0
+.loc_0223E35E:
+	adds     r0, r0, #1               ; 0223E35E 401c
+.loc_0223E360:
+	cmp      r0, r1                   ; 0223E360 8842
+	blt      .loc_0223E35E            ; 0223E362 fcdb
+	ldr      r0, [pc, #0xa0]          ; 0223E364 2848
+	ldr      r1, [pc, #0x8c]          ; 0223E366 2349
+	adds     r2, r5, #0               ; 0223E368 2a1c
+	bl       Sub_0223E94C             ; 0223E36A 00f0effa
+	cmp      r0, #0                   ; 0223E36E 0028
+	bne      .loc_0223E376            ; 0223E370 01d1
+	movs     r4, #0                   ; 0223E372 0024
+	b        .loc_0223E3BC            ; 0223E374 22e0
+.loc_0223E376:
+	movs     r6, #1                   ; 0223E376 0126
+	b        .loc_0223E3BC            ; 0223E378 20e0
+.loc_0223E37A:
+	ldr      r1, [pc, #0x8c]          ; 0223E37A 2349
+	adds     r0, r7, #0               ; 0223E37C 381c
+	bl       Sub_0223DED8             ; 0223E37E fff7abfd
+	ldr      r0, [pc, #0x84]          ; 0223E382 2148
+	ldr      r1, [pc, #0x6c]          ; 0223E384 1b49
+	adds     r2, r5, #0               ; 0223E386 2a1c
+	bl       Sub_0223E94C             ; 0223E388 00f0e0fa
+	cmp      r0, #0                   ; 0223E38C 0028
+	bne      .loc_0223E3BC            ; 0223E38E 15d1
+	movs     r4, #0                   ; 0223E390 0024
+	b        .loc_0223E3BC            ; 0223E392 13e0
+.loc_0223E394:
+	movs     r4, #0                   ; 0223E394 0024
+	str      r4, [sp, #0xc]           ; 0223E396 0394
+	b        .loc_0223E3BC            ; 0223E398 10e0
+.loc_0223E39A:
+	ldr      r0, [sp, #8]             ; 0223E39A 0298
+	adds     r0, r0, #1               ; 0223E39C 401c
+	str      r0, [sp, #8]             ; 0223E39E 0290
+	cmp      r0, #3                   ; 0223E3A0 0328
+	bge      .loc_0223E3B6            ; 0223E3A2 08da
+	ldr      r0, [pc, #0x60]          ; 0223E3A4 1848
+	ldr      r1, [pc, #0x4c]          ; 0223E3A6 1349
+	adds     r2, r5, #0               ; 0223E3A8 2a1c
+	bl       Sub_0223E94C             ; 0223E3AA 00f0cffa
+	cmp      r0, #0                   ; 0223E3AE 0028
+	bne      .loc_0223E3BC            ; 0223E3B0 04d1
+	movs     r4, #0                   ; 0223E3B2 0024
+	b        .loc_0223E3BC            ; 0223E3B4 02e0
+.loc_0223E3B6:
+	movs     r4, #0                   ; 0223E3B6 0024
+	b        .loc_0223E3BC            ; 0223E3B8 00e0
 .loc_0223E3BA:
 	movs     r4, #0                   ; 0223E3BA 0024
 .loc_0223E3BC:
@@ -5673,7 +5544,7 @@ Sub_0223E240::
 Thunk_0223E410::
 ; Thunk/veneer: forwards control to another routine
 ; thumb at 0x0223E410, 0x8 bytes
-; called from 8 known site(s)
+; called from 1 known site(s)
 	.thumb
 	; func pointer
 	ldr      r3, [pc, #0]             ; 0223E410 004b
@@ -5699,9 +5570,8 @@ Sub_0223E418::
 
 
 Sub_0223E42C::
-; General logic (not yet identified)
-; thumb at 0x0223E42C, 0x12 bytes
-; calls: Sub_0223E43E
+; Leaf function (calls nothing)
+; thumb at 0x0223E42C, 0x2B8 bytes
 ; called from 0 known site(s)
 	.thumb
 	push     {r3, lr}                 ; 0223E42C 08b5
@@ -5712,15 +5582,9 @@ Sub_0223E42C::
 	movs     r1, #0                   ; 0223E434 0021
 	ldrsh    r2, [r0, r1]             ; 0223E436 425e
 	cmp      r2, #7                   ; 0223E438 072a
-	bls      Sub_0223E43E             ; 0223E43A 00d9
+	bls      .loc_0223E43E            ; 0223E43A 00d9
 	b        .loc_0223E6CE            ; 0223E43C 47e1
-
-
-Sub_0223E43E::
-; Leaf function (calls nothing)
-; thumb at 0x0223E43E, 0x2A6 bytes
-; called from 1 known site(s)
-	.thumb
+.loc_0223E43E:
 	adds     r2, r2, r2               ; 0223E43E 9218
 	add      r2, pc                   ; 0223E440 7a44
 	ldrh     r2, [r2, #6]             ; 0223E442 d288
@@ -5731,164 +5595,338 @@ Sub_0223E43E::
 	.word    0x0236000E          ; 0223E44C
 	.word    0x00F2008E          ; 0223E450
 	.word    0x019200C0          ; 0223E454
-	.word    0x2202026E          ; 0223E458
-	.word    0x28005E80          ; 0223E45C
-	.word    0x4A9FD131          ; 0223E460
-	.word    0x28046990          ; 0223E464
-	.word    0x2003D107          ; 0223E468
-	.word    0x69D26190          ; 0223E46C
-	.word    0xD02E2A00          ; 0223E470
-	.word    0x47902006          ; 0223E474
-	.word    0x2806BD08          ; 0223E478
-	.word    0x6910D110          ; 0223E47C
-	.word    0x68526951          ; 0223E480
-	.word    0xEE14F60F          ; 0223E484
-	.word    0xD0222803          ; 0223E488
-	.word    0x21034894          ; 0223E48C
-	.word    0x69C26181          ; 0223E490
-	.word    0xD01C2A00          ; 0223E494
-	.word    0x21002002          ; 0223E498
-	.word    0xBD084790          ; 0223E49C
-	.word    0xD1162808          ; 0223E4A0
-	.word    0x6A516A10          ; 0223E4A4
-	.word    0xF60F68D2          ; 0223E4A8
-	.word    0x2803EE9A          ; 0223E4AC
-	.word    0x488BD00F          ; 0223E4B0
-	.word    0x61812103          ; 0223E4B4
-	.word    0x2A0069C2          ; 0223E4B8
-	.word    0x2002D009          ; 0223E4BC
-	.word    0x47902100          ; 0223E4C0
-	.word    0x4886BD08          ; 0223E4C4
-	.word    0x61832301          ; 0223E4C8
-	.word    0x2B0069C3          ; 0223E4CC
-	.word    0xE103D100          ; 0223E4D0
-	.word    0x47981C10          ; 0223E4D4
-	.word    0x2202BD08          ; 0223E4D8
-	.word    0x28005E80          ; 0223E4DC
-	.word    0x487FD10B          ; 0223E4E0
-	.word    0x2A066982          ; 0223E4E4
-	.word    0x2205D175          ; 0223E4E8
-	.word    0x69C26182          ; 0223E4EC
-	.word    0xD0702A00          ; 0223E4F0
-	.word    0x47902008          ; 0223E4F4
-	.word    0x4879BD08          ; 0223E4F8
-	.word    0x61822203          ; 0223E4FC
-	.word    0x2A0069C2          ; 0223E500
-	.word    0x2009D067          ; 0223E504
-	.word    0xBD084790          ; 0223E508
-	.word    0x5E802202          ; 0223E50C
-	.word    0xD10B2800          ; 0223E510
-	.word    0x69824872          ; 0223E514
-	.word    0xD15C2A08          ; 0223E518
-	.word    0x61822207          ; 0223E51C
-	.word    0x2A0069C2          ; 0223E520
-	.word    0x200CD057          ; 0223E524
-	.word    0xBD084790          ; 0223E528
-	.word    0x2203486C          ; 0223E52C
-	.word    0x69C26182          ; 0223E530
-	.word    0xD04E2A00          ; 0223E534
-	.word    0x4790200D          ; 0223E538
-	.word    0x2202BD08          ; 0223E53C
-	.word    0x28005E80          ; 0223E540
-	.word    0x4A66D141          ; 0223E544
-	.word    0x28046990          ; 0223E548
-	.word    0x2003D107          ; 0223E54C
-	.word    0x69D26190          ; 0223E550
-	.word    0xD03E2A00          ; 0223E554
-	.word    0x4790200A          ; 0223E558
-	.word    0x2806BD08          ; 0223E55C
-	.word    0x6910D110          ; 0223E560
-	.word    0x68526951          ; 0223E564
-	.word    0xEDA2F60F          ; 0223E568
-	.word    0xD0322803          ; 0223E56C
-	.word    0x2103485B          ; 0223E570
-	.word    0x69C26181          ; 0223E574
-	.word    0xD02C2A00          ; 0223E578
-	.word    0x21002002          ; 0223E57C
-	.word    0xBD084790          ; 0223E580
-	.word    0xD10D2802          ; 0223E584
-	.word    0xED46F60F          ; 0223E588
-	.word    0xD0222803          ; 0223E58C
-	.word    0x21034853          ; 0223E590
-	.word    0x69C26181          ; 0223E594
-	.word    0xD01C2A00          ; 0223E598
-	.word    0x21002002          ; 0223E59C
-	.word    0xBD084790          ; 0223E5A0
-	.word    0xD1162808          ; 0223E5A4
-	.word    0x6A516A10          ; 0223E5A8
-	.word    0xF60F68D2          ; 0223E5AC
-	.word    0x2803EE18          ; 0223E5B0
-	.word    0x484AD00F          ; 0223E5B4
-	.word    0x61812103          ; 0223E5B8
-	.word    0x2A0069C2          ; 0223E5BC
-	.word    0x2002D009          ; 0223E5C0
-	.word    0x47902100          ; 0223E5C4
-	.word    0x4845BD08          ; 0223E5C8
-	.word    0x61822203          ; 0223E5CC
-	.word    0x2A0069C2          ; 0223E5D0
-	.word    0xE081D100          ; 0223E5D4
-	.word    0x4790200B          ; 0223E5D8
-	.word    0x2202BD08          ; 0223E5DC
-	.word    0x28005E80          ; 0223E5E0
-	.word    0x4A3ED144          ; 0223E5E4
-	.word    0x28046990          ; 0223E5E8
-	.word    0x2003D107          ; 0223E5EC
-	.word    0x69D26190          ; 0223E5F0
-	.word    0xD0712A00          ; 0223E5F4
-	.word    0x4790200E          ; 0223E5F8
-	.word    0x2806BD08          ; 0223E5FC
-	.word    0x6910D110          ; 0223E600
-	.word    0x68526951          ; 0223E604
-	.word    0xED52F60F          ; 0223E608
-	.word    0xD0652803          ; 0223E60C
-	.word    0x21034833          ; 0223E610
-	.word    0x69C26181          ; 0223E614
-	.word    0xD05F2A00          ; 0223E618
-	.word    0x21002002          ; 0223E61C
-	.word    0xBD084790          ; 0223E620
-	.word    0xD10D2802          ; 0223E624
-	.word    0xECF6F60F          ; 0223E628
-	.word    0xD0552803          ; 0223E62C
-	.word    0x2103482B          ; 0223E630
-	.word    0x69C26181          ; 0223E634
-	.word    0xD04F2A00          ; 0223E638
-	.word    0x21002002          ; 0223E63C
-	.word    0xBD084790          ; 0223E640
-	.word    0xD1102808          ; 0223E644
-	.word    0x6A516A10          ; 0223E648
-	.word    0xF60F68D2          ; 0223E64C
-	.word    0x2803EDC8          ; 0223E650
-	.word    0x4822D042          ; 0223E654
-	.word    0x61812103          ; 0223E658
-	.word    0x2A0069C2          ; 0223E65C
-	.word    0x2002D03C          ; 0223E660
-	.word    0x47902100          ; 0223E664
-	.word    0x2003BD08          ; 0223E668
-	.word    0xBD086190          ; 0223E66C
-	.word    0x2203481B          ; 0223E670
-	.word    0x69C26182          ; 0223E674
-	.word    0xD02F2A00          ; 0223E678
-	.word    0x4790200F          ; 0223E67C
-	.word    0x2202BD08          ; 0223E680
-	.word    0x28005E80          ; 0223E684
-	.word    0x4815D10E          ; 0223E688
-	.word    0x28026980          ; 0223E68C
-	.word    0xF60FD124          ; 0223E690
-	.word    0x4812EC14          ; 0223E694
-	.word    0x61812100          ; 0223E698
-	.word    0x2A0069C2          ; 0223E69C
-	.word    0x2014D01C          ; 0223E6A0
-	.word    0xBD084790          ; 0223E6A4
-	.word    0x2303480D          ; 0223E6A8
-	.word    0x69C36183          ; 0223E6AC
-	.word    0xD0132B00          ; 0223E6B0
-	.word    0x47981C10          ; 0223E6B4
-	.word    0x4809BD08          ; 0223E6B8
-	.word    0x2A056982          ; 0223E6BC
-	.word    0x69C2D10C          ; 0223E6C0
-	.word    0xD0092A00          ; 0223E6C4
-	.word    0x47902005          ; 0223E6C8
-	.hword   0xBD08              ; 0223E6CC
+	.hword   0x026E              ; 0223E458
+.loc_0223E45A:
+	movs     r2, #2                   ; 0223E45A 0222
+	ldrsh    r0, [r0, r2]             ; 0223E45C 805e
+	cmp      r0, #0                   ; 0223E45E 0028
+	bne      .loc_0223E4C6            ; 0223E460 31d1
+	ldr      r2, [pc, #0x27c]         ; 0223E462 9f4a
+	ldr      r0, [r2, #0x18]          ; 0223E464 9069
+	cmp      r0, #4                   ; 0223E466 0428
+	bne      .loc_0223E47A            ; 0223E468 07d1
+	movs     r0, #3                   ; 0223E46A 0320
+	str      r0, [r2, #0x18]          ; 0223E46C 9061
+	ldr      r2, [r2, #0x1c]          ; 0223E46E d269
+	cmp      r2, #0                   ; 0223E470 002a
+	beq      .loc_0223E4D2            ; 0223E472 2ed0
+	movs     r0, #6                   ; 0223E474 0620
+	blx      r2                       ; 0223E476 9047
+	pop      {r3, pc}                 ; 0223E478 08bd
+.loc_0223E47A:
+	cmp      r0, #6                   ; 0223E47A 0628
+	bne      .loc_0223E4A0            ; 0223E47C 10d1
+	ldr      r0, [r2, #0x10]          ; 0223E47E 1069
+	ldr      r1, [r2, #0x14]          ; 0223E480 5169
+	ldr      r2, [r2, #4]             ; 0223E482 5268
+	blx      Timer_0204E0B0           ; 0223E484 0ff614ee
+	cmp      r0, #3                   ; 0223E488 0328
+	beq      .loc_0223E4D2            ; 0223E48A 22d0
+	ldr      r0, [pc, #0x250]         ; 0223E48C 9448
+	movs     r1, #3                   ; 0223E48E 0321
+	str      r1, [r0, #0x18]          ; 0223E490 8161
+	ldr      r2, [r0, #0x1c]          ; 0223E492 c269
+	cmp      r2, #0                   ; 0223E494 002a
+	beq      .loc_0223E4D2            ; 0223E496 1cd0
+	movs     r0, #2                   ; 0223E498 0220
+	movs     r1, #0                   ; 0223E49A 0021
+	blx      r2                       ; 0223E49C 9047
+	pop      {r3, pc}                 ; 0223E49E 08bd
+.loc_0223E4A0:
+	cmp      r0, #8                   ; 0223E4A0 0828
+	bne      .loc_0223E4D2            ; 0223E4A2 16d1
+	ldr      r0, [r2, #0x20]          ; 0223E4A4 106a
+	ldr      r1, [r2, #0x24]          ; 0223E4A6 516a
+	ldr      r2, [r2, #0xc]           ; 0223E4A8 d268
+	blx      Timer_0204E1E0           ; 0223E4AA 0ff69aee
+	cmp      r0, #3                   ; 0223E4AE 0328
+	beq      .loc_0223E4D2            ; 0223E4B0 0fd0
+	ldr      r0, [pc, #0x22c]         ; 0223E4B2 8b48
+	movs     r1, #3                   ; 0223E4B4 0321
+	str      r1, [r0, #0x18]          ; 0223E4B6 8161
+	ldr      r2, [r0, #0x1c]          ; 0223E4B8 c269
+	cmp      r2, #0                   ; 0223E4BA 002a
+	beq      .loc_0223E4D2            ; 0223E4BC 09d0
+	movs     r0, #2                   ; 0223E4BE 0220
+	movs     r1, #0                   ; 0223E4C0 0021
+	blx      r2                       ; 0223E4C2 9047
+	pop      {r3, pc}                 ; 0223E4C4 08bd
+.loc_0223E4C6:
+	ldr      r0, [pc, #0x218]         ; 0223E4C6 8648
+	movs     r3, #1                   ; 0223E4C8 0123
+	str      r3, [r0, #0x18]          ; 0223E4CA 8361
+	ldr      r3, [r0, #0x1c]          ; 0223E4CC c369
+	cmp      r3, #0                   ; 0223E4CE 002b
+	bne      .loc_0223E4D4            ; 0223E4D0 00d1
+.loc_0223E4D2:
+	b        .loc_0223E6DC            ; 0223E4D2 03e1
+.loc_0223E4D4:
+	adds     r0, r2, #0               ; 0223E4D4 101c
+	blx      r3                       ; 0223E4D6 9847
+	pop      {r3, pc}                 ; 0223E4D8 08bd
+.loc_0223E4DA:
+	movs     r2, #2                   ; 0223E4DA 0222
+	ldrsh    r0, [r0, r2]             ; 0223E4DC 805e
+	cmp      r0, #0                   ; 0223E4DE 0028
+	bne      .loc_0223E4FA            ; 0223E4E0 0bd1
+	ldr      r0, [pc, #0x1fc]         ; 0223E4E2 7f48
+	ldr      r2, [r0, #0x18]          ; 0223E4E4 8269
+	cmp      r2, #6                   ; 0223E4E6 062a
+	bne      .loc_0223E5D6            ; 0223E4E8 75d1
+	movs     r2, #5                   ; 0223E4EA 0522
+	str      r2, [r0, #0x18]          ; 0223E4EC 8261
+	ldr      r2, [r0, #0x1c]          ; 0223E4EE c269
+	cmp      r2, #0                   ; 0223E4F0 002a
+	beq      .loc_0223E5D6            ; 0223E4F2 70d0
+	movs     r0, #8                   ; 0223E4F4 0820
+	blx      r2                       ; 0223E4F6 9047
+	pop      {r3, pc}                 ; 0223E4F8 08bd
+.loc_0223E4FA:
+	ldr      r0, [pc, #0x1e4]         ; 0223E4FA 7948
+	movs     r2, #3                   ; 0223E4FC 0322
+	str      r2, [r0, #0x18]          ; 0223E4FE 8261
+	ldr      r2, [r0, #0x1c]          ; 0223E500 c269
+	cmp      r2, #0                   ; 0223E502 002a
+	beq      .loc_0223E5D6            ; 0223E504 67d0
+	movs     r0, #9                   ; 0223E506 0920
+	blx      r2                       ; 0223E508 9047
+	pop      {r3, pc}                 ; 0223E50A 08bd
+.loc_0223E50C:
+	movs     r2, #2                   ; 0223E50C 0222
+	ldrsh    r0, [r0, r2]             ; 0223E50E 805e
+	cmp      r0, #0                   ; 0223E510 0028
+	bne      .loc_0223E52C            ; 0223E512 0bd1
+	ldr      r0, [pc, #0x1c8]         ; 0223E514 7248
+	ldr      r2, [r0, #0x18]          ; 0223E516 8269
+	cmp      r2, #8                   ; 0223E518 082a
+	bne      .loc_0223E5D6            ; 0223E51A 5cd1
+	movs     r2, #7                   ; 0223E51C 0722
+	str      r2, [r0, #0x18]          ; 0223E51E 8261
+	ldr      r2, [r0, #0x1c]          ; 0223E520 c269
+	cmp      r2, #0                   ; 0223E522 002a
+	beq      .loc_0223E5D6            ; 0223E524 57d0
+	movs     r0, #0xc                 ; 0223E526 0c20
+	blx      r2                       ; 0223E528 9047
+	pop      {r3, pc}                 ; 0223E52A 08bd
+.loc_0223E52C:
+	ldr      r0, [pc, #0x1b0]         ; 0223E52C 6c48
+	movs     r2, #3                   ; 0223E52E 0322
+	str      r2, [r0, #0x18]          ; 0223E530 8261
+	ldr      r2, [r0, #0x1c]          ; 0223E532 c269
+	cmp      r2, #0                   ; 0223E534 002a
+	beq      .loc_0223E5D6            ; 0223E536 4ed0
+	movs     r0, #0xd                 ; 0223E538 0d20
+	blx      r2                       ; 0223E53A 9047
+	pop      {r3, pc}                 ; 0223E53C 08bd
+.loc_0223E53E:
+	movs     r2, #2                   ; 0223E53E 0222
+	ldrsh    r0, [r0, r2]             ; 0223E540 805e
+	cmp      r0, #0                   ; 0223E542 0028
+	bne      .loc_0223E5CA            ; 0223E544 41d1
+	ldr      r2, [pc, #0x198]         ; 0223E546 664a
+	ldr      r0, [r2, #0x18]          ; 0223E548 9069
+	cmp      r0, #4                   ; 0223E54A 0428
+	bne      .loc_0223E55E            ; 0223E54C 07d1
+	movs     r0, #3                   ; 0223E54E 0320
+	str      r0, [r2, #0x18]          ; 0223E550 9061
+	ldr      r2, [r2, #0x1c]          ; 0223E552 d269
+	cmp      r2, #0                   ; 0223E554 002a
+	beq      .loc_0223E5D6            ; 0223E556 3ed0
+	movs     r0, #0xa                 ; 0223E558 0a20
+	blx      r2                       ; 0223E55A 9047
+	pop      {r3, pc}                 ; 0223E55C 08bd
+.loc_0223E55E:
+	cmp      r0, #6                   ; 0223E55E 0628
+	bne      .loc_0223E584            ; 0223E560 10d1
+	ldr      r0, [r2, #0x10]          ; 0223E562 1069
+	ldr      r1, [r2, #0x14]          ; 0223E564 5169
+	ldr      r2, [r2, #4]             ; 0223E566 5268
+	blx      Timer_0204E0B0           ; 0223E568 0ff6a2ed
+	cmp      r0, #3                   ; 0223E56C 0328
+	beq      .loc_0223E5D6            ; 0223E56E 32d0
+	ldr      r0, [pc, #0x16c]         ; 0223E570 5b48
+	movs     r1, #3                   ; 0223E572 0321
+	str      r1, [r0, #0x18]          ; 0223E574 8161
+	ldr      r2, [r0, #0x1c]          ; 0223E576 c269
+	cmp      r2, #0                   ; 0223E578 002a
+	beq      .loc_0223E5D6            ; 0223E57A 2cd0
+	movs     r0, #2                   ; 0223E57C 0220
+	movs     r1, #0                   ; 0223E57E 0021
+	blx      r2                       ; 0223E580 9047
+	pop      {r3, pc}                 ; 0223E582 08bd
+.loc_0223E584:
+	cmp      r0, #2                   ; 0223E584 0228
+	bne      .loc_0223E5A4            ; 0223E586 0dd1
+	blx      Timer_0204E018           ; 0223E588 0ff646ed
+	cmp      r0, #3                   ; 0223E58C 0328
+	beq      .loc_0223E5D6            ; 0223E58E 22d0
+	ldr      r0, [pc, #0x14c]         ; 0223E590 5348
+	movs     r1, #3                   ; 0223E592 0321
+	str      r1, [r0, #0x18]          ; 0223E594 8161
+	ldr      r2, [r0, #0x1c]          ; 0223E596 c269
+	cmp      r2, #0                   ; 0223E598 002a
+	beq      .loc_0223E5D6            ; 0223E59A 1cd0
+	movs     r0, #2                   ; 0223E59C 0220
+	movs     r1, #0                   ; 0223E59E 0021
+	blx      r2                       ; 0223E5A0 9047
+	pop      {r3, pc}                 ; 0223E5A2 08bd
+.loc_0223E5A4:
+	cmp      r0, #8                   ; 0223E5A4 0828
+	bne      .loc_0223E5D6            ; 0223E5A6 16d1
+	ldr      r0, [r2, #0x20]          ; 0223E5A8 106a
+	ldr      r1, [r2, #0x24]          ; 0223E5AA 516a
+	ldr      r2, [r2, #0xc]           ; 0223E5AC d268
+	blx      Timer_0204E1E0           ; 0223E5AE 0ff618ee
+	cmp      r0, #3                   ; 0223E5B2 0328
+	beq      .loc_0223E5D6            ; 0223E5B4 0fd0
+	ldr      r0, [pc, #0x128]         ; 0223E5B6 4a48
+	movs     r1, #3                   ; 0223E5B8 0321
+	str      r1, [r0, #0x18]          ; 0223E5BA 8161
+	ldr      r2, [r0, #0x1c]          ; 0223E5BC c269
+	cmp      r2, #0                   ; 0223E5BE 002a
+	beq      .loc_0223E5D6            ; 0223E5C0 09d0
+	movs     r0, #2                   ; 0223E5C2 0220
+	movs     r1, #0                   ; 0223E5C4 0021
+	blx      r2                       ; 0223E5C6 9047
+	pop      {r3, pc}                 ; 0223E5C8 08bd
+.loc_0223E5CA:
+	ldr      r0, [pc, #0x114]         ; 0223E5CA 4548
+	movs     r2, #3                   ; 0223E5CC 0322
+	str      r2, [r0, #0x18]          ; 0223E5CE 8261
+	ldr      r2, [r0, #0x1c]          ; 0223E5D0 c269
+	cmp      r2, #0                   ; 0223E5D2 002a
+	bne      .loc_0223E5D8            ; 0223E5D4 00d1
+.loc_0223E5D6:
+	b        .loc_0223E6DC            ; 0223E5D6 81e0
+.loc_0223E5D8:
+	movs     r0, #0xb                 ; 0223E5D8 0b20
+	blx      r2                       ; 0223E5DA 9047
+	pop      {r3, pc}                 ; 0223E5DC 08bd
+.loc_0223E5DE:
+	movs     r2, #2                   ; 0223E5DE 0222
+	ldrsh    r0, [r0, r2]             ; 0223E5E0 805e
+	cmp      r0, #0                   ; 0223E5E2 0028
+	bne      .loc_0223E670            ; 0223E5E4 44d1
+	ldr      r2, [pc, #0xf8]          ; 0223E5E6 3e4a
+	ldr      r0, [r2, #0x18]          ; 0223E5E8 9069
+	cmp      r0, #4                   ; 0223E5EA 0428
+	bne      .loc_0223E5FE            ; 0223E5EC 07d1
+	movs     r0, #3                   ; 0223E5EE 0320
+	str      r0, [r2, #0x18]          ; 0223E5F0 9061
+	ldr      r2, [r2, #0x1c]          ; 0223E5F2 d269
+	cmp      r2, #0                   ; 0223E5F4 002a
+	beq      .loc_0223E6DC            ; 0223E5F6 71d0
+	movs     r0, #0xe                 ; 0223E5F8 0e20
+	blx      r2                       ; 0223E5FA 9047
+	pop      {r3, pc}                 ; 0223E5FC 08bd
+.loc_0223E5FE:
+	cmp      r0, #6                   ; 0223E5FE 0628
+	bne      .loc_0223E624            ; 0223E600 10d1
+	ldr      r0, [r2, #0x10]          ; 0223E602 1069
+	ldr      r1, [r2, #0x14]          ; 0223E604 5169
+	ldr      r2, [r2, #4]             ; 0223E606 5268
+	blx      Timer_0204E0B0           ; 0223E608 0ff652ed
+	cmp      r0, #3                   ; 0223E60C 0328
+	beq      .loc_0223E6DC            ; 0223E60E 65d0
+	ldr      r0, [pc, #0xcc]          ; 0223E610 3348
+	movs     r1, #3                   ; 0223E612 0321
+	str      r1, [r0, #0x18]          ; 0223E614 8161
+	ldr      r2, [r0, #0x1c]          ; 0223E616 c269
+	cmp      r2, #0                   ; 0223E618 002a
+	beq      .loc_0223E6DC            ; 0223E61A 5fd0
+	movs     r0, #2                   ; 0223E61C 0220
+	movs     r1, #0                   ; 0223E61E 0021
+	blx      r2                       ; 0223E620 9047
+	pop      {r3, pc}                 ; 0223E622 08bd
+.loc_0223E624:
+	cmp      r0, #2                   ; 0223E624 0228
+	bne      .loc_0223E644            ; 0223E626 0dd1
+	blx      Timer_0204E018           ; 0223E628 0ff6f6ec
+	cmp      r0, #3                   ; 0223E62C 0328
+	beq      .loc_0223E6DC            ; 0223E62E 55d0
+	ldr      r0, [pc, #0xac]          ; 0223E630 2b48
+	movs     r1, #3                   ; 0223E632 0321
+	str      r1, [r0, #0x18]          ; 0223E634 8161
+	ldr      r2, [r0, #0x1c]          ; 0223E636 c269
+	cmp      r2, #0                   ; 0223E638 002a
+	beq      .loc_0223E6DC            ; 0223E63A 4fd0
+	movs     r0, #2                   ; 0223E63C 0220
+	movs     r1, #0                   ; 0223E63E 0021
+	blx      r2                       ; 0223E640 9047
+	pop      {r3, pc}                 ; 0223E642 08bd
+.loc_0223E644:
+	cmp      r0, #8                   ; 0223E644 0828
+	bne      .loc_0223E66A            ; 0223E646 10d1
+	ldr      r0, [r2, #0x20]          ; 0223E648 106a
+	ldr      r1, [r2, #0x24]          ; 0223E64A 516a
+	ldr      r2, [r2, #0xc]           ; 0223E64C d268
+	blx      Timer_0204E1E0           ; 0223E64E 0ff6c8ed
+	cmp      r0, #3                   ; 0223E652 0328
+	beq      .loc_0223E6DC            ; 0223E654 42d0
+	ldr      r0, [pc, #0x88]          ; 0223E656 2248
+	movs     r1, #3                   ; 0223E658 0321
+	str      r1, [r0, #0x18]          ; 0223E65A 8161
+	ldr      r2, [r0, #0x1c]          ; 0223E65C c269
+	cmp      r2, #0                   ; 0223E65E 002a
+	beq      .loc_0223E6DC            ; 0223E660 3cd0
+	movs     r0, #2                   ; 0223E662 0220
+	movs     r1, #0                   ; 0223E664 0021
+	blx      r2                       ; 0223E666 9047
+	pop      {r3, pc}                 ; 0223E668 08bd
+.loc_0223E66A:
+	movs     r0, #3                   ; 0223E66A 0320
+	str      r0, [r2, #0x18]          ; 0223E66C 9061
+	pop      {r3, pc}                 ; 0223E66E 08bd
+.loc_0223E670:
+	ldr      r0, [pc, #0x6c]          ; 0223E670 1b48
+	movs     r2, #3                   ; 0223E672 0322
+	str      r2, [r0, #0x18]          ; 0223E674 8261
+	ldr      r2, [r0, #0x1c]          ; 0223E676 c269
+	cmp      r2, #0                   ; 0223E678 002a
+	beq      .loc_0223E6DC            ; 0223E67A 2fd0
+	movs     r0, #0xf                 ; 0223E67C 0f20
+	blx      r2                       ; 0223E67E 9047
+	pop      {r3, pc}                 ; 0223E680 08bd
+.loc_0223E682:
+	movs     r2, #2                   ; 0223E682 0222
+	ldrsh    r0, [r0, r2]             ; 0223E684 805e
+	cmp      r0, #0                   ; 0223E686 0028
+	bne      .loc_0223E6A8            ; 0223E688 0ed1
+	ldr      r0, [pc, #0x54]          ; 0223E68A 1548
+	ldr      r0, [r0, #0x18]          ; 0223E68C 8069
+	cmp      r0, #2                   ; 0223E68E 0228
+	bne      .loc_0223E6DC            ; 0223E690 24d1
+	blx      Sub_0204DEBC             ; 0223E692 0ff614ec
+	ldr      r0, [pc, #0x48]          ; 0223E696 1248
+	movs     r1, #0                   ; 0223E698 0021
+	str      r1, [r0, #0x18]          ; 0223E69A 8161
+	ldr      r2, [r0, #0x1c]          ; 0223E69C c269
+	cmp      r2, #0                   ; 0223E69E 002a
+	beq      .loc_0223E6DC            ; 0223E6A0 1cd0
+	movs     r0, #0x14                ; 0223E6A2 1420
+	blx      r2                       ; 0223E6A4 9047
+	pop      {r3, pc}                 ; 0223E6A6 08bd
+.loc_0223E6A8:
+	ldr      r0, [pc, #0x34]          ; 0223E6A8 0d48
+	movs     r3, #3                   ; 0223E6AA 0323
+	str      r3, [r0, #0x18]          ; 0223E6AC 8361
+	ldr      r3, [r0, #0x1c]          ; 0223E6AE c369
+	cmp      r3, #0                   ; 0223E6B0 002b
+	beq      .loc_0223E6DC            ; 0223E6B2 13d0
+	adds     r0, r2, #0               ; 0223E6B4 101c
+	blx      r3                       ; 0223E6B6 9847
+	pop      {r3, pc}                 ; 0223E6B8 08bd
+.loc_0223E6BA:
+	ldr      r0, [pc, #0x24]          ; 0223E6BA 0948
+	ldr      r2, [r0, #0x18]          ; 0223E6BC 8269
+	cmp      r2, #5                   ; 0223E6BE 052a
+	bne      .loc_0223E6DC            ; 0223E6C0 0cd1
+	ldr      r2, [r0, #0x1c]          ; 0223E6C2 c269
+	cmp      r2, #0                   ; 0223E6C4 002a
+	beq      .loc_0223E6DC            ; 0223E6C6 09d0
+	movs     r0, #5                   ; 0223E6C8 0520
+	blx      r2                       ; 0223E6CA 9047
+	pop      {r3, pc}                 ; 0223E6CC 08bd
 .loc_0223E6CE:
 	ldr      r0, [pc, #0x10]          ; 0223E6CE 0448
 	ldr      r2, [r0, #0x1c]          ; 0223E6D0 c269
@@ -5924,33 +5962,48 @@ Sub_0223E6E4::
 	.word    0x003E003E          ; 0223E700
 	.word    0x003E0010          ; 0223E704
 	.word    0x003E0022          ; 0223E708
-	.word    0x1C012000          ; 0223E70C
-	.word    0xF60F1C02          ; 0223E710
-	.word    0x2803ECCE          ; 0223E714
-	.word    0x2000D011          ; 0223E718
-	.word    0xF60FBD08          ; 0223E71C
-	.word    0x2803EE38          ; 0223E720
-	.word    0x2000D00B          ; 0223E724
-	.word    0x6888BD08          ; 0223E728
-	.word    0xF60F4906          ; 0223E72C
-	.word    0x2803EC0E          ; 0223E730
-	.word    0x2000D003          ; 0223E734
-	.hword   0xBD08              ; 0223E738
+.loc_0223E70C:
+	movs     r0, #0                   ; 0223E70C 0020
+	adds     r1, r0, #0               ; 0223E70E 011c
+	adds     r2, r0, #0               ; 0223E710 021c
+	blx      Timer_0204E0B0           ; 0223E712 0ff6ceec
+	cmp      r0, #3                   ; 0223E716 0328
+	beq      .loc_0223E73E            ; 0223E718 11d0
+	movs     r0, #0                   ; 0223E71A 0020
+	pop      {r3, pc}                 ; 0223E71C 08bd
+.loc_0223E71E:
+	blx      Timer_0204E390           ; 0223E71E 0ff638ee
+	cmp      r0, #3                   ; 0223E722 0328
+	beq      .loc_0223E73E            ; 0223E724 0bd0
+	movs     r0, #0                   ; 0223E726 0020
+	pop      {r3, pc}                 ; 0223E728 08bd
+.loc_0223E72A:
+	ldr      r0, [r1, #8]             ; 0223E72A 8868
+	; func pointer
+	ldr      r1, [pc, #0x18]          ; 0223E72C 0649
+	blx      Sub_0204DF4C             ; 0223E72E 0ff60eec
+	cmp      r0, #3                   ; 0223E732 0328
+	beq      .loc_0223E73E            ; 0223E734 03d0
+	movs     r0, #0                   ; 0223E736 0020
+	pop      {r3, pc}                 ; 0223E738 08bd
 .loc_0223E73A:
 	movs     r0, #0                   ; 0223E73A 0020
 	pop      {r3, pc}                 ; 0223E73C 08bd
-	.hword   0x2001              ; 0223E73E
-	.word    0x46C0BD08          ; 0223E740
+.loc_0223E73E:
+	movs     r0, #1                   ; 0223E73E 0120
+	pop      {r3, pc}                 ; 0223E740 08bd
+	.hword   0x46C0              ; 0223E742
 	.word    0x02262980          ; 0223E744
 	; func pointer -> Sub_0223E42C
 	.word    0x0223E42D          ; 0223E748
 
 
-Sub_0223E74C::
-; General logic (not yet identified)
-; thumb at 0x0223E74C, 0x1C bytes
-; calls: Sub_0223E784
-; called from 0 known site(s)
+Memcpy_0223E74C::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
+; Leaf function (calls nothing)
+; Contains a loop
+; thumb at 0x0223E74C, 0x44 bytes, class: memcpy
+; called from 2 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223E74C f8b5
 	adds     r5, r0, #0               ; 0223E74E 051c
@@ -5960,37 +6013,24 @@ Sub_0223E74C::
 	blx      Sub_0204EA70             ; 0223E758 10f68ae9
 	adds     r6, r0, #0               ; 0223E75C 061c
 	cmp      r6, #0                   ; 0223E75E 002e
-	ble      Sub_0223E784             ; 0223E760 10dd
+	ble      .loc_0223E784            ; 0223E760 10dd
 	movs     r4, #0                   ; 0223E762 0024
 	cmp      r6, #0                   ; 0223E764 002e
-	ble      Sub_0223E784             ; 0223E766 0ddd
-
-
-Sub_0223E768::
-; General logic (not yet identified)
-; thumb at 0x0223E768, 0x1C bytes
-; calls: Sub_0223E768
-; called from 1 known site(s)
-	.thumb
+	ble      .loc_0223E784            ; 0223E766 0ddd
+.loc_0223E768:
 	cmp      r4, r7                   ; 0223E768 bc42
-	bge      Sub_0223E784             ; 0223E76A 0bda
+	bge      .loc_0223E784            ; 0223E76A 0bda
 	lsls     r0, r4, #0x10            ; 0223E76C 2004
 	lsrs     r0, r0, #0x10            ; 0223E76E 000c
-	blx      #0x204eb40               ; 0223E770 10f6e6e9
+	blx      Thunk_0204EB40           ; 0223E770 10f6e6e9
 	adds     r1, r5, #0               ; 0223E774 291c
 	movs     r2, #0xc0                ; 0223E776 c022
-	blx      Sub_02007ED8             ; 0223E778 c9f5aeeb
+	blx      Memcpy_02007ED8          ; 0223E778 c9f5aeeb
 	adds     r4, r4, #1               ; 0223E77C 641c
 	adds     r5, #0xc0                ; 0223E77E c035
 	cmp      r4, r6                   ; 0223E780 b442
-	blt      Sub_0223E768             ; 0223E782 f1db
-
-
-Sub_0223E784::
-; Leaf function (calls nothing)
-; thumb at 0x0223E784, 0xC bytes
-; called from 1 known site(s)
-	.thumb
+	blt      .loc_0223E768            ; 0223E782 f1db
+.loc_0223E784:
 	movs     r0, #0                   ; 0223E784 0020
 	blx      Sub_0204EAC8             ; 0223E786 10f6a0e9
 	adds     r0, r6, #0               ; 0223E78A 301c
@@ -5999,8 +6039,9 @@ Sub_0223E784::
 
 
 Sub_0223E790::
-; Leaf function (calls nothing)
-; thumb at 0x0223E790, 0x1E bytes
+; Contains a loop
+; thumb at 0x0223E790, 0xF0 bytes
+; calls: Sub_0223E6E4
 ; called from 2 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223E790 f8b5
@@ -6017,21 +6058,14 @@ Sub_0223E790::
 	beq      .loc_0223E7C4            ; 0223E7A8 0cd0
 	ldr      r2, [pc, #0xc4]          ; 0223E7AA 314a
 	movs     r1, #0                   ; 0223E7AC 0021
-
-
-Sub_0223E7AE::
-; General logic (not yet identified)
-; thumb at 0x0223E7AE, 0x3A bytes
-; calls: Sub_0223E7AE, Sub_0223E812, Sub_0223E7F6
-; called from 1 known site(s)
-	.thumb
+.loc_0223E7AE:
 	ldrb     r0, [r5]                 ; 0223E7AE 2878
 	adds     r1, r1, #1               ; 0223E7B0 491c
 	adds     r5, r5, #1               ; 0223E7B2 6d1c
 	strb     r0, [r2]                 ; 0223E7B4 1070
 	adds     r2, r2, #1               ; 0223E7B6 521c
 	cmp      r1, #6                   ; 0223E7B8 0629
-	blt      Sub_0223E7AE             ; 0223E7BA f8db
+	blt      .loc_0223E7AE            ; 0223E7BA f8db
 	ldr      r1, [pc, #0xb0]          ; 0223E7BC 2c49
 	ldr      r0, [pc, #0xac]          ; 0223E7BE 2b48
 	str      r1, [r0, #0x10]          ; 0223E7C0 0161
@@ -6047,68 +6081,41 @@ Sub_0223E7AE::
 	str      r1, [r0, #0x10]          ; 0223E7D2 0161
 .loc_0223E7D4:
 	cmp      r4, #0                   ; 0223E7D4 002c
-	beq      Sub_0223E812             ; 0223E7D6 1cd0
+	beq      .loc_0223E812            ; 0223E7D6 1cd0
 	cmp      r6, #0                   ; 0223E7D8 002e
-	ble      Sub_0223E812             ; 0223E7DA 1add
+	ble      .loc_0223E812            ; 0223E7DA 1add
 	cmp      r6, #0x20                ; 0223E7DC 202e
-	bgt      Sub_0223E812             ; 0223E7DE 18dc
+	bgt      .loc_0223E812            ; 0223E7DE 18dc
 	movs     r0, #0                   ; 0223E7E0 0020
 	cmp      r6, #0                   ; 0223E7E2 002e
-	ble      Sub_0223E7F6             ; 0223E7E4 07dd
+	ble      .loc_0223E7F6            ; 0223E7E4 07dd
 	ldr      r2, [pc, #0x90]          ; 0223E7E6 244a
-
-
-Sub_0223E7E8::
-; General logic (not yet identified)
-; thumb at 0x0223E7E8, 0xE bytes
-; calls: Sub_0223E7E8
-; called from 1 known site(s)
-	.thumb
+.loc_0223E7E8:
 	ldrb     r1, [r4]                 ; 0223E7E8 2178
 	adds     r0, r0, #1               ; 0223E7EA 401c
 	adds     r4, r4, #1               ; 0223E7EC 641c
 	strb     r1, [r2]                 ; 0223E7EE 1170
 	adds     r2, r2, #1               ; 0223E7F0 521c
 	cmp      r0, r6                   ; 0223E7F2 b042
-	blt      Sub_0223E7E8             ; 0223E7F4 f8db
-
-
-Sub_0223E7F6::
-; Leaf function (calls nothing)
-; thumb at 0x0223E7F6, 0xA bytes
-; called from 1 known site(s)
-	.thumb
+	blt      .loc_0223E7E8            ; 0223E7F4 f8db
+.loc_0223E7F6:
 	cmp      r0, #0x20                ; 0223E7F6 2028
 	bge      .loc_0223E80A            ; 0223E7F8 07da
 	ldr      r1, [pc, #0x7c]          ; 0223E7FA 1f49
 	adds     r2, r1, r0               ; 0223E7FC 0a18
 	movs     r1, #0                   ; 0223E7FE 0021
-
-
-Sub_0223E800::
-; General logic (not yet identified)
-; thumb at 0x0223E800, 0x12 bytes
-; calls: Sub_0223E800
-; called from 1 known site(s)
-	.thumb
+.loc_0223E800:
 	adds     r0, r0, #1               ; 0223E800 401c
 	strb     r1, [r2]                 ; 0223E802 1170
 	adds     r2, r2, #1               ; 0223E804 521c
 	cmp      r0, #0x20                ; 0223E806 2028
-	blt      Sub_0223E800             ; 0223E808 fadb
+	blt      .loc_0223E800            ; 0223E808 fadb
 .loc_0223E80A:
 	ldr      r1, [pc, #0x6c]          ; 0223E80A 1b49
 	ldr      r0, [pc, #0x5c]          ; 0223E80C 1748
 	str      r1, [r0, #0x14]          ; 0223E80E 4161
 	b        .loc_0223E822            ; 0223E810 07e0
-
-
-Sub_0223E812::
-; General logic (not yet identified)
-; thumb at 0x0223E812, 0x6E bytes
-; calls: Sub_0223E6E4
-; called from 1 known site(s)
-	.thumb
+.loc_0223E812:
 	ldr      r0, [pc, #0x64]          ; 0223E812 1948
 	movs     r1, #0xff                ; 0223E814 ff21
 	movs     r2, #0x20                ; 0223E816 2022
@@ -6162,7 +6169,7 @@ Sub_0223E812::
 Sub_0223E880::
 ; Leaf function (calls nothing)
 ; thumb at 0x0223E880, 0x3C bytes
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.thumb
 	push     {r4, lr}                 ; 0223E880 10b5
 	blx      OsDisableIrq             ; 0223E882 c8f538ed
@@ -6274,7 +6281,7 @@ Sub_0223E94C::
 ; General logic (not yet identified)
 ; thumb at 0x0223E94C, 0x84 bytes
 ; calls: Sub_0223E6E4
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223E94C f8b5
 	adds     r7, r0, #0               ; 0223E94E 071c
@@ -6301,7 +6308,7 @@ Sub_0223E94C::
 	adds     r0, r7, #0               ; 0223E97A 381c
 	ldr      r1, [r1, #0x20]          ; 0223E97C 096a
 	movs     r2, #0xc0                ; 0223E97E c022
-	blx      Sub_02007ED8             ; 0223E980 c9f5aaea
+	blx      Memcpy_02007ED8          ; 0223E980 c9f5aaea
 	bl       Sub_0223E6E4             ; 0223E984 fff7aefe
 	cmp      r0, #1                   ; 0223E988 0128
 	bne      .loc_0223E99C            ; 0223E98A 07d1
@@ -6320,7 +6327,7 @@ Sub_0223E94C::
 	ldr      r0, [r2, #0x20]          ; 0223E9A4 106a
 	ldr      r1, [r2, #0x24]          ; 0223E9A6 516a
 	ldr      r2, [r2, #0xc]           ; 0223E9A8 d268
-	blx      Sub_0204E1E0             ; 0223E9AA 0ff61aec
+	blx      Timer_0204E1E0           ; 0223E9AA 0ff61aec
 	cmp      r0, #3                   ; 0223E9AE 0328
 	bne      .loc_0223E9C2            ; 0223E9B0 07d1
 	ldr      r0, [pc, #0x18]          ; 0223E9B2 0648
@@ -6434,9 +6441,8 @@ WifiSub_0223E9D0::
 
 
 Sub_0223EA88::
-; General logic (not yet identified)
-; thumb at 0x0223EA88, 0x12 bytes
-; calls: Sub_0223EA9A
+; Leaf function (calls nothing)
+; thumb at 0x0223EA88, 0x30C bytes
 ; called from 0 known site(s)
 	.thumb
 	push     {r3, lr}                 ; 0223EA88 08b5
@@ -6447,15 +6453,9 @@ Sub_0223EA88::
 	movs     r1, #0                   ; 0223EA90 0021
 	ldrsh    r2, [r0, r1]             ; 0223EA92 425e
 	cmp      r2, #9                   ; 0223EA94 092a
-	bls      Sub_0223EA9A             ; 0223EA96 00d9
+	bls      .loc_0223EA9A            ; 0223EA96 00d9
 	b        .loc_0223ED7C            ; 0223EA98 70e1
-
-
-Sub_0223EA9A::
-; Leaf function (calls nothing)
-; thumb at 0x0223EA9A, 0x2FA bytes
-; called from 1 known site(s)
-	.thumb
+.loc_0223EA9A:
 	adds     r2, r2, r2               ; 0223EA9A 9218
 	add      r2, pc                   ; 0223EA9C 7a44
 	ldrh     r2, [r2, #6]             ; 0223EA9E d288
@@ -6467,183 +6467,379 @@ Sub_0223EA9A::
 	.word    0x01060098          ; 0223EAAC
 	.word    0x01AE00D0          ; 0223EAB0
 	.word    0x02B4029E          ; 0223EAB4
-	.word    0x220202C2          ; 0223EAB8
-	.word    0x28005E80          ; 0223EABC
-	.word    0x4AB2D134          ; 0223EAC0
-	.word    0x28046AD0          ; 0223EAC4
-	.word    0x2003D108          ; 0223EAC8
-	.word    0x48B062D0          ; 0223EACC
-	.word    0x2A006802          ; 0223EAD0
-	.word    0x2006D04C          ; 0223EAD4
-	.word    0xBD084790          ; 0223EAD8
-	.word    0xD1112806          ; 0223EADC
-	.word    0x6C916C50          ; 0223EAE0
-	.word    0xF60F6E12          ; 0223EAE4
-	.word    0x2803EAE4          ; 0223EAE8
-	.word    0x48A7D040          ; 0223EAEC
-	.word    0x62C12103          ; 0223EAF0
-	.word    0x680248A6          ; 0223EAF4
-	.word    0xD0392A00          ; 0223EAF8
-	.word    0x21002002          ; 0223EAFC
-	.word    0xBD084790          ; 0223EB00
-	.word    0xD1332808          ; 0223EB04
-	.word    0x6A916CD0          ; 0223EB08
-	.word    0xF60F6D92          ; 0223EB0C
-	.word    0x2803EB68          ; 0223EB10
-	.word    0x489DD02C          ; 0223EB14
-	.word    0x62C12103          ; 0223EB18
-	.word    0x6802489C          ; 0223EB1C
-	.word    0xD0252A00          ; 0223EB20
-	.word    0x21002002          ; 0223EB24
-	.word    0xBD084790          ; 0223EB28
-	.word    0x23014897          ; 0223EB2C
-	.word    0x489762C3          ; 0223EB30
-	.word    0x2B006803          ; 0223EB34
-	.word    0x1C10D01A          ; 0223EB38
-	.word    0xBD084798          ; 0223EB3C
-	.word    0x5E802202          ; 0223EB40
-	.word    0xD10C2800          ; 0223EB44
-	.word    0x6AC24890          ; 0223EB48
-	.word    0xD10F2A06          ; 0223EB4C
-	.word    0x62C22205          ; 0223EB50
-	.word    0x6802488E          ; 0223EB54
-	.word    0xD0092A00          ; 0223EB58
-	.word    0x47902008          ; 0223EB5C
-	.word    0x488ABD08          ; 0223EB60
-	.word    0x62C22203          ; 0223EB64
-	.word    0x68024889          ; 0223EB68
-	.word    0xD1002A00          ; 0223EB6C
-	.word    0x2009E10B          ; 0223EB70
-	.word    0xBD084790          ; 0223EB74
-	.word    0x5E802202          ; 0223EB78
-	.word    0xD10C2800          ; 0223EB7C
-	.word    0x6AC24882          ; 0223EB80
-	.word    0xD1742A08          ; 0223EB84
-	.word    0x62C22207          ; 0223EB88
-	.word    0x68024880          ; 0223EB8C
-	.word    0xD06E2A00          ; 0223EB90
-	.word    0x4790200C          ; 0223EB94
-	.word    0x487CBD08          ; 0223EB98
-	.word    0x62C22203          ; 0223EB9C
-	.word    0x6802487B          ; 0223EBA0
-	.word    0xD0642A00          ; 0223EBA4
-	.word    0x4790200D          ; 0223EBA8
-	.word    0x2202BD08          ; 0223EBAC
-	.word    0x28005E80          ; 0223EBB0
-	.word    0x4A75D145          ; 0223EBB4
-	.word    0x28046AD0          ; 0223EBB8
-	.word    0x2003D108          ; 0223EBBC
-	.word    0x487362D0          ; 0223EBC0
-	.word    0x2A006802          ; 0223EBC4
-	.word    0x200AD053          ; 0223EBC8
-	.word    0xBD084790          ; 0223EBCC
-	.word    0xD1112806          ; 0223EBD0
-	.word    0x6C916C50          ; 0223EBD4
-	.word    0xF60F6E12          ; 0223EBD8
-	.word    0x2803EA6A          ; 0223EBDC
-	.word    0x486AD047          ; 0223EBE0
-	.word    0x62C12103          ; 0223EBE4
-	.word    0x68024869          ; 0223EBE8
-	.word    0xD0402A00          ; 0223EBEC
-	.word    0x21002002          ; 0223EBF0
-	.word    0xBD084790          ; 0223EBF4
-	.word    0xD10E2802          ; 0223EBF8
-	.word    0xEA0CF60F          ; 0223EBFC
-	.word    0xD0362803          ; 0223EC00
-	.word    0x21034861          ; 0223EC04
-	.word    0x486162C1          ; 0223EC08
-	.word    0x2A006802          ; 0223EC0C
-	.word    0x2002D02F          ; 0223EC10
-	.word    0x47902100          ; 0223EC14
-	.word    0x2808BD08          ; 0223EC18
-	.word    0x6CD0D129          ; 0223EC1C
-	.word    0x6D926A91          ; 0223EC20
-	.word    0xEADCF60F          ; 0223EC24
-	.word    0xD0222803          ; 0223EC28
-	.word    0x21034857          ; 0223EC2C
-	.word    0x485762C1          ; 0223EC30
-	.word    0x2A006802          ; 0223EC34
-	.word    0x2002D01B          ; 0223EC38
-	.word    0x47902100          ; 0223EC3C
-	.word    0x4852BD08          ; 0223EC40
-	.word    0x62C22203          ; 0223EC44
-	.word    0x68024851          ; 0223EC48
-	.word    0xD0102A00          ; 0223EC4C
-	.word    0x4790200B          ; 0223EC50
-	.word    0x2202BD08          ; 0223EC54
-	.word    0x28005E80          ; 0223EC58
-	.word    0x4A4BD14B          ; 0223EC5C
-	.word    0x28046AD0          ; 0223EC60
-	.word    0x2003D109          ; 0223EC64
-	.word    0x484962D0          ; 0223EC68
-	.word    0x2A006802          ; 0223EC6C
-	.word    0xE08AD100          ; 0223EC70
-	.word    0x4790200E          ; 0223EC74
-	.word    0x2806BD08          ; 0223EC78
-	.word    0x6C50D111          ; 0223EC7C
-	.word    0x6E126C91          ; 0223EC80
-	.word    0xEA14F60F          ; 0223EC84
-	.word    0xD07E2803          ; 0223EC88
-	.word    0x2103483F          ; 0223EC8C
-	.word    0x483F62C1          ; 0223EC90
-	.word    0x2A006802          ; 0223EC94
-	.word    0x2002D077          ; 0223EC98
-	.word    0x47902100          ; 0223EC9C
-	.word    0x2802BD08          ; 0223ECA0
-	.word    0xF60FD10E          ; 0223ECA4
-	.word    0x2803E9B8          ; 0223ECA8
-	.word    0x4837D06D          ; 0223ECAC
-	.word    0x62C12103          ; 0223ECB0
-	.word    0x68024836          ; 0223ECB4
-	.word    0xD0662A00          ; 0223ECB8
-	.word    0x21002002          ; 0223ECBC
-	.word    0xBD084790          ; 0223ECC0
-	.word    0xD1112808          ; 0223ECC4
-	.word    0x6A916CD0          ; 0223ECC8
-	.word    0xF60F6D92          ; 0223ECCC
-	.word    0x2803EA88          ; 0223ECD0
-	.word    0x482DD059          ; 0223ECD4
-	.word    0x62C12103          ; 0223ECD8
-	.word    0x6802482C          ; 0223ECDC
-	.word    0xD0522A00          ; 0223ECE0
-	.word    0x21002002          ; 0223ECE4
-	.word    0xBD084790          ; 0223ECE8
-	.word    0xD14C2807          ; 0223ECEC
-	.word    0x62D02003          ; 0223ECF0
-	.word    0x4825BD08          ; 0223ECF4
-	.word    0x62C22203          ; 0223ECF8
-	.word    0x68024824          ; 0223ECFC
-	.word    0xD0422A00          ; 0223ED00
-	.word    0x4790200F          ; 0223ED04
-	.word    0x2202BD08          ; 0223ED08
-	.word    0x28005E80          ; 0223ED0C
-	.word    0x481ED10F          ; 0223ED10
-	.word    0x28026AC0          ; 0223ED14
-	.word    0xF60FD137          ; 0223ED18
-	.word    0x481BE8D0          ; 0223ED1C
-	.word    0x62C12100          ; 0223ED20
-	.word    0x6802481A          ; 0223ED24
-	.word    0xD02E2A00          ; 0223ED28
-	.word    0x47902014          ; 0223ED2C
-	.word    0x4816BD08          ; 0223ED30
-	.word    0x62C32303          ; 0223ED34
-	.word    0x68034815          ; 0223ED38
-	.word    0xD0242B00          ; 0223ED3C
-	.word    0x47981C10          ; 0223ED40
-	.word    0x4811BD08          ; 0223ED44
-	.word    0x28056AC0          ; 0223ED48
-	.word    0x4810D11D          ; 0223ED4C
-	.word    0x2A006802          ; 0223ED50
-	.word    0x2005D019          ; 0223ED54
-	.word    0xBD084790          ; 0223ED58
-	.word    0x6802480C          ; 0223ED5C
-	.word    0xD0122A00          ; 0223ED60
-	.word    0x47902004          ; 0223ED64
-	.word    0x4808BD08          ; 0223ED68
-	.word    0x480862C1          ; 0223ED6C
-	.word    0x2A006802          ; 0223ED70
-	.word    0x2003D009          ; 0223ED74
-	.word    0xBD084790          ; 0223ED78
+	.hword   0x02C2              ; 0223EAB8
+.loc_0223EABA:
+	movs     r2, #2                   ; 0223EABA 0222
+	ldrsh    r0, [r0, r2]             ; 0223EABC 805e
+	cmp      r0, #0                   ; 0223EABE 0028
+	bne      .loc_0223EB2C            ; 0223EAC0 34d1
+	ldr      r2, [pc, #0x2c8]         ; 0223EAC2 b24a
+	ldr      r0, [r2, #0x2c]          ; 0223EAC4 d06a
+	cmp      r0, #4                   ; 0223EAC6 0428
+	bne      .loc_0223EADC            ; 0223EAC8 08d1
+	movs     r0, #3                   ; 0223EACA 0320
+	str      r0, [r2, #0x2c]          ; 0223EACC d062
+	ldr      r0, [pc, #0x2c0]         ; 0223EACE b048
+	ldr      r2, [r0]                 ; 0223EAD0 0268
+	cmp      r2, #0                   ; 0223EAD2 002a
+	beq      .loc_0223EB70            ; 0223EAD4 4cd0
+	movs     r0, #6                   ; 0223EAD6 0620
+	blx      r2                       ; 0223EAD8 9047
+	pop      {r3, pc}                 ; 0223EADA 08bd
+.loc_0223EADC:
+	cmp      r0, #6                   ; 0223EADC 0628
+	bne      .loc_0223EB04            ; 0223EADE 11d1
+	ldr      r0, [r2, #0x44]          ; 0223EAE0 506c
+	ldr      r1, [r2, #0x48]          ; 0223EAE2 916c
+	ldr      r2, [r2, #0x60]          ; 0223EAE4 126e
+	blx      Timer_0204E0B0           ; 0223EAE6 0ff6e4ea
+	cmp      r0, #3                   ; 0223EAEA 0328
+	beq      .loc_0223EB70            ; 0223EAEC 40d0
+	ldr      r0, [pc, #0x29c]         ; 0223EAEE a748
+	movs     r1, #3                   ; 0223EAF0 0321
+	str      r1, [r0, #0x2c]          ; 0223EAF2 c162
+	ldr      r0, [pc, #0x298]         ; 0223EAF4 a648
+	ldr      r2, [r0]                 ; 0223EAF6 0268
+	cmp      r2, #0                   ; 0223EAF8 002a
+	beq      .loc_0223EB70            ; 0223EAFA 39d0
+	movs     r0, #2                   ; 0223EAFC 0220
+	movs     r1, #0                   ; 0223EAFE 0021
+	blx      r2                       ; 0223EB00 9047
+	pop      {r3, pc}                 ; 0223EB02 08bd
+.loc_0223EB04:
+	cmp      r0, #8                   ; 0223EB04 0828
+	bne      .loc_0223EB70            ; 0223EB06 33d1
+	ldr      r0, [r2, #0x4c]          ; 0223EB08 d06c
+	ldr      r1, [r2, #0x28]          ; 0223EB0A 916a
+	ldr      r2, [r2, #0x58]          ; 0223EB0C 926d
+	blx      Timer_0204E1E0           ; 0223EB0E 0ff668eb
+	cmp      r0, #3                   ; 0223EB12 0328
+	beq      .loc_0223EB70            ; 0223EB14 2cd0
+	ldr      r0, [pc, #0x274]         ; 0223EB16 9d48
+	movs     r1, #3                   ; 0223EB18 0321
+	str      r1, [r0, #0x2c]          ; 0223EB1A c162
+	ldr      r0, [pc, #0x270]         ; 0223EB1C 9c48
+	ldr      r2, [r0]                 ; 0223EB1E 0268
+	cmp      r2, #0                   ; 0223EB20 002a
+	beq      .loc_0223EB70            ; 0223EB22 25d0
+	movs     r0, #2                   ; 0223EB24 0220
+	movs     r1, #0                   ; 0223EB26 0021
+	blx      r2                       ; 0223EB28 9047
+	pop      {r3, pc}                 ; 0223EB2A 08bd
+.loc_0223EB2C:
+	ldr      r0, [pc, #0x25c]         ; 0223EB2C 9748
+	movs     r3, #1                   ; 0223EB2E 0123
+	str      r3, [r0, #0x2c]          ; 0223EB30 c362
+	ldr      r0, [pc, #0x25c]         ; 0223EB32 9748
+	ldr      r3, [r0]                 ; 0223EB34 0368
+	cmp      r3, #0                   ; 0223EB36 002b
+	beq      .loc_0223EB70            ; 0223EB38 1ad0
+	adds     r0, r2, #0               ; 0223EB3A 101c
+	blx      r3                       ; 0223EB3C 9847
+	pop      {r3, pc}                 ; 0223EB3E 08bd
+.loc_0223EB40:
+	movs     r2, #2                   ; 0223EB40 0222
+	ldrsh    r0, [r0, r2]             ; 0223EB42 805e
+	cmp      r0, #0                   ; 0223EB44 0028
+	bne      .loc_0223EB62            ; 0223EB46 0cd1
+	ldr      r0, [pc, #0x240]         ; 0223EB48 9048
+	ldr      r2, [r0, #0x2c]          ; 0223EB4A c26a
+	cmp      r2, #6                   ; 0223EB4C 062a
+	bne      .loc_0223EB70            ; 0223EB4E 0fd1
+	movs     r2, #5                   ; 0223EB50 0522
+	str      r2, [r0, #0x2c]          ; 0223EB52 c262
+	ldr      r0, [pc, #0x238]         ; 0223EB54 8e48
+	ldr      r2, [r0]                 ; 0223EB56 0268
+	cmp      r2, #0                   ; 0223EB58 002a
+	beq      .loc_0223EB70            ; 0223EB5A 09d0
+	movs     r0, #8                   ; 0223EB5C 0820
+	blx      r2                       ; 0223EB5E 9047
+	pop      {r3, pc}                 ; 0223EB60 08bd
+.loc_0223EB62:
+	ldr      r0, [pc, #0x228]         ; 0223EB62 8a48
+	movs     r2, #3                   ; 0223EB64 0322
+	str      r2, [r0, #0x2c]          ; 0223EB66 c262
+	ldr      r0, [pc, #0x224]         ; 0223EB68 8948
+	ldr      r2, [r0]                 ; 0223EB6A 0268
+	cmp      r2, #0                   ; 0223EB6C 002a
+	bne      .loc_0223EB72            ; 0223EB6E 00d1
+.loc_0223EB70:
+	b        .loc_0223ED8A            ; 0223EB70 0be1
+.loc_0223EB72:
+	movs     r0, #9                   ; 0223EB72 0920
+	blx      r2                       ; 0223EB74 9047
+	pop      {r3, pc}                 ; 0223EB76 08bd
+.loc_0223EB78:
+	movs     r2, #2                   ; 0223EB78 0222
+	ldrsh    r0, [r0, r2]             ; 0223EB7A 805e
+	cmp      r0, #0                   ; 0223EB7C 0028
+	bne      .loc_0223EB9A            ; 0223EB7E 0cd1
+	ldr      r0, [pc, #0x208]         ; 0223EB80 8248
+	ldr      r2, [r0, #0x2c]          ; 0223EB82 c26a
+	cmp      r2, #8                   ; 0223EB84 082a
+	bne      .loc_0223EC72            ; 0223EB86 74d1
+	movs     r2, #7                   ; 0223EB88 0722
+	str      r2, [r0, #0x2c]          ; 0223EB8A c262
+	ldr      r0, [pc, #0x200]         ; 0223EB8C 8048
+	ldr      r2, [r0]                 ; 0223EB8E 0268
+	cmp      r2, #0                   ; 0223EB90 002a
+	beq      .loc_0223EC72            ; 0223EB92 6ed0
+	movs     r0, #0xc                 ; 0223EB94 0c20
+	blx      r2                       ; 0223EB96 9047
+	pop      {r3, pc}                 ; 0223EB98 08bd
+.loc_0223EB9A:
+	ldr      r0, [pc, #0x1f0]         ; 0223EB9A 7c48
+	movs     r2, #3                   ; 0223EB9C 0322
+	str      r2, [r0, #0x2c]          ; 0223EB9E c262
+	ldr      r0, [pc, #0x1ec]         ; 0223EBA0 7b48
+	ldr      r2, [r0]                 ; 0223EBA2 0268
+	cmp      r2, #0                   ; 0223EBA4 002a
+	beq      .loc_0223EC72            ; 0223EBA6 64d0
+	movs     r0, #0xd                 ; 0223EBA8 0d20
+	blx      r2                       ; 0223EBAA 9047
+	pop      {r3, pc}                 ; 0223EBAC 08bd
+.loc_0223EBAE:
+	movs     r2, #2                   ; 0223EBAE 0222
+	ldrsh    r0, [r0, r2]             ; 0223EBB0 805e
+	cmp      r0, #0                   ; 0223EBB2 0028
+	bne      .loc_0223EC42            ; 0223EBB4 45d1
+	ldr      r2, [pc, #0x1d4]         ; 0223EBB6 754a
+	ldr      r0, [r2, #0x2c]          ; 0223EBB8 d06a
+	cmp      r0, #4                   ; 0223EBBA 0428
+	bne      .loc_0223EBD0            ; 0223EBBC 08d1
+	movs     r0, #3                   ; 0223EBBE 0320
+	str      r0, [r2, #0x2c]          ; 0223EBC0 d062
+	ldr      r0, [pc, #0x1cc]         ; 0223EBC2 7348
+	ldr      r2, [r0]                 ; 0223EBC4 0268
+	cmp      r2, #0                   ; 0223EBC6 002a
+	beq      .loc_0223EC72            ; 0223EBC8 53d0
+	movs     r0, #0xa                 ; 0223EBCA 0a20
+	blx      r2                       ; 0223EBCC 9047
+	pop      {r3, pc}                 ; 0223EBCE 08bd
+.loc_0223EBD0:
+	cmp      r0, #6                   ; 0223EBD0 0628
+	bne      .loc_0223EBF8            ; 0223EBD2 11d1
+	ldr      r0, [r2, #0x44]          ; 0223EBD4 506c
+	ldr      r1, [r2, #0x48]          ; 0223EBD6 916c
+	ldr      r2, [r2, #0x60]          ; 0223EBD8 126e
+	blx      Timer_0204E0B0           ; 0223EBDA 0ff66aea
+	cmp      r0, #3                   ; 0223EBDE 0328
+	beq      .loc_0223EC72            ; 0223EBE0 47d0
+	ldr      r0, [pc, #0x1a8]         ; 0223EBE2 6a48
+	movs     r1, #3                   ; 0223EBE4 0321
+	str      r1, [r0, #0x2c]          ; 0223EBE6 c162
+	ldr      r0, [pc, #0x1a4]         ; 0223EBE8 6948
+	ldr      r2, [r0]                 ; 0223EBEA 0268
+	cmp      r2, #0                   ; 0223EBEC 002a
+	beq      .loc_0223EC72            ; 0223EBEE 40d0
+	movs     r0, #2                   ; 0223EBF0 0220
+	movs     r1, #0                   ; 0223EBF2 0021
+	blx      r2                       ; 0223EBF4 9047
+	pop      {r3, pc}                 ; 0223EBF6 08bd
+.loc_0223EBF8:
+	cmp      r0, #2                   ; 0223EBF8 0228
+	bne      .loc_0223EC1A            ; 0223EBFA 0ed1
+	blx      Timer_0204E018           ; 0223EBFC 0ff60cea
+	cmp      r0, #3                   ; 0223EC00 0328
+	beq      .loc_0223EC72            ; 0223EC02 36d0
+	ldr      r0, [pc, #0x184]         ; 0223EC04 6148
+	movs     r1, #3                   ; 0223EC06 0321
+	str      r1, [r0, #0x2c]          ; 0223EC08 c162
+	ldr      r0, [pc, #0x184]         ; 0223EC0A 6148
+	ldr      r2, [r0]                 ; 0223EC0C 0268
+	cmp      r2, #0                   ; 0223EC0E 002a
+	beq      .loc_0223EC72            ; 0223EC10 2fd0
+	movs     r0, #2                   ; 0223EC12 0220
+	movs     r1, #0                   ; 0223EC14 0021
+	blx      r2                       ; 0223EC16 9047
+	pop      {r3, pc}                 ; 0223EC18 08bd
+.loc_0223EC1A:
+	cmp      r0, #8                   ; 0223EC1A 0828
+	bne      .loc_0223EC72            ; 0223EC1C 29d1
+	ldr      r0, [r2, #0x4c]          ; 0223EC1E d06c
+	ldr      r1, [r2, #0x28]          ; 0223EC20 916a
+	ldr      r2, [r2, #0x58]          ; 0223EC22 926d
+	blx      Timer_0204E1E0           ; 0223EC24 0ff6dcea
+	cmp      r0, #3                   ; 0223EC28 0328
+	beq      .loc_0223EC72            ; 0223EC2A 22d0
+	ldr      r0, [pc, #0x15c]         ; 0223EC2C 5748
+	movs     r1, #3                   ; 0223EC2E 0321
+	str      r1, [r0, #0x2c]          ; 0223EC30 c162
+	ldr      r0, [pc, #0x15c]         ; 0223EC32 5748
+	ldr      r2, [r0]                 ; 0223EC34 0268
+	cmp      r2, #0                   ; 0223EC36 002a
+	beq      .loc_0223EC72            ; 0223EC38 1bd0
+	movs     r0, #2                   ; 0223EC3A 0220
+	movs     r1, #0                   ; 0223EC3C 0021
+	blx      r2                       ; 0223EC3E 9047
+	pop      {r3, pc}                 ; 0223EC40 08bd
+.loc_0223EC42:
+	ldr      r0, [pc, #0x148]         ; 0223EC42 5248
+	movs     r2, #3                   ; 0223EC44 0322
+	str      r2, [r0, #0x2c]          ; 0223EC46 c262
+	ldr      r0, [pc, #0x144]         ; 0223EC48 5148
+	ldr      r2, [r0]                 ; 0223EC4A 0268
+	cmp      r2, #0                   ; 0223EC4C 002a
+	beq      .loc_0223EC72            ; 0223EC4E 10d0
+	movs     r0, #0xb                 ; 0223EC50 0b20
+	blx      r2                       ; 0223EC52 9047
+	pop      {r3, pc}                 ; 0223EC54 08bd
+.loc_0223EC56:
+	movs     r2, #2                   ; 0223EC56 0222
+	ldrsh    r0, [r0, r2]             ; 0223EC58 805e
+	cmp      r0, #0                   ; 0223EC5A 0028
+	bne      .loc_0223ECF6            ; 0223EC5C 4bd1
+	ldr      r2, [pc, #0x12c]         ; 0223EC5E 4b4a
+	ldr      r0, [r2, #0x2c]          ; 0223EC60 d06a
+	cmp      r0, #4                   ; 0223EC62 0428
+	bne      .loc_0223EC7A            ; 0223EC64 09d1
+	movs     r0, #3                   ; 0223EC66 0320
+	str      r0, [r2, #0x2c]          ; 0223EC68 d062
+	ldr      r0, [pc, #0x124]         ; 0223EC6A 4948
+	ldr      r2, [r0]                 ; 0223EC6C 0268
+	cmp      r2, #0                   ; 0223EC6E 002a
+	bne      .loc_0223EC74            ; 0223EC70 00d1
+.loc_0223EC72:
+	b        .loc_0223ED8A            ; 0223EC72 8ae0
+.loc_0223EC74:
+	movs     r0, #0xe                 ; 0223EC74 0e20
+	blx      r2                       ; 0223EC76 9047
+	pop      {r3, pc}                 ; 0223EC78 08bd
+.loc_0223EC7A:
+	cmp      r0, #6                   ; 0223EC7A 0628
+	bne      .loc_0223ECA2            ; 0223EC7C 11d1
+	ldr      r0, [r2, #0x44]          ; 0223EC7E 506c
+	ldr      r1, [r2, #0x48]          ; 0223EC80 916c
+	ldr      r2, [r2, #0x60]          ; 0223EC82 126e
+	blx      Timer_0204E0B0           ; 0223EC84 0ff614ea
+	cmp      r0, #3                   ; 0223EC88 0328
+	beq      .loc_0223ED8A            ; 0223EC8A 7ed0
+	ldr      r0, [pc, #0xfc]          ; 0223EC8C 3f48
+	movs     r1, #3                   ; 0223EC8E 0321
+	str      r1, [r0, #0x2c]          ; 0223EC90 c162
+	ldr      r0, [pc, #0xfc]          ; 0223EC92 3f48
+	ldr      r2, [r0]                 ; 0223EC94 0268
+	cmp      r2, #0                   ; 0223EC96 002a
+	beq      .loc_0223ED8A            ; 0223EC98 77d0
+	movs     r0, #2                   ; 0223EC9A 0220
+	movs     r1, #0                   ; 0223EC9C 0021
+	blx      r2                       ; 0223EC9E 9047
+	pop      {r3, pc}                 ; 0223ECA0 08bd
+.loc_0223ECA2:
+	cmp      r0, #2                   ; 0223ECA2 0228
+	bne      .loc_0223ECC4            ; 0223ECA4 0ed1
+	blx      Timer_0204E018           ; 0223ECA6 0ff6b8e9
+	cmp      r0, #3                   ; 0223ECAA 0328
+	beq      .loc_0223ED8A            ; 0223ECAC 6dd0
+	ldr      r0, [pc, #0xdc]          ; 0223ECAE 3748
+	movs     r1, #3                   ; 0223ECB0 0321
+	str      r1, [r0, #0x2c]          ; 0223ECB2 c162
+	ldr      r0, [pc, #0xd8]          ; 0223ECB4 3648
+	ldr      r2, [r0]                 ; 0223ECB6 0268
+	cmp      r2, #0                   ; 0223ECB8 002a
+	beq      .loc_0223ED8A            ; 0223ECBA 66d0
+	movs     r0, #2                   ; 0223ECBC 0220
+	movs     r1, #0                   ; 0223ECBE 0021
+	blx      r2                       ; 0223ECC0 9047
+	pop      {r3, pc}                 ; 0223ECC2 08bd
+.loc_0223ECC4:
+	cmp      r0, #8                   ; 0223ECC4 0828
+	bne      .loc_0223ECEC            ; 0223ECC6 11d1
+	ldr      r0, [r2, #0x4c]          ; 0223ECC8 d06c
+	ldr      r1, [r2, #0x28]          ; 0223ECCA 916a
+	ldr      r2, [r2, #0x58]          ; 0223ECCC 926d
+	blx      Timer_0204E1E0           ; 0223ECCE 0ff688ea
+	cmp      r0, #3                   ; 0223ECD2 0328
+	beq      .loc_0223ED8A            ; 0223ECD4 59d0
+	ldr      r0, [pc, #0xb4]          ; 0223ECD6 2d48
+	movs     r1, #3                   ; 0223ECD8 0321
+	str      r1, [r0, #0x2c]          ; 0223ECDA c162
+	ldr      r0, [pc, #0xb0]          ; 0223ECDC 2c48
+	ldr      r2, [r0]                 ; 0223ECDE 0268
+	cmp      r2, #0                   ; 0223ECE0 002a
+	beq      .loc_0223ED8A            ; 0223ECE2 52d0
+	movs     r0, #2                   ; 0223ECE4 0220
+	movs     r1, #0                   ; 0223ECE6 0021
+	blx      r2                       ; 0223ECE8 9047
+	pop      {r3, pc}                 ; 0223ECEA 08bd
+.loc_0223ECEC:
+	cmp      r0, #7                   ; 0223ECEC 0728
+	bne      .loc_0223ED8A            ; 0223ECEE 4cd1
+	movs     r0, #3                   ; 0223ECF0 0320
+	str      r0, [r2, #0x2c]          ; 0223ECF2 d062
+	pop      {r3, pc}                 ; 0223ECF4 08bd
+.loc_0223ECF6:
+	ldr      r0, [pc, #0x94]          ; 0223ECF6 2548
+	movs     r2, #3                   ; 0223ECF8 0322
+	str      r2, [r0, #0x2c]          ; 0223ECFA c262
+	ldr      r0, [pc, #0x90]          ; 0223ECFC 2448
+	ldr      r2, [r0]                 ; 0223ECFE 0268
+	cmp      r2, #0                   ; 0223ED00 002a
+	beq      .loc_0223ED8A            ; 0223ED02 42d0
+	movs     r0, #0xf                 ; 0223ED04 0f20
+	blx      r2                       ; 0223ED06 9047
+	pop      {r3, pc}                 ; 0223ED08 08bd
+.loc_0223ED0A:
+	movs     r2, #2                   ; 0223ED0A 0222
+	ldrsh    r0, [r0, r2]             ; 0223ED0C 805e
+	cmp      r0, #0                   ; 0223ED0E 0028
+	bne      .loc_0223ED32            ; 0223ED10 0fd1
+	ldr      r0, [pc, #0x78]          ; 0223ED12 1e48
+	ldr      r0, [r0, #0x2c]          ; 0223ED14 c06a
+	cmp      r0, #2                   ; 0223ED16 0228
+	bne      .loc_0223ED8A            ; 0223ED18 37d1
+	blx      Sub_0204DEBC             ; 0223ED1A 0ff6d0e8
+	ldr      r0, [pc, #0x6c]          ; 0223ED1E 1b48
+	movs     r1, #0                   ; 0223ED20 0021
+	str      r1, [r0, #0x2c]          ; 0223ED22 c162
+	ldr      r0, [pc, #0x68]          ; 0223ED24 1a48
+	ldr      r2, [r0]                 ; 0223ED26 0268
+	cmp      r2, #0                   ; 0223ED28 002a
+	beq      .loc_0223ED8A            ; 0223ED2A 2ed0
+	movs     r0, #0x14                ; 0223ED2C 1420
+	blx      r2                       ; 0223ED2E 9047
+	pop      {r3, pc}                 ; 0223ED30 08bd
+.loc_0223ED32:
+	ldr      r0, [pc, #0x58]          ; 0223ED32 1648
+	movs     r3, #3                   ; 0223ED34 0323
+	str      r3, [r0, #0x2c]          ; 0223ED36 c362
+	ldr      r0, [pc, #0x54]          ; 0223ED38 1548
+	ldr      r3, [r0]                 ; 0223ED3A 0368
+	cmp      r3, #0                   ; 0223ED3C 002b
+	beq      .loc_0223ED8A            ; 0223ED3E 24d0
+	adds     r0, r2, #0               ; 0223ED40 101c
+	blx      r3                       ; 0223ED42 9847
+	pop      {r3, pc}                 ; 0223ED44 08bd
+.loc_0223ED46:
+	ldr      r0, [pc, #0x44]          ; 0223ED46 1148
+	ldr      r0, [r0, #0x2c]          ; 0223ED48 c06a
+	cmp      r0, #5                   ; 0223ED4A 0528
+	bne      .loc_0223ED8A            ; 0223ED4C 1dd1
+	ldr      r0, [pc, #0x40]          ; 0223ED4E 1048
+	ldr      r2, [r0]                 ; 0223ED50 0268
+	cmp      r2, #0                   ; 0223ED52 002a
+	beq      .loc_0223ED8A            ; 0223ED54 19d0
+	movs     r0, #5                   ; 0223ED56 0520
+	blx      r2                       ; 0223ED58 9047
+	pop      {r3, pc}                 ; 0223ED5A 08bd
+.loc_0223ED5C:
+	ldr      r0, [pc, #0x30]          ; 0223ED5C 0c48
+	ldr      r2, [r0]                 ; 0223ED5E 0268
+	cmp      r2, #0                   ; 0223ED60 002a
+	beq      .loc_0223ED8A            ; 0223ED62 12d0
+	movs     r0, #4                   ; 0223ED64 0420
+	blx      r2                       ; 0223ED66 9047
+	pop      {r3, pc}                 ; 0223ED68 08bd
+.loc_0223ED6A:
+	ldr      r0, [pc, #0x20]          ; 0223ED6A 0848
+	str      r1, [r0, #0x2c]          ; 0223ED6C c162
+	ldr      r0, [pc, #0x20]          ; 0223ED6E 0848
+	ldr      r2, [r0]                 ; 0223ED70 0268
+	cmp      r2, #0                   ; 0223ED72 002a
+	beq      .loc_0223ED8A            ; 0223ED74 09d0
+	movs     r0, #3                   ; 0223ED76 0320
+	blx      r2                       ; 0223ED78 9047
+	pop      {r3, pc}                 ; 0223ED7A 08bd
 .loc_0223ED7C:
 	ldr      r0, [pc, #0x10]          ; 0223ED7C 0448
 	ldr      r2, [r0]                 ; 0223ED7E 0268
@@ -6679,33 +6875,48 @@ Sub_0223ED94::
 	.word    0x003E003E          ; 0223EDB0
 	.word    0x003E0010          ; 0223EDB4
 	.word    0x003E0022          ; 0223EDB8
-	.word    0x1C012000          ; 0223EDBC
-	.word    0xF60F1C02          ; 0223EDC0
-	.word    0x2803E976          ; 0223EDC4
-	.word    0x2000D011          ; 0223EDC8
-	.word    0xF60FBD08          ; 0223EDCC
-	.word    0x2803EAE0          ; 0223EDD0
-	.word    0x2000D00B          ; 0223EDD4
-	.word    0x6888BD08          ; 0223EDD8
-	.word    0xF60F4906          ; 0223EDDC
-	.word    0x2803E8B6          ; 0223EDE0
-	.word    0x2000D003          ; 0223EDE4
-	.hword   0xBD08              ; 0223EDE8
+.loc_0223EDBC:
+	movs     r0, #0                   ; 0223EDBC 0020
+	adds     r1, r0, #0               ; 0223EDBE 011c
+	adds     r2, r0, #0               ; 0223EDC0 021c
+	blx      Timer_0204E0B0           ; 0223EDC2 0ff676e9
+	cmp      r0, #3                   ; 0223EDC6 0328
+	beq      .loc_0223EDEE            ; 0223EDC8 11d0
+	movs     r0, #0                   ; 0223EDCA 0020
+	pop      {r3, pc}                 ; 0223EDCC 08bd
+.loc_0223EDCE:
+	blx      Timer_0204E390           ; 0223EDCE 0ff6e0ea
+	cmp      r0, #3                   ; 0223EDD2 0328
+	beq      .loc_0223EDEE            ; 0223EDD4 0bd0
+	movs     r0, #0                   ; 0223EDD6 0020
+	pop      {r3, pc}                 ; 0223EDD8 08bd
+.loc_0223EDDA:
+	ldr      r0, [r1, #8]             ; 0223EDDA 8868
+	; func pointer
+	ldr      r1, [pc, #0x18]          ; 0223EDDC 0649
+	blx      Sub_0204DF4C             ; 0223EDDE 0ff6b6e8
+	cmp      r0, #3                   ; 0223EDE2 0328
+	beq      .loc_0223EDEE            ; 0223EDE4 03d0
+	movs     r0, #0                   ; 0223EDE6 0020
+	pop      {r3, pc}                 ; 0223EDE8 08bd
 .loc_0223EDEA:
 	movs     r0, #0                   ; 0223EDEA 0020
 	pop      {r3, pc}                 ; 0223EDEC 08bd
-	.hword   0x2001              ; 0223EDEE
-	.word    0x46C0BD08          ; 0223EDF0
+.loc_0223EDEE:
+	movs     r0, #1                   ; 0223EDEE 0120
+	pop      {r3, pc}                 ; 0223EDF0 08bd
+	.hword   0x46C0              ; 0223EDF2
 	.word    0x022629D0          ; 0223EDF4
 	; func pointer -> Sub_0223EA88
 	.word    0x0223EA89          ; 0223EDF8
 
 
-Sub_0223EDFC::
-; General logic (not yet identified)
-; thumb at 0x0223EDFC, 0x1C bytes
-; calls: Sub_0223EE34
-; called from 0 known site(s)
+Memcpy_0223EDFC::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
+; Leaf function (calls nothing)
+; Contains a loop
+; thumb at 0x0223EDFC, 0x44 bytes, class: memcpy
+; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223EDFC f8b5
 	adds     r5, r0, #0               ; 0223EDFE 051c
@@ -6715,37 +6926,24 @@ Sub_0223EDFC::
 	blx      Sub_0204EA70             ; 0223EE08 0ff632ee
 	adds     r6, r0, #0               ; 0223EE0C 061c
 	cmp      r6, #0                   ; 0223EE0E 002e
-	ble      Sub_0223EE34             ; 0223EE10 10dd
+	ble      .loc_0223EE34            ; 0223EE10 10dd
 	movs     r4, #0                   ; 0223EE12 0024
 	cmp      r6, #0                   ; 0223EE14 002e
-	ble      Sub_0223EE34             ; 0223EE16 0ddd
-
-
-Sub_0223EE18::
-; General logic (not yet identified)
-; thumb at 0x0223EE18, 0x1C bytes
-; calls: Sub_0223EE18
-; called from 1 known site(s)
-	.thumb
+	ble      .loc_0223EE34            ; 0223EE16 0ddd
+.loc_0223EE18:
 	cmp      r4, r7                   ; 0223EE18 bc42
-	bge      Sub_0223EE34             ; 0223EE1A 0bda
+	bge      .loc_0223EE34            ; 0223EE1A 0bda
 	lsls     r0, r4, #0x10            ; 0223EE1C 2004
 	lsrs     r0, r0, #0x10            ; 0223EE1E 000c
-	blx      #0x204eb40               ; 0223EE20 0ff68eee
+	blx      Thunk_0204EB40           ; 0223EE20 0ff68eee
 	adds     r1, r5, #0               ; 0223EE24 291c
 	movs     r2, #0xc0                ; 0223EE26 c022
-	blx      Sub_02007ED8             ; 0223EE28 c9f556e8
+	blx      Memcpy_02007ED8          ; 0223EE28 c9f556e8
 	adds     r4, r4, #1               ; 0223EE2C 641c
 	adds     r5, #0xc0                ; 0223EE2E c035
 	cmp      r4, r6                   ; 0223EE30 b442
-	blt      Sub_0223EE18             ; 0223EE32 f1db
-
-
-Sub_0223EE34::
-; Leaf function (calls nothing)
-; thumb at 0x0223EE34, 0xC bytes
-; called from 1 known site(s)
-	.thumb
+	blt      .loc_0223EE18            ; 0223EE32 f1db
+.loc_0223EE34:
 	movs     r0, #0                   ; 0223EE34 0020
 	blx      Sub_0204EAC8             ; 0223EE36 0ff648ee
 	adds     r0, r6, #0               ; 0223EE3A 301c
@@ -6754,8 +6952,9 @@ Sub_0223EE34::
 
 
 Sub_0223EE40::
-; Leaf function (calls nothing)
-; thumb at 0x0223EE40, 0x20 bytes
+; Contains a loop
+; thumb at 0x0223EE40, 0xE8 bytes
+; calls: Sub_0223ED94
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223EE40 f8b5
@@ -6773,21 +6972,14 @@ Sub_0223EE40::
 	str      r0, [r1, #0x44]          ; 0223EE5A 4864
 	beq      .loc_0223EE70            ; 0223EE5C 08d0
 	movs     r2, #0                   ; 0223EE5E 0022
-
-
-Sub_0223EE60::
-; General logic (not yet identified)
-; thumb at 0x0223EE60, 0x36 bytes
-; calls: Sub_0223EE60, Sub_0223EEBA, Sub_0223EEA4
-; called from 1 known site(s)
-	.thumb
+.loc_0223EE60:
 	ldrb     r1, [r5]                 ; 0223EE60 2978
 	adds     r2, r2, #1               ; 0223EE62 521c
 	adds     r5, r5, #1               ; 0223EE64 6d1c
 	strb     r1, [r0]                 ; 0223EE66 0170
 	adds     r0, r0, #1               ; 0223EE68 401c
 	cmp      r2, #6                   ; 0223EE6A 062a
-	blt      Sub_0223EE60             ; 0223EE6C f8db
+	blt      .loc_0223EE60            ; 0223EE6C f8db
 	b        .loc_0223EE7E            ; 0223EE6E 06e0
 .loc_0223EE70:
 	movs     r1, #0xff                ; 0223EE70 ff21
@@ -6802,63 +6994,36 @@ Sub_0223EE60::
 	ldr      r0, [pc, #0x90]          ; 0223EE80 2448
 	cmp      r4, #0                   ; 0223EE82 002c
 	str      r2, [r0, #0x48]          ; 0223EE84 8264
-	beq      Sub_0223EEBA             ; 0223EE86 18d0
+	beq      .loc_0223EEBA            ; 0223EE86 18d0
 	cmp      r6, #0                   ; 0223EE88 002e
-	ble      Sub_0223EEBA             ; 0223EE8A 16dd
+	ble      .loc_0223EEBA            ; 0223EE8A 16dd
 	cmp      r6, #0x20                ; 0223EE8C 202e
-	bge      Sub_0223EEBA             ; 0223EE8E 14da
+	bge      .loc_0223EEBA            ; 0223EE8E 14da
 	movs     r0, #0                   ; 0223EE90 0020
 	cmp      r6, #0                   ; 0223EE92 002e
-	ble      Sub_0223EEA4             ; 0223EE94 06dd
-
-
-Sub_0223EE96::
-; General logic (not yet identified)
-; thumb at 0x0223EE96, 0xE bytes
-; calls: Sub_0223EE96
-; called from 1 known site(s)
-	.thumb
+	ble      .loc_0223EEA4            ; 0223EE94 06dd
+.loc_0223EE96:
 	ldrb     r1, [r4]                 ; 0223EE96 2178
 	adds     r0, r0, #1               ; 0223EE98 401c
 	adds     r4, r4, #1               ; 0223EE9A 641c
 	strb     r1, [r2]                 ; 0223EE9C 1170
 	adds     r2, r2, #1               ; 0223EE9E 521c
 	cmp      r0, r6                   ; 0223EEA0 b042
-	blt      Sub_0223EE96             ; 0223EEA2 f8db
-
-
-Sub_0223EEA4::
-; Leaf function (calls nothing)
-; thumb at 0x0223EEA4, 0xA bytes
-; called from 1 known site(s)
-	.thumb
+	blt      .loc_0223EE96            ; 0223EEA2 f8db
+.loc_0223EEA4:
 	cmp      r0, #0x20                ; 0223EEA4 2028
 	bge      .loc_0223EECA            ; 0223EEA6 10da
 	ldr      r1, [pc, #0x74]          ; 0223EEA8 1d49
 	adds     r2, r1, r0               ; 0223EEAA 0a18
 	movs     r1, #0                   ; 0223EEAC 0021
-
-
-Sub_0223EEAE::
-; General logic (not yet identified)
-; thumb at 0x0223EEAE, 0xC bytes
-; calls: Sub_0223EEAE
-; called from 1 known site(s)
-	.thumb
+.loc_0223EEAE:
 	adds     r0, r0, #1               ; 0223EEAE 401c
 	strb     r1, [r2]                 ; 0223EEB0 1170
 	adds     r2, r2, #1               ; 0223EEB2 521c
 	cmp      r0, #0x20                ; 0223EEB4 2028
-	blt      Sub_0223EEAE             ; 0223EEB6 fadb
+	blt      .loc_0223EEAE            ; 0223EEB6 fadb
 	b        .loc_0223EECA            ; 0223EEB8 07e0
-
-
-Sub_0223EEBA::
-; General logic (not yet identified)
-; thumb at 0x0223EEBA, 0x6E bytes
-; calls: Sub_0223ED94
-; called from 1 known site(s)
-	.thumb
+.loc_0223EEBA:
 	ldr      r0, [pc, #0x64]          ; 0223EEBA 1948
 	movs     r1, #0xff                ; 0223EEBC ff21
 	movs     r2, #0x20                ; 0223EEBE 2022
@@ -6991,7 +7156,7 @@ Sub_0223EFB8::
 ; General logic (not yet identified)
 ; thumb at 0x0223EFB8, 0x84 bytes
 ; calls: Sub_0223ED94
-; called from 2 known site(s)
+; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223EFB8 f8b5
 	adds     r7, r0, #0               ; 0223EFBA 071c
@@ -7018,7 +7183,7 @@ Sub_0223EFB8::
 	adds     r0, r7, #0               ; 0223EFE6 381c
 	ldr      r1, [r1, #0x4c]          ; 0223EFE8 c96c
 	movs     r2, #0xc0                ; 0223EFEA c022
-	blx      Sub_02007ED8             ; 0223EFEC c8f574ef
+	blx      Memcpy_02007ED8          ; 0223EFEC c8f574ef
 	bl       Sub_0223ED94             ; 0223EFF0 fff7d0fe
 	cmp      r0, #1                   ; 0223EFF4 0128
 	bne      .loc_0223F008            ; 0223EFF6 07d1
@@ -7037,7 +7202,7 @@ Sub_0223EFB8::
 	ldr      r0, [r2, #0x4c]          ; 0223F010 d06c
 	ldr      r1, [r2, #0x28]          ; 0223F012 916a
 	ldr      r2, [r2, #0x58]          ; 0223F014 926d
-	blx      Sub_0204E1E0             ; 0223F016 0ff6e4e8
+	blx      Timer_0204E1E0           ; 0223F016 0ff6e4e8
 	cmp      r0, #3                   ; 0223F01A 0328
 	bne      .loc_0223F02E            ; 0223F01C 07d1
 	ldr      r0, [pc, #0x18]          ; 0223F01E 0648
@@ -7057,7 +7222,7 @@ Sub_0223EFB8::
 
 Sub_0223F03C::
 ; Leaf function (calls nothing)
-; thumb at 0x0223F03C, 0xC8 bytes
+; thumb at 0x0223F03C, 0xBC bytes
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223F03C f8b5
@@ -7149,21 +7314,29 @@ Sub_0223F03C::
 	.word    0x02262A50          ; 0223F0F0
 	; func pointer -> Sub_0223EA88
 	.word    0x0223EA89          ; 0223F0F4
-	.word    0x6AC04801          ; 0223F0F8
-	.word    0x46C04770          ; 0223F0FC
+
+
+Thunk_0223F0F8::
+; Thunk/veneer: forwards control to another routine
+; thumb at 0x0223F0F8, 0xC bytes
+; called from 1 known site(s)
+	.thumb
+	ldr      r0, [pc, #4]             ; 0223F0F8 0148
+	ldr      r0, [r0, #0x2c]          ; 0223F0FA c06a
+	bx       lr                       ; 0223F0FC 7047
+	.hword   0x46C0              ; 0223F0FE
 	.word    0x022629D0          ; 0223F100
 
 
 Sub_0223F104::
-; General logic (not yet identified)
-; thumb at 0x0223F104, 0x22 bytes
-; calls: Sub_0223F126
+; Leaf function (calls nothing)
+; thumb at 0x0223F104, 0x30 bytes
 ; called from 0 known site(s)
 	.thumb
 	push     {r4, lr}                 ; 0223F104 10b5
 	adds     r4, r1, #0               ; 0223F106 0c1c
 	cmp      r4, #0                   ; 0223F108 002c
-	ble      Sub_0223F126             ; 0223F10A 0cdd
+	ble      .loc_0223F126            ; 0223F10A 0cdd
 	ldr      r0, [pc, #0x1c]          ; 0223F10C 0748
 	blx      Sub_02005E8C             ; 0223F10E c6f5beee
 	ldr      r1, [pc, #0x1c]          ; 0223F112 0749
@@ -7175,13 +7348,7 @@ Sub_0223F104::
 	blx      Thunk_02005EDC           ; 0223F11E c6f5deee
 	adds     r0, r4, #0               ; 0223F122 201c
 	pop      {r4, pc}                 ; 0223F124 10bd
-
-
-Sub_0223F126::
-; General logic (not yet identified)
-; thumb at 0x0223F126, 0xE bytes
-; called from 1 known site(s)
-	.thumb
+.loc_0223F126:
 	movs     r0, #0                   ; 0223F126 0020
 	pop      {r4, pc}                 ; 0223F128 10bd
 	.hword   0x46C0              ; 0223F12A
@@ -7190,16 +7357,15 @@ Sub_0223F126::
 
 
 Sub_0223F134::
-; General logic (not yet identified)
-; thumb at 0x0223F134, 0x1E bytes
-; calls: Sub_0223F152
+; Leaf function (calls nothing)
+; thumb at 0x0223F134, 0x28 bytes
 ; called from 0 known site(s)
 	.thumb
 	push     {r4, lr}                 ; 0223F134 10b5
 	adds     r4, r1, #0               ; 0223F136 0c1c
-	beq      Sub_0223F152             ; 0223F138 0bd0
+	beq      .loc_0223F152            ; 0223F138 0bd0
 	cmp      r2, #0                   ; 0223F13A 002a
-	ble      Sub_0223F152             ; 0223F13C 09dd
+	ble      .loc_0223F152            ; 0223F13C 09dd
 	ldr      r0, [pc, #0x14]          ; 0223F13E 0548
 	blx      Sub_02005E8C             ; 0223F140 c6f5a4ee
 	ldr      r1, [pc, #0x10]          ; 0223F144 0449
@@ -7208,21 +7374,17 @@ Sub_0223F134::
 	blx      r1                       ; 0223F14A 8847
 	ldr      r0, [pc, #4]             ; 0223F14C 0148
 	blx      Thunk_02005EDC           ; 0223F14E c6f5c6ee
-
-
-Sub_0223F152::
-; General logic (not yet identified)
-; thumb at 0x0223F152, 0xA bytes
-; called from 1 known site(s)
-	.thumb
+.loc_0223F152:
 	pop      {r4, pc}                 ; 0223F152 10bd
 	.word    0x02262A64          ; 0223F154
 	.word    0x022629D0          ; 0223F158
 
 
-Sub_0223F15C::
+Memcpy_0223F15C::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Leaf function (calls nothing)
-; thumb at 0x0223F15C, 0x12 bytes
+; Contains a loop
+; thumb at 0x0223F15C, 0x28 bytes, class: memcpy
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, lr}                 ; 0223F15C 08b5
@@ -7233,18 +7395,11 @@ Sub_0223F15C::
 	str      r2, [r1, #0x6c]          ; 0223F168 ca66
 	ldr      r3, [pc, #0x14]          ; 0223F16A 054b
 	adds     r1, r2, #0               ; 0223F16C 111c
-
-
-Sub_0223F16E::
-; General logic (not yet identified)
-; thumb at 0x0223F16E, 0x16 bytes
-; calls: Sub_0223F16E
-; called from 1 known site(s)
-	.thumb
+.loc_0223F16E:
 	adds     r2, r2, #1               ; 0223F16E 521c
 	stm      r3!, {r1}                ; 0223F170 02c3
 	cmp      r2, #4                   ; 0223F172 042a
-	blt      Sub_0223F16E             ; 0223F174 fbdb
+	blt      .loc_0223F16E            ; 0223F174 fbdb
 	blx      OsRestoreIrq             ; 0223F176 c8f5c8e8
 	pop      {r3, pc}                 ; 0223F17A 08bd
 	.word    0x022629D0          ; 0223F17C
@@ -7252,10 +7407,9 @@ Sub_0223F16E::
 
 
 Sub_0223F184::
-; General logic (not yet identified)
-; thumb at 0x0223F184, 0x26 bytes
-; calls: Sub_0223F1AA
-; called from 6 known site(s)
+; Leaf function (calls nothing)
+; thumb at 0x0223F184, 0x74 bytes
+; called from 5 known site(s)
 	.thumb
 	push     {r3, r4, r5, lr}         ; 0223F184 38b5
 	blx      OsDisableIrq             ; 0223F186 c8f5b6e8
@@ -7265,7 +7419,7 @@ Sub_0223F184::
 	cmp      r2, r5                   ; 0223F190 aa42
 	bne      .loc_0223F198            ; 0223F192 01d1
 	movs     r4, #0                   ; 0223F194 0024
-	b        Sub_0223F1AA             ; 0223F196 08e0
+	b        .loc_0223F1AA            ; 0223F196 08e0
 .loc_0223F198:
 	ldr      r2, [pc, #0x1c]          ; 0223F198 074a
 	lsls     r3, r5, #2               ; 0223F19A ab00
@@ -7273,16 +7427,10 @@ Sub_0223F184::
 	adds     r2, r5, #1               ; 0223F19E 6a1c
 	str      r2, [r1, #0x6c]          ; 0223F1A0 ca66
 	cmp      r2, #4                   ; 0223F1A2 042a
-	blt      Sub_0223F1AA             ; 0223F1A4 01db
+	blt      .loc_0223F1AA            ; 0223F1A4 01db
 	movs     r2, #0                   ; 0223F1A6 0022
 	str      r2, [r1, #0x6c]          ; 0223F1A8 ca66
-
-
-Sub_0223F1AA::
-; General logic (not yet identified)
-; thumb at 0x0223F1AA, 0x4E bytes
-; called from 1 known site(s)
-	.thumb
+.loc_0223F1AA:
 	blx      OsRestoreIrq             ; 0223F1AA c8f5aee8
 	adds     r0, r4, #0               ; 0223F1AE 201c
 	pop      {r3, r4, r5, pc}         ; 0223F1B0 38bd
@@ -7310,7 +7458,7 @@ Sub_0223F1F8::
 ; Uses multiply instructions
 ; Contains a loop
 ; thumb at 0x0223F1F8, 0xA4 bytes
-; calls: Sub_0223F15C, Sub_0223F03C, Sub_0223F184
+; calls: Memcpy_0223F15C, Sub_0223F03C, Sub_0223F184
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223F1F8 f8b5
@@ -7318,7 +7466,7 @@ Sub_0223F1F8::
 	ldr      r0, [pc, #0x8c]          ; 0223F1FC 2348
 	movs     r4, #1                   ; 0223F1FE 0124
 	str      r6, [r0, #0x70]          ; 0223F200 0667
-	bl       Sub_0223F15C             ; 0223F202 fff7abff
+	bl       Memcpy_0223F15C          ; 0223F202 fff7abff
 	movs     r0, #0xd0                ; 0223F206 d020
 	adds     r7, r6, #0               ; 0223F208 371c
 	muls     r7, r0, r7               ; 0223F20A 4743
@@ -7452,9 +7600,10 @@ Sub_0223F29C::
 
 Sub_0223F2F4::
 ; Uses multiply instructions
-; thumb at 0x0223F2F4, 0x5C bytes
-; calls: Sub_0223EFB8, Sub_02241FD4, Sub_0223F350
-; called from 0 known site(s)
+; Contains a loop
+; thumb at 0x0223F2F4, 0x124 bytes
+; calls: Sub_0223EFB8, Sub_02241FD4, Sub_0223F184
+; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223F2F4 f8b5
 	sub      sp, #0x30                ; 0223F2F6 8cb0
@@ -7499,18 +7648,11 @@ Sub_0223F2F4::
 	ldr      r1, [pc, #0xcc]          ; 0223F342 3349
 	ldr      r1, [r1, #0xc]           ; 0223F344 c968
 	cmp      r0, r1                   ; 0223F346 8842
-	blo      Sub_0223F350             ; 0223F348 02d3
+	blo      .loc_0223F350            ; 0223F348 02d3
 	movs     r5, #2                   ; 0223F34A 0225
 	mvns     r5, r5                   ; 0223F34C ed43
 	b        .loc_0223F3D0            ; 0223F34E 3fe0
-
-
-Sub_0223F350::
-; General logic (not yet identified)
-; thumb at 0x0223F350, 0x72 bytes
-; calls: Sub_0223F184, Sub_0223F3C2, Sub_0223EFB8
-; called from 1 known site(s)
-	.thumb
+.loc_0223F350:
 	ldr      r0, [pc, #0xb0]          ; 0223F350 2c48
 	ldr      r0, [r0, #0x10]          ; 0223F352 0069
 	cmp      r0, #0                   ; 0223F354 0028
@@ -7529,24 +7671,24 @@ Sub_0223F350::
 	bgt      .loc_0223F382            ; 0223F36E 08dc
 	bge      .loc_0223F396            ; 0223F370 11da
 	cmp      r0, #5                   ; 0223F372 0528
-	bgt      Sub_0223F3C2             ; 0223F374 25dc
+	bgt      .loc_0223F3C2            ; 0223F374 25dc
 	cmp      r0, #4                   ; 0223F376 0428
-	blt      Sub_0223F3C2             ; 0223F378 23db
+	blt      .loc_0223F3C2            ; 0223F378 23db
 	beq      .loc_0223F3C4            ; 0223F37A 23d0
 	cmp      r0, #5                   ; 0223F37C 0528
 	beq      .loc_0223F3C4            ; 0223F37E 21d0
-	b        Sub_0223F3C2             ; 0223F380 1fe0
+	b        .loc_0223F3C2            ; 0223F380 1fe0
 .loc_0223F382:
 	cmp      r0, #0x13                ; 0223F382 1328
-	bgt      Sub_0223F3C2             ; 0223F384 1ddc
+	bgt      .loc_0223F3C2            ; 0223F384 1ddc
 	cmp      r0, #0xd                 ; 0223F386 0d28
-	blt      Sub_0223F3C2             ; 0223F388 1bdb
+	blt      .loc_0223F3C2            ; 0223F388 1bdb
 	beq      .loc_0223F39C            ; 0223F38A 07d0
 	cmp      r0, #0x12                ; 0223F38C 1228
 	beq      .loc_0223F3C4            ; 0223F38E 19d0
 	cmp      r0, #0x13                ; 0223F390 1328
 	beq      .loc_0223F3C4            ; 0223F392 17d0
-	b        Sub_0223F3C2             ; 0223F394 15e0
+	b        .loc_0223F3C2            ; 0223F394 15e0
 .loc_0223F396:
 	adds     r4, r7, #0               ; 0223F396 3c1c
 	movs     r5, #1                   ; 0223F398 0125
@@ -7571,14 +7713,7 @@ Sub_0223F350::
 	add      sp, #0x30                ; 0223F3BC 0cb0
 	adds     r0, r5, #0               ; 0223F3BE 281c
 	pop      {r3, r4, r5, r6, r7, pc} ; 0223F3C0 f8bd
-
-
-Sub_0223F3C2::
-; Contains a loop
-; thumb at 0x0223F3C2, 0x3C bytes
-; calls: Sub_0223F184, Sub_0223F3FE
-; called from 1 known site(s)
-	.thumb
+.loc_0223F3C2:
 	movs     r4, #0                   ; 0223F3C2 0024
 .loc_0223F3C4:
 	bl       Sub_0223F184             ; 0223F3C4 fff7defe
@@ -7595,7 +7730,7 @@ Sub_0223F3C2::
 	cmp      r0, #0                   ; 0223F3DA 0028
 	bne      .loc_0223F3D6            ; 0223F3DC fbd1
 	cmp      r5, #0                   ; 0223F3DE 002d
-	ble      Sub_0223F3FE             ; 0223F3E0 0ddd
+	ble      .loc_0223F3FE            ; 0223F3E0 0ddd
 	ldr      r0, [pc, #0x20]          ; 0223F3E2 0848
 	movs     r1, #1                   ; 0223F3E4 0121
 	str      r1, [r0, #0x20]          ; 0223F3E6 0162
@@ -7606,18 +7741,12 @@ Sub_0223F3C2::
 	bge      .loc_0223F3F8            ; 0223F3F0 02da
 	movs     r5, #1                   ; 0223F3F2 0125
 	mvns     r5, r5                   ; 0223F3F4 ed43
-	b        Sub_0223F3FE             ; 0223F3F6 02e0
+	b        .loc_0223F3FE            ; 0223F3F6 02e0
 .loc_0223F3F8:
 	ldr      r0, [pc, #8]             ; 0223F3F8 0248
 	movs     r1, #1                   ; 0223F3FA 0121
 	str      r1, [r0, #0x24]          ; 0223F3FC 4162
-
-
-Sub_0223F3FE::
-; General logic (not yet identified)
-; thumb at 0x0223F3FE, 0x1A bytes
-; called from 1 known site(s)
-	.thumb
+.loc_0223F3FE:
 	adds     r0, r5, #0               ; 0223F3FE 281c
 	add      sp, #0x30                ; 0223F400 0cb0
 	pop      {r3, r4, r5, r6, r7, pc} ; 0223F402 f8bd
@@ -7688,10 +7817,11 @@ Sub_0223F418::
 	.word    0x022629D0          ; 0223F478
 
 
-Sub_0223F47C::
-; General logic (not yet identified)
-; thumb at 0x0223F47C, 0x24 bytes
-; calls: Sub_0223F550
+WifiSetup_0223F47C::
+; References strings: "******"
+; Leaf function (calls nothing)
+; Contains a loop
+; thumb at 0x0223F47C, 0x1CC bytes
 ; called from 1 known site(s)
 	.thumb
 	push     {r4, r5, r6, r7, lr}     ; 0223F47C f0b5
@@ -7711,15 +7841,8 @@ Sub_0223F47C::
 	ldr      r0, [sp]                 ; 0223F498 0098
 	ldr      r0, [r0]                 ; 0223F49A 0068
 	cmp      r0, #0                   ; 0223F49C 0028
-	bls      Sub_0223F550             ; 0223F49E 57d9
-
-
-Sub_0223F4A0::
-; Contains a loop
-; thumb at 0x0223F4A0, 0x3A bytes
-; calls: Sub_0223F534
-; called from 1 known site(s)
-	.thumb
+	bls      .loc_0223F550            ; 0223F49E 57d9
+.loc_0223F4A0:
 	add      r2, sp, #0x48            ; 0223F4A0 12aa
 	adds     r2, #2                   ; 0223F4A2 0232
 	movs     r1, #0x22                ; 0223F4A4 2221
@@ -7743,31 +7866,24 @@ Sub_0223F4A0::
 	ldr      r0, [r0]                 ; 0223F4C8 0068
 	str      r0, [sp, #0x10]          ; 0223F4CA 0490
 	cmp      r0, #0                   ; 0223F4CC 0028
-	bls      Sub_0223F534             ; 0223F4CE 31d9
+	bls      .loc_0223F534            ; 0223F4CE 31d9
 	adds     r0, r6, #0               ; 0223F4D0 301c
 	str      r0, [sp, #0x24]          ; 0223F4D2 0990
 	adds     r0, #0x28                ; 0223F4D4 2830
 	ldr      r5, [r6]                 ; 0223F4D6 3568
 	str      r0, [sp, #0x24]          ; 0223F4D8 0990
-
-
-Sub_0223F4DA::
-; General logic (not yet identified)
-; thumb at 0x0223F4DA, 0x5A bytes
-; calls: Sub_0223F4DA
-; called from 1 known site(s)
-	.thumb
+.loc_0223F4DA:
 	cmp      r5, #0                   ; 0223F4DA 002d
-	beq      Sub_0223F534             ; 0223F4DC 2ad0
+	beq      .loc_0223F534            ; 0223F4DC 2ad0
 	cmp      r5, #0x20                ; 0223F4DE 202d
-	bhi      Sub_0223F534             ; 0223F4E0 28d8
+	bhi      .loc_0223F534            ; 0223F4E0 28d8
 	cmp      r5, #1                   ; 0223F4E2 012d
 	bne      .loc_0223F4F0            ; 0223F4E4 04d1
 	ldrb     r0, [r6, #4]             ; 0223F4E6 3079
 	cmp      r0, #0                   ; 0223F4E8 0028
-	beq      Sub_0223F534             ; 0223F4EA 23d0
+	beq      .loc_0223F534            ; 0223F4EA 23d0
 	cmp      r0, #0x20                ; 0223F4EC 2028
-	beq      Sub_0223F534             ; 0223F4EE 21d0
+	beq      .loc_0223F534            ; 0223F4EE 21d0
 .loc_0223F4F0:
 	add      r0, sp, #0x48            ; 0223F4F0 12a8
 	adds     r0, #2                   ; 0223F4F2 0230
@@ -7794,24 +7910,17 @@ Sub_0223F4DA::
 	bne      .loc_0223F52A            ; 0223F522 02d1
 	movs     r0, #1                   ; 0223F524 0120
 	str      r0, [sp, #0x20]          ; 0223F526 0890
-	b        Sub_0223F534             ; 0223F528 04e0
+	b        .loc_0223F534            ; 0223F528 04e0
 .loc_0223F52A:
 	ldr      r0, [sp, #0x10]          ; 0223F52A 0498
 	adds     r7, r7, #1               ; 0223F52C 7f1c
 	adds     r4, #0x30                ; 0223F52E 3034
 	cmp      r7, r0                   ; 0223F530 8742
-	blo      Sub_0223F4DA             ; 0223F532 d2d3
-
-
-Sub_0223F534::
-; General logic (not yet identified)
-; thumb at 0x0223F534, 0x1C bytes
-; calls: Sub_0223F4A0
-; called from 1 known site(s)
-	.thumb
+	blo      .loc_0223F4DA            ; 0223F532 d2d3
+.loc_0223F534:
 	ldr      r0, [sp, #0x20]          ; 0223F534 0898
 	cmp      r0, #0                   ; 0223F536 0028
-	bne      Sub_0223F550             ; 0223F538 0ad1
+	bne      .loc_0223F550            ; 0223F538 0ad1
 	ldr      r0, [sp, #4]             ; 0223F53A 0198
 	adds     r6, #0x30                ; 0223F53C 3036
 	adds     r4, r0, #4               ; 0223F53E 041d
@@ -7822,15 +7931,8 @@ Sub_0223F534::
 	ldr      r1, [r0]                 ; 0223F548 0168
 	ldr      r0, [sp, #0xc]           ; 0223F54A 0398
 	cmp      r0, r1                   ; 0223F54C 8842
-	blo      Sub_0223F4A0             ; 0223F54E a7d3
-
-
-Sub_0223F550::
-; Contains a loop
-; thumb at 0x0223F550, 0x2C bytes
-; calls: WifiSetup_0223F5B8
-; called from 1 known site(s)
-	.thumb
+	blo      .loc_0223F4A0            ; 0223F54E a7d3
+.loc_0223F550:
 	ldr      r0, [sp, #0x20]          ; 0223F550 0898
 	cmp      r0, #0                   ; 0223F552 0028
 	bne      .loc_0223F62C            ; 0223F554 6ad1
@@ -7852,16 +7954,9 @@ Sub_0223F550::
 	adds     r5, r0, #4               ; 0223F572 051d
 	ldr      r0, [r0]                 ; 0223F574 0068
 	cmp      r0, #0                   ; 0223F576 0028
-	bls      WifiSetup_0223F5B8       ; 0223F578 1ed9
+	bls      .loc_0223F5B8            ; 0223F578 1ed9
 	add      r7, sp, #0x28            ; 0223F57A 0aaf
-
-
-WifiSetup_0223F57C::
-; References strings: "******"
-; thumb at 0x0223F57C, 0x3C bytes
-; calls: WifiSetup_0223F57C
-; called from 1 known site(s)
-	.thumb
+.loc_0223F57C:
 	adds     r0, r7, #0               ; 0223F57C 381c
 	adds     r1, r5, #4               ; 0223F57E 291d
 	movs     r2, #0x20                ; 0223F580 2022
@@ -7884,39 +7979,25 @@ WifiSetup_0223F57C::
 	bne      .loc_0223F5AC            ; 0223F5A4 02d1
 	movs     r0, #1                   ; 0223F5A6 0120
 	str      r0, [sp, #0x14]          ; 0223F5A8 0590
-	b        WifiSetup_0223F5B8       ; 0223F5AA 05e0
+	b        .loc_0223F5B8            ; 0223F5AA 05e0
 .loc_0223F5AC:
 	ldr      r0, [sp, #4]             ; 0223F5AC 0198
 	adds     r6, r6, #1               ; 0223F5AE 761c
 	ldr      r0, [r0]                 ; 0223F5B0 0068
 	adds     r5, #0x30                ; 0223F5B2 3035
 	cmp      r6, r0                   ; 0223F5B4 8642
-	blo      WifiSetup_0223F57C       ; 0223F5B6 e1d3
-
-
-WifiSetup_0223F5B8::
-; References strings: "******"
-; thumb at 0x0223F5B8, 0x10 bytes
-; calls: WifiSub_0223F61C
-; called from 1 known site(s)
-	.thumb
+	blo      .loc_0223F57C            ; 0223F5B6 e1d3
+.loc_0223F5B8:
 	movs     r0, #0                   ; 0223F5B8 0020
 	str      r0, [sp, #0xc]           ; 0223F5BA 0390
 	ldr      r0, [sp]                 ; 0223F5BC 0098
 	ldr      r0, [r0]                 ; 0223F5BE 0068
 	cmp      r0, #0                   ; 0223F5C0 0028
-	bls      WifiSub_0223F61C         ; 0223F5C2 2bd9
+	bls      .loc_0223F61C            ; 0223F5C2 2bd9
 	; string "******"
 	ldr      r7, [pc, #0x7c]          ; 0223F5C4 1f4f
 	add      r5, sp, #0x28            ; 0223F5C6 0aad
-
-
-Sub_0223F5C8::
-; General logic (not yet identified)
-; thumb at 0x0223F5C8, 0x54 bytes
-; calls: Sub_0223F5C8
-; called from 1 known site(s)
-	.thumb
+.loc_0223F5C8:
 	adds     r0, r5, #0               ; 0223F5C8 281c
 	adds     r1, r4, #4               ; 0223F5CA 211d
 	movs     r2, #0x20                ; 0223F5CC 2022
@@ -7944,7 +8025,7 @@ Sub_0223F5C8::
 	bne      .loc_0223F60A            ; 0223F602 02d1
 	movs     r0, #1                   ; 0223F604 0120
 	str      r0, [sp, #0x18]          ; 0223F606 0690
-	b        WifiSub_0223F61C         ; 0223F608 08e0
+	b        .loc_0223F61C            ; 0223F608 08e0
 .loc_0223F60A:
 	ldr      r0, [sp, #0xc]           ; 0223F60A 0398
 	adds     r4, #0x30                ; 0223F60C 3034
@@ -7954,14 +8035,8 @@ Sub_0223F5C8::
 	ldr      r1, [r0]                 ; 0223F614 0168
 	ldr      r0, [sp, #0xc]           ; 0223F616 0398
 	cmp      r0, r1                   ; 0223F618 8842
-	blo      Sub_0223F5C8             ; 0223F61A d5d3
-
-
-WifiSub_0223F61C::
-; Leaf function (calls nothing)
-; thumb at 0x0223F61C, 0x2C bytes
-; called from 1 known site(s)
-	.thumb
+	blo      .loc_0223F5C8            ; 0223F61A d5d3
+.loc_0223F61C:
 	ldr      r0, [sp, #0x18]          ; 0223F61C 0698
 	cmp      r0, #0                   ; 0223F61E 0028
 	beq      .loc_0223F62C            ; 0223F620 04d0
@@ -7991,9 +8066,9 @@ WifiSub_0223F61C::
 Sub_0223F648::
 ; Uses multiply instructions
 ; Contains a loop
-; thumb at 0x0223F648, 0x13C bytes
-; calls: Sub_02241FF0, Sub_02241FD4, Sub_0223EE40, Sub_0223F184, Sub_0223F784
-; called from 0 known site(s)
+; thumb at 0x0223F648, 0x294 bytes
+; calls: Sub_02241FF0, Sub_02241FD4, Sub_0223EE40, Sub_0223F184, Memcpy_0223EDFC, WifiSetup_0223F47C, Sub_02242058, Sub_02242254 ...
+; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223F648 f8b5
 	sub      sp, #0x70                ; 0223F64A 9cb0
@@ -8093,20 +8168,33 @@ Sub_0223F648::
 	.word    0x00540054          ; 0223F714
 	.word    0x00540054          ; 0223F718
 	.word    0x00260056          ; 0223F71C
-	.word    0xE0152500          ; 0223F720
-	.word    0x6F396DF8          ; 0223F724
-	.word    0xFB68F7FF          ; 0223F728
-	.word    0xDD0F42A0          ; 0223F72C
-	.word    0x1C301C04          ; 0223F730
-	.word    0xEB16F5C7          ; 0223F734
-	.word    0x90002013          ; 0223F738
-	.word    0x4B644963          ; 0223F73C
-	.word    0x22001C30          ; 0223F740
-	.word    0xEAD8F5C7          ; 0223F744
-	.word    0x2500E002          ; 0223F748
-	.hword   0xE000              ; 0223F74C
+.loc_0223F720:
+	movs     r5, #0                   ; 0223F720 0025
+	b        .loc_0223F750            ; 0223F722 15e0
+.loc_0223F724:
+	ldr      r0, [r7, #0x5c]          ; 0223F724 f86d
+	ldr      r1, [r7, #0x70]          ; 0223F726 396f
+	bl       Memcpy_0223EDFC          ; 0223F728 fff768fb
+	cmp      r0, r4                   ; 0223F72C a042
+	ble      .loc_0223F750            ; 0223F72E 0fdd
+	adds     r4, r0, #0               ; 0223F730 041c
+	adds     r0, r6, #0               ; 0223F732 301c
+	blx      Timer_02006D64           ; 0223F734 c7f516eb
+	movs     r0, #0x13                ; 0223F738 1320
+	str      r0, [sp]                 ; 0223F73A 0090
+	ldr      r1, [pc, #0x18c]         ; 0223F73C 6349
+	; ptr 0x0223F1ED
+	ldr      r3, [pc, #0x190]         ; 0223F73E 644b
+	adds     r0, r6, #0               ; 0223F740 301c
+	movs     r2, #0                   ; 0223F742 0022
+	blx      Timer_02006CF8           ; 0223F744 c7f5d8ea
+	b        .loc_0223F750            ; 0223F748 02e0
+.loc_0223F74A:
+	movs     r5, #0                   ; 0223F74A 0025
+	b        .loc_0223F750            ; 0223F74C 00e0
 .loc_0223F74E:
 	movs     r5, #0                   ; 0223F74E 0025
+.loc_0223F750:
 	bl       Sub_0223F184             ; 0223F750 fff718fd
 	cmp      r0, #0                   ; 0223F754 0028
 	bne      .loc_0223F6E8            ; 0223F756 c7d1
@@ -8131,24 +8219,17 @@ Sub_0223F648::
 	str      r0, [sp, #0x14]          ; 0223F776 0590
 	ldr      r0, [r1, #0x70]          ; 0223F778 086f
 	cmp      r4, r0                   ; 0223F77A 8442
-	blt      Sub_0223F784             ; 0223F77C 02db
+	blt      .loc_0223F784            ; 0223F77C 02db
 	ldr      r0, [sp, #0x14]          ; 0223F77E 0598
 	subs     r4, r0, #6               ; 0223F780 841f
 	b        .loc_0223F8A6            ; 0223F782 90e0
-
-
-Sub_0223F784::
-; General logic (not yet identified)
-; thumb at 0x0223F784, 0x1A bytes
-; calls: Sub_0223F7FA
-; called from 1 known site(s)
-	.thumb
+.loc_0223F784:
 	ldr      r0, [sp, #0x14]          ; 0223F784 0598
 	ldr      r5, [r1, #0x5c]          ; 0223F786 cd6d
 	str      r0, [sp, #0x18]          ; 0223F788 0690
 	cmp      r4, #0                   ; 0223F78A 002c
-	ble      Sub_0223F7FA             ; 0223F78C 35dd
-	ble      Sub_0223F7FA             ; 0223F78E 34dd
+	ble      .loc_0223F7FA            ; 0223F78C 35dd
+	ble      .loc_0223F7FA            ; 0223F78E 34dd
 	ldr      r0, [sp, #0xc]           ; 0223F790 0398
 	ldr      r7, [sp, #0xc]           ; 0223F792 039f
 	str      r0, [sp, #4]             ; 0223F794 0190
@@ -8156,14 +8237,7 @@ Sub_0223F784::
 	adds     r6, r7, #0               ; 0223F798 3e1c
 	str      r0, [sp, #4]             ; 0223F79A 0190
 	adds     r6, #0x2c                ; 0223F79C 2c36
-
-
-Sub_0223F79E::
-; General logic (not yet identified)
-; thumb at 0x0223F79E, 0x5C bytes
-; calls: Sub_0223F79E
-; called from 1 known site(s)
-	.thumb
+.loc_0223F79E:
 	adds     r1, r5, #0               ; 0223F79E 291c
 	ldr      r0, [sp, #4]             ; 0223F7A0 0198
 	adds     r1, #0xc                 ; 0223F7A2 0c31
@@ -8210,15 +8284,8 @@ Sub_0223F79E::
 	adds     r0, r0, #1               ; 0223F7F2 401c
 	str      r0, [sp, #0x18]          ; 0223F7F4 0690
 	cmp      r0, r4                   ; 0223F7F6 a042
-	blt      Sub_0223F79E             ; 0223F7F8 d1db
-
-
-Sub_0223F7FA::
-; Uses multiply instructions
-; thumb at 0x0223F7FA, 0x9C bytes
-; calls: Sub_0223F47C, Sub_02242058, Sub_02242254, Sub_02241FD4, Sub_0223F896
-; called from 1 known site(s)
-	.thumb
+	blt      .loc_0223F79E            ; 0223F7F8 d1db
+.loc_0223F7FA:
 	ldr      r0, [sp, #0xc]           ; 0223F7FA 0398
 	str      r4, [r0]                 ; 0223F7FC 0460
 	ldr      r0, [pc, #0xc0]          ; 0223F7FE 3048
@@ -8228,7 +8295,7 @@ Sub_0223F7FA::
 	ldr      r0, [sp, #0xc]           ; 0223F806 0398
 	ldr      r1, [sp, #8]             ; 0223F808 0299
 	add      r2, sp, #0x20            ; 0223F80A 08aa
-	bl       Sub_0223F47C             ; 0223F80C fff736fe
+	bl       WifiSetup_0223F47C       ; 0223F80C fff736fe
 	cmp      r0, #0                   ; 0223F810 0028
 	beq      .loc_0223F854            ; 0223F812 1fd0
 	ldr      r0, [sp, #0xc]           ; 0223F814 0398
@@ -8291,19 +8358,12 @@ Sub_0223F7FA::
 	ldr      r1, [pc, #0x38]          ; 0223F888 0e49
 	ldr      r1, [r1, #0xc]           ; 0223F88A c968
 	cmp      r0, r1                   ; 0223F88C 8842
-	bls      Sub_0223F896             ; 0223F88E 02d9
+	bls      .loc_0223F896            ; 0223F88E 02d9
 .loc_0223F890:
 	movs     r4, #2                   ; 0223F890 0224
 	mvns     r4, r4                   ; 0223F892 e443
 	b        .loc_0223F8A6            ; 0223F894 07e0
-
-
-Sub_0223F896::
-; General logic (not yet identified)
-; thumb at 0x0223F896, 0x46 bytes
-; calls: Sub_02242014
-; called from 1 known site(s)
-	.thumb
+.loc_0223F896:
 	ldr      r0, [pc, #0x28]          ; 0223F896 0a48
 	ldr      r0, [r0, #0x10]          ; 0223F898 0069
 	cmp      r0, #0                   ; 0223F89A 0028
@@ -8346,6 +8406,7 @@ Sub_0223F8DC::
 	str      r1, [sp]                 ; 0223F8E0 0091
 	adds     r1, r3, #0               ; 0223F8E2 191c
 	movs     r3, #0                   ; 0223F8E4 0023
+.loc_0223F8E6:
 	blx      Sub_02073778             ; 0223F8E6 33f648ef
 	cmp      r0, #0                   ; 0223F8EA 0028
 	bge      .loc_0223F8F2            ; 0223F8EC 01da
@@ -8357,7 +8418,7 @@ Sub_0223F8DC::
 
 Sub_0223F8F4::
 ; General logic (not yet identified)
-; thumb at 0x0223F8F4, 0x48 bytes
+; thumb at 0x0223F8F4, 0x3C bytes
 ; calls: Sub_0223F8DC
 ; called from 0 known site(s)
 	.thumb
@@ -8387,15 +8448,26 @@ Sub_0223F8F4::
 	add      sp, #0x10                ; 0223F928 04b0
 	pop      {r4, r5, r6, pc}         ; 0223F92A 70bd
 	.word    0x000001E6          ; 0223F92C
-	.word    0x1C1A1C11          ; 0223F930
-	.word    0x47184B00          ; 0223F934
+
+
+Sub_0223F930::
+; Leaf function (calls nothing)
+; thumb at 0x0223F930, 0xC bytes
+; called from 1 known site(s)
+	.thumb
+	adds     r1, r2, #0               ; 0223F930 111c
+	adds     r2, r3, #0               ; 0223F932 1a1c
+	; func pointer
+	ldr      r3, [pc, #0]             ; 0223F934 004b
+	bx       r3                       ; 0223F936 1847
 	; func pointer -> Sub_0223F8F4
 	.word    0x0223F8F5          ; 0223F938
 
 
 Sub_0223F93C::
 ; Leaf function (calls nothing)
-; thumb at 0x0223F93C, 0x3A bytes
+; Contains a loop
+; thumb at 0x0223F93C, 0x70 bytes
 ; called from 2 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6}         ; 0223F93C 78b4
@@ -8405,6 +8477,7 @@ Sub_0223F93C::
 	lsls     r4, r4, #0x18            ; 0223F944 2406
 	lsrs     r6, r4, #0x18            ; 0223F946 260e
 	lsls     r4, r5, #8               ; 0223F948 2c02
+.loc_0223F94A:
 	movs     r5, #0xff                ; 0223F94A ff25
 	lsls     r5, r5, #8               ; 0223F94C 2d02
 	ands     r4, r5                   ; 0223F94E 2c40
@@ -8427,19 +8500,12 @@ Sub_0223F93C::
 	adds     r4, r0, #0               ; 0223F970 041c
 	cmp      r0, r2                   ; 0223F972 9042
 	bhs      .loc_0223F980            ; 0223F974 04d2
-
-
-Sub_0223F976::
-; General logic (not yet identified)
-; thumb at 0x0223F976, 0x36 bytes
-; calls: Sub_0223F976
-; called from 1 known site(s)
-	.thumb
+.loc_0223F976:
 	ldrb     r1, [r4]                 ; 0223F976 2178
 	adds     r4, r4, #1               ; 0223F978 641c
 	adds     r3, r3, r1               ; 0223F97A 5b18
 	cmp      r4, r2                   ; 0223F97C 9442
-	blo      Sub_0223F976             ; 0223F97E fad3
+	blo      .loc_0223F976            ; 0223F97E fad3
 .loc_0223F980:
 	ldrh     r5, [r2]                 ; 0223F980 1588
 	lsls     r1, r3, #0x10            ; 0223F982 1904
@@ -8467,26 +8533,19 @@ Sub_0223F976::
 
 
 Sub_0223F9AC::
-; General logic (not yet identified)
-; thumb at 0x0223F9AC, 0x10 bytes
-; calls: Sub_0223F9BC
+; Leaf function (calls nothing)
+; thumb at 0x0223F9AC, 0x50 bytes
 ; called from 3 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6}         ; 0223F9AC 78b4
 	adds     r4, r0, #0               ; 0223F9AE 041c
 	ldr      r0, [r4]                 ; 0223F9B0 2068
 	cmp      r0, r1                   ; 0223F9B2 8842
-	blo      Sub_0223F9BC             ; 0223F9B4 02d3
+	blo      .loc_0223F9BC            ; 0223F9B4 02d3
 	movs     r0, #0                   ; 0223F9B6 0020
 	pop      {r3, r4, r5, r6}         ; 0223F9B8 78bc
 	bx       lr                       ; 0223F9BA 7047
-
-
-Sub_0223F9BC::
-; Leaf function (calls nothing)
-; thumb at 0x0223F9BC, 0x40 bytes
-; called from 1 known site(s)
-	.thumb
+.loc_0223F9BC:
 	ldrh     r5, [r0]                 ; 0223F9BC 0588
 	asrs     r1, r5, #8               ; 0223F9BE 2912
 	lsls     r1, r1, #0x18            ; 0223F9C0 0906
@@ -8525,7 +8584,7 @@ Sub_0223F9FC::
 ; General logic (not yet identified)
 ; thumb at 0x0223F9FC, 0x34 bytes
 ; calls: Sub_0223F9AC
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, lr}     ; 0223F9FC 78b5
 	sub      sp, #4                   ; 0223F9FE 81b0
@@ -8555,10 +8614,10 @@ Sub_0223F9FC::
 
 
 Sub_0223FA30::
-; General logic (not yet identified)
-; thumb at 0x0223FA30, 0x9A bytes
+; Contains a loop
+; thumb at 0x0223FA30, 0xC4 bytes
 ; calls: Sub_02240670
-; called from 1 known site(s)
+; called from 2 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223FA30 f8b5
 	sub      sp, #8                   ; 0223FA32 82b0
@@ -8637,19 +8696,12 @@ Sub_0223FA30::
 	adds     r1, r6, #0               ; 0223FAC4 311c
 	cmp      r6, r4                   ; 0223FAC6 a642
 	bhs      .loc_0223FAD4            ; 0223FAC8 04d2
-
-
-Sub_0223FACA::
-; General logic (not yet identified)
-; thumb at 0x0223FACA, 0x2A bytes
-; calls: Sub_0223FACA
-; called from 1 known site(s)
-	.thumb
+.loc_0223FACA:
 	ldrb     r0, [r1]                 ; 0223FACA 0878
 	adds     r1, r1, #1               ; 0223FACC 491c
 	adds     r5, r5, r0               ; 0223FACE 2d18
 	cmp      r1, r4                   ; 0223FAD0 a142
-	blo      Sub_0223FACA             ; 0223FAD2 fad3
+	blo      .loc_0223FACA            ; 0223FAD2 fad3
 .loc_0223FAD4:
 	lsls     r0, r5, #0x10            ; 0223FAD4 2804
 	lsrs     r1, r0, #0x10            ; 0223FAD6 010c
@@ -8726,7 +8778,7 @@ Sub_0223FB54::
 ; General logic (not yet identified)
 ; thumb at 0x0223FB54, 0x28 bytes
 ; calls: Sub_0223FAF4
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.thumb
 	push     {r4, lr}                 ; 0223FB54 10b5
 	adds     r4, r0, #0               ; 0223FB56 041c
@@ -8751,9 +8803,9 @@ Sub_0223FB54::
 
 Sub_0223FB7C::
 ; Contains a loop
-; thumb at 0x0223FB7C, 0xC8 bytes
-; calls: Sub_0223F93C, Sub_0223F9AC, Sub_0223FC44
-; called from 0 known site(s)
+; thumb at 0x0223FB7C, 0xD4 bytes
+; calls: Sub_0223F93C, Sub_0223F9AC
+; called from 1 known site(s)
 	.thumb
 	push     {r4, r5, r6, r7, lr}     ; 0223FB7C f0b5
 	sub      sp, #0x1c                ; 0223FB7E 87b0
@@ -8858,17 +8910,11 @@ Sub_0223FB7C::
 	pop      {r4, r5, r6, r7, pc}     ; 0223FC38 f0bd
 .loc_0223FC3A:
 	cmp      r7, #1                   ; 0223FC3A 012f
-	blt      Sub_0223FC44             ; 0223FC3C 02db
+	blt      .loc_0223FC44            ; 0223FC3C 02db
 	movs     r1, #1                   ; 0223FC3E 0121
 	ldr      r0, [sp]                 ; 0223FC40 0098
 	b        .loc_0223FC48            ; 0223FC42 01e0
-
-
-Sub_0223FC44::
-; Leaf function (calls nothing)
-; thumb at 0x0223FC44, 0xC bytes
-; called from 1 known site(s)
-	.thumb
+.loc_0223FC44:
 	ldr      r0, [sp]                 ; 0223FC44 0098
 	movs     r1, #0                   ; 0223FC46 0021
 .loc_0223FC48:
@@ -8882,7 +8928,7 @@ Sub_0223FC50::
 ; General logic (not yet identified)
 ; thumb at 0x0223FC50, 0x50 bytes
 ; calls: Sub_0223F93C, Sub_02240828
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, lr}     ; 0223FC50 78b5
 	sub      sp, #0xc                 ; 0223FC52 83b0
@@ -8931,7 +8977,7 @@ Sub_0223FCA0::
 ; Contains a loop
 ; thumb at 0x0223FCA0, 0x9C bytes
 ; calls: Sub_0223FAF4, Sub_0223FA30
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.thumb
 	push     {r4, lr}                 ; 0223FCA0 10b5
 	sub      sp, #0x10                ; 0223FCA2 84b0
@@ -9024,7 +9070,7 @@ Sub_0223FD48::
 ; References strings: "WARP"
 ; thumb at 0x0223FD48, 0xFC bytes
 ; calls: Sub_0223FD3C, Sub_02242058
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, lr}             ; 0223FD48 18b5
 	sub      sp, #0x4c                ; 0223FD4A 93b0
@@ -9153,10 +9199,11 @@ Sub_0223FD48::
 
 
 Sub_0223FE44::
+; Uses multiply instructions
 ; Contains a loop
-; thumb at 0x0223FE44, 0x288 bytes
-; calls: Sub_0223F9AC
-; called from 0 known site(s)
+; thumb at 0x0223FE44, 0x1D4 bytes
+; calls: Sub_0223F9AC, Memcpy_02242024
+; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 0223FE44 f8b5
 	sub      sp, #0x18                ; 0223FE46 86b0
@@ -9206,88 +9253,166 @@ Sub_0223FE44::
 	.word    0x00A20078          ; 0223FEA0
 	.word    0x00BE00BE          ; 0223FEA4
 	.word    0x00BE00BE          ; 0223FEA8
-	.word    0x4B54011E          ; 0223FEAC
-	.word    0x1C1A2000          ; 0223FEB0
-	.word    0xC2031C01          ; 0223FEB4
-	.word    0xC203C203          ; 0223FEB8
-	.word    0x9A03C203          ; 0223FEBC
-	.word    0x1C291C18          ; 0223FEC0
-	.word    0xEB7CF5DC          ; 0223FEC4
-	.word    0x90002001          ; 0223FEC8
-	.word    0x8829E087          ; 0223FECC
-	; HW: VRAM
-	.word    0x06001208          ; 0223FED0
-	.word    0x20FF0E02          ; 0223FED4
-	.word    0x02000209          ; 0223FED8
-	.word    0x43104008          ; 0223FEDC
-	.word    0x0C010400          ; 0223FEE0
-	.word    0x60014847          ; 0223FEE4
-	.word    0x882BE079          ; 0223FEE8
-	.word    0x20004946          ; 0223FEEC
-	; HW: VRAM
-	.word    0x0612121A          ; 0223FEF0
-	.word    0x22FF0E14          ; 0223FEF4
-	.word    0x0212021B          ; 0223FEF8
-	.word    0x4322401A          ; 0223FEFC
-	.word    0x0C130412          ; 0223FF00
-	.word    0x00922257          ; 0223FF04
-	.word    0x508B1C40          ; 0223FF08
-	.word    0x28043128          ; 0223FF0C
-	.hword   0xDBFA              ; 0223FF10
+	.hword   0x011E              ; 0223FEAC
+.loc_0223FEAE:
+	ldr      r3, [pc, #0x150]         ; 0223FEAE 544b
+	movs     r0, #0                   ; 0223FEB0 0020
+	adds     r2, r3, #0               ; 0223FEB2 1a1c
+	adds     r1, r0, #0               ; 0223FEB4 011c
+	stm      r2!, {r0, r1}            ; 0223FEB6 03c2
+	stm      r2!, {r0, r1}            ; 0223FEB8 03c2
+	stm      r2!, {r0, r1}            ; 0223FEBA 03c2
+	stm      r2!, {r0, r1}            ; 0223FEBC 03c2
+	ldr      r2, [sp, #0xc]           ; 0223FEBE 039a
+	adds     r0, r3, #0               ; 0223FEC0 181c
+	adds     r1, r5, #0               ; 0223FEC2 291c
+	blx      Memcpy_0201C5C0          ; 0223FEC4 dcf57ceb
+	movs     r0, #1                   ; 0223FEC8 0120
+	str      r0, [sp]                 ; 0223FECA 0090
+	b        .loc_0223FFDE            ; 0223FECC 87e0
+.loc_0223FECE:
+	ldrh     r1, [r5]                 ; 0223FECE 2988
+	asrs     r0, r1, #8               ; 0223FED0 0812
+	lsls     r0, r0, #0x18            ; 0223FED2 0006
+	lsrs     r2, r0, #0x18            ; 0223FED4 020e
+	movs     r0, #0xff                ; 0223FED6 ff20
+	lsls     r1, r1, #8               ; 0223FED8 0902
+	lsls     r0, r0, #8               ; 0223FEDA 0002
+	ands     r0, r1                   ; 0223FEDC 0840
+	orrs     r0, r2                   ; 0223FEDE 1043
+	lsls     r0, r0, #0x10            ; 0223FEE0 0004
+	lsrs     r1, r0, #0x10            ; 0223FEE2 010c
+	ldr      r0, [pc, #0x11c]         ; 0223FEE4 4748
+	str      r1, [r0]                 ; 0223FEE6 0160
+	b        .loc_0223FFDE            ; 0223FEE8 79e0
+.loc_0223FEEA:
+	ldrh     r3, [r5]                 ; 0223FEEA 2b88
+	ldr      r1, [pc, #0x118]         ; 0223FEEC 4649
+	movs     r0, #0                   ; 0223FEEE 0020
+	asrs     r2, r3, #8               ; 0223FEF0 1a12
+	lsls     r2, r2, #0x18            ; 0223FEF2 1206
+	lsrs     r4, r2, #0x18            ; 0223FEF4 140e
+	movs     r2, #0xff                ; 0223FEF6 ff22
+	lsls     r3, r3, #8               ; 0223FEF8 1b02
+	lsls     r2, r2, #8               ; 0223FEFA 1202
+	ands     r2, r3                   ; 0223FEFC 1a40
+	orrs     r2, r4                   ; 0223FEFE 2243
+	lsls     r2, r2, #0x10            ; 0223FF00 1204
+	lsrs     r3, r2, #0x10            ; 0223FF02 130c
+	movs     r2, #0x57                ; 0223FF04 5722
+	lsls     r2, r2, #2               ; 0223FF06 9200
+.loc_0223FF08:
+	adds     r0, r0, #1               ; 0223FF08 401c
+	str      r3, [r1, r2]             ; 0223FF0A 8b50
+	adds     r1, #0x28                ; 0223FF0C 2831
+	cmp      r0, #4                   ; 0223FF0E 0428
+	blt      .loc_0223FF08            ; 0223FF10 fadb
 .loc_0223FF12:
 	b        .loc_0223FFDE            ; 0223FF12 64e0
-	.word    0x483C882B          ; 0223FF14
-	.word    0x121A2100          ; 0223FF18
-	.word    0x0E140612          ; 0223FF1C
-	.word    0x021B22FF          ; 0223FF20
-	.word    0x401A0212          ; 0223FF24
-	.word    0x04124322          ; 0223FF28
-	.word    0x22160C13          ; 0223FF2C
-	.word    0x1C490112          ; 0223FF30
-	.word    0x30285083          ; 0223FF34
-	.word    0xDBFA2904          ; 0223FF38
-	.word    0x8829E04F          ; 0223FF3C
-	; HW: VRAM
-	.word    0x06001208          ; 0223FF40
-	.word    0x20FF0E02          ; 0223FF44
-	.word    0x02000209          ; 0223FF48
-	.word    0x43104008          ; 0223FF4C
-	.word    0x0C010400          ; 0223FF50
-	.word    0x6041482B          ; 0223FF54
-	.word    0x1D40E041          ; 0223FF58
-	.word    0x20281A12          ; 0223FF5C
-	.word    0x492A4350          ; 0223FF60
-	.word    0x18082220          ; 0223FF64
-	.word    0xF5DC2100          ; 0223FF68
-	.word    0x4825EB60          ; 0223FF6C
-	.word    0x6B004927          ; 0223FF70
-	.word    0xD1152801          ; 0223FF74
-	.word    0x48249A04          ; 0223FF78
-	.word    0x21281A52          ; 0223FF7C
-	.word    0x18444351          ; 0223FF80
-	.word    0x26009803          ; 0223FF84
-	.word    0xDD282800          ; 0223FF88
-	.word    0x57E91C37          ; 0223FF8C
-	.word    0x1C6D1C20          ; 0223FF90
-	.word    0xF846F002          ; 0223FF94
-	.word    0x98031824          ; 0223FF98
-	.word    0x42861C76          ; 0223FF9C
-	.word    0xE01CDBF5          ; 0223FFA0
-	.word    0x48199A04          ; 0223FFA4
-	.word    0x21281A52          ; 0223FFA8
-	.word    0x18404351          ; 0223FFAC
-	.word    0x1C299A03          ; 0223FFB0
-	.word    0xEB04F5DC          ; 0223FFB4
-	.word    0x4B16E011          ; 0223FFB8
-	.word    0x1C1A2000          ; 0223FFBC
-	.word    0xC2031C01          ; 0223FFC0
-	.word    0xC203C203          ; 0223FFC4
-	.word    0xC203C203          ; 0223FFC8
-	.word    0xC203C203          ; 0223FFCC
-	.word    0xC203C203          ; 0223FFD0
-	.word    0x1C189A03          ; 0223FFD4
-	.word    0xF5DC1C29          ; 0223FFD8
-	.hword   0xEAF2              ; 0223FFDC
+.loc_0223FF14:
+	ldrh     r3, [r5]                 ; 0223FF14 2b88
+	ldr      r0, [pc, #0xf0]          ; 0223FF16 3c48
+	movs     r1, #0                   ; 0223FF18 0021
+	asrs     r2, r3, #8               ; 0223FF1A 1a12
+	lsls     r2, r2, #0x18            ; 0223FF1C 1206
+	lsrs     r4, r2, #0x18            ; 0223FF1E 140e
+	movs     r2, #0xff                ; 0223FF20 ff22
+	lsls     r3, r3, #8               ; 0223FF22 1b02
+	lsls     r2, r2, #8               ; 0223FF24 1202
+	ands     r2, r3                   ; 0223FF26 1a40
+	orrs     r2, r4                   ; 0223FF28 2243
+	lsls     r2, r2, #0x10            ; 0223FF2A 1204
+	lsrs     r3, r2, #0x10            ; 0223FF2C 130c
+	movs     r2, #0x16                ; 0223FF2E 1622
+	lsls     r2, r2, #4               ; 0223FF30 1201
+.loc_0223FF32:
+	adds     r1, r1, #1               ; 0223FF32 491c
+	str      r3, [r0, r2]             ; 0223FF34 8350
+	adds     r0, #0x28                ; 0223FF36 2830
+	cmp      r1, #4                   ; 0223FF38 0429
+	blt      .loc_0223FF32            ; 0223FF3A fadb
+	b        .loc_0223FFDE            ; 0223FF3C 4fe0
+.loc_0223FF3E:
+	ldrh     r1, [r5]                 ; 0223FF3E 2988
+	asrs     r0, r1, #8               ; 0223FF40 0812
+	lsls     r0, r0, #0x18            ; 0223FF42 0006
+	lsrs     r2, r0, #0x18            ; 0223FF44 020e
+	movs     r0, #0xff                ; 0223FF46 ff20
+	lsls     r1, r1, #8               ; 0223FF48 0902
+	lsls     r0, r0, #8               ; 0223FF4A 0002
+	ands     r0, r1                   ; 0223FF4C 0840
+	orrs     r0, r2                   ; 0223FF4E 1043
+	lsls     r0, r0, #0x10            ; 0223FF50 0004
+	lsrs     r1, r0, #0x10            ; 0223FF52 010c
+	ldr      r0, [pc, #0xac]          ; 0223FF54 2b48
+	str      r1, [r0, #4]             ; 0223FF56 4160
+	b        .loc_0223FFDE            ; 0223FF58 41e0
+.loc_0223FF5A:
+	adds     r0, r0, #5               ; 0223FF5A 401d
+	subs     r2, r2, r0               ; 0223FF5C 121a
+	movs     r0, #0x28                ; 0223FF5E 2820
+	muls     r0, r2, r0               ; 0223FF60 5043
+	ldr      r1, [pc, #0xa8]          ; 0223FF62 2a49
+	movs     r2, #0x20                ; 0223FF64 2022
+	adds     r0, r1, r0               ; 0223FF66 0818
+	movs     r1, #0                   ; 0223FF68 0021
+	blx      Sub_0201C62C             ; 0223FF6A dcf560eb
+	ldr      r0, [pc, #0x94]          ; 0223FF6E 2548
+	ldr      r1, [pc, #0x9c]          ; 0223FF70 2749
+	ldr      r0, [r0, #0x30]          ; 0223FF72 006b
+	cmp      r0, #1                   ; 0223FF74 0128
+	bne      .loc_0223FFA4            ; 0223FF76 15d1
+	ldr      r2, [sp, #0x10]          ; 0223FF78 049a
+	ldr      r0, [pc, #0x90]          ; 0223FF7A 2448
+	subs     r2, r2, r1               ; 0223FF7C 521a
+	movs     r1, #0x28                ; 0223FF7E 2821
+	muls     r1, r2, r1               ; 0223FF80 5143
+	adds     r4, r0, r1               ; 0223FF82 4418
+	ldr      r0, [sp, #0xc]           ; 0223FF84 0398
+	movs     r6, #0                   ; 0223FF86 0026
+	cmp      r0, #0                   ; 0223FF88 0028
+	ble      .loc_0223FFDE            ; 0223FF8A 28dd
+	adds     r7, r6, #0               ; 0223FF8C 371c
+.loc_0223FF8E:
+	ldrsb    r1, [r5, r7]             ; 0223FF8E e957
+	adds     r0, r4, #0               ; 0223FF90 201c
+	adds     r5, r5, #1               ; 0223FF92 6d1c
+	bl       Memcpy_02242024          ; 0223FF94 02f046f8
+	adds     r4, r4, r0               ; 0223FF98 2418
+	ldr      r0, [sp, #0xc]           ; 0223FF9A 0398
+	adds     r6, r6, #1               ; 0223FF9C 761c
+	cmp      r6, r0                   ; 0223FF9E 8642
+	blt      .loc_0223FF8E            ; 0223FFA0 f5db
+	b        .loc_0223FFDE            ; 0223FFA2 1ce0
+.loc_0223FFA4:
+	ldr      r2, [sp, #0x10]          ; 0223FFA4 049a
+	ldr      r0, [pc, #0x64]          ; 0223FFA6 1948
+	subs     r2, r2, r1               ; 0223FFA8 521a
+	movs     r1, #0x28                ; 0223FFAA 2821
+	muls     r1, r2, r1               ; 0223FFAC 5143
+	adds     r0, r0, r1               ; 0223FFAE 4018
+	ldr      r2, [sp, #0xc]           ; 0223FFB0 039a
+	adds     r1, r5, #0               ; 0223FFB2 291c
+	blx      Memcpy_0201C5C0          ; 0223FFB4 dcf504eb
+	b        .loc_0223FFDE            ; 0223FFB8 11e0
+.loc_0223FFBA:
+	ldr      r3, [pc, #0x58]          ; 0223FFBA 164b
+	movs     r0, #0                   ; 0223FFBC 0020
+	adds     r2, r3, #0               ; 0223FFBE 1a1c
+	adds     r1, r0, #0               ; 0223FFC0 011c
+	stm      r2!, {r0, r1}            ; 0223FFC2 03c2
+	stm      r2!, {r0, r1}            ; 0223FFC4 03c2
+	stm      r2!, {r0, r1}            ; 0223FFC6 03c2
+	stm      r2!, {r0, r1}            ; 0223FFC8 03c2
+	stm      r2!, {r0, r1}            ; 0223FFCA 03c2
+	stm      r2!, {r0, r1}            ; 0223FFCC 03c2
+	stm      r2!, {r0, r1}            ; 0223FFCE 03c2
+	stm      r2!, {r0, r1}            ; 0223FFD0 03c2
+	stm      r2!, {r0, r1}            ; 0223FFD2 03c2
+	ldr      r2, [sp, #0xc]           ; 0223FFD4 039a
+	adds     r0, r3, #0               ; 0223FFD6 181c
+	adds     r1, r5, #0               ; 0223FFD8 291c
+	blx      Memcpy_0201C5C0          ; 0223FFDA dcf5f2ea
 .loc_0223FFDE:
 	ldr      r2, [sp, #4]             ; 0223FFDE 019a
 	ldr      r1, [sp, #8]             ; 0223FFE0 0299
@@ -9311,19 +9436,41 @@ Sub_0223FE44::
 	.word    0x02262D88          ; 0224000C
 	.word    0x00000206          ; 02240010
 	.word    0x02262E20          ; 02240014
-	.word    0x1C14B4F0          ; 02240018
-	.word    0x1C0D2200          ; 0224001C
-	.word    0x2C001C13          ; 02240020
-	.word    0x271FDD4F          ; 02240024
-	.word    0x296356E9          ; 02240028
-	.word    0xDA32DC27          ; 0224002C
-	.word    0xDC212961          ; 02240030
-	.word    0x1C0EDA2F          ; 02240034
-	.word    0x2E163E30          ; 02240038
-	.word    0x19B6D831          ; 0224003C
-	.word    0x88F6447E          ; 02240040
-	.word    0x14360436          ; 02240044
-	.word    0x004444B7          ; 02240048
+
+
+Sub_02240018::
+; Leaf function (calls nothing)
+; Contains a loop
+; thumb at 0x02240018, 0xB4 bytes
+; called from 1 known site(s)
+	.thumb
+	push     {r4, r5, r6, r7}         ; 02240018 f0b4
+	adds     r4, r2, #0               ; 0224001A 141c
+	movs     r2, #0                   ; 0224001C 0022
+	adds     r5, r1, #0               ; 0224001E 0d1c
+	adds     r3, r2, #0               ; 02240020 131c
+	cmp      r4, #0                   ; 02240022 002c
+	ble      .loc_022400C6            ; 02240024 4fdd
+	movs     r7, #0x1f                ; 02240026 1f27
+.loc_02240028:
+	ldrsb    r1, [r5, r3]             ; 02240028 e956
+	cmp      r1, #0x63                ; 0224002A 6329
+	bgt      .loc_0224007E            ; 0224002C 27dc
+	bge      .loc_02240096            ; 0224002E 32da
+	cmp      r1, #0x61                ; 02240030 6129
+	bgt      .loc_02240078            ; 02240032 21dc
+	bge      .loc_02240096            ; 02240034 2fda
+	adds     r6, r1, #0               ; 02240036 0e1c
+	subs     r6, #0x30                ; 02240038 303e
+	cmp      r6, #0x16                ; 0224003A 162e
+	bhi      .loc_022400A2            ; 0224003C 31d8
+	adds     r6, r6, r6               ; 0224003E b619
+	add      r6, pc                   ; 02240040 7e44
+	ldrh     r6, [r6, #6]             ; 02240042 f688
+	lsls     r6, r6, #0x10            ; 02240044 3604
+	asrs     r6, r6, #0x10            ; 02240046 3614
+	add      pc, r6                   ; 02240048 b744
+	.hword   0x0044              ; 0224004A
 	.word    0x00440044          ; 0224004C
 	.word    0x00440044          ; 02240050
 	.word    0x00440044          ; 02240054
@@ -9335,34 +9482,66 @@ Sub_0223FE44::
 	.word    0x00500050          ; 0224006C
 	.word    0x00500050          ; 02240070
 	.word    0x00500050          ; 02240074
-	.word    0xD00C2962          ; 02240078
-	.word    0x2965E011          ; 0224007C
-	.word    0xDA08DC03          ; 02240080
-	.word    0xD0062964          ; 02240084
-	.word    0x2966E00B          ; 02240088
-	.word    0xE008D003          ; 0224008C
-	.word    0x18523930          ; 02240090
-	.word    0x3957E008          ; 02240094
-	.word    0xE0051852          ; 02240098
-	.word    0x18523937          ; 0224009C
-	.word    0x2000E002          ; 022400A0
-	.word    0x4770BCF0          ; 022400A4
-	.word    0x07D90FDE          ; 022400A8
-	.word    0x41F91B89          ; 022400AC
-	.word    0xD1011871          ; 022400B0
-	.word    0xE0030112          ; 022400B4
-	.word    0x1071199E          ; 022400B8
-	.word    0x22005442          ; 022400BC
-	.word    0x42A31C5B          ; 022400C0
-	.word    0x2001DBB0          ; 022400C4
-	.word    0x4770BCF0          ; 022400C8
+.loc_02240078:
+	cmp      r1, #0x62                ; 02240078 6229
+	beq      .loc_02240096            ; 0224007A 0cd0
+	b        .loc_022400A2            ; 0224007C 11e0
+.loc_0224007E:
+	cmp      r1, #0x65                ; 0224007E 6529
+	bgt      .loc_0224008A            ; 02240080 03dc
+	bge      .loc_02240096            ; 02240082 08da
+	cmp      r1, #0x64                ; 02240084 6429
+	beq      .loc_02240096            ; 02240086 06d0
+	b        .loc_022400A2            ; 02240088 0be0
+.loc_0224008A:
+	cmp      r1, #0x66                ; 0224008A 6629
+	beq      .loc_02240096            ; 0224008C 03d0
+	b        .loc_022400A2            ; 0224008E 08e0
+.loc_02240090:
+	subs     r1, #0x30                ; 02240090 3039
+	adds     r2, r2, r1               ; 02240092 5218
+	b        .loc_022400A8            ; 02240094 08e0
+.loc_02240096:
+	subs     r1, #0x57                ; 02240096 5739
+	adds     r2, r2, r1               ; 02240098 5218
+	b        .loc_022400A8            ; 0224009A 05e0
+.loc_0224009C:
+	subs     r1, #0x37                ; 0224009C 3739
+	adds     r2, r2, r1               ; 0224009E 5218
+	b        .loc_022400A8            ; 022400A0 02e0
+.loc_022400A2:
+	movs     r0, #0                   ; 022400A2 0020
+	pop      {r4, r5, r6, r7}         ; 022400A4 f0bc
+	bx       lr                       ; 022400A6 7047
+.loc_022400A8:
+	lsrs     r6, r3, #0x1f            ; 022400A8 de0f
+	lsls     r1, r3, #0x1f            ; 022400AA d907
+	subs     r1, r1, r6               ; 022400AC 891b
+	rors     r1, r7                   ; 022400AE f941
+	adds     r1, r6, r1               ; 022400B0 7118
+	bne      .loc_022400B8            ; 022400B2 01d1
+	lsls     r2, r2, #4               ; 022400B4 1201
+	b        .loc_022400C0            ; 022400B6 03e0
+.loc_022400B8:
+	adds     r6, r3, r6               ; 022400B8 9e19
+	asrs     r1, r6, #1               ; 022400BA 7110
+	strb     r2, [r0, r1]             ; 022400BC 4254
+	movs     r2, #0                   ; 022400BE 0022
+.loc_022400C0:
+	adds     r3, r3, #1               ; 022400C0 5b1c
+	cmp      r3, r4                   ; 022400C2 a342
+	blt      .loc_02240028            ; 022400C4 b0db
+.loc_022400C6:
+	movs     r0, #1                   ; 022400C6 0120
+	pop      {r4, r5, r6, r7}         ; 022400C8 f0bc
+	bx       lr                       ; 022400CA 7047
 
 
 Sub_022400CC::
-; General logic (not yet identified)
-; thumb at 0x022400CC, 0x1A bytes
-; calls: Sub_022400E6
-; called from 0 known site(s)
+; Contains a loop
+; thumb at 0x022400CC, 0x188 bytes
+; calls: Sub_02240018
+; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 022400CC f8b5
 	sub      sp, #0x28                ; 022400CE 8ab0
@@ -9374,15 +9553,9 @@ Sub_022400CC::
 	ldr      r1, [pc, #0x15c]         ; 022400DC 5749
 	ldr      r0, [r1]                 ; 022400DE 0868
 	cmp      r0, #3                   ; 022400E0 0328
-	bls      Sub_022400E6             ; 022400E2 00d9
+	bls      .loc_022400E6            ; 022400E2 00d9
 	b        .loc_02240226            ; 022400E4 9fe0
-
-
-Sub_022400E6::
-; Leaf function (calls nothing)
-; thumb at 0x022400E6, 0x16E bytes
-; called from 1 known site(s)
-	.thumb
+.loc_022400E6:
 	adds     r0, r0, r0               ; 022400E6 0018
 	add      r0, pc                   ; 022400E8 7844
 	ldrh     r0, [r0, #6]             ; 022400EA c088
@@ -9391,86 +9564,179 @@ Sub_022400E6::
 	add      pc, r0                   ; 022400F0 8744
 	.hword   0x0006              ; 022400F2
 	.word    0x0106000E          ; 022400F4
-	.word    0x4851011C          ; 022400F8
-	.word    0x60C12100          ; 022400FC
-	.word    0x6849E094          ; 02240100
-	.word    0xD1032900          ; 02240104
-	.word    0x43C02006          ; 02240108
-	.word    0xE08D9000          ; 0224010C
-	.word    0x4E4C484B          ; 02240110
-	.word    0x61014D4C          ; 02240114
-	.word    0xAC012700          ; 02240118
-	.word    0x1C31A801          ; 0224011C
-	.word    0xF5DC2220          ; 02240120
-	.word    0x2100EA4E          ; 02240124
-	.word    0x7001A809          ; 02240128
-	.word    0xF5DEA801          ; 0224012C
-	.word    0x2810EC64          ; 02240130
-	.word    0x280AD80E          ; 02240134
-	.word    0xD020D305          ; 02240138
-	.word    0xD027280D          ; 0224013C
-	.word    0xD03B2810          ; 02240140
-	.word    0x2800E050          ; 02240144
-	.word    0xD050D801          ; 02240148
-	.word    0x2805E04C          ; 0224014C
-	.word    0xE049D007          ; 02240150
-	.word    0xD801281A          ; 02240154
-	.word    0xE045D027          ; 02240158
-	.word    0xD03A2820          ; 0224015C
-	.word    0x4837E042          ; 02240160
-	.word    0x60C12101          ; 02240164
-	.word    0x70287820          ; 02240168
-	.word    0x70687860          ; 0224016C
-	.word    0x70A878A0          ; 02240170
-	.word    0x70E878E0          ; 02240174
-	.word    0x71287920          ; 02240178
-	.word    0x4830E037          ; 0224017C
-	.word    0x60C12101          ; 02240180
-	.word    0x1C211C28          ; 02240184
-	.word    0xF7FF220A          ; 02240188
-	.word    0xE02EFF45          ; 0224018C
-	.word    0x2102482B          ; 02240190
-	.word    0x1C2360C1          ; 02240194
-	.word    0x210D1C2A          ; 02240198
-	.word    0x1C5B7818          ; 0224019C
-	.word    0x1C527010          ; 022401A0
-	.word    0xD1F91E49          ; 022401A4
-	.word    0x4825E021          ; 022401A8
-	.word    0x60C12102          ; 022401AC
-	.word    0x1C211C28          ; 022401B0
-	.word    0xF7FF221A          ; 022401B4
-	.word    0xE018FF2F          ; 022401B8
-	.word    0x21034820          ; 022401BC
-	.word    0x1C2360C1          ; 022401C0
-	.word    0x21101C2A          ; 022401C4
-	.word    0x1C5B7818          ; 022401C8
-	.word    0x1C527010          ; 022401CC
-	.word    0xD1F91E49          ; 022401D0
-	.word    0x481AE00B          ; 022401D4
-	.word    0x60C12103          ; 022401D8
-	.word    0x1C211C28          ; 022401DC
-	.word    0xF7FF2220          ; 022401E0
-	.word    0xE002FF19          ; 022401E4
-	.word    0x43C02006          ; 022401E8
-	.word    0x1C7F9000          ; 022401EC
-	.word    0x35203628          ; 022401F0
-	.word    0xDB912F04          ; 022401F4
-	.word    0x4811E018          ; 022401F8
-	.word    0x4C132104          ; 022401FC
-	.word    0x60C14B13          ; 02240200
-	.word    0xCB032208          ; 02240204
-	.word    0x1E52C403          ; 02240208
-	.word    0xE00DD1FB          ; 0224020C
-	.word    0x2105480B          ; 02240210
-	.word    0x4B0E4C0D          ; 02240214
-	.word    0x220860C1          ; 02240218
-	.word    0xC403CB03          ; 0224021C
-	.word    0xD1FB1E52          ; 02240220
-	.hword   0xE002              ; 02240224
+	.hword   0x011C              ; 022400F8
+.loc_022400FA:
+	ldr      r0, [pc, #0x144]         ; 022400FA 5148
+	movs     r1, #0                   ; 022400FC 0021
+	str      r1, [r0, #0xc]           ; 022400FE c160
+	b        .loc_0224022C            ; 02240100 94e0
+.loc_02240102:
+	ldr      r1, [r1, #4]             ; 02240102 4968
+	cmp      r1, #0                   ; 02240104 0029
+	bne      .loc_02240110            ; 02240106 03d1
+	movs     r0, #6                   ; 02240108 0620
+	mvns     r0, r0                   ; 0224010A c043
+	str      r0, [sp]                 ; 0224010C 0090
+	b        .loc_0224022C            ; 0224010E 8de0
+.loc_02240110:
+	ldr      r0, [pc, #0x12c]         ; 02240110 4b48
+	ldr      r6, [pc, #0x130]         ; 02240112 4c4e
+	ldr      r5, [pc, #0x130]         ; 02240114 4c4d
+	str      r1, [r0, #0x10]          ; 02240116 0161
+	movs     r7, #0                   ; 02240118 0027
+	add      r4, sp, #4               ; 0224011A 01ac
+.loc_0224011C:
+	add      r0, sp, #4               ; 0224011C 01a8
+	adds     r1, r6, #0               ; 0224011E 311c
+	movs     r2, #0x20                ; 02240120 2022
+	blx      Memcpy_0201C5C0          ; 02240122 dcf54eea
+	movs     r1, #0                   ; 02240126 0021
+	add      r0, sp, #0x24            ; 02240128 09a8
+	strb     r1, [r0]                 ; 0224012A 0170
+	add      r0, sp, #4               ; 0224012C 01a8
+	blx      Strlen                   ; 0224012E def564ec
+	cmp      r0, #0x10                ; 02240132 1028
+	bhi      .loc_02240154            ; 02240134 0ed8
+	cmp      r0, #0xa                 ; 02240136 0a28
+	blo      .loc_02240146            ; 02240138 05d3
+	beq      .loc_0224017E            ; 0224013A 20d0
+	cmp      r0, #0xd                 ; 0224013C 0d28
+	beq      .loc_02240190            ; 0224013E 27d0
+	cmp      r0, #0x10                ; 02240140 1028
+	beq      .loc_022401BC            ; 02240142 3bd0
+	b        .loc_022401E8            ; 02240144 50e0
+.loc_02240146:
+	cmp      r0, #0                   ; 02240146 0028
+	bhi      .loc_0224014E            ; 02240148 01d8
+	beq      .loc_022401EE            ; 0224014A 50d0
+	b        .loc_022401E8            ; 0224014C 4ce0
+.loc_0224014E:
+	cmp      r0, #5                   ; 0224014E 0528
+	beq      .loc_02240162            ; 02240150 07d0
+	b        .loc_022401E8            ; 02240152 49e0
+.loc_02240154:
+	cmp      r0, #0x1a                ; 02240154 1a28
+	bhi      .loc_0224015C            ; 02240156 01d8
+	beq      .loc_022401AA            ; 02240158 27d0
+	b        .loc_022401E8            ; 0224015A 45e0
+.loc_0224015C:
+	cmp      r0, #0x20                ; 0224015C 2028
+	beq      .loc_022401D6            ; 0224015E 3ad0
+	b        .loc_022401E8            ; 02240160 42e0
+.loc_02240162:
+	ldr      r0, [pc, #0xdc]          ; 02240162 3748
+	movs     r1, #1                   ; 02240164 0121
+	str      r1, [r0, #0xc]           ; 02240166 c160
+	ldrb     r0, [r4]                 ; 02240168 2078
+	strb     r0, [r5]                 ; 0224016A 2870
+	ldrb     r0, [r4, #1]             ; 0224016C 6078
+	strb     r0, [r5, #1]             ; 0224016E 6870
+	ldrb     r0, [r4, #2]             ; 02240170 a078
+	strb     r0, [r5, #2]             ; 02240172 a870
+	ldrb     r0, [r4, #3]             ; 02240174 e078
+	strb     r0, [r5, #3]             ; 02240176 e870
+	ldrb     r0, [r4, #4]             ; 02240178 2079
+	strb     r0, [r5, #4]             ; 0224017A 2871
+	b        .loc_022401EE            ; 0224017C 37e0
+.loc_0224017E:
+	ldr      r0, [pc, #0xc0]          ; 0224017E 3048
+	movs     r1, #1                   ; 02240180 0121
+	str      r1, [r0, #0xc]           ; 02240182 c160
+	adds     r0, r5, #0               ; 02240184 281c
+	adds     r1, r4, #0               ; 02240186 211c
+	movs     r2, #0xa                 ; 02240188 0a22
+	bl       Sub_02240018             ; 0224018A fff745ff
+	b        .loc_022401EE            ; 0224018E 2ee0
+.loc_02240190:
+	ldr      r0, [pc, #0xac]          ; 02240190 2b48
+	movs     r1, #2                   ; 02240192 0221
+	str      r1, [r0, #0xc]           ; 02240194 c160
+	adds     r3, r4, #0               ; 02240196 231c
+	adds     r2, r5, #0               ; 02240198 2a1c
+	movs     r1, #0xd                 ; 0224019A 0d21
+.loc_0224019C:
+	ldrb     r0, [r3]                 ; 0224019C 1878
+	adds     r3, r3, #1               ; 0224019E 5b1c
+	strb     r0, [r2]                 ; 022401A0 1070
+	adds     r2, r2, #1               ; 022401A2 521c
+	subs     r1, r1, #1               ; 022401A4 491e
+	bne      .loc_0224019C            ; 022401A6 f9d1
+	b        .loc_022401EE            ; 022401A8 21e0
+.loc_022401AA:
+	ldr      r0, [pc, #0x94]          ; 022401AA 2548
+	movs     r1, #2                   ; 022401AC 0221
+	str      r1, [r0, #0xc]           ; 022401AE c160
+	adds     r0, r5, #0               ; 022401B0 281c
+	adds     r1, r4, #0               ; 022401B2 211c
+	movs     r2, #0x1a                ; 022401B4 1a22
+	bl       Sub_02240018             ; 022401B6 fff72fff
+	b        .loc_022401EE            ; 022401BA 18e0
+.loc_022401BC:
+	ldr      r0, [pc, #0x80]          ; 022401BC 2048
+	movs     r1, #3                   ; 022401BE 0321
+	str      r1, [r0, #0xc]           ; 022401C0 c160
+	adds     r3, r4, #0               ; 022401C2 231c
+	adds     r2, r5, #0               ; 022401C4 2a1c
+	movs     r1, #0x10                ; 022401C6 1021
+.loc_022401C8:
+	ldrb     r0, [r3]                 ; 022401C8 1878
+	adds     r3, r3, #1               ; 022401CA 5b1c
+	strb     r0, [r2]                 ; 022401CC 1070
+	adds     r2, r2, #1               ; 022401CE 521c
+	subs     r1, r1, #1               ; 022401D0 491e
+	bne      .loc_022401C8            ; 022401D2 f9d1
+	b        .loc_022401EE            ; 022401D4 0be0
+.loc_022401D6:
+	ldr      r0, [pc, #0x68]          ; 022401D6 1a48
+	movs     r1, #3                   ; 022401D8 0321
+	str      r1, [r0, #0xc]           ; 022401DA c160
+	adds     r0, r5, #0               ; 022401DC 281c
+	adds     r1, r4, #0               ; 022401DE 211c
+	movs     r2, #0x20                ; 022401E0 2022
+	bl       Sub_02240018             ; 022401E2 fff719ff
+	b        .loc_022401EE            ; 022401E6 02e0
+.loc_022401E8:
+	movs     r0, #6                   ; 022401E8 0620
+	mvns     r0, r0                   ; 022401EA c043
+	str      r0, [sp]                 ; 022401EC 0090
+.loc_022401EE:
+	adds     r7, r7, #1               ; 022401EE 7f1c
+	adds     r6, #0x28                ; 022401F0 2836
+	adds     r5, #0x20                ; 022401F2 2035
+	cmp      r7, #4                   ; 022401F4 042f
+	blt      .loc_0224011C            ; 022401F6 91db
+	b        .loc_0224022C            ; 022401F8 18e0
+.loc_022401FA:
+	ldr      r0, [pc, #0x44]          ; 022401FA 1148
+	movs     r1, #4                   ; 022401FC 0421
+	ldr      r4, [pc, #0x4c]          ; 022401FE 134c
+	ldr      r3, [pc, #0x4c]          ; 02240200 134b
+	str      r1, [r0, #0xc]           ; 02240202 c160
+	movs     r2, #8                   ; 02240204 0822
+.loc_02240206:
+	ldm      r3!, {r0, r1}            ; 02240206 03cb
+	stm      r4!, {r0, r1}            ; 02240208 03c4
+	subs     r2, r2, #1               ; 0224020A 521e
+	bne      .loc_02240206            ; 0224020C fbd1
+	b        .loc_0224022C            ; 0224020E 0de0
+.loc_02240210:
+	ldr      r0, [pc, #0x2c]          ; 02240210 0b48
+	movs     r1, #5                   ; 02240212 0521
+	ldr      r4, [pc, #0x34]          ; 02240214 0d4c
+	ldr      r3, [pc, #0x38]          ; 02240216 0e4b
+	str      r1, [r0, #0xc]           ; 02240218 c160
+	movs     r2, #8                   ; 0224021A 0822
+.loc_0224021C:
+	ldm      r3!, {r0, r1}            ; 0224021C 03cb
+	stm      r4!, {r0, r1}            ; 0224021E 03c4
+	subs     r2, r2, #1               ; 02240220 521e
+	bne      .loc_0224021C            ; 02240222 fbd1
+	b        .loc_0224022C            ; 02240224 02e0
 .loc_02240226:
 	movs     r0, #6                   ; 02240226 0620
 	mvns     r0, r0                   ; 02240228 c043
 	str      r0, [sp]                 ; 0224022A 0090
+.loc_0224022C:
 	ldr      r0, [sp]                 ; 0224022C 0098
 	add      sp, #0x28                ; 0224022E 0ab0
 	pop      {r3, r4, r5, r6, r7, pc} ; 02240230 f8bd
@@ -9486,9 +9752,9 @@ Sub_022400E6::
 
 
 Sub_02240254::
-; General logic (not yet identified)
-; thumb at 0x02240254, 0x2A bytes
-; calls: Sub_0224027E
+; Contains a loop
+; thumb at 0x02240254, 0x3E4 bytes
+; calls: Sub_0223F648, Sub_02242254, Sub_0223F2F4, Sub_02241FD4, Sub_0223FD48, Sub_0223FB7C, Sub_0223FCA0, Sub_0223F930 ...
 ; called from 1 known site(s)
 	.thumb
 	push     {r4, r5, r6, r7, lr}     ; 02240254 f0b5
@@ -9510,15 +9776,9 @@ Sub_02240254::
 	ldr      r0, [pc, #0x324]         ; 02240274 c948
 	ldr      r0, [r0, #0x1c]          ; 02240276 c069
 	cmp      r0, #0xa                 ; 02240278 0a28
-	bls      Sub_0224027E             ; 0224027A 00d9
+	bls      .loc_0224027E            ; 0224027A 00d9
 	b        .loc_02240606            ; 0224027C c3e1
-
-
-Sub_0224027E::
-; Leaf function (calls nothing)
-; thumb at 0x0224027E, 0x3BA bytes
-; called from 1 known site(s)
-	.thumb
+.loc_0224027E:
 	adds     r0, r0, r0               ; 0224027E 0018
 	add      r0, pc                   ; 02240280 7844
 	ldrh     r0, [r0, #6]             ; 02240282 c088
@@ -9531,197 +9791,378 @@ Sub_0224027E::
 	.word    0x01240100          ; 02240294
 	.word    0x022A01CE          ; 02240298
 	.word    0x035002B2          ; 0224029C
-	.word    0xF9D2F7FF          ; 022402A0
-	.word    0x28019002          ; 022402A4
-	.word    0x2601D001          ; 022402A8
-	.word    0x48BBE1AB          ; 022402AC
-	.word    0x63812103          ; 022402B0
-	.word    0xFFCEF001          ; 022402B4
-	.word    0x210248B8          ; 022402B8
-	.word    0xE1A261C1          ; 022402BC
-	.word    0xF818F7FF          ; 022402C0
-	.word    0x28019002          ; 022402C4
-	.word    0x2601D001          ; 022402C8
-	.word    0x48B3E19B          ; 022402CC
-	.word    0x61C12103          ; 022402D0
-	.word    0x2002E197          ; 022402D4
-	.word    0x22001C01          ; 022402D8
-	.word    0xE986F633          ; 022402DC
-	.word    0xD5041C04          ; 022402E0
-	.word    0x43C02001          ; 022402E4
-	.word    0x26019002          ; 022402E8
-	.word    0xAD09E18B          ; 022402EC
-	.word    0x60292100          ; 022402F0
-	.word    0x23086069          ; 022402F4
-	.word    0x7513AA04          ; 022402F8
-	.word    0x75532302          ; 022402FC
-	.word    0x82D34BA7          ; 02240300
-	.word    0x1C29910A          ; 02240304
-	.word    0xE986F633          ; 02240308
-	.word    0x28009002          ; 0224030C
-	.word    0x2001DA04          ; 02240310
-	.word    0x900243C0          ; 02240314
-	.word    0xE1742601          ; 02240318
-	.word    0x2104489F          ; 0224031C
-	.word    0xE17061C1          ; 02240320
-	.word    0xFE56F001          ; 02240324
-	.word    0x68C9499E          ; 02240328
-	.word    0xD3074288          ; 0224032C
-	.word    0xF6331C20          ; 02240330
-	.word    0x2002EA6A          ; 02240334
-	.word    0x900243C0          ; 02240338
-	.word    0xE1622601          ; 0224033C
-	.word    0xA8042108          ; 02240340
-	.word    0x48987301          ; 02240344
-	.word    0xF7FFA907          ; 02240348
-	.word    0xA807FCFD          ; 0224034C
-	.word    0x90002202          ; 02240350
-	.word    0x1C204995          ; 02240354
-	.word    0x23040292          ; 02240358
-	.word    0xE9B2F633          ; 0224035C
-	.word    0xDD6C2800          ; 02240360
-	.word    0x49924891          ; 02240364
-	.word    0xFC08F7FF          ; 02240368
-	.word    0xD0662800          ; 0224036C
-	.word    0xFE30F001          ; 02240370
-	.word    0x1841498F          ; 02240374
-	.word    0x60C1488A          ; 02240378
-	.word    0x21054887          ; 0224037C
-	.word    0x210461C1          ; 02240380
-	.word    0xF0016381          ; 02240384
-	.word    0xE13CFF65          ; 02240388
-	.word    0xF7FF4887          ; 0224038C
-	.word    0x1C03FC87          ; 02240390
-	.word    0x4A854881          ; 02240394
-	.word    0x1C206143          ; 02240398
-	.word    0xF7FFA907          ; 0224039C
-	.word    0xF001FAC7          ; 022403A0
-	.word    0x9003FE17          ; 022403A4
-	.word    0x2106487C          ; 022403A8
-	.word    0xE12A61C1          ; 022403AC
-	.word    0xFE10F001          ; 022403B0
-	.word    0x68C9497B          ; 022403B4
-	.word    0xD3074288          ; 022403B8
-	.word    0xF6331C20          ; 022403BC
-	.word    0x2003EA24          ; 022403C0
-	.word    0x900243C0          ; 022403C4
-	.word    0xE11C2601          ; 022403C8
-	.word    0x2202A807          ; 022403CC
-	.word    0x49769000          ; 022403D0
-	.word    0x02921C20          ; 022403D4
-	.word    0xF6332304          ; 022403D8
-	.word    0x2800E974          ; 022403DC
-	.word    0x4872DD2E          ; 022403E0
-	.word    0x4B704A74          ; 022403E4
-	.word    0xF7FF2103          ; 022403E8
-	.word    0x2800FC31          ; 022403EC
-	.word    0x4871D026          ; 022403F0
-	.word    0xAA05A906          ; 022403F4
-	.word    0xFB00F7FF          ; 022403F8
-	.word    0x99061C05          ; 022403FC
-	.word    0x4281486E          ; 02240400
-	.word    0xF001D11B          ; 02240404
-	.word    0x4A6DFDE5          ; 02240408
-	.word    0x21089004          ; 0224040C
-	.word    0x1C6D7828          ; 02240410
-	.word    0x1C527010          ; 02240414
-	.word    0xD1F91E49          ; 02240418
-	.word    0xA9044869          ; 0224041C
-	.word    0xF0012204          ; 02240420
-	.word    0x2000FDC3          ; 02240424
-	.word    0x485C9001          ; 02240428
-	.word    0x61C12107          ; 0224042C
-	.word    0x63812105          ; 02240430
-	.word    0x1F89485B          ; 02240434
-	.word    0xF00160C1          ; 02240438
-	.word    0xE0E2FF0B          ; 0224043C
-	.word    0xFDC8F001          ; 02240440
-	.word    0x990322FA          ; 02240444
-	.word    0x18890092          ; 02240448
-	.word    0xD2004288          ; 0224044C
-	.word    0x4852E0D9          ; 02240450
-	.word    0x61C12105          ; 02240454
-	.word    0x4857E0D5          ; 02240458
-	.word    0x4A59495A          ; 0224045C
-	.word    0xF7FF2308          ; 02240460
-	.word    0x4B4DFB77          ; 02240464
-	.word    0x63584A53          ; 02240468
-	.word    0x2104484E          ; 0224046C
-	.word    0x484E9000          ; 02240470
-	.word    0xF7FF6B5B          ; 02240474
-	.word    0x1C03FADB          ; 02240478
-	.word    0x4A4B4847          ; 0224047C
-	.word    0x1C206143          ; 02240480
-	.word    0xF7FFA907          ; 02240484
-	.word    0xF001FA53          ; 02240488
-	.word    0x9003FDA3          ; 0224048C
-	.word    0x25122000          ; 02240490
-	.word    0x1C014F4D          ; 02240494
-	.word    0x1C031C02          ; 02240498
-	.word    0xC70F46AC          ; 0224049C
-	.word    0x1E6D4665          ; 022404A0
-	.word    0x46ACC70F          ; 022404A4
-	.word    0xC70FD1F9          ; 022404A8
-	.word    0x483B6038          ; 022404AC
-	.word    0x61C12108          ; 022404B0
-	.word    0xA807E0A7          ; 022404B4
-	.word    0x90002202          ; 022404B8
-	.word    0x1C20493B          ; 022404BC
-	.word    0x23040292          ; 022404C0
-	.word    0xE8FEF633          ; 022404C4
-	.word    0xDD1F2800          ; 022404C8
-	.word    0x4A3A4837          ; 022404CC
-	.word    0x21054B3B          ; 022404D0
-	.word    0xFBBCF7FF          ; 022404D4
-	.word    0x28004930          ; 022404D8
-	.word    0xD0156348          ; 022404DC
-	.word    0xF7FF4835          ; 022404E0
-	.word    0x2800FCAF          ; 022404E4
-	.word    0x4939D010          ; 022404E8
-	.word    0x56082014          ; 022404EC
-	.word    0xD0022800          ; 022404F0
-	.word    0x48292101          ; 022404F4
-	.word    0x4828E001          ; 022404F8
-	.word    0x70012100          ; 022404FC
-	.word    0x90012000          ; 02240500
-	.word    0x21094825          ; 02240504
-	.word    0xE07C61C1          ; 02240508
-	.word    0xFD62F001          ; 0224050C
-	.word    0x990322FA          ; 02240510
-	.word    0x18890092          ; 02240514
-	.word    0xD3744288          ; 02240518
-	.word    0x1C409801          ; 0224051C
-	.word    0x280A9001          ; 02240520
-	.word    0x1C20DB07          ; 02240524
-	.word    0xE96EF633          ; 02240528
-	.word    0x43C02001          ; 0224052C
-	.word    0x26019002          ; 02240530
-	.word    0x4819E067          ; 02240534
-	.word    0x61C12107          ; 02240538
-	.word    0x481EE063          ; 0224053C
-	.word    0x4A254924          ; 02240540
-	.word    0xF7FF2301          ; 02240544
-	.word    0x4B14FB05          ; 02240548
-	.word    0x63584A1A          ; 0224054C
-	.word    0x2106481B          ; 02240550
-	.word    0x48159000          ; 02240554
-	.word    0xF7FF6B5B          ; 02240558
-	.word    0x490FFA69          ; 0224055C
-	.word    0xF7FE6148          ; 02240560
-	.word    0x2807FDC9          ; 02240564
-	.word    0xF001D00A          ; 02240568
-	.word    0x21FAFD33          ; 0224056C
-	.word    0x18400089          ; 02240570
-	.word    0x200A9003          ; 02240574
-	.word    0x90014908          ; 02240578
-	.word    0xE04261C8          ; 0224057C
-	.word    0x4A0A4B06          ; 02240580
-	.word    0x1C20695B          ; 02240584
-	.word    0xF7FFA907          ; 02240588
-	.word    0xF001F9D1          ; 0224058C
-	.word    0x9003FD21          ; 02240590
-	.word    0x210A4801          ; 02240594
-	.word    0xE03461C1          ; 02240598
+.loc_022402A0:
+	bl       Sub_0223F648             ; 022402A0 fff7d2f9
+	str      r0, [sp, #8]             ; 022402A4 0290
+	cmp      r0, #1                   ; 022402A6 0128
+	beq      .loc_022402AE            ; 022402A8 01d0
+	movs     r6, #1                   ; 022402AA 0126
+	b        .loc_02240606            ; 022402AC abe1
+.loc_022402AE:
+	ldr      r0, [pc, #0x2ec]         ; 022402AE bb48
+	movs     r1, #3                   ; 022402B0 0321
+	str      r1, [r0, #0x38]          ; 022402B2 8163
+	bl       Sub_02242254             ; 022402B4 01f0ceff
+	ldr      r0, [pc, #0x2e0]         ; 022402B8 b848
+	movs     r1, #2                   ; 022402BA 0221
+	str      r1, [r0, #0x1c]          ; 022402BC c161
+	b        .loc_02240606            ; 022402BE a2e1
+.loc_022402C0:
+	bl       Sub_0223F2F4             ; 022402C0 fff718f8
+	str      r0, [sp, #8]             ; 022402C4 0290
+	cmp      r0, #1                   ; 022402C6 0128
+	beq      .loc_022402CE            ; 022402C8 01d0
+	movs     r6, #1                   ; 022402CA 0126
+	b        .loc_02240606            ; 022402CC 9be1
+.loc_022402CE:
+	ldr      r0, [pc, #0x2cc]         ; 022402CE b348
+	movs     r1, #3                   ; 022402D0 0321
+	str      r1, [r0, #0x1c]          ; 022402D2 c161
+	b        .loc_02240606            ; 022402D4 97e1
+.loc_022402D6:
+	movs     r0, #2                   ; 022402D6 0220
+	adds     r1, r0, #0               ; 022402D8 011c
+	movs     r2, #0                   ; 022402DA 0022
+	blx      Sub_020735EC             ; 022402DC 33f686e9
+	adds     r4, r0, #0               ; 022402E0 041c
+	bpl      .loc_022402EE            ; 022402E2 04d5
+	movs     r0, #1                   ; 022402E4 0120
+	mvns     r0, r0                   ; 022402E6 c043
+	str      r0, [sp, #8]             ; 022402E8 0290
+	movs     r6, #1                   ; 022402EA 0126
+	b        .loc_02240606            ; 022402EC 8be1
+.loc_022402EE:
+	add      r5, sp, #0x24            ; 022402EE 09ad
+	movs     r1, #0                   ; 022402F0 0021
+	str      r1, [r5]                 ; 022402F2 2960
+	str      r1, [r5, #4]             ; 022402F4 6960
+	movs     r3, #8                   ; 022402F6 0823
+	add      r2, sp, #0x10            ; 022402F8 04aa
+	strb     r3, [r2, #0x14]          ; 022402FA 1375
+	movs     r3, #2                   ; 022402FC 0223
+	strb     r3, [r2, #0x15]          ; 022402FE 5375
+	ldr      r3, [pc, #0x29c]         ; 02240300 a74b
+	strh     r3, [r2, #0x16]          ; 02240302 d382
+	str      r1, [sp, #0x28]          ; 02240304 0a91
+	adds     r1, r5, #0               ; 02240306 291c
+	blx      Sub_02073618             ; 02240308 33f686e9
+	str      r0, [sp, #8]             ; 0224030C 0290
+	cmp      r0, #0                   ; 0224030E 0028
+	bge      .loc_0224031C            ; 02240310 04da
+	movs     r0, #1                   ; 02240312 0120
+	mvns     r0, r0                   ; 02240314 c043
+	str      r0, [sp, #8]             ; 02240316 0290
+	movs     r6, #1                   ; 02240318 0126
+	b        .loc_02240606            ; 0224031A 74e1
+.loc_0224031C:
+	ldr      r0, [pc, #0x27c]         ; 0224031C 9f48
+	movs     r1, #4                   ; 0224031E 0421
+	str      r1, [r0, #0x1c]          ; 02240320 c161
+	b        .loc_02240606            ; 02240322 70e1
+.loc_02240324:
+	bl       Sub_02241FD4             ; 02240324 01f056fe
+	; ptr 0x02260568
+	ldr      r1, [pc, #0x278]         ; 02240328 9e49
+	ldr      r1, [r1, #0xc]           ; 0224032A c968
+	cmp      r0, r1                   ; 0224032C 8842
+	blo      .loc_02240340            ; 0224032E 07d3
+	adds     r0, r4, #0               ; 02240330 201c
+	blx      Thunk_02073808           ; 02240332 33f66aea
+	movs     r0, #2                   ; 02240336 0220
+	mvns     r0, r0                   ; 02240338 c043
+	str      r0, [sp, #8]             ; 0224033A 0290
+	movs     r6, #1                   ; 0224033C 0126
+	b        .loc_02240606            ; 0224033E 62e1
+.loc_02240340:
+	movs     r1, #8                   ; 02240340 0821
+	add      r0, sp, #0x10            ; 02240342 04a8
+	strb     r1, [r0, #0xc]           ; 02240344 0173
+	ldr      r0, [pc, #0x260]         ; 02240346 9848
+	add      r1, sp, #0x1c            ; 02240348 07a9
+	bl       Sub_0223FD48             ; 0224034A fff7fdfc
+	add      r0, sp, #0x1c            ; 0224034E 07a8
+	movs     r2, #2                   ; 02240350 0222
+	str      r0, [sp]                 ; 02240352 0090
+	ldr      r1, [pc, #0x254]         ; 02240354 9549
+	adds     r0, r4, #0               ; 02240356 201c
+	lsls     r2, r2, #0xa             ; 02240358 9202
+	movs     r3, #4                   ; 0224035A 0423
+	blx      Sub_020736C4             ; 0224035C 33f6b2e9
+	cmp      r0, #0                   ; 02240360 0028
+	ble      .loc_0224043E            ; 02240362 6cdd
+	ldr      r0, [pc, #0x244]         ; 02240364 9148
+	ldr      r1, [pc, #0x248]         ; 02240366 9249
+	bl       Sub_0223FB7C             ; 02240368 fff708fc
+	cmp      r0, #0                   ; 0224036C 0028
+	beq      .loc_0224043E            ; 0224036E 66d0
+	bl       Sub_02241FD4             ; 02240370 01f030fe
+	ldr      r1, [pc, #0x23c]         ; 02240374 8f49
+	adds     r1, r0, r1               ; 02240376 4118
+	; ptr 0x02260568
+	ldr      r0, [pc, #0x228]         ; 02240378 8a48
+	str      r1, [r0, #0xc]           ; 0224037A c160
+	ldr      r0, [pc, #0x21c]         ; 0224037C 8748
+	movs     r1, #5                   ; 0224037E 0521
+	str      r1, [r0, #0x1c]          ; 02240380 c161
+	movs     r1, #4                   ; 02240382 0421
+	str      r1, [r0, #0x38]          ; 02240384 8163
+	bl       Sub_02242254             ; 02240386 01f065ff
+	b        .loc_02240606            ; 0224038A 3ce1
+.loc_0224038C:
+	ldr      r0, [pc, #0x21c]         ; 0224038C 8748
+	bl       Sub_0223FCA0             ; 0224038E fff787fc
+	adds     r3, r0, #0               ; 02240392 031c
+	ldr      r0, [pc, #0x204]         ; 02240394 8148
+	ldr      r2, [pc, #0x214]         ; 02240396 854a
+	str      r3, [r0, #0x14]          ; 02240398 4361
+	adds     r0, r4, #0               ; 0224039A 201c
+	add      r1, sp, #0x1c            ; 0224039C 07a9
+	bl       Sub_0223F930             ; 0224039E fff7c7fa
+	bl       Sub_02241FD4             ; 022403A2 01f017fe
+	str      r0, [sp, #0xc]           ; 022403A6 0390
+	ldr      r0, [pc, #0x1f0]         ; 022403A8 7c48
+	movs     r1, #6                   ; 022403AA 0621
+	str      r1, [r0, #0x1c]          ; 022403AC c161
+	b        .loc_02240606            ; 022403AE 2ae1
+.loc_022403B0:
+	bl       Sub_02241FD4             ; 022403B0 01f010fe
+	; ptr 0x02260568
+	ldr      r1, [pc, #0x1ec]         ; 022403B4 7b49
+	ldr      r1, [r1, #0xc]           ; 022403B6 c968
+	cmp      r0, r1                   ; 022403B8 8842
+	blo      .loc_022403CC            ; 022403BA 07d3
+	adds     r0, r4, #0               ; 022403BC 201c
+	blx      Thunk_02073808           ; 022403BE 33f624ea
+	movs     r0, #3                   ; 022403C2 0320
+	mvns     r0, r0                   ; 022403C4 c043
+	str      r0, [sp, #8]             ; 022403C6 0290
+	movs     r6, #1                   ; 022403C8 0126
+	b        .loc_02240606            ; 022403CA 1ce1
+.loc_022403CC:
+	add      r0, sp, #0x1c            ; 022403CC 07a8
+	movs     r2, #2                   ; 022403CE 0222
+	str      r0, [sp]                 ; 022403D0 0090
+	ldr      r1, [pc, #0x1d8]         ; 022403D2 7649
+	adds     r0, r4, #0               ; 022403D4 201c
+	lsls     r2, r2, #0xa             ; 022403D6 9202
+	movs     r3, #4                   ; 022403D8 0423
+	blx      Sub_020736C4             ; 022403DA 33f674e9
+	cmp      r0, #0                   ; 022403DE 0028
+	ble      .loc_02240440            ; 022403E0 2edd
+	ldr      r0, [pc, #0x1c8]         ; 022403E2 7248
+	ldr      r2, [pc, #0x1d0]         ; 022403E4 744a
+	ldr      r3, [pc, #0x1c0]         ; 022403E6 704b
+	movs     r1, #3                   ; 022403E8 0321
+	bl       Sub_0223FC50             ; 022403EA fff731fc
+	cmp      r0, #0                   ; 022403EE 0028
+	beq      .loc_02240440            ; 022403F0 26d0
+	ldr      r0, [pc, #0x1c4]         ; 022403F2 7148
+	add      r1, sp, #0x18            ; 022403F4 06a9
+	add      r2, sp, #0x14            ; 022403F6 05aa
+	bl       Sub_0223F9FC             ; 022403F8 fff700fb
+	adds     r5, r0, #0               ; 022403FC 051c
+	ldr      r1, [sp, #0x18]          ; 022403FE 0699
+	ldr      r0, [pc, #0x1b8]         ; 02240400 6e48
+	cmp      r1, r0                   ; 02240402 8142
+	bne      .loc_0224043E            ; 02240404 1bd1
+	bl       Sub_02241FD4             ; 02240406 01f0e5fd
+	ldr      r2, [pc, #0x1b4]         ; 0224040A 6d4a
+	str      r0, [sp, #0x10]          ; 0224040C 0490
+	movs     r1, #8                   ; 0224040E 0821
+.loc_02240410:
+	ldrb     r0, [r5]                 ; 02240410 2878
+	adds     r5, r5, #1               ; 02240412 6d1c
+	strb     r0, [r2]                 ; 02240414 1070
+	adds     r2, r2, #1               ; 02240416 521c
+	subs     r1, r1, #1               ; 02240418 491e
+	bne      .loc_02240410            ; 0224041A f9d1
+	ldr      r0, [pc, #0x1a4]         ; 0224041C 6948
+	add      r1, sp, #0x10            ; 0224041E 04a9
+	movs     r2, #4                   ; 02240420 0422
+	bl       Sub_02241FAC             ; 02240422 01f0c3fd
+	movs     r0, #0                   ; 02240426 0020
+	str      r0, [sp, #4]             ; 02240428 0190
+	ldr      r0, [pc, #0x170]         ; 0224042A 5c48
+	movs     r1, #7                   ; 0224042C 0721
+	str      r1, [r0, #0x1c]          ; 0224042E c161
+	movs     r1, #5                   ; 02240430 0521
+	str      r1, [r0, #0x38]          ; 02240432 8163
+	; ptr 0x02260568
+	ldr      r0, [pc, #0x16c]         ; 02240434 5b48
+	subs     r1, r1, #6               ; 02240436 891f
+	str      r1, [r0, #0xc]           ; 02240438 c160
+	bl       Sub_02242254             ; 0224043A 01f00bff
+.loc_0224043E:
+	b        .loc_02240606            ; 0224043E e2e0
+.loc_02240440:
+	bl       Sub_02241FD4             ; 02240440 01f0c8fd
+	movs     r2, #0xfa                ; 02240444 fa22
+	ldr      r1, [sp, #0xc]           ; 02240446 0399
+	lsls     r2, r2, #2               ; 02240448 9200
+	adds     r1, r1, r2               ; 0224044A 8918
+	cmp      r0, r1                   ; 0224044C 8842
+	bhs      .loc_02240452            ; 0224044E 00d2
+	b        .loc_02240606            ; 02240450 d9e0
+.loc_02240452:
+	ldr      r0, [pc, #0x148]         ; 02240452 5248
+	movs     r1, #5                   ; 02240454 0521
+	str      r1, [r0, #0x1c]          ; 02240456 c161
+	b        .loc_02240606            ; 02240458 d5e0
+.loc_0224045A:
+	ldr      r0, [pc, #0x15c]         ; 0224045A 5748
+	ldr      r1, [pc, #0x168]         ; 0224045C 5a49
+	ldr      r2, [pc, #0x164]         ; 0224045E 594a
+	movs     r3, #8                   ; 02240460 0823
+	bl       Sub_0223FB54             ; 02240462 fff777fb
+	ldr      r3, [pc, #0x134]         ; 02240466 4d4b
+	ldr      r2, [pc, #0x14c]         ; 02240468 534a
+	str      r0, [r3, #0x34]          ; 0224046A 5863
+	ldr      r0, [pc, #0x138]         ; 0224046C 4e48
+	movs     r1, #4                   ; 0224046E 0421
+	str      r0, [sp]                 ; 02240470 0090
+	ldr      r0, [pc, #0x138]         ; 02240472 4e48
+	ldr      r3, [r3, #0x34]          ; 02240474 5b6b
+	bl       Sub_0223FA30             ; 02240476 fff7dbfa
+	adds     r3, r0, #0               ; 0224047A 031c
+	ldr      r0, [pc, #0x11c]         ; 0224047C 4748
+	ldr      r2, [pc, #0x12c]         ; 0224047E 4b4a
+	str      r3, [r0, #0x14]          ; 02240480 4361
+	adds     r0, r4, #0               ; 02240482 201c
+	add      r1, sp, #0x1c            ; 02240484 07a9
+	bl       Sub_0223F930             ; 02240486 fff753fa
+	bl       Sub_02241FD4             ; 0224048A 01f0a3fd
+	str      r0, [sp, #0xc]           ; 0224048E 0390
+	movs     r0, #0                   ; 02240490 0020
+	movs     r5, #0x12                ; 02240492 1225
+	ldr      r7, [pc, #0x134]         ; 02240494 4d4f
+	adds     r1, r0, #0               ; 02240496 011c
+	adds     r2, r0, #0               ; 02240498 021c
+	adds     r3, r0, #0               ; 0224049A 031c
+	mov      ip, r5                   ; 0224049C ac46
+.loc_0224049E:
+	stm      r7!, {r0, r1, r2, r3}    ; 0224049E 0fc7
+	mov      r5, ip                   ; 022404A0 6546
+	subs     r5, r5, #1               ; 022404A2 6d1e
+	stm      r7!, {r0, r1, r2, r3}    ; 022404A4 0fc7
+	mov      ip, r5                   ; 022404A6 ac46
+	bne      .loc_0224049E            ; 022404A8 f9d1
+	stm      r7!, {r0, r1, r2, r3}    ; 022404AA 0fc7
+	str      r0, [r7]                 ; 022404AC 3860
+	ldr      r0, [pc, #0xec]          ; 022404AE 3b48
+	movs     r1, #8                   ; 022404B0 0821
+	str      r1, [r0, #0x1c]          ; 022404B2 c161
+	b        .loc_02240606            ; 022404B4 a7e0
+.loc_022404B6:
+	add      r0, sp, #0x1c            ; 022404B6 07a8
+	movs     r2, #2                   ; 022404B8 0222
+	str      r0, [sp]                 ; 022404BA 0090
+	ldr      r1, [pc, #0xec]          ; 022404BC 3b49
+	adds     r0, r4, #0               ; 022404BE 201c
+	lsls     r2, r2, #0xa             ; 022404C0 9202
+	movs     r3, #4                   ; 022404C2 0423
+	blx      Sub_020736C4             ; 022404C4 33f6fee8
+	cmp      r0, #0                   ; 022404C8 0028
+	ble      .loc_0224050C            ; 022404CA 1fdd
+	ldr      r0, [pc, #0xdc]          ; 022404CC 3748
+	ldr      r2, [pc, #0xe8]          ; 022404CE 3a4a
+	ldr      r3, [pc, #0xec]          ; 022404D0 3b4b
+	movs     r1, #5                   ; 022404D2 0521
+	bl       Sub_0223FC50             ; 022404D4 fff7bcfb
+	ldr      r1, [pc, #0xc0]          ; 022404D8 3049
+	cmp      r0, #0                   ; 022404DA 0028
+	str      r0, [r1, #0x34]          ; 022404DC 4863
+	beq      .loc_0224050C            ; 022404DE 15d0
+	ldr      r0, [pc, #0xd4]          ; 022404E0 3548
+	bl       Sub_0223FE44             ; 022404E2 fff7affc
+	cmp      r0, #0                   ; 022404E6 0028
+	beq      .loc_0224050C            ; 022404E8 10d0
+	ldr      r1, [pc, #0xe4]          ; 022404EA 3949
+	movs     r0, #0x14                ; 022404EC 1420
+	ldrsb    r0, [r1, r0]             ; 022404EE 0856
+	cmp      r0, #0                   ; 022404F0 0028
+	beq      .loc_022404FA            ; 022404F2 02d0
+	movs     r1, #1                   ; 022404F4 0121
+	ldr      r0, [pc, #0xa4]          ; 022404F6 2948
+	b        .loc_022404FE            ; 022404F8 01e0
+.loc_022404FA:
+	ldr      r0, [pc, #0xa0]          ; 022404FA 2848
+	movs     r1, #0                   ; 022404FC 0021
+.loc_022404FE:
+	strb     r1, [r0]                 ; 022404FE 0170
+	movs     r0, #0                   ; 02240500 0020
+	str      r0, [sp, #4]             ; 02240502 0190
+	ldr      r0, [pc, #0x94]          ; 02240504 2548
+	movs     r1, #9                   ; 02240506 0921
+	str      r1, [r0, #0x1c]          ; 02240508 c161
+	b        .loc_02240606            ; 0224050A 7ce0
+.loc_0224050C:
+	bl       Sub_02241FD4             ; 0224050C 01f062fd
+	movs     r2, #0xfa                ; 02240510 fa22
+	ldr      r1, [sp, #0xc]           ; 02240512 0399
+	lsls     r2, r2, #2               ; 02240514 9200
+	adds     r1, r1, r2               ; 02240516 8918
+	cmp      r0, r1                   ; 02240518 8842
+	blo      .loc_02240606            ; 0224051A 74d3
+	ldr      r0, [sp, #4]             ; 0224051C 0198
+	adds     r0, r0, #1               ; 0224051E 401c
+	str      r0, [sp, #4]             ; 02240520 0190
+	cmp      r0, #0xa                 ; 02240522 0a28
+	blt      .loc_02240536            ; 02240524 07db
+	adds     r0, r4, #0               ; 02240526 201c
+	blx      Thunk_02073808           ; 02240528 33f66ee9
+	movs     r0, #1                   ; 0224052C 0120
+	mvns     r0, r0                   ; 0224052E c043
+	str      r0, [sp, #8]             ; 02240530 0290
+	movs     r6, #1                   ; 02240532 0126
+	b        .loc_02240606            ; 02240534 67e0
+.loc_02240536:
+	ldr      r0, [pc, #0x64]          ; 02240536 1948
+	movs     r1, #7                   ; 02240538 0721
+	str      r1, [r0, #0x1c]          ; 0224053A c161
+	b        .loc_02240606            ; 0224053C 63e0
+.loc_0224053E:
+	ldr      r0, [pc, #0x78]          ; 0224053E 1e48
+	ldr      r1, [pc, #0x90]          ; 02240540 2449
+	ldr      r2, [pc, #0x94]          ; 02240542 254a
+	movs     r3, #1                   ; 02240544 0123
+	bl       Sub_0223FB54             ; 02240546 fff705fb
+	ldr      r3, [pc, #0x50]          ; 0224054A 144b
+	ldr      r2, [pc, #0x68]          ; 0224054C 1a4a
+	str      r0, [r3, #0x34]          ; 0224054E 5863
+	ldr      r0, [pc, #0x6c]          ; 02240550 1b48
+	movs     r1, #6                   ; 02240552 0621
+	str      r0, [sp]                 ; 02240554 0090
+	ldr      r0, [pc, #0x54]          ; 02240556 1548
+	ldr      r3, [r3, #0x34]          ; 02240558 5b6b
+	bl       Sub_0223FA30             ; 0224055A fff769fa
+	ldr      r1, [pc, #0x3c]          ; 0224055E 0f49
+	str      r0, [r1, #0x14]          ; 02240560 4861
+	bl       Thunk_0223F0F8           ; 02240562 fef7c9fd
+	cmp      r0, #7                   ; 02240566 0728
+	beq      .loc_02240580            ; 02240568 0ad0
+	bl       Sub_02241FD4             ; 0224056A 01f033fd
+	movs     r1, #0xfa                ; 0224056E fa21
+	lsls     r1, r1, #2               ; 02240570 8900
+	adds     r0, r0, r1               ; 02240572 4018
+	str      r0, [sp, #0xc]           ; 02240574 0390
+	movs     r0, #0xa                 ; 02240576 0a20
+	ldr      r1, [pc, #0x20]          ; 02240578 0849
+	str      r0, [sp, #4]             ; 0224057A 0190
+	str      r0, [r1, #0x1c]          ; 0224057C c861
+	b        .loc_02240606            ; 0224057E 42e0
+.loc_02240580:
+	ldr      r3, [pc, #0x18]          ; 02240580 064b
+	ldr      r2, [pc, #0x28]          ; 02240582 0a4a
+	ldr      r3, [r3, #0x14]          ; 02240584 5b69
+	adds     r0, r4, #0               ; 02240586 201c
+	add      r1, sp, #0x1c            ; 02240588 07a9
+	bl       Sub_0223F930             ; 0224058A fff7d1f9
+	bl       Sub_02241FD4             ; 0224058E 01f021fd
+	str      r0, [sp, #0xc]           ; 02240592 0390
+	ldr      r0, [pc, #4]             ; 02240594 0148
+	movs     r1, #0xa                 ; 02240596 0a21
+	str      r1, [r0, #0x1c]          ; 02240598 c161
+	b        .loc_02240606            ; 0224059A 34e0
 	.word    0x022629D0          ; 0224059C
 	.word    0x000001E6          ; 022405A0
 	.word    0x02260568          ; 022405A4
@@ -9738,17 +10179,27 @@ Sub_0224027E::
 	.word    0x02262D10          ; 022405D0
 	.word    0x00000301          ; 022405D4
 	.word    0x022629D0          ; 022405D8
-	.word    0xFCFAF001          ; 022405DC
-	.word    0x990322FA          ; 022405E0
-	.word    0x18890092          ; 022405E4
-	.word    0xD30C4288          ; 022405E8
-	.word    0x1C409801          ; 022405EC
-	.word    0x280A9001          ; 022405F0
-	.word    0x2601DB04          ; 022405F4
-	.word    0xFD68F7FF          ; 022405F8
-	.word    0xE0029002          ; 022405FC
-	.word    0x2109480C          ; 02240600
-	.hword   0x61C1              ; 02240604
+.loc_022405DC:
+	bl       Sub_02241FD4             ; 022405DC 01f0fafc
+	movs     r2, #0xfa                ; 022405E0 fa22
+	ldr      r1, [sp, #0xc]           ; 022405E2 0399
+	lsls     r2, r2, #2               ; 022405E4 9200
+	adds     r1, r1, r2               ; 022405E6 8918
+	cmp      r0, r1                   ; 022405E8 8842
+	blo      .loc_02240606            ; 022405EA 0cd3
+	ldr      r0, [sp, #4]             ; 022405EC 0198
+	adds     r0, r0, #1               ; 022405EE 401c
+	str      r0, [sp, #4]             ; 022405F0 0190
+	cmp      r0, #0xa                 ; 022405F2 0a28
+	blt      .loc_02240600            ; 022405F4 04db
+	movs     r6, #1                   ; 022405F6 0126
+	bl       Sub_022400CC             ; 022405F8 fff768fd
+	str      r0, [sp, #8]             ; 022405FC 0290
+	b        .loc_02240606            ; 022405FE 02e0
+.loc_02240600:
+	ldr      r0, [pc, #0x30]          ; 02240600 0c48
+	movs     r1, #9                   ; 02240602 0921
+	str      r1, [r0, #0x1c]          ; 02240604 c161
 .loc_02240606:
 	cmp      r6, #0                   ; 02240606 002e
 	bne      .loc_02240614            ; 02240608 04d1
@@ -9814,8 +10265,8 @@ Sub_02240638::
 
 Sub_02240670::
 ; Contains a loop
-; thumb at 0x02240670, 0x8E bytes
-; calls: Sub_02240A28
+; thumb at 0x02240670, 0x1B8 bytes
+; calls: Sub_02240A28, Sub_02240E70, Sub_022409E0
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 02240670 f8b5
@@ -9892,14 +10343,7 @@ Sub_02240670::
 	adds     r0, r1, #0               ; 022406F8 081c
 	orrs     r0, r1                   ; 022406FA 0843
 	str      r0, [sp, #0x40]          ; 022406FC 1090
-
-
-Sub_022406FE::
-; Contains a loop
-; thumb at 0x022406FE, 0x12A bytes
-; calls: Sub_02240E70, Sub_022409E0, Sub_022406FE
-; called from 1 known site(s)
-	.thumb
+.loc_022406FE:
 	ldr      r0, [sp]                 ; 022406FE 0098
 	lsls     r1, r4, #3               ; 02240700 e100
 	adds     r5, r0, r1               ; 02240702 4518
@@ -10026,7 +10470,7 @@ Sub_022406FE::
 	ldr      r0, [sp, #0x14]          ; 022407F4 0598
 	adds     r4, r4, #1               ; 022407F6 641c
 	cmp      r4, r0                   ; 022407F8 8442
-	ble      Sub_022406FE             ; 022407FA 80dd
+	ble      .loc_022406FE            ; 022407FA 80dd
 .loc_022407FC:
 	ldr      r0, [sp, #0x20]          ; 022407FC 0898
 	adds     r0, r0, #1               ; 022407FE 401c
@@ -10330,9 +10774,9 @@ Sub_022409E0::
 
 
 Sub_02240A28::
-; General logic (not yet identified)
-; thumb at 0x02240A28, 0xE0 bytes
-; calls: Sub_02240B08
+; Leaf function (calls nothing)
+; Contains a loop
+; thumb at 0x02240A28, 0x2B8 bytes
 ; called from 2 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 02240A28 f8b5
@@ -10446,18 +10890,11 @@ Sub_02240A28::
 	adds     r1, r1, #1               ; 02240AFA 491c
 	str      r1, [sp]                 ; 02240AFC 0091
 	cmp      r1, #0xa                 ; 02240AFE 0a29
-	blt      Sub_02240B08             ; 02240B00 02db
+	blt      .loc_02240B08            ; 02240B00 02db
 	add      sp, #0x18                ; 02240B02 06b0
 	movs     r0, #0xa                 ; 02240B04 0a20
 	pop      {r3, r4, r5, r6, r7, pc} ; 02240B06 f8bd
-
-
-Sub_02240B08::
-; General logic (not yet identified)
-; thumb at 0x02240B08, 0xAE bytes
-; calls: Sub_02240BB6
-; called from 1 known site(s)
-	.thumb
+.loc_02240B08:
 	adds     r0, #0x10                ; 02240B08 1030
 	b        .loc_02240A94            ; 02240B0A c3e7
 .loc_02240B0C:
@@ -10545,18 +10982,11 @@ Sub_02240B08::
 	adds     r1, r1, #1               ; 02240BA8 491c
 	str      r1, [sp]                 ; 02240BAA 0091
 	cmp      r1, #8                   ; 02240BAC 0829
-	blt      Sub_02240BB6             ; 02240BAE 02db
+	blt      .loc_02240BB6            ; 02240BAE 02db
 	add      sp, #0x18                ; 02240BB0 06b0
 	movs     r0, #0xc                 ; 02240BB2 0c20
 	pop      {r3, r4, r5, r6, r7, pc} ; 02240BB4 f8bd
-
-
-Sub_02240BB6::
-; General logic (not yet identified)
-; thumb at 0x02240BB6, 0xC0 bytes
-; calls: Sub_02240C76
-; called from 1 known site(s)
-	.thumb
+.loc_02240BB6:
 	ldr      r2, [r0, #0x10]          ; 02240BB6 0269
 	ldr      r1, [r0, #0x24]          ; 02240BB8 416a
 	eors     r2, r1                   ; 02240BBA 4a40
@@ -10653,17 +11083,11 @@ Sub_02240BB6::
 	adds     r1, r1, #1               ; 02240C68 491c
 	str      r1, [sp]                 ; 02240C6A 0091
 	cmp      r1, #7                   ; 02240C6C 0729
-	blt      Sub_02240C76             ; 02240C6E 02db
+	blt      .loc_02240C76            ; 02240C6E 02db
 	add      sp, #0x18                ; 02240C70 06b0
 	movs     r0, #0xe                 ; 02240C72 0e20
 	pop      {r3, r4, r5, r6, r7, pc} ; 02240C74 f8bd
-
-
-Sub_02240C76::
-; Leaf function (calls nothing)
-; thumb at 0x02240C76, 0x6A bytes
-; called from 1 known site(s)
-	.thumb
+.loc_02240C76:
 	ldr      r6, [r0, #0x2c]          ; 02240C76 c66a
 	ldr      r7, [r0, #0x10]          ; 02240C78 0769
 	lsls     r1, r6, #0x18            ; 02240C7A 3106
@@ -10719,9 +11143,9 @@ Sub_02240C76::
 
 
 Sub_02240CE0::
-; General logic (not yet identified)
-; thumb at 0x02240CE0, 0x1A bytes
-; calls: Sub_02240A28, Sub_02240D26
+; Contains a loop
+; thumb at 0x02240CE0, 0x190 bytes
+; calls: Sub_02240A28
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 02240CE0 f8b5
@@ -10732,18 +11156,11 @@ Sub_02240CE0::
 	lsls     r6, r1, #2               ; 02240CEC 8e00
 	movs     r0, #0                   ; 02240CEE 0020
 	cmp      r6, #0                   ; 02240CF0 002e
-	ble      Sub_02240D26             ; 02240CF2 18dd
+	ble      .loc_02240D26            ; 02240CF2 18dd
 	lsls     r2, r6, #2               ; 02240CF4 b200
 	adds     r1, r4, #0               ; 02240CF6 211c
 	adds     r2, r4, r2               ; 02240CF8 a218
-
-
-Sub_02240CFA::
-; General logic (not yet identified)
-; thumb at 0x02240CFA, 0x2C bytes
-; calls: Sub_02240CFA
-; called from 1 known site(s)
-	.thumb
+.loc_02240CFA:
 	ldr      r5, [r1]                 ; 02240CFA 0d68
 	ldr      r3, [r2]                 ; 02240CFC 1368
 	adds     r0, r0, #4               ; 02240CFE 001d
@@ -10765,15 +11182,8 @@ Sub_02240CFA::
 	adds     r1, #0x10                ; 02240D1E 1031
 	subs     r2, #0x10                ; 02240D20 103a
 	cmp      r0, r6                   ; 02240D22 b042
-	blt      Sub_02240CFA             ; 02240D24 e9db
-
-
-Sub_02240D26::
-; Leaf function (calls nothing)
-; Contains a loop
-; thumb at 0x02240D26, 0x14A bytes
-; called from 1 known site(s)
-	.thumb
+	blt      .loc_02240CFA            ; 02240D24 e9db
+.loc_02240D26:
 	movs     r0, #1                   ; 02240D26 0120
 	str      r0, [sp]                 ; 02240D28 0090
 	mov      r0, ip                   ; 02240D2A 6046
@@ -12009,9 +12419,9 @@ Sub_022415E8::
 
 
 Sub_02241610::
-; General logic (not yet identified)
-; thumb at 0x02241610, 0x50 bytes
-; calls: Sub_02241676, Sub_02241F7C, Sub_022416DC
+; Contains a loop
+; thumb at 0x02241610, 0x78 bytes
+; calls: Memcpy_02241F7C, Sub_022416DC
 ; called from 2 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 02241610 f8b5
@@ -12038,13 +12448,13 @@ Sub_02241610::
 	movs     r1, #0x40                ; 02241638 4021
 	subs     r4, r1, r0               ; 0224163A 0c1a
 	cmp      r6, r4                   ; 0224163C a642
-	blo      Sub_02241676             ; 0224163E 1ad3
+	blo      .loc_02241676            ; 0224163E 1ad3
 	adds     r1, r5, #0               ; 02241640 291c
 	adds     r1, #0x18                ; 02241642 1831
 	adds     r0, r1, r0               ; 02241644 0818
 	adds     r1, r7, #0               ; 02241646 391c
 	adds     r2, r4, #0               ; 02241648 221c
-	bl       Sub_02241F7C             ; 0224164A 00f097fc
+	bl       Memcpy_02241F7C          ; 0224164A 00f097fc
 	adds     r1, r5, #0               ; 0224164E 291c
 	adds     r0, r5, #0               ; 02241650 281c
 	adds     r1, #0x18                ; 02241652 1831
@@ -12053,14 +12463,7 @@ Sub_02241610::
 	adds     r0, #0x3f                ; 0224165A 3f30
 	cmp      r0, r6                   ; 0224165C b042
 	bhs      .loc_02241672            ; 0224165E 08d2
-
-
-Sub_02241660::
-; General logic (not yet identified)
-; thumb at 0x02241660, 0x16 bytes
-; calls: Sub_022416DC, Sub_02241660
-; called from 1 known site(s)
-	.thumb
+.loc_02241660:
 	adds     r0, r5, #0               ; 02241660 281c
 	adds     r1, r7, r4               ; 02241662 3919
 	bl       Sub_022416DC             ; 02241664 00f03af8
@@ -12068,25 +12471,18 @@ Sub_02241660::
 	adds     r0, r4, #0               ; 0224166A 201c
 	adds     r0, #0x3f                ; 0224166C 3f30
 	cmp      r0, r6                   ; 0224166E b042
-	blo      Sub_02241660             ; 02241670 f6d3
+	blo      .loc_02241660            ; 02241670 f6d3
 .loc_02241672:
 	movs     r0, #0                   ; 02241672 0020
 	b        .loc_02241678            ; 02241674 00e0
-
-
-Sub_02241676::
-; General logic (not yet identified)
-; thumb at 0x02241676, 0x12 bytes
-; calls: Sub_02241F7C
-; called from 1 known site(s)
-	.thumb
+.loc_02241676:
 	movs     r4, #0                   ; 02241676 0024
 .loc_02241678:
 	adds     r5, #0x18                ; 02241678 1835
 	adds     r0, r5, r0               ; 0224167A 2818
 	adds     r1, r7, r4               ; 0224167C 3919
 	subs     r2, r6, r4               ; 0224167E 321b
-	bl       Sub_02241F7C             ; 02241680 00f07cfc
+	bl       Memcpy_02241F7C          ; 02241680 00f07cfc
 	pop      {r3, r4, r5, r6, r7, pc} ; 02241684 f8bd
 	.hword   0x0000              ; 02241686
 
@@ -12094,7 +12490,7 @@ Sub_02241676::
 Sub_02241688::
 ; General logic (not yet identified)
 ; thumb at 0x02241688, 0x54 bytes
-; calls: Sub_02241F24, Sub_02241610, Sub_02241F94
+; calls: Memcpy_02241F24, Sub_02241610, Memset_02241F94
 ; called from 1 known site(s)
 	.thumb
 	push     {r3, r4, r5, lr}         ; 02241688 38b5
@@ -12104,7 +12500,7 @@ Sub_02241688::
 	add      r0, sp, #0               ; 02241690 00a8
 	adds     r1, #0x10                ; 02241692 1031
 	movs     r2, #8                   ; 02241694 0822
-	bl       Sub_02241F24             ; 02241696 00f045fc
+	bl       Memcpy_02241F24          ; 02241696 00f045fc
 	ldr      r0, [r4, #0x10]          ; 0224169A 2069
 	lsrs     r1, r0, #3               ; 0224169C c108
 	movs     r0, #0x3f                ; 0224169E 3f20
@@ -12128,11 +12524,11 @@ Sub_02241688::
 	adds     r0, r5, #0               ; 022416C0 281c
 	adds     r1, r4, #0               ; 022416C2 211c
 	movs     r2, #0x10                ; 022416C4 1022
-	bl       Sub_02241F24             ; 022416C6 00f02dfc
+	bl       Memcpy_02241F24          ; 022416C6 00f02dfc
 	adds     r0, r4, #0               ; 022416CA 201c
 	movs     r1, #0                   ; 022416CC 0021
 	movs     r2, #0x58                ; 022416CE 5822
-	bl       Sub_02241F94             ; 022416D0 00f060fc
+	bl       Memset_02241F94          ; 022416D0 00f060fc
 	add      sp, #8                   ; 022416D4 02b0
 	pop      {r3, r4, r5, pc}         ; 022416D6 38bd
 	.word    0x022605E8          ; 022416D8
@@ -12141,8 +12537,8 @@ Sub_02241688::
 Sub_022416DC::
 ; General logic (not yet identified)
 ; thumb at 0x022416DC, 0x848 bytes
-; calls: Sub_02241F50, Sub_02241F94
-; called from 2 known site(s)
+; calls: Memcpy_02241F50, Memset_02241F94
+; called from 1 known site(s)
 	.thumb
 	push     {r4, r5, r6, r7, lr}     ; 022416DC f0b5
 	sub      sp, #0x84                ; 022416DE a1b0
@@ -12154,7 +12550,7 @@ Sub_022416DC::
 	ldr      r4, [r7, #4]             ; 022416EA 7c68
 	ldr      r5, [r7, #8]             ; 022416EC bd68
 	ldr      r6, [r7, #0xc]           ; 022416EE fe68
-	bl       Sub_02241F50             ; 022416F0 00f02efc
+	bl       Memcpy_02241F50          ; 022416F0 00f02efc
 	ldr      r0, [sp, #0x44]          ; 022416F4 1198
 	adds     r1, r4, #0               ; 022416F6 211c
 	str      r0, [sp, #4]             ; 022416F8 0190
@@ -13104,7 +13500,7 @@ Sub_022416DC::
 	adds     r0, r0, r5               ; 02241E96 4019
 	str      r0, [r7, #0xc]           ; 02241E98 f860
 	add      r0, sp, #0x44            ; 02241E9A 11a8
-	bl       Sub_02241F94             ; 02241E9C 00f07af8
+	bl       Memset_02241F94          ; 02241E9C 00f07af8
 	add      sp, #0x84                ; 02241EA0 21b0
 	pop      {r4, r5, r6, r7, pc}     ; 02241EA2 f0bd
 	.word    0x0005C6BE          ; 02241EA4
@@ -13141,24 +13537,18 @@ Sub_022416DC::
 	.word    0x14792C6F          ; 02241F20
 
 
-Sub_02241F24::
-; General logic (not yet identified)
-; thumb at 0x02241F24, 0x8 bytes
-; calls: Thunk_02241F4C
+Memcpy_02241F24::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
+; Leaf function (calls nothing)
+; Contains a loop
+; thumb at 0x02241F24, 0x2C bytes, class: memcpy
 ; called from 1 known site(s)
 	.thumb
 	push     {r4, r5}                 ; 02241F24 30b4
 	movs     r4, #0                   ; 02241F26 0024
 	cmp      r2, #0                   ; 02241F28 002a
-	bls      Thunk_02241F4C           ; 02241F2A 0fd9
-
-
-Sub_02241F2C::
-; General logic (not yet identified)
-; thumb at 0x02241F2C, 0x20 bytes
-; calls: Sub_02241F2C
-; called from 1 known site(s)
-	.thumb
+	bls      .loc_02241F4C            ; 02241F2A 0fd9
+.loc_02241F2C:
 	ldr      r5, [r1]                 ; 02241F2C 0d68
 	adds     r3, r0, r4               ; 02241F2E 0319
 	strb     r5, [r0, r4]             ; 02241F30 0555
@@ -13174,36 +13564,24 @@ Sub_02241F2C::
 	lsrs     r5, r5, #0x18            ; 02241F44 2d0e
 	strb     r5, [r3, #3]             ; 02241F46 dd70
 	cmp      r4, r2                   ; 02241F48 9442
-	blo      Sub_02241F2C             ; 02241F4A efd3
-
-
-Thunk_02241F4C::
-; Thunk/veneer: forwards control to another routine
-; thumb at 0x02241F4C, 0x4 bytes
-; called from 1 known site(s)
-	.thumb
+	blo      .loc_02241F2C            ; 02241F4A efd3
+.loc_02241F4C:
 	pop      {r4, r5}                 ; 02241F4C 30bc
 	bx       lr                       ; 02241F4E 7047
 
 
-Sub_02241F50::
-; General logic (not yet identified)
-; thumb at 0x02241F50, 0x8 bytes
-; calls: Thunk_02241F76
+Memcpy_02241F50::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
+; Leaf function (calls nothing)
+; Contains a loop
+; thumb at 0x02241F50, 0x2C bytes, class: memcpy
 ; called from 1 known site(s)
 	.thumb
 	push     {r4, r5, r6, r7}         ; 02241F50 f0b4
 	movs     r7, #0                   ; 02241F52 0027
 	cmp      r2, #0                   ; 02241F54 002a
-	bls      Thunk_02241F76           ; 02241F56 0ed9
-
-
-Sub_02241F58::
-; General logic (not yet identified)
-; thumb at 0x02241F58, 0x1E bytes
-; calls: Sub_02241F58
-; called from 1 known site(s)
-	.thumb
+	bls      .loc_02241F76            ; 02241F56 0ed9
+.loc_02241F58:
 	adds     r6, r1, r7               ; 02241F58 ce19
 	ldrb     r3, [r6, #3]             ; 02241F5A f378
 	lsls     r5, r3, #0x18            ; 02241F5C 1d06
@@ -13218,85 +13596,55 @@ Sub_02241F58::
 	orrs     r3, r5                   ; 02241F6E 2b43
 	stm      r0!, {r3}                ; 02241F70 08c0
 	cmp      r7, r2                   ; 02241F72 9742
-	blo      Sub_02241F58             ; 02241F74 f0d3
-
-
-Thunk_02241F76::
-; Thunk/veneer: forwards control to another routine
-; thumb at 0x02241F76, 0x6 bytes
-; called from 1 known site(s)
-	.thumb
+	blo      .loc_02241F58            ; 02241F74 f0d3
+.loc_02241F76:
 	pop      {r4, r5, r6, r7}         ; 02241F76 f0bc
 	bx       lr                       ; 02241F78 7047
 	.hword   0x0000              ; 02241F7A
 
 
-Sub_02241F7C::
-; General logic (not yet identified)
-; thumb at 0x02241F7C, 0x8 bytes
-; calls: Thunk_02241F8E
-; called from 2 known site(s)
+Memcpy_02241F7C::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
+; Leaf function (calls nothing)
+; Contains a loop
+; thumb at 0x02241F7C, 0x18 bytes, class: memcpy
+; called from 1 known site(s)
 	.thumb
 	push     {r3, r4}                 ; 02241F7C 18b4
 	movs     r4, #0                   ; 02241F7E 0024
 	cmp      r2, #0                   ; 02241F80 002a
-	bls      Thunk_02241F8E           ; 02241F82 04d9
-
-
-Sub_02241F84::
-; General logic (not yet identified)
-; thumb at 0x02241F84, 0xA bytes
-; calls: Sub_02241F84
-; called from 1 known site(s)
-	.thumb
+	bls      .loc_02241F8E            ; 02241F82 04d9
+.loc_02241F84:
 	ldrb     r3, [r1, r4]             ; 02241F84 0b5d
 	strb     r3, [r0, r4]             ; 02241F86 0355
 	adds     r4, r4, #1               ; 02241F88 641c
 	cmp      r4, r2                   ; 02241F8A 9442
-	blo      Sub_02241F84             ; 02241F8C fad3
-
-
-Thunk_02241F8E::
-; Thunk/veneer: forwards control to another routine
-; thumb at 0x02241F8E, 0x6 bytes
-; called from 1 known site(s)
-	.thumb
+	blo      .loc_02241F84            ; 02241F8C fad3
+.loc_02241F8E:
 	pop      {r3, r4}                 ; 02241F8E 18bc
 	bx       lr                       ; 02241F90 7047
 	.hword   0x0000              ; 02241F92
 
 
-Sub_02241F94::
-; General logic (not yet identified)
-; thumb at 0x02241F94, 0xA bytes
-; calls: Thunk_02241FA8
+Memset_02241F94::
+; Small leaf loop that only stores memory (memset/fill-style)
+; Leaf function (calls nothing)
+; Contains a loop
+; thumb at 0x02241F94, 0x18 bytes, class: memset
 ; called from 2 known site(s)
 	.thumb
 	movs     r3, #0                   ; 02241F94 0023
 	cmp      r2, #0                   ; 02241F96 002a
-	bls      Thunk_02241FA8           ; 02241F98 06d9
+	bls      .loc_02241FA8            ; 02241F98 06d9
 	lsls     r1, r1, #0x18            ; 02241F9A 0906
 	asrs     r1, r1, #0x18            ; 02241F9C 0916
-
-
-Sub_02241F9E::
-; General logic (not yet identified)
-; thumb at 0x02241F9E, 0xA bytes
-; calls: Sub_02241F9E
-; called from 1 known site(s)
-	.thumb
+.loc_02241F9E:
 	adds     r3, r3, #1               ; 02241F9E 5b1c
 	strb     r1, [r0]                 ; 02241FA0 0170
 	adds     r0, r0, #1               ; 02241FA2 401c
 	cmp      r3, r2                   ; 02241FA4 9342
-	blo      Sub_02241F9E             ; 02241FA6 fad3
-
-
-Thunk_02241FA8::
-; Thunk/veneer: forwards control to another routine
-; thumb at 0x02241FA8, 0x4 bytes
-; called from 1 known site(s)
-	.thumb
+	blo      .loc_02241F9E            ; 02241FA6 fad3
+.loc_02241FA8:
 	bx       lr                       ; 02241FA8 7047
 	.hword   0x0000              ; 02241FAA
 
@@ -13305,7 +13653,7 @@ Sub_02241FAC::
 ; General logic (not yet identified)
 ; thumb at 0x02241FAC, 0x28 bytes
 ; calls: Sub_022415E8, Sub_02241610, Sub_02241688
-; called from 0 known site(s)
+; called from 1 known site(s)
 	.thumb
 	push     {r4, r5, r6, lr}         ; 02241FAC 70b5
 	sub      sp, #0x58                ; 02241FAE 96b0
@@ -13383,10 +13731,12 @@ Sub_02242014::
 	.word    0x022629D0          ; 02242020
 
 
-Sub_02242024::
+Memcpy_02242024::
+; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Leaf function (calls nothing)
-; thumb at 0x02242024, 0x14 bytes
-; called from 1 known site(s)
+; Contains a loop
+; thumb at 0x02242024, 0x34 bytes, class: memcpy
+; called from 2 known site(s)
 	.thumb
 	push     {r4, r5}                 ; 02242024 30b4
 	lsls     r1, r1, #0x18            ; 02242026 0906
@@ -13398,14 +13748,7 @@ Sub_02242024::
 	adds     r2, r0, #0               ; 02242032 021c
 	movs     r4, #0                   ; 02242034 0024
 	ands     r1, r3                   ; 02242036 1940
-
-
-Sub_02242038::
-; General logic (not yet identified)
-; thumb at 0x02242038, 0x20 bytes
-; calls: Sub_02242038
-; called from 1 known site(s)
-	.thumb
+.loc_02242038:
 	cmp      r5, #9                   ; 02242038 092d
 	bgt      .loc_02242040            ; 0224203A 01dc
 	adds     r5, #0x30                ; 0224203C 3035
@@ -13418,7 +13761,7 @@ Sub_02242038::
 	adds     r2, r2, #1               ; 02242046 521c
 	adds     r5, r1, #0               ; 02242048 0d1c
 	cmp      r4, #2                   ; 0224204A 022c
-	blt      Sub_02242038             ; 0224204C f4db
+	blt      .loc_02242038            ; 0224204C f4db
 	movs     r1, #0                   ; 0224204E 0021
 	strb     r1, [r2]                 ; 02242050 1170
 	subs     r0, r2, r0               ; 02242052 101a
@@ -13427,8 +13770,9 @@ Sub_02242038::
 
 
 Sub_02242058::
-; Leaf function (calls nothing)
-; thumb at 0x02242058, 0xC bytes
+; Contains a loop
+; thumb at 0x02242058, 0x34 bytes
+; calls: Memcpy_02242024
 ; called from 2 known site(s)
 	.thumb
 	push     {r3, r4, r5, r6, r7, lr} ; 02242058 f8b5
@@ -13437,19 +13781,12 @@ Sub_02242058::
 	adds     r4, r0, #0               ; 0224205E 041c
 	movs     r5, #0                   ; 02242060 0025
 	movs     r7, #0x3a                ; 02242062 3a27
-
-
-Sub_02242064::
-; General logic (not yet identified)
-; thumb at 0x02242064, 0x28 bytes
-; calls: Sub_02242024, Sub_02242064
-; called from 1 known site(s)
-	.thumb
+.loc_02242064:
 	movs     r1, #0                   ; 02242064 0021
 	ldrsb    r1, [r6, r1]             ; 02242066 7156
 	adds     r0, r4, #0               ; 02242068 201c
 	adds     r6, r6, #1               ; 0224206A 761c
-	bl       Sub_02242024             ; 0224206C fff7daff
+	bl       Memcpy_02242024          ; 0224206C fff7daff
 	adds     r0, r4, r0               ; 02242070 2018
 	adds     r4, r0, #0               ; 02242072 041c
 	cmp      r5, #5                   ; 02242074 052d
@@ -13459,7 +13796,7 @@ Sub_02242064::
 .loc_0224207C:
 	adds     r5, r5, #1               ; 0224207C 6d1c
 	cmp      r5, #6                   ; 0224207E 062d
-	blt      Sub_02242064             ; 02242080 f0db
+	blt      .loc_02242064            ; 02242080 f0db
 	movs     r0, #0                   ; 02242082 0020
 	strb     r0, [r4]                 ; 02242084 2070
 	ldr      r0, [sp]                 ; 02242086 0098
@@ -13468,9 +13805,9 @@ Sub_02242064::
 
 
 Sub_0224208C::
-; General logic (not yet identified)
-; thumb at 0x0224208C, 0x1A bytes
-; calls: Sub_022420A6
+; Contains a loop
+; thumb at 0x0224208C, 0xE8 bytes
+; calls: Sub_0223F1F8, Sub_02241FD4, Sub_02242254
 ; called from 1 known site(s)
 	.thumb
 	push     {r4, r5, r6, lr}         ; 0224208C 70b5
@@ -13479,21 +13816,14 @@ Sub_0224208C::
 	ldr      r0, [pc, #0xc8]          ; 02242092 3248
 	ldr      r0, [r0, #0x38]          ; 02242094 806b
 	cmp      r0, #1                   ; 02242096 0128
-	blt      Sub_022420A6             ; 02242098 05db
+	blt      .loc_022420A6            ; 02242098 05db
 	cmp      r0, #5                   ; 0224209A 0528
-	bgt      Sub_022420A6             ; 0224209C 03dc
+	bgt      .loc_022420A6            ; 0224209C 03dc
 	movs     r0, #9                   ; 0224209E 0920
 	add      sp, #8                   ; 022420A0 02b0
 	mvns     r0, r0                   ; 022420A2 c043
 	pop      {r4, r5, r6, pc}         ; 022420A4 70bd
-
-
-Sub_022420A6::
-; Contains a loop
-; thumb at 0x022420A6, 0xCE bytes
-; calls: Sub_0223F1F8, Sub_02241FD4, Sub_02242254
-; called from 1 known site(s)
-	.thumb
+.loc_022420A6:
 	; ptr 0x02260568
 	ldr      r5, [pc, #0xb8]          ; 022420A6 2e4d
 	ldr      r0, [pc, #0xb0]          ; 022420A8 2c48
@@ -13531,7 +13861,7 @@ Sub_022420A6::
 	add      sp, #8                   ; 022420E8 02b0
 	pop      {r4, r5, r6, pc}         ; 022420EA 70bd
 .loc_022420EC:
-	blx      #0x20053bc               ; 022420EC c3f566e9
+	blx      Thunk_020053BC           ; 022420EC c3f566e9
 	cmp      r0, #1                   ; 022420F0 0128
 	beq      .loc_02242100            ; 022420F2 05d0
 	adds     r0, r6, #0               ; 022420F4 301c
@@ -13596,8 +13926,9 @@ Sub_022420A6::
 
 
 Sub_02242174::
-; Leaf function (calls nothing)
-; thumb at 0x02242174, 0x14 bytes
+; Contains a loop
+; thumb at 0x02242174, 0x94 bytes
+; calls: Sub_02242254, Sub_0223F29C
 ; called from 1 known site(s)
 	.thumb
 	push     {r4, r5, r6, lr}         ; 02242174 70b5
@@ -13610,30 +13941,16 @@ Sub_02242174::
 	str      r0, [r4, #0x10]          ; 02242182 2061
 	movs     r5, #0x64                ; 02242184 6425
 	b        .loc_0224218E            ; 02242186 02e0
-
-
-Sub_02242188::
-; General logic (not yet identified)
-; thumb at 0x02242188, 0x10 bytes
-; calls: Sub_02242198, Sub_02242188
-; called from 1 known site(s)
-	.thumb
+.loc_02242188:
 	adds     r0, r5, #0               ; 02242188 281c
 	blx      Sub_02005934             ; 0224218A c3f5d4eb
 .loc_0224218E:
 	ldr      r0, [r4, #0x38]          ; 0224218E a06b
 	cmp      r0, #1                   ; 02242190 0128
-	blt      Sub_02242198             ; 02242192 01db
+	blt      .loc_02242198            ; 02242192 01db
 	cmp      r0, #5                   ; 02242194 0528
-	ble      Sub_02242188             ; 02242196 f7dd
-
-
-Sub_02242198::
-; Contains a loop
-; thumb at 0x02242198, 0x60 bytes
-; calls: Sub_02242254, Sub_022421F8, Sub_0223F29C
-; called from 1 known site(s)
-	.thumb
+	ble      .loc_02242188            ; 02242196 f7dd
+.loc_02242198:
 	movs     r0, #0x7d                ; 02242198 7d20
 	lsls     r0, r0, #2               ; 0224219A 8000
 	blx      Sub_02005934             ; 0224219C c3f5caeb
@@ -13673,19 +13990,13 @@ Sub_02242198::
 	ldr      r0, [pc, #0x18]          ; 022421E4 0648
 	ldr      r0, [r0, #0x74]          ; 022421E6 406f
 	cmp      r0, #0                   ; 022421E8 0028
-	ble      Sub_022421F8             ; 022421EA 05dd
+	ble      .loc_022421F8            ; 022421EA 05dd
 	bl       Sub_0223F29C             ; 022421EC fdf756f8
 	ldr      r1, [pc, #0xc]           ; 022421F0 0349
 	movs     r2, #0                   ; 022421F2 0022
 	str      r2, [r1, #0x74]          ; 022421F4 4a67
 	pop      {r4, r5, r6, pc}         ; 022421F6 70bd
-
-
-Sub_022421F8::
-; General logic (not yet identified)
-; thumb at 0x022421F8, 0x10 bytes
-; called from 1 known site(s)
-	.thumb
+.loc_022421F8:
 	movs     r0, #9                   ; 022421F8 0920
 	mvns     r0, r0                   ; 022421FA c043
 	pop      {r4, r5, r6, pc}         ; 022421FC 70bd
@@ -13734,7 +14045,7 @@ Sub_02242208::
 Sub_02242240::
 ; Leaf function (calls nothing)
 ; thumb at 0x02242240, 0x14 bytes
-; called from 1 known site(s)
+; called from 2 known site(s)
 	.thumb
 	push     {r3, lr}                 ; 02242240 08b5
 	ldr      r1, [pc, #0xc]           ; 02242242 0349
@@ -13750,7 +14061,7 @@ Sub_02242254::
 ; General logic (not yet identified)
 ; thumb at 0x02242254, 0x1C bytes
 ; calls: Sub_02242208
-; called from 4 known site(s)
+; called from 5 known site(s)
 	.thumb
 	push     {lr}                     ; 02242254 00b5
 	sub      sp, #0xc                 ; 02242256 83b0
@@ -13853,7 +14164,7 @@ Sub_0224233C::
 Sub_02242374::
 ; General logic (not yet identified)
 ; arm at 0x02242374, 0xC0 bytes
-; calls: Sub_0225AD08
+; calls: Memcpy_0225AD08
 ; called from 0 known site(s)
 	.arm
 	push     {r4, lr}                 ; 02242374 10402de9
@@ -13862,18 +14173,18 @@ Sub_02242374::
 	ldr      r0, [r4]                 ; 02242380 000094e5
 	ldrb     r0, [r0, #9]             ; 02242384 0900d0e5
 	add      r0, r0, #1               ; 02242388 010080e2
-	bl       #0x20012f4               ; 0224238C d8fbf6eb
+	bl       Math_020012F4            ; 0224238C d8fbf6eb
 	ldr      r2, [r4]                 ; 02242390 002094e5
 	mov      r1, #5                   ; 02242394 0510a0e3
 	strb     r0, [r2, #9]             ; 02242398 0900c2e5
 	ldr      r0, [r4]                 ; 0224239C 000094e5
 	ldrb     r0, [r0, #9]             ; 022423A0 0900d0e5
-	bl       #0x20012b8               ; 022423A4 c3fbf6eb
+	bl       Math_020012B8            ; 022423A4 c3fbf6eb
 	ldr      r2, [r4]                 ; 022423A8 002094e5
 	add      r1, r0, #0x47            ; 022423AC 471080e2
 	ldr      r2, [r2, #4]             ; 022423B0 042092e5
 	mov      r0, #0                   ; 022423B4 0000a0e3
-	bl       Sub_0225AD08             ; 022423B8 526200eb
+	bl       Memcpy_0225AD08          ; 022423B8 526200eb
 	ldr      r0, [r4]                 ; 022423BC 000094e5
 	; ptr 0x0225FA14
 	ldr      r3, [pc, #0x64]          ; 022423C0 64309fe5
@@ -13908,9 +14219,9 @@ Sub_02242374::
 
 
 Sub_02242434::
-; General logic (not yet identified)
-; arm at 0x02242434, 0x58 bytes
-; calls: Sub_0225BE48, Sub_022424C4
+; Contains a loop
+; arm at 0x02242434, 0x100 bytes
+; calls: Sub_0225BE48, Sub_0225ADC8, Memcpy_0225AC24, Sub_02242604, Sub_0225D0B4
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 02242434 f0472de9
@@ -13930,21 +14241,14 @@ Sub_02242434::
 	cmp      r7, #0                   ; 02242468 000057e3
 	strb     r4, [r0, #0x17]          ; 0224246C 1740c0e5
 	mov      r8, #0                   ; 02242470 0080a0e3
-	ble      Sub_022424C4             ; 02242474 120000da
+	ble      .loc_022424C4            ; 02242474 120000da
 	; ptr 0x0225FA34
 	ldr      r0, [pc, #0xac]          ; 02242478 ac009fe5
 	mov      r6, r8                   ; 0224247C 0860a0e1
 	add      r5, r0, r4, lsl #1       ; 02242480 845080e0
 	mov      r4, #1                   ; 02242484 0140a0e3
 	mvn      sl, #0                   ; 02242488 00a0e0e3
-
-
-Sub_0224248C::
-; General logic (not yet identified)
-; arm at 0x0224248C, 0x38 bytes
-; calls: Sub_0225ADC8, Sub_0225AC24, Sub_0224248C
-; called from 1 known site(s)
-	.arm
+.loc_0224248C:
 	ldrb     r1, [r8, r5]             ; 0224248C 0510d8e7
 	mov      r0, r6                   ; 02242490 0600a0e1
 	mov      r2, r4                   ; 02242494 0420a0e1
@@ -13955,18 +14259,11 @@ Sub_0224248C::
 	ldr      r0, [sb]                 ; 022424A8 000099e5
 	mov      r2, r4                   ; 022424AC 0420a0e1
 	ldr      r0, [r0, r8, lsl #2]     ; 022424B0 080190e7
-	bl       Sub_0225AC24             ; 022424B4 da6100eb
+	bl       Memcpy_0225AC24          ; 022424B4 da6100eb
 	add      r8, r8, #1               ; 022424B8 018088e2
 	cmp      r8, r7                   ; 022424BC 070058e1
-	blt      Sub_0224248C             ; 022424C0 f1ffffba
-
-
-Sub_022424C4::
-; General logic (not yet identified)
-; arm at 0x022424C4, 0x70 bytes
-; calls: Sub_0225ADC8, Sub_0225AC24, Sub_02242604, Sub_0225D0B4
-; called from 1 known site(s)
-	.arm
+	blt      .loc_0224248C            ; 022424C0 f1ffffba
+.loc_022424C4:
 	mov      r5, #1                   ; 022424C4 0150a0e3
 	mov      r6, #0                   ; 022424C8 0060a0e3
 	mov      r0, r6                   ; 022424CC 0600a0e1
@@ -13980,7 +14277,7 @@ Sub_022424C4::
 	str      r0, [r3, #8]             ; 022424EC 080083e5
 	ldr      r0, [r4]                 ; 022424F0 000094e5
 	ldr      r0, [r0, #8]             ; 022424F4 080090e5
-	bl       Sub_0225AC24             ; 022424F8 c96100eb
+	bl       Memcpy_0225AC24          ; 022424F8 c96100eb
 	mov      r0, #0xc0                ; 022424FC c000a0e3
 	bl       Sub_02242604             ; 02242500 3f0000eb
 	mov      r0, r6                   ; 02242504 0600a0e1
@@ -14002,7 +14299,7 @@ Sub_022424C4::
 Sub_02242534::
 ; Leaf function (calls nothing)
 ; arm at 0x02242534, 0x30 bytes
-; called from 17 known site(s)
+; called from 18 known site(s)
 	.arm
 	ldr      r0, [pc, #0x1c]          ; 02242534 1c009fe5
 	mov      r3, #1                   ; 02242538 0130a0e3
@@ -14063,7 +14360,7 @@ Sub_02242594::
 Sub_022425A8::
 ; Leaf function (calls nothing)
 ; arm at 0x022425A8, 0x2C bytes
-; called from 17 known site(s)
+; called from 18 known site(s)
 	.arm
 	ldr      r0, [pc, #0x20]          ; 022425A8 20009fe5
 	ldr      r0, [r0]                 ; 022425AC 000090e5
@@ -14081,7 +14378,7 @@ Sub_022425A8::
 Sub_022425D4::
 ; Leaf function (calls nothing)
 ; arm at 0x022425D4, 0x18 bytes
-; called from 22 known site(s)
+; called from 23 known site(s)
 	.arm
 	ldr      r0, [pc, #0xc]           ; 022425D4 0c009fe5
 	mov      r1, #0                   ; 022425D8 0010a0e3
@@ -14094,7 +14391,7 @@ Sub_022425D4::
 Sub_022425EC::
 ; Leaf function (calls nothing)
 ; arm at 0x022425EC, 0x18 bytes
-; called from 30 known site(s)
+; called from 33 known site(s)
 	.arm
 	ldr      r0, [pc, #0xc]           ; 022425EC 0c009fe5
 	mov      r1, #1                   ; 022425F0 0110a0e3
@@ -14105,8 +14402,8 @@ Sub_022425EC::
 
 
 Sub_02242604::
-; General logic (not yet identified)
-; arm at 0x02242604, 0x48 bytes
+; Contains a loop
+; arm at 0x02242604, 0x90 bytes
 ; calls: Sub_0225AB4C
 ; called from 4 known site(s)
 	.arm
@@ -14131,14 +14428,7 @@ Sub_02242604::
 	ldr      r4, [pc, #0x40]          ; 02242644 40409fe5
 	; ptr 0x0225FA2C
 	ldr      sl, [pc, #0x40]          ; 02242648 40a09fe5
-
-
-Sub_0224264C::
-; General logic (not yet identified)
-; arm at 0x0224264C, 0x48 bytes
-; calls: Sub_0225AB4C, Sub_0224264C
-; called from 1 known site(s)
-	.arm
+.loc_0224264C:
 	ldr      r0, [sb]                 ; 0224264C 000099e5
 	mov      r1, r5                   ; 02242650 0510a0e1
 	ldrb     r2, [r0, #0x17]          ; 02242654 1720d0e5
@@ -14151,7 +14441,7 @@ Sub_0224264C::
 	bl       Sub_0225AB4C             ; 02242670 356100eb
 	add      r7, r7, #1               ; 02242674 017087e2
 	cmp      r7, r6                   ; 02242678 060057e1
-	blt      Sub_0224264C             ; 0224267C f2ffffba
+	blt      .loc_0224264C            ; 0224267C f2ffffba
 	pop      {r4, r5, r6, r7, r8, sb, sl, pc} ; 02242680 f087bde8
 	.word    0x02263F08          ; 02242684
 	.word    0x0225FA24          ; 02242688
@@ -14227,9 +14517,9 @@ Sub_02242700::
 
 
 Sub_02242750::
-; General logic (not yet identified)
-; arm at 0x02242750, 0x54 bytes
-; calls: Sub_02242894
+; Contains a loop
+; arm at 0x02242750, 0x17C bytes
+; calls: Sub_0225BA40, Sub_0225C3A0, Thunk_0225AA14, Memcpy_0225AD08, Sub_0225AB4C, Memcpy_0225AC24, Sub_0225D0B4
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, sb, sl, lr} ; 02242750 f0472de9
@@ -14242,14 +14532,14 @@ Sub_02242750::
 	ldrb     r0, [r3, #0x18]          ; 02242768 1800d3e5
 	ldrb     r4, [r1, r2]             ; 0224276C 0240d1e7
 	cmp      r0, #0                   ; 02242770 000050e3
-	bne      Sub_02242894             ; 02242774 4600001a
+	bne      .loc_02242894            ; 02242774 4600001a
 	ldrsb    r0, [r3, #0x16]          ; 02242778 d601d3e1
 	cmn      r0, #1                   ; 0224277C 010070e3
 	addne    sp, sp, #8               ; 02242780 08d08d12
 	popne    {r4, r5, r6, r7, r8, sb, sl, pc} ; 02242784 f087bd18
 	cmp      r4, #0                   ; 02242788 000054e3
 	mov      r8, #0                   ; 0224278C 0080a0e3
-	ble      Sub_02242894             ; 02242790 3f0000da
+	ble      .loc_02242894            ; 02242790 3f0000da
 	; ptr 0x0225FA2C
 	ldr      r7, [pc, #0x118]         ; 02242794 18719fe5
 	; ptr 0x0225FA42
@@ -14257,14 +14547,7 @@ Sub_02242750::
 	; ptr 0x0225FA20
 	ldr      sl, [pc, #0x118]         ; 0224279C 18a19fe5
 	add      sb, sp, #0               ; 022427A0 00908de2
-
-
-Sub_022427A4::
-; General logic (not yet identified)
-; arm at 0x022427A4, 0xF0 bytes
-; calls: Sub_0225BA40, Sub_0225C3A0, Thunk_0225AA14, Sub_0225AD08, Sub_0225AB4C, Sub_0225AC24, Sub_0225D0B4, Sub_022427A4
-; called from 1 known site(s)
-	.arm
+.loc_022427A4:
 	ldr      r0, [r5]                 ; 022427A4 000095e5
 	mov      r1, sl                   ; 022427A8 0a10a0e1
 	ldrb     r0, [r0, #0x17]          ; 022427AC 1700d0e5
@@ -14281,7 +14564,7 @@ Sub_022427A4::
 	ldr      r2, [sb]                 ; 022427D8 002099e5
 	ldr      r0, [r2, #0x10]          ; 022427DC 100092e5
 	cmp      r0, #0                   ; 022427E0 000050e3
-	bne      Sub_02242894             ; 022427E4 2a00001a
+	bne      .loc_02242894            ; 022427E4 2a00001a
 	ldrb     r1, [r2, #0x17]          ; 022427E8 1710d2e5
 	; ptr 0x0225FA34
 	ldr      r0, [pc, #0xcc]          ; 022427EC cc009fe5
@@ -14294,7 +14577,7 @@ Sub_022427A4::
 	mov      r2, r0                   ; 02242808 0020a0e1
 	mov      r0, r5                   ; 0224280C 0500a0e1
 	add      r1, r4, #1               ; 02242810 011084e2
-	bl       Sub_0225AD08             ; 02242814 3b6100eb
+	bl       Memcpy_0225AD08          ; 02242814 3b6100eb
 	ldr      r0, [sb]                 ; 02242818 000099e5
 	; ptr 0x0225FA2E
 	ldr      r3, [pc, #0xa0]          ; 0224281C a0309fe5
@@ -14312,7 +14595,7 @@ Sub_022427A4::
 	mov      r1, r4                   ; 0224284C 0410a0e1
 	ldr      r0, [r0, r8, lsl #2]     ; 02242850 080190e7
 	mov      r2, #1                   ; 02242854 0120a0e3
-	bl       Sub_0225AC24             ; 02242858 f16000eb
+	bl       Memcpy_0225AC24          ; 02242858 f16000eb
 	; func pointer
 	ldr      r1, [pc, #0x64]          ; 0224285C 64109fe5
 	mov      r0, r5                   ; 02242860 0500a0e1
@@ -14328,14 +14611,8 @@ Sub_022427A4::
 .loc_02242888:
 	add      r8, r8, #1               ; 02242888 018088e2
 	cmp      r8, r4                   ; 0224288C 040058e1
-	blt      Sub_022427A4             ; 02242890 c3ffffba
-
-
-Sub_02242894::
-; Leaf function (calls nothing)
-; arm at 0x02242894, 0x38 bytes
-; called from 1 known site(s)
-	.arm
+	blt      .loc_022427A4            ; 02242890 c3ffffba
+.loc_02242894:
 	ldr      r0, [pc, #0x10]          ; 02242894 10009fe5
 	mvn      r1, #0                   ; 02242898 0010e0e3
 	ldr      r0, [r0]                 ; 0224289C 000090e5
@@ -14389,9 +14666,9 @@ Sub_022428CC::
 
 
 Sub_02242930::
-; General logic (not yet identified)
-; arm at 0x02242930, 0x38 bytes
-; calls: Sub_0225D158
+; Contains a loop
+; arm at 0x02242930, 0x7C bytes
+; calls: Sub_0225D158, Sub_0225A994, Sub_0225BE6C
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 02242930 38402de9
@@ -14409,14 +14686,7 @@ Sub_02242930::
 .loc_02242960:
 	ldr      r4, [pc, #0x3c]          ; 02242960 3c409fe5
 	mov      r5, #0                   ; 02242964 0050a0e3
-
-
-Sub_02242968::
-; General logic (not yet identified)
-; arm at 0x02242968, 0x44 bytes
-; calls: Sub_0225A994, Sub_02242968, Sub_0225BE6C
-; called from 1 known site(s)
-	.arm
+.loc_02242968:
 	ldr      r0, [r4]                 ; 02242968 000094e5
 	ldr      r0, [r0, r5, lsl #2]     ; 0224296C 050190e7
 	cmp      r0, #0                   ; 02242970 000050e3
@@ -14425,7 +14695,7 @@ Sub_02242968::
 .loc_0224297C:
 	add      r5, r5, #1               ; 0224297C 015085e2
 	cmp      r5, #2                   ; 02242980 020055e3
-	blt      Sub_02242968             ; 02242984 f7ffffba
+	blt      .loc_02242968            ; 02242984 f7ffffba
 	ldr      r0, [pc, #0x14]          ; 02242988 14009fe5
 	ldr      r0, [r0]                 ; 0224298C 000090e5
 	ldr      r0, [r0, #8]             ; 02242990 080090e5
@@ -14438,9 +14708,9 @@ Sub_02242968::
 
 
 Sub_022429AC::
-; General logic (not yet identified)
-; arm at 0x022429AC, 0x54 bytes
-; calls: Sub_02242A4C
+; Contains a loop
+; arm at 0x022429AC, 0xF0 bytes
+; calls: Thunk_0225AA14, Memcpy_0225AD08, Memcpy_0225AC24, Sub_02242604, Sub_0225D158
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 022429AC f84f2de9
@@ -14460,20 +14730,13 @@ Sub_022429AC::
 	mov      sb, #0                   ; 022429E0 0090a0e3
 	ldrb     r8, [r0, r1]             ; 022429E4 0180d0e7
 	cmp      r8, #0                   ; 022429E8 000058e3
-	ble      Sub_02242A4C             ; 022429EC 160000da
+	ble      .loc_02242A4C            ; 022429EC 160000da
 	; ptr 0x0225FA34
 	ldr      r7, [pc, #0xa0]          ; 022429F0 a0709fe5
 	mov      r6, sb                   ; 022429F4 0960a0e1
 	mvn      r5, #0                   ; 022429F8 0050e0e3
 	mov      fp, #1                   ; 022429FC 01b0a0e3
-
-
-Sub_02242A00::
-; General logic (not yet identified)
-; arm at 0x02242A00, 0x4C bytes
-; calls: Thunk_0225AA14, Sub_0225AD08, Sub_0225AC24, Sub_02242A00
-; called from 1 known site(s)
-	.arm
+.loc_02242A00:
 	ldr      r0, [r4]                 ; 02242A00 000094e5
 	mov      r1, r6                   ; 02242A04 0610a0e1
 	ldrb     r2, [r0, #0x17]          ; 02242A08 1720d0e5
@@ -14484,23 +14747,16 @@ Sub_02242A00::
 	mov      r2, r0                   ; 02242A1C 0020a0e1
 	mov      r0, r6                   ; 02242A20 0600a0e1
 	mov      r1, sl                   ; 02242A24 0a10a0e1
-	bl       Sub_0225AD08             ; 02242A28 b66000eb
+	bl       Memcpy_0225AD08          ; 02242A28 b66000eb
 	ldr      r0, [r4]                 ; 02242A2C 000094e5
 	mov      r1, r5                   ; 02242A30 0510a0e1
 	ldr      r0, [r0, sb, lsl #2]     ; 02242A34 090190e7
 	mov      r2, fp                   ; 02242A38 0b20a0e1
-	bl       Sub_0225AC24             ; 02242A3C 786000eb
+	bl       Memcpy_0225AC24          ; 02242A3C 786000eb
 	add      sb, sb, #1               ; 02242A40 019089e2
 	cmp      sb, r8                   ; 02242A44 080059e1
-	blt      Sub_02242A00             ; 02242A48 ecffffba
-
-
-Sub_02242A4C::
-; General logic (not yet identified)
-; arm at 0x02242A4C, 0x50 bytes
-; calls: Sub_02242604, Sub_0225D158
-; called from 1 known site(s)
-	.arm
+	blt      .loc_02242A00            ; 02242A48 ecffffba
+.loc_02242A4C:
 	mov      r0, #0xa8                ; 02242A4C a800a0e3
 	bl       Sub_02242604             ; 02242A50 ebfeffeb
 	ldr      r1, [pc, #0x34]          ; 02242A54 34109fe5
@@ -14539,7 +14795,7 @@ UiJtNull_02242AB0::
 ; Accesses hardware: Engine B display regs
 ; References strings: "char/jtNull.nsc.l"
 ; arm at 0x02242AB0, 0xD8 bytes, class: display
-; calls: UiSub_02242C24, Display_0225B48C, UiSub_02246A7C, Sub_02242E1C, Sub_0225B890, Sub_0225B9F8
+; calls: UiSub_02242C24, Display_0225B48C, Sub_02246A7C, Sub_02242E1C, Sub_0225B890, Sub_0225B9F8
 ; called from 19 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, lr} ; 02242AB0 f8432de9
@@ -14574,7 +14830,7 @@ UiJtNull_02242AB0::
 	mov      r5, r0                   ; 02242B14 0050a0e1
 	ldr      r0, [pc, #0x64]          ; 02242B18 64009fe5
 	ldr      r0, [r0]                 ; 02242B1C 000090e5
-	bl       UiSub_02246A7C           ; 02242B20 d50f00eb
+	bl       Sub_02246A7C             ; 02242B20 d50f00eb
 	mov      r8, r0                   ; 02242B24 0080a0e1
 	bl       Sub_02242E1C             ; 02242B28 bb0000eb
 	mov      r2, r6                   ; 02242B2C 0620a0e1
@@ -14608,7 +14864,7 @@ Sub_02242B88::
 ; General logic (not yet identified)
 ; arm at 0x02242B88, 0x38 bytes
 ; calls: Sub_0225B6DC
-; called from 27 known site(s)
+; called from 28 known site(s)
 	.arm
 	push     {r3, r4, r5, lr}         ; 02242B88 38402de9
 	ldr      r4, [pc, #0x28]          ; 02242B8C 28409fe5
@@ -14835,7 +15091,7 @@ Sub_02242E1C::
 ; General logic (not yet identified)
 ; arm at 0x02242E1C, 0x18 bytes
 ; calls: Thunk_022468FC
-; called from 4 known site(s)
+; called from 5 known site(s)
 	.arm
 	push     {r3, lr}                 ; 02242E1C 08402de9
 	bl       Thunk_022468FC           ; 02242E20 b50e00eb
@@ -14877,10 +15133,10 @@ Sub_02242E54::
 
 
 Sub_02242E6C::
-; General logic (not yet identified)
-; arm at 0x02242E6C, 0x34 bytes
-; calls: Sub_02242FF8
-; called from 4 known site(s)
+; Contains a loop
+; arm at 0x02242E6C, 0xAC bytes
+; calls: Sub_02242FF8, Sub_0225ADC8, Memcpy_0225AC24, Sub_0225AB4C
+; called from 3 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 02242E6C f84f2de9
 	mov      r4, r0                   ; 02242E70 0040a0e1
@@ -14896,14 +15152,7 @@ Sub_02242E6C::
 	mov      r8, sb                   ; 02242E94 0980a0e1
 	mov      r6, #1                   ; 02242E98 0160a0e3
 	mvn      r5, #0                   ; 02242E9C 0050e0e3
-
-
-Sub_02242EA0::
-; General logic (not yet identified)
-; arm at 0x02242EA0, 0x78 bytes
-; calls: Sub_0225ADC8, Sub_0225AC24, Sub_02242EA0, Sub_0225AB4C
-; called from 1 known site(s)
-	.arm
+.loc_02242EA0:
 	ldrb     r1, [sb, r7]             ; 02242EA0 0710d9e7
 	mov      r0, r8                   ; 02242EA4 0800a0e1
 	mov      r2, r6                   ; 02242EA8 0620a0e1
@@ -14914,10 +15163,10 @@ Sub_02242EA0::
 	ldr      r0, [r4]                 ; 02242EBC 000094e5
 	mov      r2, r6                   ; 02242EC0 0620a0e1
 	ldr      r0, [r0, sb, lsl #2]     ; 02242EC4 090190e7
-	bl       Sub_0225AC24             ; 02242EC8 555f00eb
+	bl       Memcpy_0225AC24          ; 02242EC8 555f00eb
 	add      sb, sb, #1               ; 02242ECC 019089e2
 	cmp      sb, #2                   ; 02242ED0 020059e3
-	blt      Sub_02242EA0             ; 02242ED4 f1ffffba
+	blt      .loc_02242EA0            ; 02242ED4 f1ffffba
 	ldr      r4, [pc, #0x34]          ; 02242ED8 34409fe5
 	mov      r1, r5                   ; 02242EDC 0510a0e1
 	ldr      r0, [r4]                 ; 02242EE0 000094e5
@@ -14937,9 +15186,9 @@ Sub_02242EA0::
 
 
 Sub_02242F18::
-; General logic (not yet identified)
-; arm at 0x02242F18, 0x34 bytes
-; calls: Sub_02242FF8
+; Contains a loop
+; arm at 0x02242F18, 0xE0 bytes
+; calls: Sub_02242FF8, Sub_0225ADC8, Memcpy_0225AC24, Sub_0225AB4C
 ; called from 10 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 02242F18 f84f2de9
@@ -14955,14 +15204,7 @@ Sub_02242F18::
 	mov      r7, sb                   ; 02242F40 0970a0e1
 	mov      r6, #1                   ; 02242F44 0160a0e3
 	mvn      r5, #0                   ; 02242F48 0050e0e3
-
-
-Sub_02242F4C::
-; General logic (not yet identified)
-; arm at 0x02242F4C, 0xAC bytes
-; calls: Sub_0225ADC8, Sub_0225AC24, Sub_02242F4C, Sub_0225AB4C
-; called from 1 known site(s)
-	.arm
+.loc_02242F4C:
 	mov      r0, r7                   ; 02242F4C 0700a0e1
 	mov      r1, r8                   ; 02242F50 0810a0e1
 	mov      r2, r6                   ; 02242F54 0620a0e1
@@ -14973,11 +15215,11 @@ Sub_02242F4C::
 	ldr      r0, [r4]                 ; 02242F68 000094e5
 	mov      r2, r6                   ; 02242F6C 0620a0e1
 	ldr      r0, [r0, sb, lsl #2]     ; 02242F70 090190e7
-	bl       Sub_0225AC24             ; 02242F74 2a5f00eb
+	bl       Memcpy_0225AC24          ; 02242F74 2a5f00eb
 	add      sb, sb, #1               ; 02242F78 019089e2
 	cmp      sb, #4                   ; 02242F7C 040059e3
 	add      r8, r8, #1               ; 02242F80 018088e2
-	blt      Sub_02242F4C             ; 02242F84 f0ffffba
+	blt      .loc_02242F4C            ; 02242F84 f0ffffba
 	ldr      r4, [pc, #0x64]          ; 02242F88 64409fe5
 	ldr      r3, [sp]                 ; 02242F8C 00309de5
 	ldr      r0, [r4]                 ; 02242F90 000094e5
@@ -15009,22 +15251,16 @@ Sub_02242F4C::
 
 
 Sub_02242FF8::
-; Leaf function (calls nothing)
-; arm at 0x02242FF8, 0x10 bytes
-; called from 12 known site(s)
+; Contains a loop
+; arm at 0x02242FF8, 0x40 bytes
+; calls: Sub_0225A994
+; called from 15 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 02242FF8 70402de9
 	mov      r6, #0                   ; 02242FFC 0060a0e3
 	ldr      r4, [pc, #0x2c]          ; 02243000 2c409fe5
 	mov      r5, r6                   ; 02243004 0650a0e1
-
-
-Sub_02243008::
-; General logic (not yet identified)
-; arm at 0x02243008, 0x30 bytes
-; calls: Sub_0225A994, Sub_02243008
-; called from 1 known site(s)
-	.arm
+.loc_02243008:
 	ldr      r0, [r4]                 ; 02243008 000094e5
 	ldr      r0, [r0, r6, lsl #2]     ; 0224300C 060190e7
 	cmp      r0, #0                   ; 02243010 000050e3
@@ -15035,7 +15271,7 @@ Sub_02243008::
 .loc_02243024:
 	add      r6, r6, #1               ; 02243024 016086e2
 	cmp      r6, #4                   ; 02243028 040056e3
-	blt      Sub_02243008             ; 0224302C f5ffffba
+	blt      .loc_02243008            ; 0224302C f5ffffba
 	pop      {r4, r5, r6, pc}         ; 02243030 7080bde8
 	.word    0x02263F50          ; 02243034
 
@@ -15120,7 +15356,7 @@ Sub_022430C4::
 	mov      r4, r0                   ; 022430E8 0040a0e1
 	ldr      r1, [r1]                 ; 022430EC 001091e5
 	mov      r2, #0xc0                ; 022430F0 c020a0e3
-	bl       Sub_02007F3C             ; 022430F4 9013f7eb
+	bl       Memcpy_02007F3C          ; 022430F4 9013f7eb
 	mov      r0, r4                   ; 022430F8 0400a0e1
 	bl       Sub_0225A69C             ; 022430FC 665d00eb
 	mov      r2, r5                   ; 02243100 0520a0e1
@@ -15270,7 +15506,7 @@ Sub_02243244::
 Irq_02243284::
 ; Accesses hardware: IME/IE/IF interrupt regs
 ; arm at 0x02243284, 0xA4 bytes, class: irq
-; calls: Sub_0225AD08
+; calls: Memcpy_0225AD08
 ; called from 0 known site(s)
 	.arm
 	push     {r4, r5, r6, lr}         ; 02243284 70402de9
@@ -15281,10 +15517,10 @@ Irq_02243284::
 	ldrh     r6, [r0]                 ; 02243290 b060d0e1
 	; HW: IME/IE/IF interrupt regs
 	strh     r4, [r0]                 ; 02243294 b040c0e1
-	bl       Sub_020120A0             ; 02243298 803bf7eb
+	bl       CacheMpu_020120A0        ; 02243298 803bf7eb
 	cmp      r0, #0x8000              ; 0224329C 020950e3
 	beq      .loc_022432AC            ; 022432A0 0100000a
-	bl       Sub_020120C0             ; 022432A4 853bf7eb
+	bl       CacheMpu_020120C0        ; 022432A4 853bf7eb
 	; HW: IME/IE/IF interrupt regs
 	mov      r4, r0                   ; 022432A8 0040a0e1
 .loc_022432AC:
@@ -15303,7 +15539,7 @@ Irq_02243284::
 	ldr      r2, [r2]                 ; 022432CC 002092e5
 	add      r1, r1, r3, lsl #2       ; 022432D0 031181e0
 	ldrb     r1, [r4, r1]             ; 022432D4 0110d4e7
-	bl       Sub_0225AD08             ; 022432D8 8a5e00eb
+	bl       Memcpy_0225AD08          ; 022432D8 8a5e00eb
 	ldr      r1, [r5]                 ; 022432DC 001095e5
 	ldr      r0, [pc, #0x3c]          ; 022432E0 3c009fe5
 	ldr      r2, [r1]                 ; 022432E4 002091e5
@@ -15324,186 +15560,4 @@ Irq_02243284::
 	.word    0x02263F58          ; 0224331C
 	.word    0x0225FAAC          ; 02243320
 	.word    0xFE00FF00          ; 02243324
-
-
-Sub_02243328::
-; General logic (not yet identified)
-; arm at 0x02243328, 0x74 bytes
-; calls: Sub_0225BE48
-; called from 1 known site(s)
-	.arm
-	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 02243328 f84f2de9
-	sub      sp, sp, #0x20            ; 0224332C 20d04de2
-	add      r4, sp, #0x18            ; 02243330 18408de2
-	mov      r5, #0                   ; 02243334 0050a0e3
-	strh     r5, [r4, #4]             ; 02243338 b450c4e1
-	mov      r3, #0x11                ; 0224333C 1130a0e3
-	strh     r5, [r4, #6]             ; 02243340 b650c4e1
-	mov      r2, #0x12                ; 02243344 1220a0e3
-	mov      r0, #0x128               ; 02243348 4a0fa0e3
-	mov      r1, #4                   ; 0224334C 0410a0e3
-	strh     r5, [r4]                 ; 02243350 b050c4e1
-	strh     r5, [r4, #2]             ; 02243354 b250c4e1
-	strh     r3, [sp, #0x1c]          ; 02243358 bc31cde1
-	strh     r2, [sp, #0x1e]          ; 0224335C be21cde1
-	bl       Sub_0225BE48             ; 02243360 b86200eb
-	ldr      r8, [pc, #0x2f0]         ; 02243364 f0829fe5
-	mov      r1, #0xff                ; 02243368 ff10a0e3
-	str      r0, [r8]                 ; 0224336C 000088e5
-	strb     r1, [r0, #0x11c]         ; 02243370 1c11c0e5
-	ldr      r0, [r8]                 ; 02243374 000098e5
-	mov      r1, #1                   ; 02243378 0110a0e3
-	strb     r5, [r0, #0x121]         ; 0224337C 2151c0e5
-	ldr      r0, [r8]                 ; 02243380 000098e5
-	ldr      r7, [pc, #0x2d4]         ; 02243384 d4729fe5
-	strb     r1, [r0, #0x123]         ; 02243388 2311c0e5
-	ldr      r0, [r8]                 ; 0224338C 000098e5
-	mov      r6, r5                   ; 02243390 0560a0e1
-	strb     r1, [r0, #0x124]         ; 02243394 2411c0e5
-	mov      r4, #0x34                ; 02243398 3440a0e3
-
-
-Sub_0224339C::
-; References strings: ":;59"
-; arm at 0x0224339C, 0x6C bytes
-; calls: Sub_0225AD9C, Sub_0224339C
-; called from 1 known site(s)
-	.arm
-	mov      r0, r6                   ; 0224339C 0600a0e1
-	mov      r1, r4                   ; 022433A0 0410a0e1
-	bl       Sub_0225AD9C             ; 022433A4 7c5e00eb
-	ldr      r1, [r8]                 ; 022433A8 001098e5
-	add      r1, r1, r5, lsl #2       ; 022433AC 051181e0
-	str      r0, [r1, #0x30]          ; 022433B0 300081e5
-	ldr      r0, [r8]                 ; 022433B4 000098e5
-	add      r0, r0, r5, lsl #2       ; 022433B8 050180e0
-	ldr      r1, [r0, #0x30]          ; 022433BC 301090e5
-	ldr      r0, [r1]                 ; 022433C0 000091e5
-	and      r0, r0, r7               ; 022433C4 070000e0
-	orr      r0, r0, #0x200           ; 022433C8 020c80e3
-	str      r0, [r1]                 ; 022433CC 000081e5
-	ldr      r0, [r8]                 ; 022433D0 000098e5
-	add      r0, r0, r5, lsl #2       ; 022433D4 050180e0
-	ldr      r1, [r0, #0x30]          ; 022433D8 301090e5
-	add      r5, r5, #1               ; 022433DC 015085e2
-	ldrh     r0, [r1, #4]             ; 022433E0 b400d1e1
-	cmp      r5, #0x2f                ; 022433E4 2f0055e3
-	bic      r0, r0, #0xc00           ; 022433E8 030bc0e3
-	orr      r0, r0, #0xc00           ; 022433EC 030b80e3
-	strh     r0, [r1, #4]             ; 022433F0 b400c1e1
-	blt      Sub_0224339C             ; 022433F4 e8ffffba
-	; string ":;59"
-	ldr      r4, [pc, #0x264]         ; 022433F8 64429fe5
-	ldr      r7, [pc, #0x258]         ; 022433FC 58729fe5
-	ldr      r5, [pc, #0x258]         ; 02243400 58529fe5
-	mov      sb, #0                   ; 02243404 0090a0e3
-
-
-Sub_02243408::
-; General logic (not yet identified)
-; arm at 0x02243408, 0x78 bytes
-; calls: Sub_0225AD9C, Sub_02243408
-; called from 1 known site(s)
-	.arm
-	ldrb     r1, [r4, r6]             ; 02243408 0610d4e7
-	mov      r0, sb                   ; 0224340C 0900a0e1
-	bl       Sub_0225AD9C             ; 02243410 615e00eb
-	ldr      r1, [r7]                 ; 02243414 001097e5
-	add      r1, r1, r6, lsl #2       ; 02243418 061181e0
-	str      r0, [r1, #0xec]          ; 0224341C ec0081e5
-	ldr      r0, [r7]                 ; 02243420 000097e5
-	add      r0, r0, r6, lsl #2       ; 02243424 060180e0
-	ldr      r1, [r0, #0xec]          ; 02243428 ec1090e5
-	ldr      r0, [r1]                 ; 0224342C 000091e5
-	and      r0, r0, r5               ; 02243430 050000e0
-	orr      r0, r0, #0x200           ; 02243434 020c80e3
-	str      r0, [r1]                 ; 02243438 000081e5
-	ldr      r0, [r7]                 ; 0224343C 000097e5
-	add      r0, r0, r6, lsl #2       ; 02243440 060180e0
-	ldr      r1, [r0, #0xec]          ; 02243444 ec1090e5
-	add      r6, r6, #1               ; 02243448 016086e2
-	ldrh     r0, [r1, #4]             ; 0224344C b400d1e1
-	cmp      r6, #4                   ; 02243450 040056e3
-	bic      r0, r0, #0xc00           ; 02243454 030bc0e3
-	orr      r0, r0, #0xc00           ; 02243458 030b80e3
-	strh     r0, [r1, #4]             ; 0224345C b400c1e1
-	blt      Sub_02243408             ; 02243460 e8ffffba
-	; ptr 0x0225FAB8
-	ldr      r8, [pc, #0x1fc]         ; 02243464 fc819fe5
-	ldr      r4, [pc, #0x1ec]         ; 02243468 ec419fe5
-	mov      sl, #0                   ; 0224346C 00a0a0e3
-	mov      r7, #1                   ; 02243470 0170a0e3
-	mvn      r6, #0                   ; 02243474 0060e0e3
-	mov      r5, #0x200               ; 02243478 025ca0e3
-	mov      fp, #3                   ; 0224347C 03b0a0e3
-
-
-Sub_02243480::
-; General logic (not yet identified)
-; arm at 0x02243480, 0x64 bytes
-; calls: Sub_0225ADC8, Sub_0225AA28, Sub_0225AC24, Sub_02243480
-; called from 1 known site(s)
-	.arm
-	ldrb     r1, [r8, sb]             ; 02243480 0910d8e7
-	mov      r0, sl                   ; 02243484 0a00a0e1
-	mov      r2, r7                   ; 02243488 0720a0e1
-	bl       Sub_0225ADC8             ; 0224348C 4d5e00eb
-	ldr      r2, [r4]                 ; 02243490 002094e5
-	mov      r1, r6                   ; 02243494 0610a0e1
-	add      r2, r2, sb, lsl #2       ; 02243498 092182e0
-	str      r0, [r2, #0xfc]          ; 0224349C fc0082e5
-	ldr      r0, [r4]                 ; 022434A0 000094e5
-	mov      r2, r5                   ; 022434A4 0520a0e1
-	add      r0, r0, sb, lsl #2       ; 022434A8 090180e0
-	ldr      r0, [r0, #0xfc]          ; 022434AC fc0090e5
-	mov      r3, sl                   ; 022434B0 0a30a0e1
-	bl       Sub_0225AA28             ; 022434B4 5b5d00eb
-	ldr      r0, [r4]                 ; 022434B8 000094e5
-	mov      r1, r6                   ; 022434BC 0610a0e1
-	add      r0, r0, sb, lsl #2       ; 022434C0 090180e0
-	ldr      r0, [r0, #0xfc]          ; 022434C4 fc0090e5
-	mov      r2, fp                   ; 022434C8 0b20a0e1
-	bl       Sub_0225AC24             ; 022434CC d45d00eb
-	add      sb, sb, #1               ; 022434D0 019089e2
-	cmp      sb, #2                   ; 022434D4 020059e3
-	blt      Sub_02243480             ; 022434D8 e8ffffba
-	ldr      r4, [pc, #0x178]         ; 022434DC 78419fe5
-	strh     sl, [sp, #0x12]          ; 022434E0 b2a1cde1
-
-
-Sub_022434E4::
-; General logic (not yet identified)
-; arm at 0x022434E4, 0xC bytes
-; called from 1 known site(s)
-	.arm
-	; ptr 0x02260884
-	ldr      r6, [pc, #0x180]         ; 022434E4 80619fe5
-	mov      sb, #0                   ; 022434E8 0090a0e3
-	mov      fp, #2                   ; 022434EC 02b0a0e3
-
-
-GfxMem_022434F0::
-; Uses multiply instructions
-; arm at 0x022434F0, 0x48 bytes, class: gfx_mem
-; calls: GfxMem_0225B384
-; called from 1 known site(s)
-	.arm
-	add      r0, sp, #0x14            ; 022434F0 14008de2
-	str      r0, [sp]                 ; 022434F4 00008de5
-	mov      r0, #0                   ; 022434F8 0000a0e3
-	mov      r1, #0x1c                ; 022434FC 1c10a0e3
-	mov      r2, #2                   ; 02243500 0220a0e3
-	mov      r3, r0                   ; 02243504 0030a0e1
-	str      r0, [sp, #4]             ; 02243508 04008de5
-	bl       GfxMem_0225B384          ; 0224350C 9c5f00eb
-	mov      r1, #0                   ; 02243510 0010a0e3
-	strh     r1, [sp, #0x18]          ; 02243514 b811cde1
-	ldr      r1, [r4]                 ; 02243518 001094e5
-	lsl      r2, sb, #2               ; 0224351C 0921a0e1
-	add      r1, r1, sl, lsl #4       ; 02243520 0a1281e0
-	str      r0, [r1, sb, lsl #2]     ; 02243524 090181e7
-	mov      r0, #0xc                 ; 02243528 0c00a0e3
-	mul      r7, sb, r0               ; 0224352C 990007e0
-	mov      r8, #0                   ; 02243530 0080a0e3
-	add      r5, r2, sl, lsl #4       ; 02243534 0a5282e0
 

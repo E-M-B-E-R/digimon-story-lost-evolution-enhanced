@@ -9,7 +9,7 @@ Table: 314 records of 0x1C bytes at 0x02127D70, one per species id 54..367 (id =
 A slot is  type | (value << 8);  0xFF means the slot is empty.  Condition types (checked against the
 GameFAQs evolution guide by garmmon, e.g. Geo/Metal/WarGreymon):
    0 level >= value                    7 friendship >= value
-   2 attack >= value                   8 input item (plate/warp) item id
+   2 attack >= value                   8 species id must be befriended now
    3 defense >= value                  9 must have befriended species id
    4 speed >= value                   10 species id must be revived (its tree plate fitted)
    5 level cap >= value              11 input item (Digimental/Spirit) item id
@@ -28,6 +28,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import checks  # noqa: E402
+import item_data  # noqa: E402
+import records  # noqa: E402
 import species_table  # noqa: E402
 import tables  # noqa: E402
 
@@ -35,15 +38,15 @@ DEFAULT_TXT = os.path.join(ROOT, "data", "evolution_requirements.txt")
 BASE = species_table.BASE
 TABLE, REC_SIZE, FIRST_ID, COUNT, SLOTS = 0x02127D70, 0x1C, 54, 314, 5
 TYPES = {0: "level", 2: "attack", 3: "defense", 4: "speed", 5: "levelcap", 6: "aptitude",
-         7: "friendship", 8: "item", 9: "befriended", 10: "revived", 11: "item2"}
+         7: "friendship", 8: "befriended_now", 9: "befriended", 10: "revived", 11: "item"}
 
 
 def export(ex, out):
     arm9 = open(os.path.join(ex, "ghidra/arm9_02000000.bin"), "rb").read()
     names = {r["id"]: r["name"] for r in species_table.load(ex)}
     L = ["# Digivolution requirements (ARM9 0x02127D70).  <species id> <5 slots type:value | ->  # name",
-         "# Types: 0 level, 2 attack, 3 defense, 4 speed, 5 level cap, 6 aptitude, 7 friendship, 8/11 item id,",
-         "# 9 befriended species id, 10 revived species id.  See tools/evolution_req_data.py.  Edit, then `make build`."]
+         "# Types: 0 level, 2 attack, 3 defense, 4 speed, 5 level cap, 6 aptitude, 7 friendship, 8 species id befriended now,",
+         "# 9 befriended species id, 10 revived species id, 11 item id.  See tools/evolution_req_data.py.  Edit, then `make build`."]
     for i in range(COUNT):
         a = TABLE - BASE + i * REC_SIZE
         sid, sid2 = struct.unpack_from("<2I", arm9, a)
@@ -61,11 +64,8 @@ PER_PAGE = 50
 
 
 def _item_names():
-    out = {}
-    for line in open(os.path.join(ROOT, "data", "items.txt")):
-        if "#" in line and not line.startswith("#"):
-            out.setdefault(int(line.split()[0]), line.split("#", 1)[1].strip())
-    return out
+    names = records.Names.from_extracted()
+    return {i: names.message(v["name_msg"]) for i, v in item_data.TABLE.load(names)["item"].items()}
 
 
 def _condition_text(words, names, items, kind):
@@ -102,36 +102,40 @@ def _update_text(rom, changed):
         pak.entries[page] = bytearray(tables.encode_msg_page(strs))
 
 
+def parse_slot(tok):
+    """`type:value` or `-` -> the stored word"""
+    if tok == "-":
+        return 0xFF
+    kind, colon, value = tok.partition(":")
+    if not colon:
+        raise ValueError("'%s' is not a condition like 0:20, or - for none" % tok)
+    t = checks.integer(kind, "condition type")
+    if t not in TYPES:
+        raise ValueError("condition type %d does not exist (%s)" % (t, ", ".join("%d %s" % k for k in TYPES.items())))
+    hi = {0: checks.MAX_LEVEL, 8: checks.SPECIES - 1, 9: checks.SPECIES - 1, 10: checks.SPECIES - 1,
+          11: checks.ITEMS - 1}.get(t, 0xFFFFFF)
+    return t | checks.number(value, "item" if t == 11 else "species" if 8 <= t <= 10 else TYPES[t], 0, hi) << 8
+
+
 def apply(rom, txt=DEFAULT_TXT):
     if not os.path.exists(txt):
         return False
     blob = rom.arm9
     before = bytes(blob.data)
     edited = []
-    for n, line in enumerate(open(txt), 1):
-        s = line.split("#")[0].split()
-        if not s:
-            continue
-        try:
-            sid = int(s[0])
-            if not FIRST_ID <= sid < FIRST_ID + COUNT or len(s) != 1 + SLOTS:
-                raise ValueError
-            words = []
-            for tok in s[1:]:
-                if tok == "-":
-                    words.append(0xFF)
-                else:
-                    t, v = (int(x) for x in tok.split(":"))
-                    if not 0 <= t < 0xFF or not 0 <= v < 1 << 24:
-                        raise ValueError
-                    words.append(t | v << 8)
+    rows = checks.Rows(txt)
+    for n, w in rows:
+        with rows.line(n):
+            checks.columns(w, ["species"] + ["condition %d" % (i + 1) for i in range(SLOTS)])
+            sid = checks.number(w[0], "species", FIRST_ID, FIRST_ID + COUNT - 1)
+            rows.once(n, sid, "species %d" % sid)
+            words = [parse_slot(tok) for tok in w[1:]]
             at = TABLE + (sid - FIRST_ID) * REC_SIZE + 8
             packed = struct.pack("<%dI" % SLOTS, *words)
             if blob.read(at, len(packed)) != packed:
                 edited.append((sid, words))
             blob.write(at, packed)
-        except ValueError:
-            sys.exit("%s:%d: bad line: %s" % (txt, n, line.strip()))
+    rows.done()
     if edited:
         _update_text(rom, edited)
     return bytes(blob.data) != before

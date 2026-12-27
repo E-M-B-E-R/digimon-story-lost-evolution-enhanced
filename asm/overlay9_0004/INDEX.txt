@@ -1,28 +1,24 @@
 # overlay9_0004: addr size category name
 02264100    6AC data       data_02264100
-022647AC     10 unknown    Sub_022647AC
+022647AC     10 cache_mpu  CacheMpu_022647AC
 022647BC    68C data       data_022647BC
-02264E48     38 unknown    Sub_02264E48
-02264E80      C unknown    CacheInvalidateRange
-02264E8C     1C cache_mpu  CacheMpu_02264E8C
-02264EA8     3C unknown    Ov4ClassifyBranchWord
-02264EE4     48 unknown    Ov4DecryptCodeBlocks
-02264F2C    1B4 unknown    Sub_02264F2C
-022650E0    6FC unknown    Sub_022650E0
+02264E48     38 cache_mpu  CacheMpu_02264E48
+02264E80     28 cache_mpu  CacheInvalidateRange
+02264EA8     3C cache_mpu  Ov4ClassifyBranchWord
+02264EE4    1FC cache_mpu  Ov4DecryptCodeBlocks
+022650E0    6FC cache_mpu  CacheMpu_022650E0
 022657DC    204 data       data_022657DC
-022659E0     10 unknown    Sub_022659E0
-022659F0    230 data       data_022659F0
-02265C20     F4 unknown    Thunk_02265C20
-02265D14     F4 unknown    Thunk_02265D14
-02265E08     58 unknown    Sub_02265E08
-02265E60     40 unknown    Sub_02265E60
+022659E0     10 cache_mpu  CacheMpu_022659E0
+022659F0    324 data       data_022659F0
+02265D14     F4 cache_mpu  Thunk_02265D14
+02265E08     98 cache_mpu  CacheMpu_02265E08
 
 # files
 data/data_02264100.s  0x02264100-0x022647AC data
-unknown/unknown_022647AC.s  0x022647AC-0x022647BC unknown
+cache_mpu/cache_mpu_022647AC.s  0x022647AC-0x022647BC cache_mpu
 data/data_022647BC.s  0x022647BC-0x02264E48 data
 cache_mpu/cache_mpu_02264E48.s  0x02264E48-0x022657DC cache_mpu
 data/data_022657DC.s  0x022657DC-0x022659E0 data
-unknown/unknown_022659E0.s  0x022659E0-0x022659F0 unknown
-data/data_022659F0.s  0x022659F0-0x02265C20 data
-unknown/unknown_02265C20.s  0x02265C20-0x02265EA0 unknown
+cache_mpu/cache_mpu_022659E0.s  0x022659E0-0x022659F0 cache_mpu
+data/data_022659F0.s  0x022659F0-0x02265D14 data
+cache_mpu/cache_mpu_02265D14.s  0x02265D14-0x02265EA0 cache_mpu

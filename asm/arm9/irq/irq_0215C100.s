@@ -8,7 +8,7 @@ Irq_0215C100::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); IME/IE/IF interrupt regs
 ; Leaf function (calls nothing)
 ; Contains a loop
-; arm at 0x0215C100, 0x1B8 bytes, class: irq
+; arm at 0x0215C100, 0x58 bytes, class: irq
 ; called from 0 known site(s)
 	.arm
 	stmdb    sp!, {lr}                ; 0215C100 00402de9
@@ -37,93 +37,120 @@ Irq_0215C100::
 	bx       r0                       ; 0215C14C 10ff2fe1
 	.word    0x027E0000          ; 0215C150
 	.word    0x01FF8058          ; 0215C154
-	.word    0xE59FC148          ; 0215C158
-	.word    0xE3A03000          ; 0215C15C
-	.word    0xE59CC000          ; 0215C160
-	.word    0xE3A02001          ; 0215C164
-	.word    0xE35C0000          ; 0215C168
-	.word    0x0A00000D          ; 0215C16C
-	.word    0xE58C2064          ; 0215C170
-	.word    0xE58C3078          ; 0215C174
-	.word    0xE58C307C          ; 0215C178
-	.word    0xE59C0080          ; 0215C17C
-	.word    0xE58C3080          ; 0215C180
-	.word    0xE1A0C000          ; 0215C184
-	.word    0xE35C0000          ; 0215C188
-	.word    0x1AFFFFF7          ; 0215C18C
-	.word    0xE59FC110          ; 0215C190
-	.word    0xE58C3000          ; 0215C194
-	.word    0xE58C3004          ; 0215C198
-	.word    0xE59FC108          ; 0215C19C
-	.word    0xE3A01001          ; 0215C1A0
-	.word    0xE1CC10B0          ; 0215C1A4
-	.word    0xE59FC0FC          ; 0215C1A8
-	.word    0xE1DC10B0          ; 0215C1AC
-	.word    0xE3510000          ; 0215C1B0
-	.word    0x049DF004          ; 0215C1B4
-	.word    0xE3A01000          ; 0215C1B8
-	.word    0xE1CC10B0          ; 0215C1BC
-	.word    0xE3A030D2          ; 0215C1C0
-	.word    0xE121F003          ; 0215C1C4
-	.word    0xE28C2008          ; 0215C1C8
-	.word    0xE5921000          ; 0215C1CC
-	.word    0xE3510000          ; 0215C1D0
-	.word    0x11D106B4          ; 0215C1D4
-	.word    0x13500001          ; 0215C1D8
-	.word    0x15911068          ; 0215C1DC
-	.word    0x1AFFFFFA          ; 0215C1E0
-	.word    0xE3510000          ; 0215C1E4
-	.word    0x1A000002          ; 0215C1E8
-	.word    0xE3A03092          ; 0215C1EC
-	.word    0xE121F003          ; 0215C1F0
-	.word    0xE49DF004          ; 0215C1F4
-	.word    0xE59C0004          ; 0215C1F8
-	.word    0xE1510000          ; 0215C1FC
-	.word    0x0AFFFFF9          ; 0215C200
-	.word    0xE59C300C          ; 0215C204
-	.word    0xE3530000          ; 0215C208
-	.word    0x0A000003          ; 0215C20C
-	.word    0xE92D1003          ; 0215C210
-	.word    0xE1A0E00F          ; 0215C214
-	.word    0xE12FFF13          ; 0215C218
-	.word    0xE8BD1003          ; 0215C21C
-	.word    0xE58C1004          ; 0215C220
-	.word    0xE14F2000          ; 0215C224
-	.word    0xE5A02000          ; 0215C228
-	.word    0xE92D0003          ; 0215C22C
-	.word    0xE2800000          ; 0215C230
-	.word    0xE2800048          ; 0215C234
-	.word    0xE59F1070          ; 0215C238
-	.word    0xE12FFF31          ; 0215C23C
-	.word    0xE8BD0003          ; 0215C240
-	.word    0xE9BD000C          ; 0215C244
-	.word    0xE9A0000C          ; 0215C248
-	.word    0xE9BD500C          ; 0215C24C
-	.word    0xE9C07FFC          ; 0215C250
-	.word    0xE2800034          ; 0215C254
-	.word    0xE9A04000          ; 0215C258
-	.word    0xE3A030D3          ; 0215C25C
-	.word    0xE121F003          ; 0215C260
-	.word    0xE9A02000          ; 0215C264
-	.word    0xE92D0002          ; 0215C268
-	.word    0xE2810000          ; 0215C26C
-	.word    0xE2800048          ; 0215C270
-	.word    0xE59F1038          ; 0215C274
-	.word    0xE12FFF31          ; 0215C278
-	.word    0xE8BD0002          ; 0215C27C
-	.word    0xE591D044          ; 0215C280
-	.word    0xE3A030D2          ; 0215C284
-	.word    0xE121F003          ; 0215C288
-	.word    0xE5B12000          ; 0215C28C
-	.word    0xE169F002          ; 0215C290
-	.word    0xE591E040          ; 0215C294
-	.word    0xE9D17FFF          ; 0215C298
-	.word    0xE1A00000          ; 0215C29C
-	.word    0xE82D500F          ; 0215C2A0
-	.word    0xE8BD8000          ; 0215C2A4
+
+
+Sub_0215C158::
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x0215C158, 0xC4 bytes
+; called from 0 known site(s)
+	.arm
+	ldr      ip, [pc, #0x148]         ; 0215C158 48c19fe5
+	mov      r3, #0                   ; 0215C15C 0030a0e3
+	ldr      ip, [ip]                 ; 0215C160 00c09ce5
+	mov      r2, #1                   ; 0215C164 0120a0e3
+	cmp      ip, #0                   ; 0215C168 00005ce3
+	beq      .loc_0215C1A8            ; 0215C16C 0d00000a
+.loc_0215C170:
+	str      r2, [ip, #0x64]          ; 0215C170 64208ce5
+	str      r3, [ip, #0x78]          ; 0215C174 78308ce5
+	str      r3, [ip, #0x7c]          ; 0215C178 7c308ce5
+	ldr      r0, [ip, #0x80]          ; 0215C17C 80009ce5
+	str      r3, [ip, #0x80]          ; 0215C180 80308ce5
+	mov      ip, r0                   ; 0215C184 00c0a0e1
+	cmp      ip, #0                   ; 0215C188 00005ce3
+	bne      .loc_0215C170            ; 0215C18C f7ffff1a
+	ldr      ip, [pc, #0x110]         ; 0215C190 10c19fe5
+	str      r3, [ip]                 ; 0215C194 00308ce5
+	str      r3, [ip, #4]             ; 0215C198 04308ce5
+	; ptr 0x0215C1E0
+	ldr      ip, [pc, #0x108]         ; 0215C19C 08c19fe5
+	mov      r1, #1                   ; 0215C1A0 0110a0e3
+	strh     r1, [ip]                 ; 0215C1A4 b010cce1
+.loc_0215C1A8:
+	; ptr 0x0215C1E0
+	ldr      ip, [pc, #0xfc]          ; 0215C1A8 fcc09fe5
+	ldrh     r1, [ip]                 ; 0215C1AC b010dce1
+	cmp      r1, #0                   ; 0215C1B0 000051e3
+	popeq    {pc}                     ; 0215C1B4 04f09d04
+	mov      r1, #0                   ; 0215C1B8 0010a0e3
+	strh     r1, [ip]                 ; 0215C1BC b010cce1
+	mov      r3, #0xd2                ; 0215C1C0 d230a0e3
+	msr      cpsr_c, r3               ; 0215C1C4 03f021e1
+	add      r2, ip, #8               ; 0215C1C8 08208ce2
+	ldr      r1, [r2]                 ; 0215C1CC 001092e5
+.loc_0215C1D0:
+	cmp      r1, #0                   ; 0215C1D0 000051e3
+	ldrhne   r0, [r1, #0x64]          ; 0215C1D4 b406d111
+	cmpne    r0, #1                   ; 0215C1D8 01005013
+	ldrne    r1, [r1, #0x68]          ; 0215C1DC 68109115
+	bne      .loc_0215C1D0            ; 0215C1E0 faffff1a
+	cmp      r1, #0                   ; 0215C1E4 000051e3
+	bne      .loc_0215C1F8            ; 0215C1E8 0200001a
+.loc_0215C1EC:
+	mov      r3, #0x92                ; 0215C1EC 9230a0e3
+	msr      cpsr_c, r3               ; 0215C1F0 03f021e1
+	pop      {pc}                     ; 0215C1F4 04f09de4
+.loc_0215C1F8:
+	ldr      r0, [ip, #4]             ; 0215C1F8 04009ce5
+	cmp      r1, r0                   ; 0215C1FC 000051e1
+	beq      .loc_0215C1EC            ; 0215C200 f9ffff0a
+	ldr      r3, [ip, #0xc]           ; 0215C204 0c309ce5
+	cmp      r3, #0                   ; 0215C208 000053e3
+	beq      .loc_0215C220            ; 0215C20C 0300000a
+	push     {r0, r1, ip}             ; 0215C210 03102de9
+	mov      lr, pc                   ; 0215C214 0fe0a0e1
+	bx       r3                       ; 0215C218 13ff2fe1
+
+
+Sub_0215C21C::
+; Leaf function (calls nothing)
+; arm at 0x0215C21C, 0x9C bytes
+; called from 0 known site(s)
+	.arm
+	pop      {r0, r1, ip}             ; 0215C21C 0310bde8
+.loc_0215C220:
+	str      r1, [ip, #4]             ; 0215C220 04108ce5
+	mrs      r2, spsr                 ; 0215C224 00204fe1
+	str      r2, [r0, #0]!            ; 0215C228 0020a0e5
+	push     {r0, r1}                 ; 0215C22C 03002de9
+	add      r0, r0, #0               ; 0215C230 000080e2
+	add      r0, r0, #0x48            ; 0215C234 480080e2
+	; func pointer
+	ldr      r1, [pc, #0x70]          ; 0215C238 70109fe5
+	blx      r1                       ; 0215C23C 31ff2fe1
+	pop      {r0, r1}                 ; 0215C240 0300bde8
+	ldmib    sp!, {r2, r3}            ; 0215C244 0c00bde9
+	stmib    r0!, {r2, r3}            ; 0215C248 0c00a0e9
+	ldmib    sp!, {r2, r3, ip, lr}    ; 0215C24C 0c50bde9
+	stmib    r0, {r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, ip, sp, lr} ^ ; 0215C250 fc7fc0e9
+	add      r0, r0, #0x34            ; 0215C254 340080e2
+	stmib    r0!, {lr}                ; 0215C258 0040a0e9
+	mov      r3, #0xd3                ; 0215C25C d330a0e3
+	msr      cpsr_c, r3               ; 0215C260 03f021e1
+	stmib    r0!, {sp}                ; 0215C264 0020a0e9
+	stmdb    sp!, {r1}                ; 0215C268 02002de9
+	add      r0, r1, #0               ; 0215C26C 000081e2
+	add      r0, r0, #0x48            ; 0215C270 480080e2
+	; func pointer
+	ldr      r1, [pc, #0x38]          ; 0215C274 38109fe5
+	blx      r1                       ; 0215C278 31ff2fe1
+	ldm      sp!, {r1}                ; 0215C27C 0200bde8
+	ldr      sp, [r1, #0x44]          ; 0215C280 44d091e5
+	mov      r3, #0xd2                ; 0215C284 d230a0e3
+	msr      cpsr_c, r3               ; 0215C288 03f021e1
+	ldr      r2, [r1, #0]!            ; 0215C28C 0020b1e5
+	msr      spsr_fc, r2              ; 0215C290 02f069e1
+	ldr      lr, [r1, #0x40]          ; 0215C294 40e091e5
+	ldmib    r1, {r0, r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, ip, sp, lr} ^ ; 0215C298 ff7fd1e9
+	mov      r0, r0                   ; 0215C29C 0000a0e1
+	stmda    sp!, {r0, r1, r2, r3, ip, lr} ; 0215C2A0 0f502de8
+	ldm      sp!, {pc}                ; 0215C2A4 0080bde8
 	.word    0x027E0060          ; 0215C2A8
 	.word    0x0215C1E0          ; 0215C2AC
+	; func pointer -> Math_0200D468
 	.word    0x0200D468          ; 0215C2B0
+	; func pointer -> Math_0200D4A8
 	.word    0x0200D4A8          ; 0215C2B4
 
 
@@ -131,7 +158,7 @@ Irq_0215C2B8::
 ; Accesses hardware: IME/IE/IF interrupt regs
 ; Contains a loop
 ; arm at 0x0215C2B8, 0x2C bytes, class: irq
-; calls: Card_0215C3C4, Ipc_0215C2E4
+; calls: CacheMpu_0215C3C4, Ipc_0215C2E4
 ; called from 0 known site(s)
 	.arm
 	push     {r3, lr}                 ; 0215C2B8 08402de9
@@ -144,7 +171,7 @@ Irq_0215C2B8::
 	mov      r0, #0                   ; 0215C2CC 0000a0e3
 	; HW: IME/IE/IF interrupt regs
 	strh     r0, [r1]                 ; 0215C2D0 b000c1e1
-	bl       Card_0215C3C4            ; 0215C2D4 3a0000eb
+	bl       CacheMpu_0215C3C4        ; 0215C2D4 3a0000eb
 	bl       Ipc_0215C2E4             ; 0215C2D8 010000eb
 	pop      {r3, pc}                 ; 0215C2DC 0880bde8
 	; HW: IME/IE/IF interrupt regs
@@ -155,7 +182,7 @@ Ipc_0215C2E4::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); IME/IE/IF interrupt regs; IPC sync/FIFO
 ; Contains a loop
 ; arm at 0x0215C2E4, 0xCC bytes, class: ipc
-; calls: Sub_0215C3B0
+; calls: Memset_0215C3B0
 ; called from 1 known site(s)
 	.arm
 	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
@@ -183,16 +210,16 @@ Ipc_0215C2E4::
 	ldr      r4, [r3]                 ; 0215C324 004093e5
 	ldr      r1, [pc, #0x6c]          ; 0215C328 6c109fe5
 	mov      r2, #0x80                ; 0215C32C 8020a0e3
-	bl       Sub_0215C3B0             ; 0215C330 1e0000eb
+	bl       Memset_0215C3B0          ; 0215C330 1e0000eb
 	str      r4, [r3]                 ; 0215C334 004083e5
 	ldr      r1, [pc, #0x60]          ; 0215C338 60109fe5
 	mov      r2, #0x18                ; 0215C33C 1820a0e3
-	bl       Sub_0215C3B0             ; 0215C340 1a0000eb
+	bl       Memset_0215C3B0          ; 0215C340 1a0000eb
 	ldr      r1, [pc, #0x58]          ; 0215C344 58109fe5
 	strh     r0, [r1]                 ; 0215C348 b000c1e1
 	ldr      r1, [pc, #0x54]          ; 0215C34C 54109fe5
 	mov      r2, #0x64                ; 0215C350 6420a0e3
-	bl       Sub_0215C3B0             ; 0215C354 150000eb
+	bl       Memset_0215C3B0          ; 0215C354 150000eb
 	; HW: IPC sync/FIFO
 	ldr      r1, [pc, #0x34]          ; 0215C358 34109fe5
 .loc_0215C35C:
@@ -222,29 +249,25 @@ Ipc_0215C2E4::
 	.word    0x02FFFE00          ; 0215C3AC
 
 
-Sub_0215C3B0::
-; General logic (not yet identified)
-; arm at 0x0215C3B0, 0x4 bytes
+Memset_0215C3B0::
+; Small leaf loop that only stores memory (memset/fill-style)
+; Leaf function (calls nothing)
+; Contains a loop
+; arm at 0x0215C3B0, 0x14 bytes, class: memset
 ; called from 1 known site(s)
 	.arm
 	add      ip, r1, r2               ; 0215C3B0 02c081e0
-
-
-Sub_0215C3B4::
-; General logic (not yet identified)
-; arm at 0x0215C3B4, 0x10 bytes
-; calls: Sub_0215C3B4
-; called from 1 known site(s)
-	.arm
+.loc_0215C3B4:
 	cmp      r1, ip                   ; 0215C3B4 0c0051e1
 	stmlt    r1!, {r0}                ; 0215C3B8 0100a1b8
-	blt      Sub_0215C3B4             ; 0215C3BC fcffffba
+	blt      .loc_0215C3B4            ; 0215C3BC fcffffba
 	bx       lr                       ; 0215C3C0 1eff2fe1
 
 
-Card_0215C3C4::
-; General logic (not yet identified)
-; arm at 0x0215C3C4, 0x88 bytes, class: card
+CacheMpu_0215C3C4::
+; Uses CP15 (cache/MPU/TCM control)
+; Contains a loop
+; arm at 0x0215C3C4, 0xC0 bytes, class: cache_mpu
 ; calls: Card_0215C484
 ; called from 1 known site(s)
 	.arm
@@ -283,20 +306,13 @@ Card_0215C3C4::
 	mov      r1, #0                   ; 0215C444 0010a0e3
 .loc_0215C448:
 	mov      r0, #0                   ; 0215C448 0000a0e3
-
-
-CacheMpu_0215C44C::
-; Uses CP15 (cache/MPU/TCM control)
-; arm at 0x0215C44C, 0x38 bytes, class: cache_mpu
-; calls: CacheMpu_0215C44C
-; called from 1 known site(s)
-	.arm
+.loc_0215C44C:
 	orr      r2, r1, r0               ; 0215C44C 002081e1
 	; CP15 system control (cache/MPU/TCM)
 	mcr      p15, #0, r2, c7, c10, #2 ; 0215C450 5a2f07ee
 	add      r0, r0, #0x20            ; 0215C454 200080e2
 	cmp      r0, #0x400               ; 0215C458 010b50e3
-	blt      CacheMpu_0215C44C        ; 0215C45C faffffba
+	blt      .loc_0215C44C            ; 0215C45C faffffba
 	adds     r1, r1, #0x40000000      ; 0215C460 011191e2
 	bne      .loc_0215C448            ; 0215C464 f7ffff1a
 	mov      r0, #0                   ; 0215C468 0000a0e3
@@ -315,7 +331,7 @@ Card_0215C484::
 ; Accesses hardware: Game card bus (AUXSPICNT/ROMCTRL/commands); Game card data
 ; Leaf function (calls nothing)
 ; Contains a loop
-; arm at 0x0215C484, 0x54 bytes, class: card
+; arm at 0x0215C484, 0xD4 bytes, class: card
 ; called from 1 known site(s)
 	.arm
 	push     {r4, r5, r6, r7, r8, lr} ; 0215C484 f0412de9
@@ -345,50 +361,47 @@ Card_0215C484::
 	ldr      r4, [pc, #0x80]          ; 0215C4CC 80409fe5
 	mov      r6, #0xb7                ; 0215C4D0 b760a0e3
 	mov      r5, #0                   ; 0215C4D4 0050a0e3
-
-
-Sub_0215C4D8::
-; General logic (not yet identified)
-; arm at 0x0215C4D8, 0x50 bytes
-; calls: Sub_0215C528
-; called from 1 known site(s)
-	.arm
+.loc_0215C4D8:
+	; HW: Game card bus (AUXSPICNT/ROMCTRL/commands)
 	strb     r6, [r7, #7]             ; 0215C4D8 0760c7e5
 	lsr      lr, r0, #0x18            ; 0215C4DC 20eca0e1
+	; HW: Game card bus (AUXSPICNT/ROMCTRL/commands)
 	strb     lr, [r7, #8]             ; 0215C4E0 08e0c7e5
 	lsr      lr, r0, #0x10            ; 0215C4E4 20e8a0e1
+	; HW: Game card bus (AUXSPICNT/ROMCTRL/commands)
 	strb     lr, [r7, #9]             ; 0215C4E8 09e0c7e5
 	lsr      lr, r0, #8               ; 0215C4EC 20e4a0e1
+	; HW: Game card bus (AUXSPICNT/ROMCTRL/commands)
 	strb     lr, [r7, #0xa]           ; 0215C4F0 0ae0c7e5
+	; HW: Game card bus (AUXSPICNT/ROMCTRL/commands)
 	strb     r0, [r7, #0xb]           ; 0215C4F4 0b00c7e5
+	; HW: Game card bus (AUXSPICNT/ROMCTRL/commands)
 	strb     r5, [r7, #0xc]           ; 0215C4F8 0c50c7e5
+	; HW: Game card bus (AUXSPICNT/ROMCTRL/commands)
 	strb     r5, [r7, #0xd]           ; 0215C4FC 0d50c7e5
+	; HW: Game card bus (AUXSPICNT/ROMCTRL/commands)
 	strb     r5, [r7, #0xe]           ; 0215C500 0e50c7e5
+	; HW: Game card bus (AUXSPICNT/ROMCTRL/commands)
 	str      r3, [r7, #3]             ; 0215C504 033087e5
 .loc_0215C508:
+	; HW: Game card bus (AUXSPICNT/ROMCTRL/commands)
 	ldr      r8, [r7, #3]             ; 0215C508 038097e5
 	tst      r8, #0x800000            ; 0215C50C 020518e3
 	beq      .loc_0215C52C            ; 0215C510 0500000a
 	cmp      ip, #0                   ; 0215C514 00005ce3
+	; HW: Game card data
 	ldr      lr, [r4]                 ; 0215C518 00e094e5
-	blt      Sub_0215C528             ; 0215C51C 010000ba
+	blt      .loc_0215C528            ; 0215C51C 010000ba
 	cmp      ip, r2                   ; 0215C520 02005ce1
 	strlt    lr, [r1, ip]             ; 0215C524 0ce081b7
-
-
-Sub_0215C528::
-; General logic (not yet identified)
-; arm at 0x0215C528, 0x30 bytes
-; calls: Sub_0215C4D8
-; called from 1 known site(s)
-	.arm
+.loc_0215C528:
 	add      ip, ip, #4               ; 0215C528 04c08ce2
 .loc_0215C52C:
 	tst      r8, #0x80000000          ; 0215C52C 020118e3
 	bne      .loc_0215C508            ; 0215C530 f4ffff1a
 	cmp      ip, r2                   ; 0215C534 02005ce1
 	add      r0, r0, #0x200           ; 0215C538 020c80e2
-	blt      Sub_0215C4D8             ; 0215C53C e5ffffba
+	blt      .loc_0215C4D8            ; 0215C53C e5ffffba
 	pop      {r4, r5, r6, r7, r8, pc} ; 0215C540 f081bde8
 	.word    0x02FFFE60          ; 0215C544
 	.word    0x000001FF          ; 0215C548
@@ -477,27 +490,49 @@ Dma_0215C558::
 	.word    0x00000000          ; 0215C634
 	.word    0x00000000          ; 0215C638
 	.word    0x00000000          ; 0215C63C
+	; func pointer -> Thunk_02004790
 	.word    0x02004790          ; 0215C640
+	; func pointer -> Thunk_02004790
 	.word    0x02004790          ; 0215C644
+	; func pointer -> Thunk_02004790
 	.word    0x02004790          ; 0215C648
+	; func pointer -> Thunk_0200485C
 	.word    0x0200485C          ; 0215C64C
+	; func pointer -> Thunk_0200486C
 	.word    0x0200486C          ; 0215C650
+	; func pointer -> Thunk_0200487C
 	.word    0x0200487C          ; 0215C654
+	; func pointer -> Thunk_0200488C
 	.word    0x0200488C          ; 0215C658
+	; func pointer -> Thunk_02004790
 	.word    0x02004790          ; 0215C65C
+	; func pointer -> Thunk_0200481C
 	.word    0x0200481C          ; 0215C660
+	; func pointer -> Thunk_0200482C
 	.word    0x0200482C          ; 0215C664
+	; func pointer -> Thunk_0200483C
 	.word    0x0200483C          ; 0215C668
+	; func pointer -> Thunk_0200484C
 	.word    0x0200484C          ; 0215C66C
+	; func pointer -> Thunk_02004790
 	.word    0x02004790          ; 0215C670
+	; func pointer -> Thunk_02004790
 	.word    0x02004790          ; 0215C674
+	; func pointer -> Thunk_02004790
 	.word    0x02004790          ; 0215C678
+	; func pointer -> Thunk_02004790
 	.word    0x02004790          ; 0215C67C
+	; func pointer -> Thunk_02004790
 	.word    0x02004790          ; 0215C680
+	; func pointer -> Thunk_02004790
 	.word    0x02004790          ; 0215C684
+	; func pointer -> Thunk_02004790
 	.word    0x02004790          ; 0215C688
+	; func pointer -> Thunk_02004790
 	.word    0x02004790          ; 0215C68C
+	; func pointer -> Thunk_02004790
 	.word    0x02004790          ; 0215C690
+	; func pointer -> Thunk_02004790
 	.word    0x02004790          ; 0215C694
 	.word    0x00000000          ; 0215C698
 	.word    0x00000000          ; 0215C69C

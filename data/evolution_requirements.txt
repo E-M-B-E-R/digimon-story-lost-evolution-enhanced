@@ -1,6 +1,6 @@
 # Digivolution requirements (ARM9 0x02127D70).  <species id> <5 slots type:value | ->  # name
-# Types: 0 level, 2 attack, 3 defense, 4 speed, 5 level cap, 6 aptitude, 7 friendship, 8/11 item id,
-# 9 befriended species id, 10 revived species id.  See tools/evolution_req_data.py.  Edit, then `make build`.
+# Types: 0 level, 2 attack, 3 defense, 4 speed, 5 level cap, 6 aptitude, 7 friendship, 8 species id befriended now,
+# 9 befriended species id, 10 revived species id, 11 item id.  See tools/evolution_req_data.py.  Edit, then `make build`.
 54 0:5 - - - -  # Chicchimon
 55 0:5 10:117 - - -  # Koromon
 56 0:5 10:117 - - -  # Tsunomon

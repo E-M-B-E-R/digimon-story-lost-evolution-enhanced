@@ -50,6 +50,9 @@ def blz_decompress(data):
     return bytes(out)
 
 
+COND_B = ("blt", "ble", "bls", "blo")  # b + condition, not bl
+
+
 class Module:
     def __init__(self, name, data, base, entries):
         self.name, self.data, self.base = name, data, base
@@ -60,6 +63,8 @@ class Module:
         self.funcs = set()  # function entry points (seeds, call targets, pointers)
         self.calls = {}  # call insn addr -> target
         self.lit_refs = {}  # ldr insn addr -> literal pool addr
+        self.pool_words = set()  # addresses of literal pool words
+        self.table_data = set()  # words that hold Thumb jump tables
         self.arm = cs.Cs(cs.CS_ARCH_ARM, cs.CS_MODE_ARM)
         self.thumb = cs.Cs(cs.CS_ARCH_ARM, cs.CS_MODE_THUMB)
         self.arm.detail = self.thumb.detail = True
@@ -86,14 +91,9 @@ class Module:
         while stack:
             a, t = stack.pop()
             while self.inside(a) and a not in self.insns:
-                off = a - self.base
-                md = self.thumb if t else self.arm
-                if (a & (1 if t else 3)) or off + (2 if t else 4) > len(self.data):
+                i = self.decode(a, t)
+                if i is None:
                     break
-                got = list(md.disasm(self.data[off:off + 4], a, 1))
-                if not got:
-                    break
-                i = got[0]
                 self.insns[a] = (i.size, t, i)
                 stop, targets, pool = self.flow(i, t)
                 for tgt, tt, lab, is_call in targets:
@@ -106,10 +106,125 @@ class Module:
                         stack.append((tgt, tt))
                 for p in pool:
                     self.lit_refs[a] = p
+                    self.pool_words.add(p & ~3)
                     self.pool_value(p)
+                stack += [(tgt, t) for tgt in self.switch_targets(i, t)]
                 if stop:
                     break
                 a += i.size
+
+    def compared_with(self, a, thumb):
+        """The constant of the cmp shortly before a, or None."""
+        for back in range(1, 11 if thumb else 5):
+            got = self.insns.get(a - back * (2 if thumb else 4))
+            if got and got[2].mnemonic.startswith("cmp") and got[2].operands[1].type == carm.ARM_OP_IMM:
+                return got[2].operands[1].imm
+        return None
+
+    def switch_targets(self, i, t, keep=True):
+        """Where a jump table leads.  Three forms are used:
+        ARM   `cmp rN, #max` / `addls pc, pc, rN, lsl #2`: a row of instructions, usually `b`, follows.
+        ARM   `cmp rN, #max` ... `add pc, pc, rN` and
+        Thumb `cmp rN, #max` ... `add pc, rN`: a row of 16-bit offsets follows."""
+        a, out = i.address, []
+        if not t and i.mnemonic.startswith("add") and i.op_str.startswith("pc, pc, ") and i.op_str.endswith("lsl #2"):
+            top = self.compared_with(a, t)
+            exact = top is not None and i.mnemonic in ("addls", "addlo")
+            count = top + (i.mnemonic == "addls") if exact else 256
+            for k in range(count):
+                slot = a + 8 + 4 * k
+                if not self.inside(slot + 3) or (not exact and self.word(slot) >> 24 != 0xEA):
+                    break
+                if keep:
+                    self.labels.add(slot)
+                out.append(slot)
+        elif i.mnemonic == "add" and i.op_str.startswith("pc, r" if t else "pc, pc, r") and "ls" not in i.op_str:
+            size = 2 if t else 4
+            top = self.compared_with(a, t)
+            for k in range(top + 1 if top is not None and top < 256 else 0):
+                slot = a + size + 2 * k
+                if not self.inside(slot + 1):
+                    break
+                tgt = a + 2 * size + struct.unpack_from("<h", self.data, slot - self.base)[0]
+                if not self.inside(tgt):
+                    break
+                if keep:
+                    self.table_data.add(slot & ~3)
+                    self.labels.add(tgt)
+                out.append(tgt)
+        return out
+
+    def decode(self, a, thumb):
+        """The instruction at a, or None if the DS's processors (ARMv4T, ARMv5TE) do not have it."""
+        off = a - self.base
+        if a & (1 if thumb else 3) or not self.inside(a) or off + (2 if thumb else 4) > len(self.data):
+            return None
+        i = next((self.thumb if thumb else self.arm).disasm(self.data[off:off + 4], a, 1), None)
+        if i is None or thumb and (i.size == 4 and i.mnemonic not in ("bl", "blx")
+                                   or i.mnemonic.startswith(("cb", "it", "sev", "wf", "yield", "nop", "hint"))):
+            return None
+        return i
+
+    def is_function(self, start, thumb):
+        """Follow the code from start to every return without keeping the result.
+        True only if all of it makes sense, which data hardly ever does."""
+        seen, todo, returns, odd = set(), [start], 0, 0
+        push = not thumb and self.word(start) >> 14 == 0xE92D4000 >> 14  # push {..., lr}: hardly ever data
+        while todo:
+            a = todo.pop()
+            while a not in seen:
+                if a in self.insns:
+                    if self.insns[a][1] != thumb:
+                        return False
+                    returns += 1  # joins code that is already known
+                    break
+                if not self.unreached(a) or len(seen) > 6000:
+                    return False
+                i = self.decode(a, thumb)
+                if i is None or not thumb and self.word(a) < (1 if push else 0x01000000):
+                    return False
+                seen.add(a)
+                odd += not thumb and self.word(a) >> 28 != 0xE
+                stop, targets, pool = self.flow(i, thumb)
+                for tgt, _, _, is_call in targets:
+                    # the ARM7 copies parts of itself elsewhere, so its calls can seem to lead anywhere
+                    if not (0x01FF8000 <= tgt < 0x02400000 or self.name == "arm7"):
+                        return False
+                    if not is_call and self.inside(tgt):
+                        todo.append(tgt)
+                if any(p in self.insns for p in pool):
+                    return False
+                todo += self.switch_targets(i, thumb, False)
+                if stop:
+                    returns += 1
+                    break
+                a += i.size
+        return returns > 0 and odd * 2 <= len(seen)
+
+    def unreached(self, a):
+        return a not in self.insns and a - 2 not in self.insns and a & ~3 not in self.pool_words \
+            and a & ~3 not in self.table_data
+
+    def add_function(self, a, thumb):
+        self.labels.add(a)
+        self.funcs.add(a)
+        self.pending.append((a, thumb))
+
+    def find_leaves(self):
+        """Functions that start without a push and that nothing calls directly: look right behind known code."""
+        covered = bytearray(len(self.data) + 4)
+        for a, (size, _, _) in self.insns.items():
+            covered[a - self.base:a - self.base + size] = b"\1" * size
+        for a in self.pool_words | self.table_data:
+            covered[a - self.base:a - self.base + 4] = b"\1" * 4
+        for a in range(self.base + 4, self.end - 3, 4):
+            off = a - self.base
+            if any(covered[off:off + 4]) or not any(covered[off - 4:off]):
+                continue
+            while self.inside(a + 3) and self.word(a) == 0 and not covered[a - self.base]:
+                a += 4
+            if self.inside(a + 3) and self.word(a) >> 28 == 0xE and self.is_function(a, False):
+                self.add_function(a, False)
 
     def flow(self, i, t):
         m = i.mnemonic
@@ -118,7 +233,7 @@ class Module:
         targets, pool = [], []
         ops = i.operands
         if base.startswith("b") and base not in ("bic", "bics", "bfc", "bfi") and ops and ops[0].type == carm.ARM_OP_IMM:
-            is_link = base.startswith("bl")
+            is_link = base.startswith("bl") and base not in COND_B
             to_thumb = t
             if base.startswith("blx"):
                 to_thumb = not t
@@ -145,7 +260,7 @@ class Module:
 
     def pool_value(self, lit):
         v = self.word(lit)
-        if v & 1 and self.looks_like_func(v & ~1, True):
+        if v & 1 and self.looks_like_func(v & ~1, True) and self.is_function(v & ~1, True):
             self.labels.add(v & ~1)
             self.funcs.add(v & ~1)
             self.pending.append((v & ~1, True))
@@ -171,21 +286,18 @@ class Module:
                 if self.inside(v & ~1):
                     t = bool(v & 1)
                     tgt = v & ~1 if t else v
-                    if self.looks_like_func(tgt, t):
-                        self.labels.add(tgt)
-                        self.funcs.add(tgt)
-                        self.pending.append((tgt, t))
-            # function prologues in unreached space
+                    if self.looks_like_func(tgt, t) and (not t or self.is_function(tgt, True)):
+                        self.add_function(tgt, t)
+            # function prologues in unreached space; ARM first, because ARM code can look like Thumb
             for a in range(self.base, self.end - 3, 4):
-                if a not in self.insns and self.looks_like_func(a, False):
-                    self.labels.add(a)
-                    self.funcs.add(a)
-                    self.pending.append((a, False))
-            for a in range(self.base, self.end - 1, 2):
-                if a not in self.insns and self.looks_like_func(a, True):
-                    self.labels.add(a)
-                    self.funcs.add(a)
-                    self.pending.append((a, True))
+                if self.unreached(a) and self.looks_like_func(a, False) and self.is_function(a, False):
+                    self.add_function(a, False)
+            if not self.pending:
+                self.find_leaves()
+            if not self.pending:
+                for a in range(self.base, self.end - 1, 2):
+                    if self.unreached(a) and self.looks_like_func(a, True) and self.is_function(a, True):
+                        self.add_function(a, True)
             self.pending = [p for p in self.pending if p[0] not in self.insns]
             if not self.pending:
                 break

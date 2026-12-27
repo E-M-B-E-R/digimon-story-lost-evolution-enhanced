@@ -259,7 +259,7 @@ def analyze_func(f, m, arm9):
         if ia in m.calls:
             f.callee_addrs.append(m.calls[ia])
         if base.startswith("b") and ops and ops[0].type == carm.ARM_OP_IMM and not base.startswith(("bic", "bfc", "bfi")):
-            if ops[0].imm <= ia and ops[0].imm >= f.addr and not base.startswith("bl"):
+            if ops[0].imm <= ia and ops[0].imm >= f.addr and ia not in m.calls:
                 f.loops = True
         if base in ("swi", "svc") and ops:
             n = ops[0].imm

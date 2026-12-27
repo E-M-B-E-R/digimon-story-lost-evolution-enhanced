@@ -4,11 +4,11 @@
 	.text
 
 
-Format_0203C444::
+GamespySub_0203C444::
 ; References strings: "%s%s" | "%s%s(at)%s" | "%s%s%s%s%s%s"
 ; Contains a loop
 ; arm at 0x0203C444, 0x424 bytes, class: format
-; calls: Sub_0203BDE4, Strlen, Sub_02035298, Sub_02004F4C, Sub_02041AB4, TextDrawCstr, Sub_0203B0CC
+; calls: GamespySub_0203BDE4, Strlen, GamespySub_02035298, Sub_02004F4C, GamespySub_02041AB4, TextDrawCstr, Sub_0203B0CC
 ; called from 1 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, lr} ; 0203C444 f8412de9
@@ -18,7 +18,7 @@ Format_0203C444::
 	add      r0, r5, #0x80            ; 0203C454 800085e2
 	mov      r1, #0x20                ; 0203C458 2010a0e3
 	ldr      r4, [r6]                 ; 0203C45C 004096e5
-	bl       Sub_0203BDE4             ; 0203C460 5ffeffeb
+	bl       GamespySub_0203BDE4      ; 0203C460 5ffeffeb
 	add      r0, r5, #0x100           ; 0203C464 010c85e2
 	ldrsb    r0, [r0, #0xc2]          ; 0203C468 d20cd0e1
 	cmp      r0, #0                   ; 0203C46C 000050e3
@@ -30,7 +30,7 @@ Format_0203C444::
 	mov      r1, r0                   ; 0203C484 0010a0e1
 	mov      r0, r7                   ; 0203C488 0700a0e1
 	add      r2, r5, #0xa1            ; 0203C48C a12085e2
-	bl       Sub_02035298             ; 0203C490 80e3ffeb
+	bl       GamespySub_02035298      ; 0203C490 80e3ffeb
 	ldr      r2, [r4, #0x1a4]         ; 0203C494 a42194e5
 	cmp      r2, #0                   ; 0203C498 000052e3
 	; ptr 0x0214D180
@@ -87,7 +87,7 @@ Format_0203C444::
 	mov      r1, r0                   ; 0203C540 0010a0e1
 	add      r2, sp, #0x1f            ; 0203C544 1f208de2
 	mov      r0, r7                   ; 0203C548 0700a0e1
-	bl       Sub_02035298             ; 0203C54C 51e3ffeb
+	bl       GamespySub_02035298      ; 0203C54C 51e3ffeb
 	ldr      r0, [r4, #0x100]         ; 0203C550 000194e5
 	cmp      r0, #0                   ; 0203C554 000050e3
 	beq      .loc_0203C58C            ; 0203C558 0b00000a
@@ -95,7 +95,7 @@ Format_0203C444::
 	mov      r0, r6                   ; 0203C560 0600a0e1
 	add      r1, r4, #0x110           ; 0203C564 111e84e2
 	add      r2, r4, #0x144           ; 0203C568 512f84e2
-	bl       Sub_02041AB4             ; 0203C56C 501500eb
+	bl       GamespySub_02041AB4      ; 0203C56C 501500eb
 	ldr      r0, [sp, #0x10]          ; 0203C570 10009de5
 	cmp      r0, #0                   ; 0203C574 000050e3
 	ldrne    r0, [r0, #4]             ; 0203C578 04009015

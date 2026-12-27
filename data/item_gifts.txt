@@ -111,7 +111,7 @@
 4 0x785C give_item 863 1  # Digivice
 4 0x7AF8 give_item 226 1  # Scales
 4 0x7B04 give_item 0 2  # Bandage
-4 0x7B10 give_item 1 2  # Bandage ¿
+4 0x7B10 give_item 1 2  # Bandage α
 4 0x7B1C give_item 5 3  # Ether
 4 0x7B38 give_item 863 1  # Digivice
 4 0x7B44 give_item 864 1  # Crash Site Address
@@ -130,11 +130,11 @@
 4 0x7BF8 give_item 890 1  # Cleaner
 4 0x7FB4 give_item 226 1  # Scales
 4 0x7FC0 give_item 0 2  # Bandage
-4 0x7FCC give_item 1 2  # Bandage ¿
+4 0x7FCC give_item 1 2  # Bandage α
 4 0x7FD8 give_item 5 3  # Ether
 4 0x7FE4 give_item 0 2  # Bandage
 4 0x7FF0 give_item 2 2  # Medicine
-4 0x7FFC give_item 6 2  # Ether ¿
+4 0x7FFC give_item 6 2  # Ether α
 4 0x8008 give_item 10 2  # Full Restore
 4 0x8014 give_item 21 1  # EXP500
 4 0x8020 give_item 24 1  # Novice Dagger
@@ -164,19 +164,19 @@
 4 0x81B0 give_item 890 1  # Cleaner
 4 0x87A4 give_item 226 1  # Scales
 4 0x87B0 give_item 0 2  # Bandage
-4 0x87BC give_item 1 2  # Bandage ¿
+4 0x87BC give_item 1 2  # Bandage α
 4 0x87C8 give_item 5 3  # Ether
 4 0x87D4 give_item 0 2  # Bandage
 4 0x87E0 give_item 2 2  # Medicine
-4 0x87EC give_item 6 2  # Ether ¿
+4 0x87EC give_item 6 2  # Ether α
 4 0x87F8 give_item 10 2  # Full Restore
 4 0x8804 give_item 21 1  # EXP500
 4 0x8810 give_item 24 1  # Novice Dagger
 4 0x881C give_item 25 1  # Veteran Dagger
 4 0x8828 give_item 157 1  # Veteran Guard
 4 0x8834 give_item 550 1  # Gatomon
-4 0x8840 give_item 3 3  # Medicine ¿
-4 0x884C give_item 8 3  # MP-Boost ¿
+4 0x8840 give_item 3 3  # Medicine α
+4 0x884C give_item 8 3  # MP-Boost α
 4 0x8858 give_item 10 2  # Full Restore
 4 0x8864 give_item 17 2  # Revive
 4 0x8870 give_item 230 1  # Tarot Cards
@@ -213,19 +213,19 @@
 4 0x8A64 give_item 290 20  # Devimon
 4 0x90B4 give_item 226 1  # Scales
 4 0x90C0 give_item 0 2  # Bandage
-4 0x90CC give_item 1 2  # Bandage ¿
+4 0x90CC give_item 1 2  # Bandage α
 4 0x90D8 give_item 5 3  # Ether
 4 0x90E4 give_item 0 2  # Bandage
 4 0x90F0 give_item 2 2  # Medicine
-4 0x90FC give_item 6 2  # Ether ¿
+4 0x90FC give_item 6 2  # Ether α
 4 0x9108 give_item 10 2  # Full Restore
 4 0x9114 give_item 21 1  # EXP500
 4 0x9120 give_item 24 1  # Novice Dagger
 4 0x912C give_item 25 1  # Veteran Dagger
 4 0x9138 give_item 157 1  # Veteran Guard
 4 0x9144 give_item 550 1  # Gatomon
-4 0x9150 give_item 3 3  # Medicine ¿
-4 0x915C give_item 8 3  # MP-Boost ¿
+4 0x9150 give_item 3 3  # Medicine α
+4 0x915C give_item 8 3  # MP-Boost α
 4 0x9168 give_item 10 2  # Full Restore
 4 0x9174 give_item 17 2  # Revive
 4 0x9180 give_item 230 1  # Tarot Cards
@@ -255,7 +255,7 @@
 4 0x9320 give_item 933 1  # Graphics Board Central Address
 4 0x932C give_item 934 1  # Risk Factory Address
 4 0x9338 give_item 924 1  # Risk Factory Card
-4 0x9354 give_item 868 1  # cigiBase Address
+4 0x9354 give_item 868 1  # ＤigiBase Address
 4 0x9360 give_item 289 100  # Greymon
 4 0x936C give_item 290 20  # Devimon
 4 0x9378 give_item 884 1  # Mega Laser
@@ -270,19 +270,19 @@
 5 0x480 give_item 253 1  # Mysterious Jar
 5 0x90C give_item 226 1  # Scales
 5 0x918 give_item 0 2  # Bandage
-5 0x924 give_item 1 2  # Bandage ¿
+5 0x924 give_item 1 2  # Bandage α
 5 0x930 give_item 5 3  # Ether
 5 0x93C give_item 0 2  # Bandage
 5 0x948 give_item 2 2  # Medicine
-5 0x954 give_item 6 2  # Ether ¿
+5 0x954 give_item 6 2  # Ether α
 5 0x960 give_item 10 2  # Full Restore
 5 0x96C give_item 21 1  # EXP500
 5 0x978 give_item 24 1  # Novice Dagger
 5 0x984 give_item 25 1  # Veteran Dagger
 5 0x990 give_item 157 1  # Veteran Guard
 5 0x99C give_item 550 1  # Gatomon
-5 0x9A8 give_item 3 3  # Medicine ¿
-5 0x9B4 give_item 8 3  # MP-Boost ¿
+5 0x9A8 give_item 3 3  # Medicine α
+5 0x9B4 give_item 8 3  # MP-Boost α
 5 0x9C0 give_item 10 2  # Full Restore
 5 0x9CC give_item 17 2  # Revive
 5 0x9D8 give_item 230 1  # Tarot Cards
@@ -312,7 +312,7 @@
 5 0xB78 give_item 933 1  # Graphics Board Central Address
 5 0xB84 give_item 934 1  # Risk Factory Address
 5 0xB90 give_item 924 1  # Risk Factory Card
-5 0xBAC give_item 868 1  # cigiBase Address
+5 0xBAC give_item 868 1  # ＤigiBase Address
 5 0xBB8 give_item 289 100  # Greymon
 5 0xBC4 give_item 290 20  # Devimon
 5 0xBD0 give_item 884 1  # Mega Laser
@@ -333,19 +333,19 @@
 5 0x5D90 give_item 253 1  # Mysterious Jar
 5 0x626C give_item 226 1  # Scales
 5 0x6278 give_item 0 2  # Bandage
-5 0x6284 give_item 1 2  # Bandage ¿
+5 0x6284 give_item 1 2  # Bandage α
 5 0x6290 give_item 5 3  # Ether
 5 0x629C give_item 0 2  # Bandage
 5 0x62A8 give_item 2 2  # Medicine
-5 0x62B4 give_item 6 2  # Ether ¿
+5 0x62B4 give_item 6 2  # Ether α
 5 0x62C0 give_item 10 2  # Full Restore
 5 0x62CC give_item 21 1  # EXP500
 5 0x62D8 give_item 24 1  # Novice Dagger
 5 0x62E4 give_item 25 1  # Veteran Dagger
 5 0x62F0 give_item 157 1  # Veteran Guard
 5 0x62FC give_item 550 1  # Gatomon
-5 0x6308 give_item 3 3  # Medicine ¿
-5 0x6314 give_item 8 3  # MP-Boost ¿
+5 0x6308 give_item 3 3  # Medicine α
+5 0x6314 give_item 8 3  # MP-Boost α
 5 0x6320 give_item 10 2  # Full Restore
 5 0x632C give_item 17 2  # Revive
 5 0x6338 give_item 230 1  # Tarot Cards
@@ -375,7 +375,7 @@
 5 0x64D8 give_item 933 1  # Graphics Board Central Address
 5 0x64E4 give_item 934 1  # Risk Factory Address
 5 0x64F0 give_item 924 1  # Risk Factory Card
-5 0x650C give_item 868 1  # cigiBase Address
+5 0x650C give_item 868 1  # ＤigiBase Address
 5 0x6518 give_item 289 100  # Greymon
 5 0x6524 give_item 290 20  # Devimon
 5 0x6530 give_item 884 1  # Mega Laser
@@ -396,11 +396,11 @@
 11 0x104C give_item 793 1  # Agumon's Lunchbox
 11 0x13BC give_item 931 1  # Label Forest Address
 11 0x2C78 give_item 819 1  # Entrusted Letter A
-17 0x1A3C give_item 868 1  # cigiBase Address
+17 0x1A3C give_item 868 1  # ＤigiBase Address
 22 0x1258 give_item 863 1  # Digivice
 22 0x2620 give_item 840 1  # Map Frame
 22 0x277C give_item 845 1  # D World Map
-25 0x2384 give_item 4 1  # Medicine ¶
+25 0x2384 give_item 4 1  # Medicine Ω
 25 0x2478 give_item 218 1  # Rice Cake Ring
 25 0x256C give_item 29 1  # Assassin Knife
 25 0x2660 give_item 219 1  # Pure Ring
@@ -431,7 +431,7 @@
 38 0xEEC give_item 549 1  # Leomon
 38 0xF24 give_item 554 1  # ExVeemon
 39 0x450 give_item 801 1  # Victory Medal
-39 0xA78 give_item 1 3  # Bandage ¿
+39 0xA78 give_item 1 3  # Bandage α
 39 0xB50 give_item 18 1  # Gate Disk
 40 0x46C give_item 849 1  # Red Patch
 42 0x358 give_item 799 1  # Striking Sap
@@ -477,7 +477,7 @@
 93 0x1E4 give_item 26 1  # Elite Dagger
 94 0x360 give_item 274 1  # Weapons Factory
 94 0x438 give_item 14 3  # Antidote
-96 0x1A8 give_item 6 3  # Ether ¿
+96 0x1A8 give_item 6 3  # Ether α
 97 0xFE0 give_item 817 1  # Diet Fruit
 99 0x20C give_item 17 1  # Revive
 100 0x1414 give_item 842 1  # Map Piece B
@@ -526,7 +526,7 @@
 156 0x440 give_item 0 9  # Bandage
 159 0x2C4 give_item 825 1  # Ice Shavings
 159 0x3A4 give_item 206 1  # Gamemon Shield
-160 0xF24 give_item 3 3  # Medicine ¿
+160 0xF24 give_item 3 3  # Medicine α
 161 0x1F8 give_item 10 3  # Full Restore
 162 0x1FC give_item 177 1  # Arukeni-Armor
 163 0x388 give_item 826 1  # Giant Iceberg
@@ -561,9 +561,9 @@
 213 0x45C give_item 830 1  # Spare Gun
 214 0x500 give_item 818 1  # Practice Recipe
 214 0x768 give_item 10 3  # Full Restore
-228 0x1A8 give_item 4 5  # Medicine ¶
+228 0x1A8 give_item 4 5  # Medicine Ω
 229 0x1D0 give_item 924 1  # Risk Factory Card
-230 0xAC0 give_item 9 3  # MP-Boost ¶
+230 0xAC0 give_item 9 3  # MP-Boost Ω
 231 0x2E4 give_item 102 1  # Positron Laser
 233 0x2B0 give_item 17 3  # Revive
 236 0x52C give_item 838 1  # Hot Spring Water

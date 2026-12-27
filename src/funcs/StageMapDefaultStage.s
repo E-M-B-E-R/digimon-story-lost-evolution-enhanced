@@ -1,5 +1,5 @@
 @module arm9
-@replace StageMapDefaultStage 0x020B3420 0x30 arm
+@replace StageMapDefaultStage 0x020B3420 0x30 arm ; unedited D9868FCE
 	push {r4, lr}
 	mov r4, r0
 	bl StageDataOpen

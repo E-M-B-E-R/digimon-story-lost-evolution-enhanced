@@ -1,9 +1,9 @@
-; data/data_022659F0.s  0x022659F0-0x02265C20  (data)
+; data/data_022659F0.s  0x022659F0-0x02265D14  (data)
 ; Data not recognised as code: tables, strings, graphics/audio constants, literal pools. Categories are heuristic.
 
 	.text
 
-; data block 0x022659F0-0x02265C20 (560 bytes, not recognised as code)
+; data block 0x022659F0-0x02265D14 (804 bytes, not recognised as code)
 	.word    0x02266CE8          ; 022659F0
 	.word    0x02267408          ; 022659F4
 	.word    0x02266D60          ; 022659F8
@@ -144,4 +144,65 @@
 	.word    0xE03336B1          ; 02265C14
 	.word    0xE5CF6D62          ; 02265C18
 	.word    0xE5D1DAC5          ; 02265C1C
+	.word    0xE538B58B          ; 02265C20
+	.word    0xE7686B14          ; 02265C24
+	.word    0xE584D62A          ; 02265C28
+	.word    0xE59EAC51          ; 02265C2C
+	.word    0xE5A258A4          ; 02265C30
+	.word    0xE217F155          ; 02265C34
+	.word    0xE1FFA2A1          ; 02265C38
+	.word    0x3B54BA86          ; 02265C3C
+	.word    0xE3F68A7B          ; 02265C40
+	.word    0xE2C0C8F7          ; 02265C44
+	.word    0xE8958A15          ; 02265C48
+	.word    0x197829AD          ; 02265C4C
+	.word    0xE295C0A3          ; 02265C50
+	.word    0xE15E9546          ; 02265C54
+	.word    0xE384AA8E          ; 02265C58
+	.word    0xE1F1F51D          ; 02265C5C
+	.word    0xE1E3FA3B          ; 02265C60
+	.word    0xE187D477          ; 02265C64
+	.word    0x1262C4ED          ; 02265C68
+	.word    0x138C0DD9          ; 02265C6C
+	.word    0x1805944A          ; 02265C70
+	.word    0xE2A0C75C          ; 02265C74
+	.word    0xEA0004E9          ; 02265C78
+	.word    0xE3B08EB8          ; 02265C7C
+	.word    0xE3895D70          ; 02265C80
+	.word    0x9BF27ACB          ; 02265C84
+	.word    0xE77FA5EF          ; 02265C88
+	.word    0xE0EE4BDE          ; 02265C8C
+	.word    0xE1F5E7BD          ; 02265C90
+	.word    0xEA0001C5          ; 02265C94
+	.word    0xE31BCF74          ; 02265C98
+	.word    0x0BE79EE8          ; 02265C9C
+	.word    0xE39F3DDB          ; 02265CA0
+	.word    0x0BEE7BBE          ; 02265CA4
+	.word    0xE38CF771          ; 02265CA8
+	.word    0x1B09EEEC          ; 02265CAC
+	.word    0xE58CDD55          ; 02265CB0
+	.word    0xE303A8C1          ; 02265CB4
+	.word    0xE0D38D7B          ; 02265CB8
+	.word    0xE2233E09          ; 02265CBC
+	.word    0xE2734EEA          ; 02265CC0
+	.word    0xE304CD28          ; 02265CC4
+	.word    0xE1C898AD          ; 02265CC8
+	.word    0xE79D315E          ; 02265CCC
+	.word    0xEBB162AD          ; 02265CD0
+	.word    0xE5F5C585          ; 02265CD4
+	.word    0xE27C8F0B          ; 02265CD8
+	.word    0xE55E1A15          ; 02265CDC
+	.word    0xE5EE642A          ; 02265CE0
+	.word    0xE1E9B85E          ; 02265CE4
+	.word    0xEA0004B7          ; 02265CE8
+	.word    0xE01670B2          ; 02265CEC
+	.word    0xE501B164          ; 02265CF0
+	.word    0xE76B12CC          ; 02265CF4
+	.word    0xE5DA7595          ; 02265CF8
+	.word    0xE1519B23          ; 02265CFC
+	.word    0xE00A5658          ; 02265D00
+	.word    0xEA0004B0          ; 02265D04
+	.word    0xE5059CBC          ; 02265D08
+	.word    0xE08CE978          ; 02265D0C
+	.word    0xE5BED2F1          ; 02265D10
 

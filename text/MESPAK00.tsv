@@ -1,2469 +1,2674 @@
-000029E8	ERROR
-00002A08	Warp Plate
-00002A14	Agumon Tree
-00002A20	Gabumon Tree
-00002A30	BlackAgumon Tree
-00002A44	Gaomon Tree
-00002A50	DemiDevimon Tree
-00002A64	Patamon Tree
-00002A74	Tentomon Tree
-00002A84	Terriermon Tree
-00002A94	Shakkoumon Tree
-00002AA4	Lucemon FM Tree
-00002AB4	Kimeramon Tree
-00002AC4	Apocalymon Tree
-00002AD4	Chaosmon Tree
-00002AE4	Omnimon Tree
-00002AF4	Susanoomon Tree
-00002B04	Veemon Tree
-00002B10	Wormmon Tree
-00002B20	Guilmon Tree
-00002B30	Impmon Tree
-00002B3C	Dorumon Tree
-00002B4C	Keramon Tree
-00002B5C	Betamon Tree
-00002B6C	Syakomon Tree
-00002B7C	Hagurumon Tree
-00002B8C	ToyAgumon Tree
-00002B9C	Paildramon Tree
-00002BAC	Aegisdramon Tree
-00002BC0	Coronamon Tree
-00002BD0	Lunamon Tree
-00002BE0	Hyokomon Tree
-00002BF0	Salamon Tree
-00002C00	Biyomon Tree
-00002C10	Gomamon Tree
-00002C20	Palmon Tree
-00002C2C	Lalamon Tree
-00002C3C	Silphymon Tree
-00002C4C	Saving...
-00002C58	Saved!!
-00002C60	Could not save data. Please power\noff and re-insert the game card.
-00002D80	Dummy name
-00002D90	Red DigiEgg
-00002D9C	Brown DigiEgg
-00002DAC	Pink DigiEgg
-00002DBC	Purple DigiEgg
-00002DCC	Blue DigiEgg
-00002DDC	Grey DigiEgg
-00002DEC	Skyblue DigiEgg
-00002DFC	Yellow DigiEgg
-00002E0C	Green DigiEgg
-00002E1C	FeverSpots Egg
-00002E2C	Fang Spots Egg
-00002E3C	Holy Spots Egg
-00002E4C	Evil Spots Egg
-00002E5C	Sea Spots Egg
-00002E6C	Mecha Spots Egg
-00002E7C	Cloud Spots Egg
-00002E8C	Bug Spots Egg
-00002E9C	Forest Spots Egg
-00002EB0	Dragon DigiEgg
-00002EC0	Beast DigiEgg
-00002ED0	Holy DigiEgg
-00002EE0	Dark DigiEgg
-00002EF0	Water DigiEgg
-00002F00	Machine DigiEgg
-00002F10	Bird DigiEgg
-00002F20	Bug DigiEgg
-00002F2C	Grass DigiEgg
-00002F3C	Dragon Egg
-00002F48	Nature Egg
-00002F54	Busters Egg
-00002F60	Nightmare Egg
-00002F70	Deep Egg
-00002F7C	Metal Egg
-00002F88	Wind Egg
-00002F94	Bug Egg
-00002F9C	Jungle Egg
-00002FA8	High-Dragon Egg
-00002FB8	Royal Egg
-00002FC4	Paladin Egg
-00002FD0	Kaiser Egg
-00002FDC	Protector Egg
-00002FEC	Sun-Moon Egg
-00002FFC	Prayer DigiEgg
-0000300C	Spirit DigiEgg
-0000301C	Demon Egg
-00003028	Chaos Egg
-00003034	Mummymon Egg
-00003044	Aqua Egg
-00003050	Steel DigiEgg
-00003060	Space-Time DigiEgg
-00003074	Rainbow Egg
-00003080	Chrono Egg
-0000308C	Beetle Egg
-00003098	Beauty Egg
-000030A4	Chicchimon
-000030B0	Koromon
-000030B8	Tsunomon
-000030C4	Poyomon
-000030CC	Tokomon
-000030D4	Tanemon
-000030DC	Pagumon
-000030E4	Kapurimon
-000030F0	Kuramon
-000030F8	Puttimon
-00003104	Chibomon
-00003110	Dorimon
-00003118	Calumon
-00003120	Gigimon
-00003128	Gummymon
-00003134	Tsumemon
-00003140	Minomon
-00003148	Wanyamon
-00003154	Budmon
-0000315C	Botamon
-00003164	Sunmon
-0000316C	Moonmon
-00003174	Monodramon
-00003180	Agumon
-00003188	Veemon
-00003190	Guilmon
-00003198	Dorumon
-000031A0	Betamon
-000031A8	Gabumon
-000031B0	Patamon
-000031B8	Biyomon
-000031C0	Palmon
-000031C8	Tentomon
-000031D4	Gotsumon
-000031E0	Gomamon
-000031E8	DemiDevimon
-000031F4	ToyAgumon
-00003200	Hagurumon
-0000320C	Salamon
-00003214	Wormmon
-0000321C	Hawkmon
-00003224	Armadillomon
-00003234	Terriermon
-00003240	Lopmon
-00003248	Renamon
-00003250	Impmon
-00003258	Keramon
-00003260	Falcomon
-0000326C	Goburimon
-00003278	Shakomon
-00003284	BlackAgumon
-00003290	Floramon
-0000329C	Lalamon
-000032A4	Gaomon
-000032AC	DotFalcomon
-000032B8	Kudamon
-000032C0	Kamemon
-000032C8	Dracumon
-000032D4	DotAgumon
-000032E0	Kokuwamon
-000032EC	Coronamon
-000032F8	Lunamon
-00003300	Hyokomon
-0000330C	Greymon
-00003314	Tyranomon
-00003320	Devimon
-00003328	Airdramon
-00003334	Seadramon
-00003340	Numemon
-00003348	Kabuterimon
-00003354	Garurumon
-00003360	Angemon
-00003368	Ogremon
-00003370	Bakemon
-00003378	Kokatorimon
-00003384	Leomon
-0000338C	Kuwagamon
-00003398	Gatomon
-000033A0	Wizardmon
-000033AC	Togemon
-000033B4	Guardromon
-000033C0	ExVeemon
-000033CC	Stingmon
-000033D8	Birdramon
-000033E4	Ankylomon
-000033F0	Gargomon
-000033FC	Growlmon
-00003408	Kyuubimon
-00003414	Chrysalimon
-00003420	Aquilamon
-0000342C	Hookmon
-00003434	Dorugamon
-00003440	Raptordramon
-00003450	Starmon
-00003458	BomberNanimon
-00003468	DarkTyranomon
-00003478	Ikkakumon
-00003484	GeoGreymon
-00003490	Gaogamon
-0000349C	Reppamon
-000034A8	Sunflowmon
-000034B4	Gawappamon
-000034C0	Sangloupmon
-000034CC	Peckmon
-000034D4	Wendigomon
-000034E0	Ebidramon
-000034EC	Octomon
-000034F4	Coelamon
-00003500	Frigimon
-0000350C	Woodmon
-00003514	Ninjamon
-00003520	Clockmon
-0000352C	Tankmon
-00003534	Deputymon
-00003540	Devidramon
-0000354C	Dokugumon
-00003558	Veedramon
-00003564	Musyamon
-00003570	Firamon
-00003578	Lekismon
-00003584	Strikedramon
-00003594	Buraimon
-000035A0	Volcamon
-000035AC	MetalGreymon
-000035BC	Monzaemon
-000035C8	SkullGreymon
-000035D8	MetalMamemon
-000035E8	Andromon
-000035F4	Megadramon
-00003600	Piximon
-00003608	Digitamamon
-00003614	Okuwamon
-00003620	Angewomon
-0000362C	Scorpiomon
-00003638	MegaSeadramon
-00003648	Dragomon
-00003654	WereGarurumonB
-00003664	WereGarurumon
-00003674	Myotismon
-00003680	LadyDevimon
-0000368C	Garudamon
-00003698	Blossomon
-000036A4	Lillymon
-000036B0	MKabuterimonR
-000036C0	Cyberdramon
-000036CC	MagnaAngemon
-000036DC	Paildramon
-000036E8	DinoBeemon
-000036F4	Antylamon
-00003700	Arukenimon
-0000370C	Mummymon
-00003718	WarGrowlmon
-00003724	Rapidmon
-00003730	Taomon
-00003738	Parrotmon
-00003744	Infermon
-00003750	Pandamon
-0000375C	Karatenmon
-00003768	Dorugreymon
-00003774	Kimeramon
-00003780	Silphymon
-0000378C	SuperStarmon
-0000379C	Zudomon
-000037A4	Mamemon
-000037AC	Gigadramon
-000037B8	RizeGreymon
-000037C4	MachGaogamon
-000037D4	Tyilinmon
-000037E0	Lilamon
-000037E8	Shadramon
-000037F4	Matadormon
-00003800	Cherrymon
-0000380C	Lucemon FM
-00003818	MameTyranomon
-00003828	Vademon
-00003830	METyranomon
-0000383C	ExTyranomon
-00003848	Phantomon
-00003854	AeroVeedramon
-00003864	GrapLeomon
-00003870	Knightmon
-0000387C	Brachiomon
-00003888	Lynxmon
-00003890	Shawjamon
-0000389C	Yatagaramon
-000038A8	Flaremon
-000038B4	Crescemon
-000038C0	Magnamon
-000038CC	Prairiemon
-000038D8	Shurimon
-000038E4	Kenkimon
-000038F0	Argomon UT
-000038FC	Shakkoumon
-00003908	WaruSeadramon
-00003918	SkBaluchimon
-00003928	Grademon
-00003934	MTyrannomon
-00003940	Wisemon
-00003948	Mermaidmon
-00003954	Butenmon
-00003960	HKabuterimon
-00003970	SaberLeomon
-0000397C	MarinAngemon
-0000398C	GigaSeadramon
-0000399C	Piedmon
-000039A4	Demon
-000039AC	Phoenixmon
-000039B8	Puppetmon
-000039C4	Rosemon
-000039CC	WarGreymon
-000039D8	MetalGarurumon
-000039E8	Machinedramon
-000039F8	VNMyotismon
-00003A04	IPDramonDM
-00003A10	Ghoulmon
-00003A1C	Seraphimon
-00003A28	HiAndromon
-00003A34	Devitamamon
-00003A40	Cherubimon(G)
-00003A50	Cherubimon(E)
-00003A60	Gallantmon
-00003A6C	MegaGargomon
-00003A7C	Sakuyamon
-00003A88	Diaboromon
-00003A94	Neptunemon
-00003AA0	Pukumon
-00003AA8	Plesiomon
-00003AB4	Boltmon
-00003ABC	PrinceMamemon
-00003ACC	Ophanimon
-00003AD8	Zanbamon
-00003AE4	Jijimon
-00003AEC	Babamon
-00003AF4	Anubismon
-00003B00	Parasimon
-00003B0C	SlashAngemon
-00003B1C	Eaglemon
-00003B28	Dorugoramon
-00003B34	Beelzemon
-00003B40	BanchoLeomon
-00003B50	Darkdramon
-00003B5C	Ebemon
-00003B64	Goldramon
-00003B70	MESeadramon
-00003B7C	Valkyrimon
-00003B88	Justimon
-00003B94	Vikemon
-00003B9C	BWarGreymon
-00003BA8	GKuwagamon
-00003BB4	Pharaohmon
-00003BC0	Alphamon
-00003BCC	Magnadramon
-00003BD8	Millenniumon
-00003BE8	Megidramon
-00003BF4	Kentaurosmon
-00003C04	SNGreymon
-00003C10	MRGaogamon
-00003C1C	JumboGamemon
-00003C2C	Ravemon
-00003C34	Chronomon HM
-00003C44	Lilithmon
-00003C50	Apollomon
-00003C5C	Dianamon
-00003C68	Lotosmon
-00003C74	DSGreymon
-00003C80	DMGaogamon
-00003C8C	ArgomonM
-00003C98	Minervamon
-00003CA4	Leopardmon
-00003CB0	Spinomon
-00003CBC	Merukimon
-00003CC8	Gaiomon
-00003CD0	GranDracmon
-00003CDC	AIrismon
-00003CE8	AGarurumon
-00003CF4	AMTheriumon
-00003D00	AGreymon
-00003D0C	AMermaidmon
-00003D18	AWisemon
-00003D24	ASphinxmon
-00003D30	ATroiamon
-00003D3C	ABeatmon
-00003D48	AVolcamon
-00003D54	UFVeedramon
-00003D60	Craniamon
-00003D6C	Barbamon
-00003D78	TGVespamon
-00003D84	Dynasmon
-00003D90	Crusadermon
-00003D9C	Examon
-00003DA4	Omnimon
-00003DAC	IPDramon FM
-00003DB8	IPDramon PM
-00003DC4	Gallantmon CM
-00003DD4	Armagemon
-00003DE0	MMyotismon
-00003DEC	Apocalymon
-00003DF8	ZdMilleniummon
-00003E08	CGallantmon
-00003E14	Susanoomon
-00003E20	MMillenniummon
-00003E30	Varodurumon
-00003E3C	SGreymon BM
-00003E48	SGreymon RM
-00003E54	MGaogamon BM
-00003E64	Ravemon BM
-00003E70	Beelzemon BM
-00003E80	Rosemon BM
-00003E8C	Chaosmon
-00003E98	Azulongmon
-00003EA4	Baihumon
-00003EB0	Zhuqiaomon
-00003EBC	Ebonwumon
-00003EC8	Aegisdramon
-00003ED4	Giga Devast
-00003EE0	Tera Devast
-00003F1C	GiantNumemon
-00003F2C	Shift Eraser
-00003F3C	Protagonist
-00003F48	Shuu
-00003F50	Kizuna
-00003F58	Hiroyuki
-00003F64	Asuka
-00003F6C	Yui
-00003F70	Takuto
-00003F78	Uno
-00003F7C	Dos
-00003F80	Tres
-00003F88	Kernel
-00003F90	Eraser
-00003F98	Shift Eraser
-00003FA8	Jegal
-00003FB0	Fular
-00003FB8	Entendel
-00003FC4	Arakel
-00003FCC	Lumor
-00003FD4	Facil
-00003FDC	Creal
-00003FE4	Ideal
-00003FEC	Bibir
-00003FF4	Arvil
-00003FFC	Yukata Father
-0000400C	Yukata Mother
-0000401C	Yukata Daughter
-0000402C	Yukata Son
-00004038	Casual Boy
-00004044	Casual Girl
-00004050	Geremon
-00004058	Sukamon
-00004060	Mushroomon
-0000406C	Vegiemon
-00004078	Original G Tamer
-0000408C	Original S Tamer
-000040A0	Original B Tamer
-000040B4	Original G Tamer
-000040C8	Original S Tamer
-000040DC	Original B Tamer
-000040F0	GiantNumemon
-00004100	BigSisNumemon
-00004110	LazyNumemon
-0000411C	GuardNumemon
-0000412C	RelaxedNumemon
-0000413C	LostNumemon
-00004148	AngryNumemon
-00004158	BigBroNumemon
-00004168	BoredNumemon
-00004178	StubbornNumemon
-00004188	Mumbling Tamer
-00004198	Nagging Tamer
-000041A8	Whispering Tamer
-000041BC	Sneaky Tamer
-000041CC	Nervous Tamer
-000041DC	Numemon Tamer
-000041EC	Carefree Tamer
-000041FC	Airhead Tamer
-0000420C	Easy-going Tamer
-00004220	Weary Tamer
-0000422C	Dim-witted Tamer
-00004240	Aloof Tamer
-0000424C	Irritated Tamer
-0000425C	Unsociable Tamer
-00004270	Guard Tamer
-0000427C	Guard Tamer
-00004288	Referee
-00004290	Guide
-00004298	Guide
-000042A0	Numemon 1
-000042AC	Numemon 2
-000042B8	Numemon 3
-000042C4	TrickNumemon
-000042D4	TenaciousNumemon
-000042E8	PersistentNumemon
-000042FC	CraftyNumemon
-0000430C	Julia
-00004314	Glare
-0000431C	Guard Tamer
-00004328	Dummy Name
-00004348	Red DigiEgg
-00004354	Brown DigiEgg
-00004364	Pink DigiEgg
-00004374	Purple DigiEgg
-00004384	Blue DigiEgg
-00004394	Grey DigiEgg
-000043A4	SkyBlue DigiEgg
-000043B4	Yellow DigiEgg
-000043C4	Green DigiEgg
-000043D4	FeverSpots Egg
-000043E4	Fang Spots Egg
-000043F4	Holy Spots Egg
-00004404	Evil Spots Egg
-00004414	Sea Spots Egg
-00004424	Mecha Spots Egg
-00004434	Cloud Spots Egg
-00004444	Bug Spots Egg
-00004454	Forest Spots Egg
-00004468	Dragon DigiEgg
-00004478	Beast DigiEgg
-00004488	Holy DigiEgg
-00004498	Dark DigiEgg
-000044A8	Water DigiEgg
-000044B8	Machine DigiEgg
-000044C8	Bird DigiEgg
-000044D8	Bug DigiEgg
-000044E4	Grass DigiEgg
-000044F4	Dragon's Egg
-00004504	Nature Egg
-00004510	Buster Egg
-0000451C	Nightmare Egg
-0000452C	Deep Egg
-00004538	Metal Egg
-00004544	Wind Egg
-00004550	Bug Egg
-00004558	Jungle Egg
-00004564	High-Dragon Egg
-00004574	Royal Egg
-00004580	Paladin Egg
-0000458C	Kaiser Egg
-00004598	Protector Egg
-000045A8	Sun-Moon Egg
-000045B8	Prayer DigiEgg
-000045C8	Spirit DigiEgg
-000045D8	Demon Egg
-000045E4	Chaos Egg
-000045F0	Mummymon Egg
-00004600	Aqua Egg
-0000460C	Steel DigiEgg
-0000461C	Space-Time Egg
-0000462C	Rainbow Egg
-00004638	Chrono Egg
-00004644	Beetle Egg
-00004650	Beauty Egg
-0000465C	Chicchimon
-00004668	Koromon
-00004670	Tsunomon
-0000467C	Poyomon
-00004684	Tokomon
-0000468C	Tanemon
-00004694	Pagumon
-0000469C	Kapurimon
-000046A8	Kuramon
-000046B0	Puttimon
-000046BC	Chibomon
-000046C8	Dorimon
-000046D0	Calumon
-000046D8	Gigimon
-000046E0	Gummymon
-000046EC	Tsumemon
-000046F8	Minomon
-00004700	Wanyamon
-0000470C	Budmon
-00004714	Botamon
-0000471C	Sunmon
-00004724	Moonmon
-0000472C	Monodramon
-00004738	Agumon
-00004740	Veemon
-00004748	Guilmon
-00004750	Dorumon
-00004758	Betamon
-00004760	Gabumon
-00004768	Patamon
-00004770	Biyomon
-00004778	Palmon
-00004780	Tentomon
-0000478C	Gotsumon
-00004798	Gomamon
-000047A0	DemiDevimon
-000047AC	ToyAgumon
-000047B8	Hagurumon
-000047C4	Salamon
-000047CC	Wormmon
-000047D4	Hawkmon
-000047DC	Armadillomon
-000047EC	Terriermon
-000047F8	Lopmon
-00004800	Renamon
-00004808	Impmon
-00004810	Kuramon
-00004818	Falcomon
-00004824	Goburimon
-00004830	Shakomon
-0000483C	BlackAgumon
-00004848	Floramon
-00004854	Lalamon
-0000485C	Gaomon
-00004864	DotFalcomon
-00004870	Kudamon
-00004878	Kamemon
-00004880	Dracumon
-0000488C	DotAgumon
-00004898	Kokuwamon
-000048A4	Coronamon
-000048B0	Lunamon
-000048B8	Hyokomon
-000048C4	Greymon
-000048CC	Tyranomon
-000048D8	Devimon
-000048E0	Airdramon
-000048EC	Seadramon
-000048F8	Numemon
-00004900	Kabuterimon
-0000490C	Garurumon
-00004918	Angemon
-00004920	Ogremon
-00004928	Bakemon
-00004930	Kokatorimon
-0000493C	Leomon
-00004944	Kuwagamon
-00004950	Gatomon
-00004958	Wizardmon
-00004964	Togemon
-0000496C	Guardromon
-00004978	ExVeemon
-00004984	Stingmon
-00004990	Birdramon
-0000499C	Ankylomon
-000049A8	Gargomon
-000049B4	Growlmon
-000049C0	Kyuubimon
-000049CC	Chrysalimon
-000049D8	Aquilamon
-000049E4	Hookmon
-000049EC	Dorugamon
-000049F8	Raptordramon
-00004A08	Starmon
-00004A10	BomberNanimon
-00004A20	DarkTyrannomon
-00004A30	Ikkakumon
-00004A3C	GeoGreymon
-00004A48	Gaogamon
-00004A54	Reppamon
-00004A60	Sunflowmon
-00004A6C	Gawappamon
-00004A78	Sangloupmon
-00004A84	Peckmon
-00004A8C	Wendigomon
-00004A98	Ebidramon
-00004AA4	Octomon
-00004AAC	Coelamon
-00004AB8	Frigimon
-00004AC4	Woodmon
-00004ACC	Ninjamon
-00004AD8	Clockmon
-00004AE4	Tankmon
-00004AEC	Deputymon
-00004AF8	Devidramon
-00004B04	Dokugumon
-00004B10	Veedramon
-00004B1C	Musyamon
-00004B28	Firamon
-00004B30	Lekismon
-00004B3C	Strikedramon
-00004B4C	Buraimon
-00004B58	Volcamon
-00004B64	MetalGreymon
-00004B74	Monzaemon
-00004B80	SkullGreymon
-00004B90	MetalMamemon
-00004BA0	Andromon
-00004BAC	Megadramon
-00004BB8	Piximon
-00004BC0	Digitamamon
-00004BCC	Okuwamon
-00004BD8	Angewomon
-00004BE4	Scorpiomon
-00004BF0	MegaSeadramon
-00004C00	Dragomon
-00004C0C	WereGarurumon (Black)
-00004C24	WereGarurumon
-00004C34	Myotismon
-00004C40	LadyDevimon
-00004C4C	Garudamon
-00004C58	Blossomon
-00004C64	Lillymon
-00004C70	MegaKabuterimon (Red)
-00004C88	Cyberdramon
-00004C94	MagnaAngemon
-00004CA4	Paildramon
-00004CB0	DinoBeemon
-00004CBC	Antylamon
-00004CC8	Arukenimon
-00004CD4	Mummymon
-00004CE0	WarGrowlmon
-00004CEC	Rapidmon
-00004CF8	Taomon
-00004D00	Parrotmon
-00004D0C	Infermon
-00004D18	Pandamon
-00004D24	Karatenmon
-00004D30	Dorugreymon
-00004D3C	Kimeramon
-00004D48	Silphymon
-00004D54	SuperStarmon
-00004D64	Zudomon
-00004D6C	Mamemon
-00004D74	Gigadramon
-00004D80	RizeGreymon
-00004D8C	MachGaogamon
-00004D9C	Tyilinmon
-00004DA8	Lilamon
-00004DB0	Shadramon
-00004DBC	Matadormon
-00004DC8	Cherrymon
-00004DD4	Lucemon FM
-00004DE0	MameTyrannomon
-00004DF0	Vademon
-00004DF8	MetalTyrannomon
-00004E08	ExTyrannomon
-00004E18	Phantomon
-00004E24	AeroVeedramon
-00004E34	GrapLeomon
-00004E40	Knightmon
-00004E4C	Brachiomon
-00004E58	Lynxmon
-00004E60	Shawjamon
-00004E6C	Yatagaramon
-00004E78	Flaremon
-00004E84	Crescemon
-00004E90	Magnamon
-00004E9C	Prairiemon
-00004EA8	Shurimon
-00004EB4	Kenkimon
-00004EC0	Argomon Ultimate
-00004ED4	Shakkoumon
-00004EE0	WaruSeadramon
-00004EF0	SkullBaluchimon
-00004F00	Grademon
-00004F0C	MasterTyrannomon
-00004F20	Wisemon
-00004F28	Mermaidmon
-00004F34	Butenmon
-00004F40	HerculesKabuterimon
-00004F54	SaberLeomon
-00004F60	MarineAngemon
-00004F70	GigaSeadramon
-00004F80	Piedmon
-00004F88	Demon
-00004F90	Phoenixmon
-00004F9C	Puppetmon
-00004FA8	Rosemon
-00004FB0	WarGreymon
-00004FBC	MetalGarurumon
-00004FCC	Machinedramon
-00004FDC	VenomMyotismon
-00004FEC	Imperialdramon Dragon Mode
-00005008	Ghoulmon
-00005014	Seraphimon
-00005020	HiAndromon
-0000502C	Devitamamon
-00005038	Cherubimon (Good)
-0000504C	Cherubimon (Evil)
-00005060	Gallantmon
-0000506C	SaintGargomon
-0000507C	Sakuyamon
-00005088	Diaboromon
-00005094	Neptunemon
-000050A0	Pukumon
-000050A8	Plesiomon
-000050B4	Boltmon
-000050BC	PrinceMamemon
-000050CC	Ophanimon
-000050D8	Zanbamon
-000050E4	Jijimon
-000050EC	Babamon
-000050F4	Anubismon
-00005100	Parasimon
-0000510C	SlashAngemon
-0000511C	Eaglemon
-00005128	Dorugoramon
-00005134	Beelzemon
-00005140	BanchoLeomon
-00005150	Darkdramon
-0000515C	Ebemon
-00005164	Goldramon
-00005170	MetalSeadramon
-00005180	Valkyrimon
-0000518C	Justimon
-00005198	Vikemon
-000051A0	BlackWarGreymon
-000051B0	GranKuwagamon
-000051C0	Pharaohmon
-000051CC	Alphamon
-000051D8	Magnadramon
-000051E4	Millenniumon
-000051F4	Megidramon
-00005200	Kentaurosmon
-00005210	ShineGreymon
-00005220	MirageGaogamon
-00005230	JumboGamemon
-00005240	Ravemon
-00005248	Chronomon HM
-00005258	Lilithmon
-00005264	Apollomon
-00005270	Dianamon
-0000527C	Lotosmon
-00005288	DotShineGreymon
-00005298	DotMirageGaogamon
-000052AC	Argomon Mega
-000052BC	Minervamon
-000052C8	Leopardmon
-000052D4	Spinomon
-000052E0	Merukimon
-000052EC	Gaiomon
-000052F4	GranDracmon
-00005300	AncientIrismon
-00005310	AncientGarurumon
-00005324	AncientMegatheriumon
-0000533C	AncientGreymon
-0000534C	AncientMermaidmon
-00005360	AncientWisemon
-00005370	AncientSphinxmon
-00005384	AncientTroiamon
-00005394	AncientBeatmon
-000053A4	AncientVolcamon
-000053B4	UlforceVeedramon
-000053C8	Craniamon
-000053D4	Barbamon
-000053E0	TigerVespamon
-000053F0	Dynasmon
-000053FC	Crusadermon
-00005408	Examon
-00005410	Omnimon
-00005418	Imperialdramon
-00005428	Imperialdramon Paladin Mode
-00005444	Gallantmon CM
-00005454	Armageddemon
-00005464	MaloMyotismon
-00005474	Apocalymon
-00005480	ZeedMillenniumon
-00005494	ChaosGallantmon
-000054A4	Susanoomon
-000054B0	MoonMillenniumon
-000054C4	Varodurumon
-000054D0	ShineGreymon BM
-000054E0	ShineGreymon Ruin Mode
-000054F8	MirageGaogamon BM
-0000550C	Ravemon BM
-00005518	Beelzemon Blast Mode
-00005530	Rosemon BM
-0000553C	Chaosmon
-00005548	Azulongmon
-00005554	Baihumon
-00005560	Zhuqiaomon
-0000556C	Ebonwumon
-00005578	Aegisdramon
-00005584	Giga Devast
-00005590	Tera Devast
-000055CC	GiantNumemon
-000055DC	Shift Eraser
-000055EC	Poison Prevention
-00005600	Poison Guard
-00005610	Poison Barrier
-00005620	Confusion Prevention
-00005638	Confusion Guard
-00005648	Confusion Barrier
-0000565C	Death Prevention
-00005670	Death Guard
-0000567C	Death Barrier
-0000568C	Paralysis Prevention
-000056A4	Paralysis Guard
-000056B4	Paralysis Barrier
-000056C8	Sleep Prevention
-000056DC	Sleep Guard
-000056E8	Sleep Barrier
-000056F8	Health 100%
-00005704	Health 200%
-00005710	Sniper
-00005718	Adept Sniper
-00005728	Mind's Eye
-00005734	Evasion 
-00005740	Rapid Evasion
-00005750	Evasive Dance
-00005760	Critical
-0000576C	High Critical
-0000577C	Assassin's Arm
-0000578C	Runner
-00005794	Sprinter
-000057A0	Escape Artist
-000057B0	Money Lover
-000057BC	Rich
-000057C4	Millionaire
-000057D0	Lucky
-000057D8	Very Lucky
-000057E4	Seven Lucky Gods
-000057F8	Item Lover
-00005804	Item Hunter
-00005810	Item Master
-0000581C	Skillful Economizer
-00005830	Master Economizer
-00005844	Skill User
-00005850	Skill Master
-00005860	Stun Barrier
-00005870	Digi-Entelechy
-00005880	None
-00005888	Healing Hand
-00005898	Healing Surge
-000058A8	Magnifying Glass
-000058BC	Digimon Professor
-000058D0	Curiosity
-000058DC	Challenger
-000058E8	Status Barrier
-000058F8	Attack +1
-00005904	Attack +2
-00005910	Attack +3
-0000591C	Attack +4
-00005928	Attack +5
-00005934	Attack +6
-00005940	Defence +1
-0000594C	Defence +2
-00005958	Defence +3
-00005964	Defence +4
-00005970	Defence +5
-0000597C	Defence +6
-00005988	Speed +1
-00005994	Speed +2
-000059A0	Speed +3
-000059AC	Speed +4
-000059B8	Speed +5
-000059C4	Speed +6
-000059D0	Attack +7
-000059DC	None
-000059E4	Charge
-000059EC	Frothy Spit
-000059F8	Ice Blast
-00005A04	Big Ice Blast
-00005A14	Crazy Ice Blast
-00005A24	Little Blizzard
-00005A34	Blizzard
-00005A40	Great Blizzard
-00005A50	Tear Bubble
-00005A5C	Frothier Spit
-00005A6C	Rainbow Spit
-00005A7C	Hydro Water
-00005A88	Megaton Hydro
-00005A98	Gigaton Hydro
-00005AA8	Double Wave
-00005AB4	Triple Wave
-00005AC0	Ocean Wave
-00005ACC	Gashing Breeze
-00005ADC	Multi-Gashing Breeze
-00005AF4	Sonic Voice
-00005B00	High Sonic Voice
-00005B14	Petite Tornado
-00005B24	Big Tornado
-00005B30	Hyper Tornado
-00005B40	Air Cutter
-00005B4C	Crescent Cutter
-00005B5C	Double Crescent
-00005B6C	Wind Claw
-00005B78	Spiral Claw
-00005B84	Air Gun
-00005B8C	Top Gun
-00005B94	Static Force Bomb
-00005BA8	Petite Breath
-00005BB8	Giga Breath
-00005BC4	Burst Breath
-00005BD4	Mega Napalm
-00005BE0	Volcano Napalm
-00005BF0	GeoMagma Napalm
-00005C00	Dramon Claw
-00005C0C	Master Dramon Claw
-00005C20	Great Dramon Claw
-00005C34	Meteor Fall
-00005C40	Mega Meteor Fall
-00005C54	Tiny Bomb
-00005C60	Normal Bomb
-00005C6C	Gatling Bomb
-00005C7C	Normal Missile
-00005C8C	Twin Missile
-00005C9C	Giga Missile
-00005CAC	Holy Slash
-00005CB8	Shine Slash
-00005CC4	Royal Slash
-00005CD0	Holy Bolt
-00005CDC	Holy Cannon
-00005CE8	Shine Laser
-00005CF4	Royal Canon
-00005D00	Tiny Holy Flame
-00005D10	Starlight
-00005D1C	Starlight EX
-00005D2C	Grand Cross
-00005D38	Celestial Cross
-00005D48	Shine Cross
-00005D54	Holy Hand
-00005D60	Celestial Hand
-00005D70	Shine Hand
-00005D7C	Dark Thunder
-00005D8C	Gravity Ball
-00005D9C	Double Edge
-00005DA8	Solar Hammer
-00005DB8	Soulful Kick
-00005DC8	Justice Kick
-00005DD8	Rainbow Aura
-00005DE8	Energy Bolt
-00005DF4	Blaze Power
-00005E00	Ulti-Guard
-00005E0C	Chrono Force
-00005E1C	Rainbow Force
-00005E2C	Omega Rainbow Force
-00005E40	Petite Metal
-00005E50	Crimson Whip
-00005E60	Rising Ray
-00005E6C	Chaos Eye
-00005E78	Metal Star
-00005E84	Deadly Sickle
-00005E94	Thunder
-00005E9C	Air Thunder
-00005EA8	Glory Thunder
-00005EB8	Petite Blaster
-00005EC8	Double Blaster
-00005ED8	Power Blaster
-00005EE8	Electro Blaster
-00005EF8	Thunder Claw
-00005F08	Wild Thunder Claw
-00005F1C	Charm Whip
-00005F28	Drain Whip
-00005F34	Electro Whip
-00005F44	Gigavolt Shot
-00005F54	Blue Prominence
-00005F64	Burning Ray
-00005F70	Small Cutter
-00005F80	Cross Cutter
-00005F90	Power Cutter
-00005FA0	Tera Fang
-00005FAC	Forlorn Fang
-00005FBC	Razor Claw
-00005FC8	Sharp Claw
-00005FD4	Cyclone Claw
-00005FE4	Royal Claw
-00005FF0	Pummel Whack
-00006000	Fist of the Beast King
-00006018	Shockwave
-00006024	Gatling Punch
-00006034	Winning Punch
-00006044	Crusher Punch
-00006054	Light Tackle
-00006064	Medium Tackle
-00006074	Heavy Tackle
-00006084	Black Blast
-00006090	Death Blast
-0000609C	Chaos Blast
-000060A8	Demon Blast
-000060B4	Dark Crusher
-000060C4	Hell Crusher
-000060D4	01 Crusher
-000060E0	Death Cannon
-000060F0	Destroy Cannon
-00006100	Shadow Claw
-0000610C	Dark Nail
-00006118	Demon Nail
-00006124	Cursed Slash
-00006134	Chaos Slash
-00006140	Death Slash
-0000614C	Nume-Sludge
-00006158	Poop Barrage
-00006168	Light Mandala
-00006178	Pyramid Power
-00006188	Nightmare
-00006194	Magician of Darkness
-000061AC	Light Spit
-000061B8	Dark Spit
-000061C4	Petite Dark
-000061D0	Petite Water
-000061E0	Power Shine
-000061EC	Power Dark
-000061F8	Power Flame
-00006204	Power Water
-00006210	Rainbow Flare
-00006220	Omega Rainbow Flare
-00006234	Thunder Needle
-00006244	Blue Flame
-00006250	Comet Hammer
-00006260	Shock Gatling
-00006270	Assassin Star
-00006280	Blue Lightning
-00006290	Gain Attack
-0000629C	Mega Gain Attack
-000062B0	Giga Gain Attack
-000062C4	Rain of Pollen
-000062D4	Gain Guard
-000062E0	Mega Gain Guard
-000062F0	Giga Gain Guard
-00006300	Nano Break
-0000630C	Gain Speed
-00006318	Mega Gain Speed
-00006328	Giga Gain Speed
-00006338	Dark Whisper
-00006348	Enlightenment
-00006358	Boost On
-00006364	Freeze Bolt
-00006370	Shock Net
-0000637C	Sonic Counter
-0000638C	Dark Counter
-0000639C	Burst Counter
-000063AC	Flash Ray
-000063B8	Forbidden Temptation
-000063D0	Poison Rain
-000063DC	Poison Powder
-000063EC	Petra Fire
-000063F8	Pollen Spray
-00006408	Stun Bubble
-00006414	Lullaby
-0000641C	Healing Spring
-0000642C	Saint Heal
-00006438	Final Heal
-00006444	Medical System
-00006454	Gaia Healing
-00006464	Mental Cure
-00006470	Mental Essence
-00006480	Power of Love
-00006490	Water of Life
-000064A0	Savior from Darkness
-000064B8	Electric Shock
-000064C8	Healing Air
-000064D4	Shining Heal
-000064E4	Purification
-000064F4	Nanomech Heal
-00006504	Double Stars
-00006514	Cross Blade
-00006520	Master Fire
-0000652C	Eternal Nirvana
-0000653C	Sonic Ears
-00006548	Magna Explosion
-00006558	Northern Cross Bomber
-00006570	Rainbow Symphony
-00006584	Howling Buster
-00006594	Sharp Claymore
-000065A4	Flash Buster
-000065B4	Freezing Blizzard
-000065C8	Omega Corona
-000065D8	Crazy Crane
-000065E4	Time Unlimited
-000065F4	Trump Sword
-00006600	Death Arrow
-0000660C	Great Maelstrom
-0000661C	Terra Destroyer
-0000662C	Ammit
-00006634	Evil Inferno
-00006644	Black Death Cloud
-00006658	Laplace's Demon
-00006668	Mega Crusher
-00006678	Giga Stick Lance
-0000668C	Double Impact
-0000669C	Time Destroyer
-000066AC	Screaming Darkness
-000066C0	Holy Flare
-000066CC	Hang on Death
-000066DC	Shield of the Just
-000066F0	Transcendant Sword
-00006704	Necro Eclipse
-00006714	Spirit Strike
-00006724	Invincible Soul
-00006734	Empress Haze
-00006744	Terra Force
-00006750	Giga Cannon
-0000675C	Fire Tornado
-0000676C	Atomic Ray
-00006778	Aurora Undulation
-0000678C	Purple Rain
-00006798	Strike Fang
-000067A4	Omni Sword
-000067B0	Trinity Arm
-000067BC	Puppet Pummel
-000067CC	Venom Infusion
-000067DC	Giga Crusher
-000067EC	Crimson Flame
-000067FC	Megid Flame
-00006808	C Phoenix
-00006814	Gold Flame
-00006820	Gatling Attack
-00006830	Surprise Cannon
-00006840	Needle Squall
-00006850	Tera Blaster
-00006860	Dimension Scissors
-00006874	Supernova
-00006880	Giga Scissor Claw
-00006894	The Ray of Victory
-000068A8	Golden Ripper
-000068B8	Giga Sea Destroyer
-000068CC	Hunting Knife
-000068DC	Howling Crusher
-000068EC	Homahawk Slash
-000068FC	King Lion
-00006908	Mjollnir Hammer
-00006918	Rose Spear
-00006924	Electric Bind
-00006934	Lightning Spear
-00006944	Dark Lightning
-00006954	Inferno Frost
-00006964	Energy Blast
-00006974	Metal Wolf Claw
-00006984	Web Wrecker
-00006990	Feral Sword
-0000699C	Vortex Infiltrate
-000069B0	Kahuna Waves
-000069C0	Victory Sword
-000069D0	Mummy Mayhem
-000069E0	Sharp Ringer
-000069F0	Mystic Pulse
-00006A00	Spider Shooter
-00006A10	Grisly Wing
-00006A1C	Necrophobia
-00006A28	Darkness Wave
-00006A38	Pandemonium Lost
-00006A4C	Thousand Spell
-00006A5C	Lila Shower
-00006A68	Rapid Fire
-00006A74	Mach Stinger V
-00006A84	Lightning Blade
-00006A94	Smiley Bomb
-00006AA0	Metal Smirk
-00006AAC	Breath of Wyvern
-00006AC0	Fist of Athena
-00006AD0	Pendragon's Glory
-00006AE4	Pit Bomb
-00006AF0	Darkside Attack
-00006B00	Aurora Force
-00006B10	Giga Blaster
-00006B20	Vajra
-00006B28	Trident Revolver
-00006B3C	Genocide Attack
-00006B4C	Crimson Blaze
-00006B5C	Flower Cannon
-00006B6C	Infinity
-00006B78	Halley's Squall
-00006B88	Assault of Arrows
-00006B9C	Spiral Flower
-00006BAC	Tera Hydro Breath
-00006BC0	Spider Thread
-00006BD0	Hell Masquerade
-00006BE0	Shadow Scythe
-00006BF0	Desolation Claw
-00006C00	The King of Fist
-00006C14	Metal Meteor
-00006C24	Tackle Time
-00006C30	Shine Breaker
-00006C40	Horn Buster
-00006C4C	Forbidden Trident
-00006C60	Wolf Claw
-00006C6C	Crescent Kick
-00006C7C	'met Lariat
-00006C98	Atomic Blaster
-00006CA8	Double Scissor Claw
-00006CBC	Bunny Blades
-00006CCC	Wind Cutter Sword
-00006CE0	Giga Blaster
-00006CF0	Berserk Sword
-00006D00	Absolute Zero
-00006D10	Great Snowplow
-00006D20	Gaia Tornado
-00006D30	Crystal Billow
-00006D40	Thunder Fist
-00006D50	Vulcan's Hammer
-00006D60	Lightning Javelin
-00006D74	Elder Sign
-00006D80	Brachio Bubble
-00006D90	Tail Blade
-00006D9C	Dark Blast
-00006DA8	Static Force
-00006DB8	Wing Blade
-00006DC4	Gaoga Tornade
-00006DD4	V-Wing Blade
-00006DE4	Epeius Gimmick
-00006DF4	Feather Flare
-00006E04	Animal Nail
-00006E10	Soul Digitization
-00006E24	Sefirot Crystals
-00006E38	Celestial Blade
-00006E48	Hydro Tornado
-00006E58	Divine Sword
-00006E68	Calamity Thunder
-00006E7C	Lava-lanche
-00006E88	Glorious Burst
-00006E98	Gale Claw
-00006EA4	Jumbo Crater
-00006EB4	Spiral Raven Claw
-00006EC8	Halving Cleaver
-00006ED8	Swallow Duet Reverse
-00006EF0	Dance of the Sun
-00006F04	Skull Destroy
-00006F14	Heat Viper
-00006F20	Paradise Lost Punch
-00006F34	Destiny Destroyer
-00006F48	Phantom Pain
-00006F58	Corona Destroyer
-00006F6C	Supreme Courage
-00006F7C	Lightning Whip
-00006F8C	Iron-armored Claws
-00006FA0	Mental Illusion
-00006FB0	Unidentified Flying Kiss
-00006FCC	Hyper Flashing
-00006FDC	Purgatory Claws
-00006FEC	Pretty Attack
-00006FFC	Desperado Blaster
-00007010	Gate of Destiny
-00007020	Lovely Attack
-00007030	Celestial Arrow
-00007040	Strike of the Seven Stars
-0000705C	Darkness Zone
-0000706C	Death Crystal
-0000707C	Crusher Bone
-0000708C	Sorrow Blue
-00007098	Corona Blaze Sword
-000070AC	Torrid Weiss
-000070BC	Meteor Shackle
-000070CC	Crimson Formation
-000070E0	Seven's Fantasia
-000070F4	Crimson Beast King Wave
-0000710C	Sunball Blast
-0000711C	Lunatic Dance
-0000712C	Crescent Harken
-0000713C	Charite
-00007144	Imprisonment
-00007168	Strike Roll
-00007174	Extinction Wave
-00007184	Justice Beam
-00007194	Ban-Tyo Blade
-000071A4	Calumon's Prayer
-000071B8	Lightning Paw
-000071C8	Diamond Storm
-000071D8	Aerial Attack
-000071E8	Meteor Shower
-000071F8	Dragon Wheel
-00007208	Lion Claw
-00007214	Hand of Fate
-00007224	Flame Dive
-00007230	Pepper Breath
-00007240	Vee Headbutt
-00007250	Fireball
-0000725C	Blaze Blast
-00007268	Dragon Slash
-00007278	Fatal Tornado
-00007288	Vee Laser
-00007294	V-Nova Blast
-000072A4	Nova Blast
-000072B0	Ice Winder
-000072BC	Twin Scissors
-000072CC	Sub-Zero Ice Punch
-000072E0	Double Dragon Wave
-000072F4	Spurting Ink
-00007304	DJ Shooter
-00007310	Harpoon Torpedo
-00007320	Sticker Blade
-00007330	Variable Darts
-00007340	Flower Bomb
-0000734C	Goblin Strike
-0000735C	Tiny Twister
-0000736C	Strong Maul
-00007378	Howling Destroyer
-0000738C	Ambush Crunch
-0000739C	Spiral Blow
-000073A8	Mega Burst
-000073B4	Fighting Spirit
-000073C4	Gargo Pellets
-000073D4	Megaton Press
-000073E4	Sub-Zero Ice Fang
-000073F8	Beast Sword
-00007404	Glare Eye
-00007410	Nail Scratch
-00007420	Bug Blaster
-0000742C	Night Of Fire
-0000743C	Evil Charm
-00007448	Demi Darts
-00007454	Touch of Evil
-00007464	Electro Squall
-00007474	Data Crusher
-00007484	Shogun Sword
-00007494	Fire Breath
-000074A0	Moon Night Kick
-000074B0	Super Shocker
-000074C0	Poison Ivy
-000074CC	Ice Archery
-000074D8	Ninja Jujitsu
-000074E8	Spiking Strike
-000074F8	Poison Sting
-00007508	Branch Bash
-00007514	Sunshine Beam
-00007524	Needle Spray
-00007534	Mega Blaster
-00007544	Rock Fist
-00007550	Scissor Claw
-00007560	Sticky Net
-0000756C	Mighty Thunder Claw
-00007580	Crimson Claw
-00007590	Powerful Punch
-000075A0	Kunai Wing
-000075AC	Hyper Cannon
-000075BC	Justice Blaster
-000075CC	Captain Cannon
-000075DC	Chrono Breaker
-000075EC	Power Laser
-000075F8	Boom Bubble
-00007604	Lovely Impact
-00007614	Blast Rings
-00007620	Beak Buzzsaw
-00007630	Meteor Wing
-0000763C	Dark Blast
-00007648	Grave Bone
-00007654	Sonic Slash Rain
-00007668	Thousand Fists
-00007678	Cross Slicer
-00007688	Crystal Revolution
-0000769C	Eye of the Gorgon
-000076B0	Sacred Sound of Poppy Roots
-000076CC	Root-Shredding Haphazard Shooting
-000076F0	Leaf-Shaking Storm
-0000771C	Trunk-Crushing Fist
-00007730	Trunk-Peeling Blizzard
-00007748	Tri Blizzard
-00007758	Sigma Grapple
-00007768	Omega Crusher
-00007778	Nume Squall
-00007784	Poop Paradise
-000077A8	Heat Erase
-000077B4	Hypno Wave
-000077C0	Freeze Erase
-000077D0	Shock Erase
-000077DC	01 Erase
-000077E8	Royal Hazard
-000077F8	Evol Storm
-00007804	Chrono Destruction
-00007818	Scan
-00007820	HP Disk
-00007828	HP Disk
-00007830	HP Disk
-00007838	MP Disk
-00007840	MP Disk
-00007848	MP Disk
-00007850	Health Disk
-0000785C	Health Disk
-00007868	Health Disk
-00007874	Complete Recovery Disk
-0000788C	Complete Recovery Disk
-000078A4	Complete Recovery Disk
-000078BC	Petite Fire
-000078C8	Fever Spit
-000078D4	Firm Spit
-000078E0	Electric Spit
-000078F0	Bite
-000078F8	Petite Shine
-00007908	Scissor Arms Mini
-0000791C	Nume-Rain
-00007928	Free Throw Bomb
-00007938	Dark Eye
-00007944	Power Fang
-00007950	Supreme Cannon
-00007960	Hyper Prominence
-00007974	Crimson Light
-00007984	Full Scale Attack
-00007998	Crimson Mist
-000079A8	Total Annihilation
-000079BC	Time Paradox
-000079CC	Heaven's Thunder
-000079E0	Purge Shine
-000079EC	Final Shining Burst
-00007A00	Final Mirage Burst
-00007A14	Lightning Thrust
-00007A28	Fist of the Beast King Burst
-00007A48	Kiss of Breath
-00007A58	Dark Prominence
-00007A68	Sting Strike
-00007A78	Irritant Buzz
-00007A88	Hybrid Arms
-00007A94	Cold and Clammy
-00007AA4	Kachina Bombs
-00007AB4	Booster Claw
-00007AC4	Dimension Destroyer
-00007AD8	Chronos Crop
-00007AE8	Twin Fang
-00007AF4	Finishing Sniper
-00007B08	Algol's Flame
-00007B18	Terra Tornado
-00007B28	Ice Wolf Bite
-00007B38	Positron Laser
-00007B48	Lightning Joust
-00007B58	Smiley Warhead
-00007B68	Holy Sword
-00007B74	Behemoth
-00007B80	Burning Bancho Punch
-00007B98	Divine Sword Grade Alpha
-00007BB4	Icy Breath
-00007BC0	GeoGrey Sword
-00007BD0	Full Moon Blaster
-00007BE4	Megaton Hydro Laser
-00007BF8	Celestial Blade
-00007C08	Sunfire Punch
-00007C3C	Gear Stinger
-00007C4C	Spiral Slice
-00007C5C	Avalon's Gate
-00007C6C	Nightmare Syndromer
-00007C90	Scorpion Storm
-00007CA0	Crimson Lightning
-00007CB4	Flower Wreath
-00007CC4	Soul Vanisher
-00007CD4	Snake Bandage
-00007CE4	Golden Triangle
-00007CF4	Talisman of Light
-00007D08	Firecracker
-00007D14	Psychic Wave
-00007D24	Nuclear Laser
-00007D44	Wild Nail Claws
-00007D68	Magna Blaster
-00007D88	Double Stars
-00007DAC	Pandora Dialogue
-00007DC0	Dawn Light Brandish
-00007DD4	Heat Viper
-00007DE0	Venom Infusion
-00007DF0	Pending
-00007DF8	Pending\n
-00007E04	Pending\n
-00007E10	Mega Sonic Voice
-00007E24	Metal Arm
-00007E30	Death Nail
-00007E3C	Buffalo Breathe
-00007E4C	Blue Blaze
-00007E58	Planet Hammer
-00007E68	Bloody Whip
-00007E74	Gale Kick
-00007E80	Nature Heal
-00007E8C	Poison Mist
-00007E98	Nume-Sludge
-00007EA4	Nume-Rain
-00007EB0	Pending
-00007EB8	Pending
-00007EC0	Pending\n
-00007ECC	Pending\n
-00007ED8	Pending\n
-00007EE4	Pending\n
-00007EF0	Pending\n
-00007EFC	Pending\n
-00007F08	Pending\n
-00007F14	Pending\n
-00007F20	Pending\n
-00007F2C	Pending\n
-00007F38	Pending\n
-00007F44	Pending\n
-00007F50	Pending\n
-00007F5C	Pending\n
-00007F68	Pending\n
-00007F74	Pending\n
-00007F80	Pending\n
-00007F8C	Pending\n
-00007F98	Pending\n
-00007FA4	Pending\n
-00007FB0	Pending\n
-00007FBC	Pending\n
-00007FC8	Pending\n
-00007FD4	Pending\n
-00007FE0	Pending\n
-00007FEC	Pending\n
-00007FF8	Pending\n
-00008004	Pending\n
-00008010	Pending\n
-0000801C	Pending\n
-00008028	Pending\n
-00008034	Pending\n
-00008040	Pending\n
-0000804C	Pending\n
-00008058	Pending\n
-00008064	Pending\n
-00008070	Bandage
-00008084	Medicine
-000080A8	Ether
-000080BC	MP-Boost
-000080E0	Full Restore
-00008100	Confusion Heal
-00008110	Paralysis Heal
-00008120	Antidote
-0000812C	Awakening
-00008138	Panacea
-00008140	Revive
-00008148	Gate Disk
-00008154	DigiEgg Shell
-00008164	Leftover Plate
-00008174	EXP500
-0000817C	EXP2000
-00008184	EXP8000
-0000818C	Novice Dagger
-0000819C	Veteran Dagger
-000081AC	Elite Dagger
-000081BC	Master Dagger
-000081CC	Peacemaker
-000081D8	Assassin Knife
-000081E8	Ninja Sword
-000081F4	Millionaire Dagger
-00008208	Octomon Shooter
-00008218	Great Dagger
-00008228	Dragon Saber
-00008238	Beast Saber
-00008244	Machine Sword
-00008254	ExVee-Sword
-00008260	Garuru-Fang
-0000826C	Ninja Blade
-00008278	Beast Sword
-00008284	Sun Blade
-00008290	Harmony Swords
-000082A0	Gradalpha
-000082AC	Feral Sword
-000082B8	Dragon Beheader
-000082C8	Olympia
-000082D0	Blutgang
-000082DC	Trancendent Sword
-000082F0	Omnimon Blade
-00008300	Sure-Fire Sword
-00008310	Legendary Sword
-00008320	Angel's Lance
-00008330	Bee Spear
-0000833C	Finned Spear
-0000834C	Gawappa-Spear
-0000835C	Reppa-Lance
-00008368	Stinger
-00008370	Atlas Spear
-0000837C	Dinobee-Spear
-0000838C	Fairytale
-00008398	Lightning Javelin
-000083AC	Witches Broom
-000083BC	Gram
-000083C4	Eden's Lance
-000083D4	King's Bite
-000083E0	Balmung
-000083E8	Gungnir
-000083F0	Dependable Spear
-00008404	Gotsu-Hammer
-00008414	Bone Club
-00008420	Sunflower Axe
-00008430	Cactus Hammer
-00008440	Will-O-Wisp Axe
-00008450	Battle Axe
-0000845C	Taomon's Wand
-0000846C	Cherry-Hammer
-0000847C	Power Loader
-0000848C	Bullet Hammer
-0000849C	Shadow Scythe
-000084AC	Shining Staff
-000084BC	Thor's Hammer
-000084CC	Blitz Arm
-000084D8	Adamantine Staff
-000084EC	Mjolnir
-000084F4	Dependable Axe
-00008504	Golden Axe
-00008510	Matchlock Gun
-00008520	Machine Gun
-0000852C	Devil's Pistol
-0000853C	Gatling Arm
-00008548	CAP Cannon
-00008554	Justice Gun
-00008560	Ray Gun
-00008568	Rapid Fire
-00008574	Flower Cannon
-00008584	Psycho Blaster
-00008594	Obelisk
-0000859C	Plasma Destroyer
-000085B0	Machinedra-Cannon
-000085C4	Berenjena
-000085D0	Garuru-Cannon
-000085E0	Positron Laser
-000085F0	Sniper Gun
-000085FC	Aruraumon's Rod
-0000860C	Thorned Whip
-0000861C	Demidevi-Chain
-0000862C	Vegiemon's Rod
-0000863C	Chrysali-Whip
-0000864C	Ninja Chain
-00008658	Mummy-Bandage
-00008668	Cherry-Whip
-00008674	Argo-Whip
-00008680	Puppet-Wire
-0000868C	Pied-Ribbon
-00008698	Balrog Whip
-000086A4	MaloMyotis-Whip
-000086B4	Apocaly-Arm
-000086C0	Chrono Wire
-000086CC	Thorn Whip
-000086D8	Queen Whip
-000086E4	Quavering Arrow
-000086F4	Feather Bow
-00008700	Angel Bow
-0000870C	Cat Arrow
-00008718	Hermit Bow
-00008724	Meteor Arrow
-00008734	Crow Longbow
-00008744	Sonic Bow
-00008750	Holy Bow
-0000875C	Lightning Arrow
-0000876C	Eden's Bow
-00008778	Seven Heaven's Arrow
-00008790	Burnshine
-0000879C	Lightning Bolt
-000087AC	Susanoo-Bow
-000087B8	Muspelheimr
-000087C4	Rapid-Fire Bow
-000087D4	Homing Bow
-000087E0	Beast Claws
-000087EC	Dragon Claws
-000087FC	Machine Claws
-0000880C	Thorned Gloves
-0000881C	Double Claw
-00008828	Moon Gloves
-00008834	Bomber Fist
-00008840	Wolf Claws
-0000884C	Trident Arm
-00008858	Gale Claw
-00008864	Leomon Killer
-00008874	Dramon Killer
-00008884	Aegis Fang
-00008890	Lunar Slasher
-000088A0	Angel Strike
-000088B0	Machinedra-Claw
-000088C0	One-Shot Claws
-000088D0	Novice Guard
-000088E0	Veteran Guard
-000088F0	Elite Guard
-000088FC	Master Guard
-0000890C	Golden Armor
-0000891C	Tentacle Guard
-0000892C	Great Guard
-00008938	Goblin-Chainmail
-0000894C	Ogre-Chainmail
-0000895C	Fuga-Chainmail
-0000896C	Ankylo-Chainmail
-00008980	Andro-Suit
-0000898C	Dramon Chainmail
-000089A0	Load-Chainmail
-000089B0	GAKU-RAN
-000089BC	Omni-Chainmail
-000089CC	IPDP-Chainmail
-000089DC	Reef Armor
-000089E8	Kabuteri-Armor
-000089F8	Gawappa-Armor
-00008A08	Cactus Armor
-00008A18	Arukeni-Armor
-00008A28	Dagon Armor
-00008A34	Troy-Armor
-00008A40	Rose Armor
-00008A4C	Ashen Armor
-00008A58	Herakles-Armor
-00008A68	Feather Robe
-00008A78	Angel's Robe
-00008A88	Demon Cloak
-00008A94	Sylph Robe
-00008AA0	Saint's Robe
-00008AB0	Devil's Tuxedo
-00008AC0	Valkyrie Gloves
-00008AD0	Aroura Robe
-00008ADC	Demon Tuxedo
-00008AEC	Heavenly Armor
-00008AFC	Novice Shield
-00008B0C	Veteran Shield
-00008B1C	Elite Shield
-00008B2C	Master Shield
-00008B3C	Great Shield
-00008B4C	Toy Shield
-00008B58	Chrono Shield
-00008B68	Knight's Shield
-00008B78	Aegis
-00008B80	Gorgon
-00008B88	Kokuwa-Shield
-00008B98	Shell Shield
-00008BA8	Lotus Shield
-00008BB8	Gamemon Shield
-00008BC8	Vespa-Shield
-00008BD8	Fledgling Shield
-00008BEC	Ring Shield
-00008BF8	Devil Gloves
-00008C08	Beam Shield
-00008C14	Phoenix Shield
-00008C24	Growth Ring
-00008C30	Affluent Ring
-00008C40	Unkempt Ring
-00008C50	Attack Ring
-00008C5C	Holy Ring
-00008C68	Rice Cake Ring
-00008C78	Pure Ring
-00008C84	Master Ring
-00008C90	Lucky Ring
-00008C9C	Ulforce Ring
-00008CAC	Cranium-Ring
-00008CBC	Exa-Ring
-00008CC8	Aegis Ring
-00008CD4	Scales
-00008CDC	Belt Machine
-00008CEC	Treadmill
-00008CF8	Crystal Ball
-00008D08	Tarot Cards
-00008D14	Pyramid
-00008D1C	Sandbag
-00008D24	Large Tree
-00008D30	Giant Rock
-00008D3C	Punching Machine
-00008D50	Cannon
-00008D58	Iron Ball
-00008D64	Side Stepping
-00008D74	Trampoline
-00008D80	Hamster Wheel
-00008D90	Keychain
-00008D9C	Mobile Phone
-00008DAC	Digital Camera
-00008DBC	Fiery Road
-00008DC8	Flaming Wheel
-00008DD8	Fireworks
-00008DE4	Balance Ball
-00008DF4	Tightrope
-00008E00	Circus Tent
-00008E0C	Phonograph
-00008E18	Holy Bell
-00008E24	Stonehenge
-00008E30	Mysterious Jar
-00008E40	Cursed Box
-00008E4C	Dark Tower
-00008E58	Computer
-00008E64	Solar Panel
-00008E70	Pinball
-00008E78	Mini-Shower
-00008E84	Mini-Pond
-00008E90	Large Waterfall
-00008EA0	Small Birdhouse
-00008EB0	Highjump
-00008EBC	Diving Board
-00008ECC	Tree Climbing
-00008EDC	Stump
-00008EE4	Delicious Sap
-00008EF4	Flower
-00008EFC	Wild Strawberry
-00008F0C	Treehouse
-00008F18	Weapons Hut
-00008F24	Weapons House
-00008F34	Weapons Workshop
-00008F48	Weapons Factory
-00008F58	Weapons Sanctuary
-00008F6C	Armor Hut
-00008F78	Armor House
-00008F84	Armor Workshop
-00008F94	Armor Factory
-00008FA4	Armor Sanctuary
-00008FB4	Bonds with Digimon
-00008FC8	Thankful Feelings
-00008FDC	Small Discovery
-00008FEC	Happiness Detection
-00009000	Treasure Detection
-00009014	Armadillomon
-00009024	Kamemon
-0000902C	Kokuwamon
-00009038	Greymon
-00009040	Devimon
-00009048	Airdramon
-00009054	Kabuterimon
-00009060	Garurumon
-0000906C	Angemon
-00009074	Ogremon
-0000907C	Leomon
-00009084	Gatomon
-0000908C	Wizardmon
-00009098	Togemon
-000090A0	Guardromon
-000090AC	ExVeemon
-000090B8	Stingmon
-000090C4	Birdramon
-000090D0	Ankylomon
-000090DC	Gargomon
-000090E8	Kyuubimon
-000090F4	Aquilamon
-00009100	Reppamon
-0000910C	Sunflowmon
-00009118	Sangloupmon
-00009124	Coelamon
-00009130	Frigimon
-0000913C	Woodmon
-00009144	Ninjamon
-00009150	Clockmon
-0000915C	Tankmon
-00009164	Deputymon
-00009170	Veedramon
-0000917C	Firamon
-00009184	Lekismon
-00009190	Strikedramon
-000091A0	Buraimon
-000091AC	MetalGreymon
-000091BC	Monzaemon
-000091C8	SkullGreymon
-000091D8	MetalMamemon
-000091E8	Andromon
-000091F4	Piximon
-000091FC	Digitamamon
-00009208	Okuwamon
-00009214	Angewomon
-00009220	MegaSeadramon
-00009230	Dragomon
-0000923C	WereGarurumon (Black)
-00009254	Myotismon
-00009260	LadyDevimon
-0000926C	Garudamon
-00009278	Lillymon
-00009284	MegaKabuterimon (Red)
-0000929C	MagnaAngemon
-000092EC	Antylamon
-000092F8	Arukenimon
-00009304	WarGrowlmon
-00009310	Rapidmon
-0000931C	Infermon
-00009328	Dorugreymon
-00009374	SuperStarmon
-00009384	Zudomon
-0000938C	Mamemon
-00009394	RizeGreymon
-000093A0	MachGaogamon
-000093B0	Lilamon
-000093D8	MetalTyranomon
-000093E8	ExTyranomon
-000093F4	AeroVeedramon
-00009404	Shawjamon
-00009410	Yatagaramon
-0000941C	Flaremon
-00009428	Crescemon
-00009434	Argomon Ultimate
-00009468	WaruSeadramon
-00009478	SkullBaluchimon
-00009488	Grademon
-00009494	MasterTyranomon
-000094A4	Wisemon
-000094AC	Mermaidmon
-000094B8	Butenmon
-000094C4	HerculesKabuterimon
-000094D8	SaberLeomon
-000094E4	GigaSeadramon
-000094F4	Piedmon
-000094FC	Phoenixmon
-00009508	Puppetmon
-00009514	WarGreymon
-00009520	MetalGarurumon
-00009558	Ghoulmon
-00009564	Seraphimon
-00009570	Hi-Andromon
-0000957C	Cherubimon (Good)
-00009590	Gallantmon
-0000959C	MegaGargomon
-000095AC	Sakuyamon
-000095B8	Diaboromon
-000095C4	Neptunemon
-000095D0	PrinceMamemon
-000095E0	Ophanimon
-000095EC	Zanbamon
-000095F8	Anubismon
-00009604	SlashAngemon
-00009614	Eaglemon
-00009620	Dorugoramon
-0000962C	Beelzemon
-00009638	BanchoLeomon
-00009648	Darkdramon
-00009654	Goldramon
-00009660	MetalSeadramon
-00009670	Justimon
-0000967C	Vikemon
-00009684	GranKuwagamon
-00009694	Alphamon
-000096A0	Magnadramon
-000096D4	Kentaurosmon
-000096E4	ShineGreymon
-000096F4	MirageGaogamon
-00009704	JumboGamemon
-00009734	Lilithmon
-00009740	Apollomon
-0000974C	Dianamon
-00009758	Lotosmon
-00009764	Minervamon
-00009770	Leopardmon
-0000977C	Spinomon
-00009788	Merukimon
-00009794	Gaiomon
-0000979C	GranDracmon
-000097A8	AncientKazemon
-000097B8	AncientGarurumon
-000097CC	AncientMegatheriummon
-000097E4	AncientGreymon
-000097F4	AncientMermaidmon
-00009808	AncientWisemon
-00009818	AncientSphinxmon
-0000987C	AncientVolcanomon
-000098B8	Craniamon
-000098C4	Barbamon
-000098D0	TigerVespamon
-000098E0	Dynasmon
-000098EC	Crusadermon
-000098F8	Examon
-00009A0C	Varodurumon
-00009A70	Ravemon BM 
-00009A9C	Rosemon BM
-00009AE0	Baihumon
-00009AEC	Zhuqiaomon
-00009B18	Aegisdramon
-00009B24	DigiEgg of Miracles
-00009B38	DigiEgg of Friendship
-00009B50	DigiEgg of Courage 1
-00009B68	DigiEgg of Courage 2
-00009B80	DigiEgg of Kindness
-00009B94	DigiEgg of Sincerity
-00009BAC	Wind Spirit
-00009BB8	Light Spirit
-00009BC8	Ice Spirit
-00009BD4	Fire Spirit
-00009BE0	Water Spirit
-00009BF0	Steel Spirit
-00009C00	Darkness Spirit
-00009C10	Wood Spirit
-00009C1C	Thunder Spirit
-00009C2C	Earth Spirit
-00009C3C	Shakkoumon Warp 1
-00009C50	Shakkoumon Warp 2
-00009C64	Lucemon FM Warp 1
-00009C78	Lucemon FM Warp 2
-00009C8C	Kimeramon Warp 1
-00009CA0	Kimeramon Warp 2
-00009CB4	Paildramon Warp 1
-00009CC8	Paildramon Warp 2
-00009CDC	Silphymon Warp 1
-00009CF0	Silphymon Warp 2
-00009D04	Demidevimon Warp 1
-00009D18	Demidevimon Warp 2
-00009D2C	Patamon Warp 1
-00009D3C	Patamon Warp 2
-00009D4C	Tentomon Warp
-00009D5C	Terriermon Warp
-00009D6C	Veemon Warp
-00009D78	Wormmon Warp
-00009D88	Salamon Warp
-00009D98	Biyomon Warp
-00009DA8	Apocalymon Warp 1
-00009DBC	Apocalymon Warp 2
-00009DD0	Chaosmon Warp 1
-00009DE0	Chaosmon Warp 2
-00009DF0	Omnimon Warp 1
-00009E00	Omnimon Warp 2
-00009E10	Susanoomon Warp 1
-00009E24	Susanoomon Warp 2
-00009E38	Agumon Warp 1
-00009E48	Agumon Warp 2
-00009E58	Gabumon Warp 1
-00009E68	Gabumon Warp 2
-00009E78	BlackAgumon Warp 1
-00009E8C	BlackAgumon Warp 2
-00009EA0	Gaomon Warp
-00009EC0	Armadillomon
-00009ED0	Kamemon
-00009ED8	Kokuwamon
-00009EE4	Greymon
-00009EEC	Devimon
-00009EF4	Airdramon
-00009F00	Kabuterimon
-00009F0C	Garurumon
-00009F18	Angemon
-00009F20	Ogremon
-00009F28	Leomon
-00009F30	Gatomon
-00009F38	Wizardmon
-00009F44	Togemon
-00009F4C	Guardromon
-00009F58	ExVeemon
-00009F64	Stingmon
-00009F70	Birdramon
-00009F7C	Ankylomon
-00009F88	Gargomon
-00009F94	Kyuubimon
-00009FA0	Aquilamon
-00009FAC	Reppamon
-00009FB8	Sunflowmon
-00009FC4	Sangloupmon
-00009FD0	Coelamon
-00009FDC	Frigimon
-00009FE8	Woodmon
-00009FF0	Ninjamon
-00009FFC	Clockmon
-0000A008	Tankmon
-0000A010	Deputymon
-0000A01C	Veedramon
-0000A028	Firamon
-0000A030	Lekismon
-0000A03C	StrikeDramon
-0000A04C	Buraimon
-0000A058	MetalGreymon
-0000A068	Monzaemon
-0000A074	SkullGreymon
-0000A084	MetalMamemon
-0000A094	Andromon
-0000A0A0	Piximon
-0000A0A8	Digitamamon
-0000A0B4	Okuwamon
-0000A0C0	Angewomon
-0000A0CC	MegaSeadramon
-0000A0DC	Dragomon
-0000A0E8	WereGarurumon (Black)
-0000A100	Myotismon
-0000A10C	LadyDevimon
-0000A118	Garudamon
-0000A124	Lillymon
-0000A130	MegaKabuterimon (Red)
-0000A148	MagnaAngemon
-0000A198	Antylamon
-0000A1A4	Arukenimon
-0000A1B0	WarGrowlmon
-0000A1BC	Rapidmon
-0000A1C8	Infermon
-0000A1D4	Dorugreymon
-0000A220	SuperStarmon
-0000A230	Zudomon
-0000A238	Mamemon
-0000A240	RizeGreymon
-0000A24C	MachGaogamon
-0000A25C	Lilamon
-0000A284	MetalTyranomon
-0000A294	ExTyranomon
-0000A2A0	AeroVeedramon
-0000A2B0	Shawjamon
-0000A2BC	Yatagaramon
-0000A2C8	Flaremon
-0000A2D4	Crescemon
-0000A2E0	Argomon Ultimate
-0000A314	WaruSeadramon
-0000A324	SkullBaluchimon
-0000A334	Grademon
-0000A340	MasterTyranomon
-0000A350	Wisemon
-0000A358	Mermaidmon
-0000A364	Butenmon
-0000A370	HerculesKabuterimon
-0000A384	SaberLeomon
-0000A390	GigaSeadramon
-0000A3A0	Piedmon
-0000A3A8	Phoenixmon
-0000A3B4	Puppetmon
-0000A3C0	WarGreymon
-0000A3CC	MetalGarurumon
-0000A404	Ghoulmon
-0000A410	Seraphimon
-0000A41C	Hi-Andromon
-0000A428	Cherubimon (Good)
-0000A43C	Gallantmon
-0000A448	MegaGargomon
-0000A458	Sakuyamon
-0000A464	Diaboromon
-0000A470	Neptunemon
-0000A47C	PrinceMamemon
-0000A48C	Ophanimon
-0000A498	Zanbamon
-0000A4A4	Anubismon
-0000A4B0	SlashAngemon
-0000A4C0	Eaglemon
-0000A4CC	Dorugoramon
-0000A4D8	Beelzemon
-0000A4E4	BanchoLeomon
-0000A4F4	Darkdramon
-0000A500	Goldramon
-0000A50C	MetalSeadramon
-0000A51C	Justimon
-0000A528	Vikemon
-0000A530	GranKuwagamon
-0000A540	Alphamon
-0000A54C	Magnadramon
-0000A580	Kentaurosmon
-0000A590	ShineGreymon
-0000A5A0	MirageGaogamon
-0000A5B0	JumboGamemon
-0000A5E0	Lilithmon
-0000A5EC	Apollomon
-0000A5F8	Dianamon
-0000A604	Lotosmon
-0000A610	Minervamon
-0000A61C	Leopardmon
-0000A628	Spinomon
-0000A634	Merukimon
-0000A640	Gaiomon
-0000A648	GranDracmon
-0000A654	AncientKazemon
-0000A664	AncientGarurumon
-0000A678	AncientMegatheriummon
-0000A690	AncientGreymon
-0000A6A0	AncientMermaidmon
-0000A6B4	AncientWisemon
-0000A6C4	AncientSphinxmon
-0000A728	AncientVolcamon
-0000A760	Craniamon
-0000A76C	Barbamon
-0000A778	TigerVespamon
-0000A788	Dynasmon
-0000A794	Crusadermon
-0000A7A0	Examon
-0000A8B4	Varodurumon
-0000A918	Ravemon Burst Mode
-0000A94C	Rosemon BM
-0000A990	Baihumon
-0000A99C	Zhuqiaomon
-0000A9C8	Aegisdramon
-0000A9D4	DigiEgg of Miracles
-0000A9E8	DigiEgg of Friendship
-0000AA00	DigiEgg of Courage 1
-0000AA18	DigiEgg of Courage 2
-0000AA30	DigiEgg of Kindness 
-0000AA48	DigiEgg of Sincerity
-0000AA60	Wind Spirit
-0000AA6C	Light Spirit
-0000AA7C	Ice Spirit
-0000AA88	Fire Spirit
-0000AA94	Water Spirit
-0000AAA4	Steel Spirit
-0000AAB4	Darkness Spirit
-0000AAC4	Wood Spirit
-0000AAD0	Thunder Spirit
-0000AAE0	Earth Spirit
-0000AAF0	Shakkoumon Warp 1
-0000AB04	Shakkoumon Warp 2
-0000AB18	Lucemon FM Warp 1
-0000AB2C	Lucemon FM Warp 2
-0000AB40	Kimeramon Warp 1
-0000AB54	Kimeramon Warp 2
-0000AB68	Paildramon Warp 1
-0000AB7C	Paildramon Warp 2
-0000AB90	Silphymon Warp 1
-0000ABA4	Silphymon Warp 2
-0000ABB8	Demidevimon Warp 1
-0000ABCC	Demidevimon Warp 2
-0000ABE0	Patamon Warp 1
-0000ABF0	Patamon Warp 2
-0000AC00	Tentomon Warp
-0000AC10	Terriermon Warp
-0000AC20	Veemon Warp
-0000AC2C	Wormmon Warp
-0000AC3C	Salamon Warp
-0000AC4C	Biyomon Warp
-0000AC5C	Apocalymon Warp 1
-0000AC70	Apocalymon Warp 2
-0000AC84	Chaosmon Warp 1
-0000AC94	Chaosmon Warp 2
-0000ACA4	Omnimon Warp 1
-0000ACB4	Omnimon Warp 2
-0000ACC4	Susanoomon Warp 1
-0000ACD8	Susanoomon Warp 2
-0000ACEC	Agumon Warp 1
-0000ACFC	Agumon Warp 2
-0000AD0C	Gabumon Warp 1
-0000AD1C	Gabumon Warp 2
-0000AD2C	BlackAgumon Warp 1
-0000AD40	BlackAgumon Warp 2
-0000AD54	Gaomon Warp
-0000AD74	Tanemon's Goods
-0000AD84	Agumon's Lunchbox
-0000AD98	Handmade Cookies
-0000ADAC	Business Card A
-0000ADBC	Business Card B
-0000ADCC	DigiStone
-0000ADD8	Sap Branch
-0000ADE4	Striking Sap
-0000ADF4	Beauty Shampoo
-0000AE04	Victory Medal
-0000AE14	Golden Apple
-0000AE24	Courage Piece B
-0000AE34	Courage Piece C
-0000AE44	Courage Piece D
-0000AE54	Purple Stone
-0000AE64	Special Medicine A
-0000AE78	Special Medicine B
-0000AE8C	Special Medicine C
-0000AEA0	DigiPower X
-0000AEAC	Kyubi Tail A
-0000AEBC	Kyubi Tail B
-0000AECC	Caterpiller Track
-0000AEE0	Crest Feather
-0000AEF0	Silk Cloth
-0000AEFC	Lava Juice
-0000AF08	Diet Fruit
-0000AF14	Practice Recipe
-0000AF24	Entrusted Letter A
-0000AF38	Entrusted Letter B
-0000AF4C	Entrusted Letter C
-0000AF60	Entrusted Letter D
-0000AF74	Entrusted Letter E
-0000AF88	Reply Letter
-0000AF98	Ice Shavings
-0000AFA8	Giant Iceberg
-0000AFB8	Ruby Ring
-0000AFC4	Onyx Ring
-0000AFD0	Diamond Ring
-0000AFE0	Spare Gun
-0000AFEC	Petition
-0000AFF8	Red Soap
-0000B004	Beauty Soap
-0000B010	Gem Fragment
-0000B020	Golden Shard
-0000B030	Golden Mask
-0000B03C	??? Shard
-0000B048	Hot Spring Water
-0000B05C	Bath Salt
-0000B068	Map Frame
-0000B074	Map Piece A
-0000B080	Map Piece B
-0000B08C	Map Piece C
-0000B098	Map Piece D
-0000B0A4	D World Map
-0000B0B0	Leafy Branch
-0000B0C0	Blue Patch
-0000B0CC	Black Patch
-0000B0D8	Red Patch
-0000B0E4	Yellow Patch
-0000B1E4	Digivice
-0000B1F0	Crash Site Address
-0000B204	Black Box
-0000B210	Ebe-Soda
-0000B21C	Ginseng
-0000B364	Mega Laser
-0000B370	Giga Pick
-0000B37C	Tera Hammer
-0000B388	Putty
-0000B390	Polymer Clay
-0000B3A0	File
-0000B3A8	Cleaner
-0000B3B0	Double Cleaner
-0000B3C0	Login Mountain Key
-0000B3D4	Loop Swamp Key
-0000B3E4	Magnet Mine Key
-0000B3F4	Palette Amazon Key
-0000B408	Tamer Town Key
-0000B418	Register Jungle Key
-0000B42C	Limit Valley Key
-0000B440	Pixel Desert Key
-0000B454	Shadow Hell Key
-0000B464	Access South Key
-0000B478	Thriller East Key
-0000B48C	Thriller West Key
-0000B4A0	Access South Key
-0000B4B4	Access North Key
-0000B4C8	Proxy East Key
-0000B4D8	Proxy West Key
-0000B4E8	Angler Tunnel Key
-0000B4FC	Wizard Temple Key
-0000B510	Chrome Mine Key
-0000B520	Class Desert Key
-0000B5AC	Login Mountain Card
-0000B5C0	Register Jungle Card
-0000B5D8	Limit Valley Card
-0000B5EC	Task Canyon Card
-0000B600	Thriller Ruins Card
-0000B614	Angler Tunnel Card
-0000B628	Risk Factory Card
-0000B63C	Chrome Mine Address
-0000B650	East City Address
-0000B664	South City Address
-0000B678	West City Address
-0000B68C	North City Address
-0000B6A0	Chip Forest Address
-0000B6B4	Label Forest Address
-0000B6CC	Task Canyon North Address
-0000B6E8	Graphics Board Central Address
-0000B708	Risk Factory Address
-0000B720	Tamer Town Address
-0000B7AC	Blue USB
-0000B7B8	Black USB
-0000B7C4	Red USB
-0000B7CC	Yellow USB
-0000B864	Balanced
-0000B878	Attack
-0000B880	Defense
-0000B888	Speed
-0000B890	DigiEgg
-0000B898	 In-Training 
-0000B8A8	 Rookie 
-0000B8B4	 Champion 
-0000B8C0	 Ultimate 
-0000B8CC	 Mega 
-0000B8D4	 Ultra
-0000B8DC	 None
-0000B8E4	Bulldoze
-0000B8F0	Cut
-0000B8F4	Melt
-0000B8FC	Dig
-0000B900	Dive
-0000B908	 Light
-0000B910	 Dark
-0000B918	 Grappler
-0000B924	 Flame
-0000B92C	 Water
-0000B934	 Electric
-0000B940	 Cryptid
-0000B94C	 Beast
-0000B954	 Seraph
-0000B95C	 Demon
-0000B964	 Aquatic
-0000B970	 Machine
-0000B97C	 Bird
-0000B984	 Bug
-0000B98C	 Plant
-0000B994	 Dragon
-0000B99C	 Animal
-0000B9A4	 Angel
-0000B9AC	 Devil
-0000B9B4	 Aqua
-0000B9BC	 Machine
-0000B9C8	 Wing
-0000B9D0	 Insect
-0000B9D8	 Plant
-0000B9E0	 Sky Dragon
-0000B9EC	 Sea Dragon
-0000B9F8	 Dark Dragon
-0000BA08	 Beastly Dragon
-0000BA18	 Dragon Warrior
-0000BA28	 Godly Dragon
-0000BA38	 Icy Water
-0000BA44	 Metal Beast
-0000BA54	 Sacred Beast
-0000BA64	 Ancient
-0000BA70	 Mythical Beast
-0000BA80	 Darkness
-0000BA8C	 Mechanical
-0000BA98	 Aurora Bird
-0000BAA8	 Dark Bird
-0000BAB4	 Godly Bird
-0000BAC0	 Fire Bug
-0000BACC	 Tree
-0000BAD4	 Radiant
-0000BAE0	 Fire
-0000BAE8	 Metal
-0000BAF0	Shady
-0000BAF8	Slime
-0000BB00	Egg
-0000BB04	Carefree
-0000BB10	Cowardly
-0000BB1C	Wild
-0000BB24	Cool
-0000BB2C	Selfish
-0000BB34	Modest
-0000BB3C	Novice Tamer
-0000BB4C	Bronze Tamer
-0000BB5C	Silver Tamer
-0000BB6C	Gold Tamer
-0000BB78	Platinum Tamer
-0000BB88	Legend Tamer
-0000BB98	Attack
-0000BBA0	Defend
-0000BBA8	Heal
-0000BBB0	Mythical Song
-0000BBC0	Beast's Song
-0000BBD0	Angel's Song
-0000BBE0	Devil's Song
-0000BBF0	Ocean's Song
-0000BC00	Machine Song
-0000BC10	Bird Song
-0000BC1C	Bug Song
-0000BC28	Grass Song
-0000BC34	Volcano Board
-0000BC44	Desert Board
-0000BC54	Marble Board
-0000BC64	Dark Board
-0000BC70	Coral Board
-0000BC7C	Machine Board
-0000BC8C	Prairie Board
-0000BC9C	Forest Board
-0000BCAC	Tropics Board
+# MESPAK00: names: items, places, Digimon, trees (the name ids of data/items.txt, data/skills.txt, ...)
+# <message id> TAB <text>.  Edit, then `make build`.  See tools/text_data.py and docs/text_system.md.
+0	ERROR
+1	????????
+2	????????\n
+3	Warp Plate
+4	Agumon Tree
+5	Gabumon Tree
+6	BlackAgumon Tree
+7	Gaomon Tree
+8	DemiDevimon Tree
+9	Patamon Tree
+10	Tentomon Tree
+11	Terriermon Tree
+12	Shakkoumon Tree
+13	Lucemon FM Tree
+14	Kimeramon Tree
+15	Apocalymon Tree
+16	Chaosmon Tree
+17	Omnimon Tree
+18	Susanoomon Tree
+19	Veemon Tree
+20	Wormmon Tree
+21	Guilmon Tree
+22	Impmon Tree
+23	Dorumon Tree
+24	Keramon Tree
+25	Betamon Tree
+26	Syakomon Tree
+27	Hagurumon Tree
+28	ToyAgumon Tree
+29	Paildramon Tree
+30	Aegisdramon Tree
+31	Coronamon Tree
+32	Lunamon Tree
+33	Hyokomon Tree
+34	Salamon Tree
+35	Biyomon Tree
+36	Gomamon Tree
+37	Palmon Tree
+38	Lalamon Tree
+39	Silphymon Tree
+40	Saving...
+41	Saved!!
+42	Could not save data. Please power\noff and re-insert the game card.
+43	?
+44	??
+45	???
+46	????
+47	?????
+48	??????
+49	???????
+50	????????
+51	?????????
+52	??????????
+53	－
+54	－－
+55	－－－
+56	－－－－
+57	－－－－－
+58	－－－－－－
+59	－－－－－－－
+60	－－－－－－－－
+61	－－－－－－－－－
+62	－－－－－－－－－－
+63	Dummy name
+64	???
+65	Red DigiEgg
+66	Brown DigiEgg
+67	Pink DigiEgg
+68	Purple DigiEgg
+69	Blue DigiEgg
+70	Grey DigiEgg
+71	Skyblue DigiEgg
+72	Yellow DigiEgg
+73	Green DigiEgg
+74	FeverSpots Egg
+75	Fang Spots Egg
+76	Holy Spots Egg
+77	Evil Spots Egg
+78	Sea Spots Egg
+79	Mecha Spots Egg
+80	Cloud Spots Egg
+81	Bug Spots Egg
+82	Forest Spots Egg
+83	Dragon DigiEgg
+84	Beast DigiEgg
+85	Holy DigiEgg
+86	Dark DigiEgg
+87	Water DigiEgg
+88	Machine DigiEgg
+89	Bird DigiEgg
+90	Bug DigiEgg
+91	Grass DigiEgg
+92	Dragon Egg
+93	Nature Egg
+94	Busters Egg
+95	Nightmare Egg
+96	Deep Egg
+97	Metal Egg
+98	Wind Egg
+99	Bug Egg
+100	Jungle Egg
+101	High-Dragon Egg
+102	Royal Egg
+103	Paladin Egg
+104	Kaiser Egg
+105	Protector Egg
+106	Sun-Moon Egg
+107	Prayer DigiEgg
+108	Spirit DigiEgg
+109	Demon Egg
+110	Chaos Egg
+111	Mummymon Egg
+112	Aqua Egg
+113	Steel DigiEgg
+114	Space-Time DigiEgg
+115	Rainbow Egg
+116	Chrono Egg
+117	Beetle Egg
+118	Beauty Egg
+119	Chicchimon
+120	Koromon
+121	Tsunomon
+122	Poyomon
+123	Tokomon
+124	Tanemon
+125	Pagumon
+126	Kapurimon
+127	Kuramon
+128	Puttimon
+129	Chibomon
+130	Dorimon
+131	Calumon
+132	Gigimon
+133	Gummymon
+134	Tsumemon
+135	Minomon
+136	Wanyamon
+137	Budmon
+138	Botamon
+139	Sunmon
+140	Moonmon
+141	Monodramon
+142	Agumon
+143	Veemon
+144	Guilmon
+145	Dorumon
+146	Betamon
+147	Gabumon
+148	Patamon
+149	Biyomon
+150	Palmon
+151	Tentomon
+152	Gotsumon
+153	Gomamon
+154	DemiDevimon
+155	ToyAgumon
+156	Hagurumon
+157	Salamon
+158	Wormmon
+159	Hawkmon
+160	Armadillomon
+161	Terriermon
+162	Lopmon
+163	Renamon
+164	Impmon
+165	Keramon
+166	Falcomon
+167	Goburimon
+168	Shakomon
+169	BlackAgumon
+170	Floramon
+171	Lalamon
+172	Gaomon
+173	DotFalcomon
+174	Kudamon
+175	Kamemon
+176	Dracumon
+177	DotAgumon
+178	Kokuwamon
+179	Coronamon
+180	Lunamon
+181	Hyokomon
+182	Greymon
+183	Tyranomon
+184	Devimon
+185	Airdramon
+186	Seadramon
+187	Numemon
+188	Kabuterimon
+189	Garurumon
+190	Angemon
+191	Ogremon
+192	Bakemon
+193	Kokatorimon
+194	Leomon
+195	Kuwagamon
+196	Gatomon
+197	Wizardmon
+198	Togemon
+199	Guardromon
+200	ExVeemon
+201	Stingmon
+202	Birdramon
+203	Ankylomon
+204	Gargomon
+205	Growlmon
+206	Kyuubimon
+207	Chrysalimon
+208	Aquilamon
+209	Hookmon
+210	Dorugamon
+211	Raptordramon
+212	Starmon
+213	BomberNanimon
+214	DarkTyranomon
+215	Ikkakumon
+216	GeoGreymon
+217	Gaogamon
+218	Reppamon
+219	Sunflowmon
+220	Gawappamon
+221	Sangloupmon
+222	Peckmon
+223	Wendigomon
+224	Ebidramon
+225	Octomon
+226	Coelamon
+227	Frigimon
+228	Woodmon
+229	Ninjamon
+230	Clockmon
+231	Tankmon
+232	Deputymon
+233	Devidramon
+234	Dokugumon
+235	Veedramon
+236	Musyamon
+237	Firamon
+238	Lekismon
+239	Strikedramon
+240	Buraimon
+241	Volcamon
+242	MetalGreymon
+243	Monzaemon
+244	SkullGreymon
+245	MetalMamemon
+246	Andromon
+247	Megadramon
+248	Piximon
+249	Digitamamon
+250	Okuwamon
+251	Angewomon
+252	Scorpiomon
+253	MegaSeadramon
+254	Dragomon
+255	WereGarurumonB
+256	WereGarurumon
+257	Myotismon
+258	LadyDevimon
+259	Garudamon
+260	Blossomon
+261	Lillymon
+262	MKabuterimonR
+263	Cyberdramon
+264	MagnaAngemon
+265	Paildramon
+266	DinoBeemon
+267	Antylamon
+268	Arukenimon
+269	Mummymon
+270	WarGrowlmon
+271	Rapidmon
+272	Taomon
+273	Parrotmon
+274	Infermon
+275	Pandamon
+276	Karatenmon
+277	Dorugreymon
+278	Kimeramon
+279	Silphymon
+280	SuperStarmon
+281	Zudomon
+282	Mamemon
+283	Gigadramon
+284	RizeGreymon
+285	MachGaogamon
+286	Tyilinmon
+287	Lilamon
+288	Shadramon
+289	Matadormon
+290	Cherrymon
+291	Lucemon FM
+292	MameTyranomon
+293	Vademon
+294	METyranomon
+295	ExTyranomon
+296	Phantomon
+297	AeroVeedramon
+298	GrapLeomon
+299	Knightmon
+300	Brachiomon
+301	Lynxmon
+302	Shawjamon
+303	Yatagaramon
+304	Flaremon
+305	Crescemon
+306	Magnamon
+307	Prairiemon
+308	Shurimon
+309	Kenkimon
+310	Argomon UT
+311	Shakkoumon
+312	WaruSeadramon
+313	SkBaluchimon
+314	Grademon
+315	MTyrannomon
+316	Wisemon
+317	Mermaidmon
+318	Butenmon
+319	HKabuterimon
+320	SaberLeomon
+321	MarinAngemon
+322	GigaSeadramon
+323	Piedmon
+324	Demon
+325	Phoenixmon
+326	Puppetmon
+327	Rosemon
+328	WarGreymon
+329	MetalGarurumon
+330	Machinedramon
+331	VNMyotismon
+332	IPDramonDM
+333	Ghoulmon
+334	Seraphimon
+335	HiAndromon
+336	Devitamamon
+337	Cherubimon(G)
+338	Cherubimon(E)
+339	Gallantmon
+340	MegaGargomon
+341	Sakuyamon
+342	Diaboromon
+343	Neptunemon
+344	Pukumon
+345	Plesiomon
+346	Boltmon
+347	PrinceMamemon
+348	Ophanimon
+349	Zanbamon
+350	Jijimon
+351	Babamon
+352	Anubismon
+353	Parasimon
+354	SlashAngemon
+355	Eaglemon
+356	Dorugoramon
+357	Beelzemon
+358	BanchoLeomon
+359	Darkdramon
+360	Ebemon
+361	Goldramon
+362	MESeadramon
+363	Valkyrimon
+364	Justimon
+365	Vikemon
+366	BWarGreymon
+367	GKuwagamon
+368	Pharaohmon
+369	Alphamon
+370	Magnadramon
+371	Millenniumon
+372	Megidramon
+373	Kentaurosmon
+374	SNGreymon
+375	MRGaogamon
+376	JumboGamemon
+377	Ravemon
+378	Chronomon HM
+379	Lilithmon
+380	Apollomon
+381	Dianamon
+382	Lotosmon
+383	DSGreymon
+384	DMGaogamon
+385	ArgomonM
+386	Minervamon
+387	Leopardmon
+388	Spinomon
+389	Merukimon
+390	Gaiomon
+391	GranDracmon
+392	AIrismon
+393	AGarurumon
+394	AMTheriumon
+395	AGreymon
+396	AMermaidmon
+397	AWisemon
+398	ASphinxmon
+399	ATroiamon
+400	ABeatmon
+401	AVolcamon
+402	UFVeedramon
+403	Craniamon
+404	Barbamon
+405	TGVespamon
+406	Dynasmon
+407	Crusadermon
+408	Examon
+409	Omnimon
+410	IPDramon FM
+411	IPDramon PM
+412	Gallantmon CM
+413	Armagemon
+414	MMyotismon
+415	Apocalymon
+416	ZdMilleniummon
+417	CGallantmon
+418	Susanoomon
+419	MMillenniummon
+420	Varodurumon
+421	SGreymon BM
+422	SGreymon RM
+423	MGaogamon BM
+424	Ravemon BM
+425	Beelzemon BM
+426	Rosemon BM
+427	Chaosmon
+428	Azulongmon
+429	Baihumon
+430	Zhuqiaomon
+431	Ebonwumon
+432	Aegisdramon
+433	Giga Devast
+434	Tera Devast
+435	EXEraser α
+436	EXEraser β
+437	EXEraser γ
+438	EXEraser Ω
+439	GiantNumemon
+440	Shift Eraser
+441	Protagonist
+442	Shuu
+443	Kizuna
+444	Hiroyuki
+445	Asuka
+446	Yui
+447	Takuto
+448	Uno
+449	Dos
+450	Tres
+451	Kernel
+452	Eraser
+453	Shift Eraser
+454	Jegal
+455	Fular
+456	Entendel
+457	Arakel
+458	Lumor
+459	Facil
+460	Creal
+461	Ideal
+462	Bibir
+463	Arvil
+464	Yukata Father
+465	Yukata Mother
+466	Yukata Daughter
+467	Yukata Son
+468	Casual Boy
+469	Casual Girl
+470	Geremon
+471	Sukamon
+472	Mushroomon
+473	Vegiemon
+474	Original G Tamer
+475	Original S Tamer
+476	Original B Tamer
+477	Original G Tamer
+478	Original S Tamer
+479	Original B Tamer
+480	GiantNumemon
+481	BigSisNumemon
+482	LazyNumemon
+483	GuardNumemon
+484	RelaxedNumemon
+485	LostNumemon
+486	AngryNumemon
+487	BigBroNumemon
+488	BoredNumemon
+489	StubbornNumemon
+490	Mumbling Tamer
+491	Nagging Tamer
+492	Whispering Tamer
+493	Sneaky Tamer
+494	Nervous Tamer
+495	Numemon Tamer
+496	Carefree Tamer
+497	Airhead Tamer
+498	Easy-going Tamer
+499	Weary Tamer
+500	Dim-witted Tamer
+501	Aloof Tamer
+502	Irritated Tamer
+503	Unsociable Tamer
+504	Guard Tamer
+505	Guard Tamer
+506	Referee
+507	Guide
+508	Guide
+509	Numemon 1
+510	Numemon 2
+511	Numemon 3
+512	TrickNumemon
+513	TenaciousNumemon
+514	PersistentNumemon
+515	CraftyNumemon
+516	Julia
+517	Glare
+518	Guard Tamer
+519	Dummy Name
+520	？？？？？？？？
+521	Red DigiEgg
+522	Brown DigiEgg
+523	Pink DigiEgg
+524	Purple DigiEgg
+525	Blue DigiEgg
+526	Grey DigiEgg
+527	SkyBlue DigiEgg
+528	Yellow DigiEgg
+529	Green DigiEgg
+530	FeverSpots Egg
+531	Fang Spots Egg
+532	Holy Spots Egg
+533	Evil Spots Egg
+534	Sea Spots Egg
+535	Mecha Spots Egg
+536	Cloud Spots Egg
+537	Bug Spots Egg
+538	Forest Spots Egg
+539	Dragon DigiEgg
+540	Beast DigiEgg
+541	Holy DigiEgg
+542	Dark DigiEgg
+543	Water DigiEgg
+544	Machine DigiEgg
+545	Bird DigiEgg
+546	Bug DigiEgg
+547	Grass DigiEgg
+548	Dragon's Egg
+549	Nature Egg
+550	Buster Egg
+551	Nightmare Egg
+552	Deep Egg
+553	Metal Egg
+554	Wind Egg
+555	Bug Egg
+556	Jungle Egg
+557	High-Dragon Egg
+558	Royal Egg
+559	Paladin Egg
+560	Kaiser Egg
+561	Protector Egg
+562	Sun-Moon Egg
+563	Prayer DigiEgg
+564	Spirit DigiEgg
+565	Demon Egg
+566	Chaos Egg
+567	Mummymon Egg
+568	Aqua Egg
+569	Steel DigiEgg
+570	Space-Time Egg
+571	Rainbow Egg
+572	Chrono Egg
+573	Beetle Egg
+574	Beauty Egg
+575	Chicchimon
+576	Koromon
+577	Tsunomon
+578	Poyomon
+579	Tokomon
+580	Tanemon
+581	Pagumon
+582	Kapurimon
+583	Kuramon
+584	Puttimon
+585	Chibomon
+586	Dorimon
+587	Calumon
+588	Gigimon
+589	Gummymon
+590	Tsumemon
+591	Minomon
+592	Wanyamon
+593	Budmon
+594	Botamon
+595	Sunmon
+596	Moonmon
+597	Monodramon
+598	Agumon
+599	Veemon
+600	Guilmon
+601	Dorumon
+602	Betamon
+603	Gabumon
+604	Patamon
+605	Biyomon
+606	Palmon
+607	Tentomon
+608	Gotsumon
+609	Gomamon
+610	DemiDevimon
+611	ToyAgumon
+612	Hagurumon
+613	Salamon
+614	Wormmon
+615	Hawkmon
+616	Armadillomon
+617	Terriermon
+618	Lopmon
+619	Renamon
+620	Impmon
+621	Kuramon
+622	Falcomon
+623	Goburimon
+624	Shakomon
+625	BlackAgumon
+626	Floramon
+627	Lalamon
+628	Gaomon
+629	DotFalcomon
+630	Kudamon
+631	Kamemon
+632	Dracumon
+633	DotAgumon
+634	Kokuwamon
+635	Coronamon
+636	Lunamon
+637	Hyokomon
+638	Greymon
+639	Tyranomon
+640	Devimon
+641	Airdramon
+642	Seadramon
+643	Numemon
+644	Kabuterimon
+645	Garurumon
+646	Angemon
+647	Ogremon
+648	Bakemon
+649	Kokatorimon
+650	Leomon
+651	Kuwagamon
+652	Gatomon
+653	Wizardmon
+654	Togemon
+655	Guardromon
+656	ExVeemon
+657	Stingmon
+658	Birdramon
+659	Ankylomon
+660	Gargomon
+661	Growlmon
+662	Kyuubimon
+663	Chrysalimon
+664	Aquilamon
+665	Hookmon
+666	Dorugamon
+667	Raptordramon
+668	Starmon
+669	BomberNanimon
+670	DarkTyrannomon
+671	Ikkakumon
+672	GeoGreymon
+673	Gaogamon
+674	Reppamon
+675	Sunflowmon
+676	Gawappamon
+677	Sangloupmon
+678	Peckmon
+679	Wendigomon
+680	Ebidramon
+681	Octomon
+682	Coelamon
+683	Frigimon
+684	Woodmon
+685	Ninjamon
+686	Clockmon
+687	Tankmon
+688	Deputymon
+689	Devidramon
+690	Dokugumon
+691	Veedramon
+692	Musyamon
+693	Firamon
+694	Lekismon
+695	Strikedramon
+696	Buraimon
+697	Volcamon
+698	MetalGreymon
+699	Monzaemon
+700	SkullGreymon
+701	MetalMamemon
+702	Andromon
+703	Megadramon
+704	Piximon
+705	Digitamamon
+706	Okuwamon
+707	Angewomon
+708	Scorpiomon
+709	MegaSeadramon
+710	Dragomon
+711	WereGarurumon (Black)
+712	WereGarurumon
+713	Myotismon
+714	LadyDevimon
+715	Garudamon
+716	Blossomon
+717	Lillymon
+718	MegaKabuterimon (Red)
+719	Cyberdramon
+720	MagnaAngemon
+721	Paildramon
+722	DinoBeemon
+723	Antylamon
+724	Arukenimon
+725	Mummymon
+726	WarGrowlmon
+727	Rapidmon
+728	Taomon
+729	Parrotmon
+730	Infermon
+731	Pandamon
+732	Karatenmon
+733	Dorugreymon
+734	Kimeramon
+735	Silphymon
+736	SuperStarmon
+737	Zudomon
+738	Mamemon
+739	Gigadramon
+740	RizeGreymon
+741	MachGaogamon
+742	Tyilinmon
+743	Lilamon
+744	Shadramon
+745	Matadormon
+746	Cherrymon
+747	Lucemon FM
+748	MameTyrannomon
+749	Vademon
+750	MetalTyrannomon
+751	ExTyrannomon
+752	Phantomon
+753	AeroVeedramon
+754	GrapLeomon
+755	Knightmon
+756	Brachiomon
+757	Lynxmon
+758	Shawjamon
+759	Yatagaramon
+760	Flaremon
+761	Crescemon
+762	Magnamon
+763	Prairiemon
+764	Shurimon
+765	Kenkimon
+766	Argomon Ultimate
+767	Shakkoumon
+768	WaruSeadramon
+769	SkullBaluchimon
+770	Grademon
+771	MasterTyrannomon
+772	Wisemon
+773	Mermaidmon
+774	Butenmon
+775	HerculesKabuterimon
+776	SaberLeomon
+777	MarineAngemon
+778	GigaSeadramon
+779	Piedmon
+780	Demon
+781	Phoenixmon
+782	Puppetmon
+783	Rosemon
+784	WarGreymon
+785	MetalGarurumon
+786	Machinedramon
+787	VenomMyotismon
+788	Imperialdramon Dragon Mode
+789	Ghoulmon
+790	Seraphimon
+791	HiAndromon
+792	Devitamamon
+793	Cherubimon (Good)
+794	Cherubimon (Evil)
+795	Gallantmon
+796	SaintGargomon
+797	Sakuyamon
+798	Diaboromon
+799	Neptunemon
+800	Pukumon
+801	Plesiomon
+802	Boltmon
+803	PrinceMamemon
+804	Ophanimon
+805	Zanbamon
+806	Jijimon
+807	Babamon
+808	Anubismon
+809	Parasimon
+810	SlashAngemon
+811	Eaglemon
+812	Dorugoramon
+813	Beelzemon
+814	BanchoLeomon
+815	Darkdramon
+816	Ebemon
+817	Goldramon
+818	MetalSeadramon
+819	Valkyrimon
+820	Justimon
+821	Vikemon
+822	BlackWarGreymon
+823	GranKuwagamon
+824	Pharaohmon
+825	Alphamon
+826	Magnadramon
+827	Millenniumon
+828	Megidramon
+829	Kentaurosmon
+830	ShineGreymon
+831	MirageGaogamon
+832	JumboGamemon
+833	Ravemon
+834	Chronomon HM
+835	Lilithmon
+836	Apollomon
+837	Dianamon
+838	Lotosmon
+839	DotShineGreymon
+840	DotMirageGaogamon
+841	Argomon Mega
+842	Minervamon
+843	Leopardmon
+844	Spinomon
+845	Merukimon
+846	Gaiomon
+847	GranDracmon
+848	AncientIrismon
+849	AncientGarurumon
+850	AncientMegatheriumon
+851	AncientGreymon
+852	AncientMermaidmon
+853	AncientWisemon
+854	AncientSphinxmon
+855	AncientTroiamon
+856	AncientBeatmon
+857	AncientVolcamon
+858	UlforceVeedramon
+859	Craniamon
+860	Barbamon
+861	TigerVespamon
+862	Dynasmon
+863	Crusadermon
+864	Examon
+865	Omnimon
+866	Imperialdramon
+867	Imperialdramon Paladin Mode
+868	Gallantmon CM
+869	Armageddemon
+870	MaloMyotismon
+871	Apocalymon
+872	ZeedMillenniumon
+873	ChaosGallantmon
+874	Susanoomon
+875	MoonMillenniumon
+876	Varodurumon
+877	ShineGreymon BM
+878	ShineGreymon Ruin Mode
+879	MirageGaogamon BM
+880	Ravemon BM
+881	Beelzemon Blast Mode
+882	Rosemon BM
+883	Chaosmon
+884	Azulongmon
+885	Baihumon
+886	Zhuqiaomon
+887	Ebonwumon
+888	Aegisdramon
+889	Giga Devast
+890	Tera Devast
+891	EXEraser α
+892	EXEraser β
+893	EXEraser γ
+894	EXEraser Ω
+895	GiantNumemon
+896	Shift Eraser
+897	Poison Prevention
+898	Poison Guard
+899	Poison Barrier
+900	Confusion Prevention
+901	Confusion Guard
+902	Confusion Barrier
+903	Death Prevention
+904	Death Guard
+905	Death Barrier
+906	Paralysis Prevention
+907	Paralysis Guard
+908	Paralysis Barrier
+909	Sleep Prevention
+910	Sleep Guard
+911	Sleep Barrier
+912	Health 100%
+913	Health 200%
+914	Sniper
+915	Adept Sniper
+916	Mind's Eye
+917	Evasion\u0020
+918	Rapid Evasion
+919	Evasive Dance
+920	Critical
+921	High Critical
+922	Assassin's Arm
+923	Runner
+924	Sprinter
+925	Escape Artist
+926	Money Lover
+927	Rich
+928	Millionaire
+929	Lucky
+930	Very Lucky
+931	Seven Lucky Gods
+932	Item Lover
+933	Item Hunter
+934	Item Master
+935	Skillful Economizer
+936	Master Economizer
+937	Skill User
+938	Skill Master
+939	Stun Barrier
+940	Digi-Entelechy
+941	None
+942	Healing Hand
+943	Healing Surge
+944	Magnifying Glass
+945	Digimon Professor
+946	Curiosity
+947	Challenger
+948	Status Barrier
+949	Attack +1
+950	Attack +2
+951	Attack +3
+952	Attack +4
+953	Attack +5
+954	Attack +6
+955	Defence +1
+956	Defence +2
+957	Defence +3
+958	Defence +4
+959	Defence +5
+960	Defence +6
+961	Speed +1
+962	Speed +2
+963	Speed +3
+964	Speed +4
+965	Speed +5
+966	Speed +6
+967	Attack +7
+968	None
+969	Charge
+970	Frothy Spit
+971	Ice Blast
+972	Big Ice Blast
+973	Crazy Ice Blast
+974	Little Blizzard
+975	Blizzard
+976	Great Blizzard
+977	Tear Bubble
+978	Frothier Spit
+979	Rainbow Spit
+980	Hydro Water
+981	Megaton Hydro
+982	Gigaton Hydro
+983	Double Wave
+984	Triple Wave
+985	Ocean Wave
+986	Gashing Breeze
+987	Multi-Gashing Breeze
+988	Sonic Voice
+989	High Sonic Voice
+990	Petite Tornado
+991	Big Tornado
+992	Hyper Tornado
+993	Air Cutter
+994	Crescent Cutter
+995	Double Crescent
+996	Wind Claw
+997	Spiral Claw
+998	Air Gun
+999	Top Gun
+1000	Static Force Bomb
+1001	Petite Breath
+1002	Giga Breath
+1003	Burst Breath
+1004	Mega Napalm
+1005	Volcano Napalm
+1006	GeoMagma Napalm
+1007	Dramon Claw
+1008	Master Dramon Claw
+1009	Great Dramon Claw
+1010	Meteor Fall
+1011	Mega Meteor Fall
+1012	Tiny Bomb
+1013	Normal Bomb
+1014	Gatling Bomb
+1015	Normal Missile
+1016	Twin Missile
+1017	Giga Missile
+1018	Holy Slash
+1019	Shine Slash
+1020	Royal Slash
+1021	Holy Bolt
+1022	Holy Cannon
+1023	Shine Laser
+1024	Royal Canon
+1025	Tiny Holy Flame
+1026	Starlight
+1027	Starlight EX
+1028	Grand Cross
+1029	Celestial Cross
+1030	Shine Cross
+1031	Holy Hand
+1032	Celestial Hand
+1033	Shine Hand
+1034	Dark Thunder
+1035	Gravity Ball
+1036	Double Edge
+1037	Solar Hammer
+1038	Soulful Kick
+1039	Justice Kick
+1040	Rainbow Aura
+1041	Energy Bolt
+1042	Blaze Power
+1043	Ulti-Guard
+1044	Chrono Force
+1045	Rainbow Force
+1046	Omega Rainbow Force
+1047	Petite Metal
+1048	Crimson Whip
+1049	Rising Ray
+1050	Chaos Eye
+1051	Metal Star
+1052	Deadly Sickle
+1053	Thunder
+1054	Air Thunder
+1055	Glory Thunder
+1056	Petite Blaster
+1057	Double Blaster
+1058	Power Blaster
+1059	Electro Blaster
+1060	Thunder Claw
+1061	Wild Thunder Claw
+1062	Charm Whip
+1063	Drain Whip
+1064	Electro Whip
+1065	Gigavolt Shot
+1066	Blue Prominence
+1067	Burning Ray
+1068	Small Cutter
+1069	Cross Cutter
+1070	Power Cutter
+1071	Tera Fang
+1072	Forlorn Fang
+1073	Razor Claw
+1074	Sharp Claw
+1075	Cyclone Claw
+1076	Royal Claw
+1077	Pummel Whack
+1078	Fist of the Beast King
+1079	Shockwave
+1080	Gatling Punch
+1081	Winning Punch
+1082	Crusher Punch
+1083	Light Tackle
+1084	Medium Tackle
+1085	Heavy Tackle
+1086	Black Blast
+1087	Death Blast
+1088	Chaos Blast
+1089	Demon Blast
+1090	Dark Crusher
+1091	Hell Crusher
+1092	01 Crusher
+1093	Death Cannon
+1094	Destroy Cannon
+1095	Shadow Claw
+1096	Dark Nail
+1097	Demon Nail
+1098	Cursed Slash
+1099	Chaos Slash
+1100	Death Slash
+1101	Nume-Sludge
+1102	Poop Barrage
+1103	Light Mandala
+1104	Pyramid Power
+1105	Nightmare
+1106	Magician of Darkness
+1107	Light Spit
+1108	Dark Spit
+1109	Petite Dark
+1110	Petite Water
+1111	Power Shine
+1112	Power Dark
+1113	Power Flame
+1114	Power Water
+1115	Rainbow Flare
+1116	Omega Rainbow Flare
+1117	Thunder Needle
+1118	Blue Flame
+1119	Comet Hammer
+1120	Shock Gatling
+1121	Assassin Star
+1122	Blue Lightning
+1123	Gain Attack
+1124	Mega Gain Attack
+1125	Giga Gain Attack
+1126	Rain of Pollen
+1127	Gain Guard
+1128	Mega Gain Guard
+1129	Giga Gain Guard
+1130	Nano Break
+1131	Gain Speed
+1132	Mega Gain Speed
+1133	Giga Gain Speed
+1134	Dark Whisper
+1135	Enlightenment
+1136	Boost On
+1137	Freeze Bolt
+1138	Shock Net
+1139	Sonic Counter
+1140	Dark Counter
+1141	Burst Counter
+1142	Flash Ray
+1143	Forbidden Temptation
+1144	Poison Rain
+1145	Poison Powder
+1146	Petra Fire
+1147	Pollen Spray
+1148	Stun Bubble
+1149	Lullaby
+1150	Healing Spring
+1151	Saint Heal
+1152	Final Heal
+1153	Medical System
+1154	Gaia Healing
+1155	Mental Cure
+1156	Mental Essence
+1157	Power of Love
+1158	Water of Life
+1159	Savior from Darkness
+1160	Electric Shock
+1161	Healing Air
+1162	Shining Heal
+1163	Purification
+1164	Nanomech Heal
+1165	Double Stars
+1166	Cross Blade
+1167	Master Fire
+1168	Eternal Nirvana
+1169	Sonic Ears
+1170	Magna Explosion
+1171	Northern Cross Bomber
+1172	Rainbow Symphony
+1173	Howling Buster
+1174	Sharp Claymore
+1175	Flash Buster
+1176	Freezing Blizzard
+1177	Omega Corona
+1178	Crazy Crane
+1179	Time Unlimited
+1180	Trump Sword
+1181	Death Arrow
+1182	Great Maelstrom
+1183	Terra Destroyer
+1184	Ammit
+1185	Evil Inferno
+1186	Black Death Cloud
+1187	Laplace's Demon
+1188	Mega Crusher
+1189	Giga Stick Lance
+1190	Double Impact
+1191	Time Destroyer
+1192	Screaming Darkness
+1193	Holy Flare
+1194	Hang on Death
+1195	Shield of the Just
+1196	Transcendant Sword
+1197	Necro Eclipse
+1198	Spirit Strike
+1199	Invincible Soul
+1200	Empress Haze
+1201	Terra Force
+1202	Giga Cannon
+1203	Fire Tornado
+1204	Atomic Ray
+1205	Aurora Undulation
+1206	Purple Rain
+1207	Strike Fang
+1208	Omni Sword
+1209	Trinity Arm
+1210	Puppet Pummel
+1211	Venom Infusion
+1212	Giga Crusher
+1213	Crimson Flame
+1214	Megid Flame
+1215	C Phoenix
+1216	Gold Flame
+1217	Gatling Attack
+1218	Surprise Cannon
+1219	Needle Squall
+1220	Tera Blaster
+1221	Dimension Scissors
+1222	Supernova
+1223	Giga Scissor Claw
+1224	The Ray of Victory
+1225	Golden Ripper
+1226	Giga Sea Destroyer
+1227	Hunting Knife
+1228	Howling Crusher
+1229	Homahawk Slash
+1230	King Lion
+1231	Mjollnir Hammer
+1232	Rose Spear
+1233	Electric Bind
+1234	Lightning Spear
+1235	Dark Lightning
+1236	Inferno Frost
+1237	Energy Blast
+1238	Metal Wolf Claw
+1239	Web Wrecker
+1240	Feral Sword
+1241	Vortex Infiltrate
+1242	Kahuna Waves
+1243	Victory Sword
+1244	Mummy Mayhem
+1245	Sharp Ringer
+1246	Mystic Pulse
+1247	Spider Shooter
+1248	Grisly Wing
+1249	Necrophobia
+1250	Darkness Wave
+1251	Pandemonium Lost
+1252	Thousand Spell
+1253	Lila Shower
+1254	Rapid Fire
+1255	Mach Stinger V
+1256	Lightning Blade
+1257	Smiley Bomb
+1258	Metal Smirk
+1259	Breath of Wyvern
+1260	Fist of Athena
+1261	Pendragon's Glory
+1262	Pit Bomb
+1263	Darkside Attack
+1264	Aurora Force
+1265	Giga Blaster
+1266	Vajra
+1267	Trident Revolver
+1268	Genocide Attack
+1269	Crimson Blaze
+1270	Flower Cannon
+1271	Infinity
+1272	Halley's Squall
+1273	Assault of Arrows
+1274	Spiral Flower
+1275	Tera Hydro Breath
+1276	Spider Thread
+1277	Hell Masquerade
+1278	Shadow Scythe
+1279	Desolation Claw
+1280	The King of Fist
+1281	Metal Meteor
+1282	Tackle Time
+1283	Shine Breaker
+1284	Horn Buster
+1285	Forbidden Trident
+1286	Wolf Claw
+1287	Crescent Kick
+1288	'met Lariat
+1289	Storm Gazer\t
+1290	Atomic Blaster
+1291	Double Scissor Claw
+1292	Bunny Blades
+1293	Wind Cutter Sword
+1294	Giga Blaster
+1295	Berserk Sword
+1296	Absolute Zero
+1297	Great Snowplow
+1298	Gaia Tornado
+1299	Crystal Billow
+1300	Thunder Fist
+1301	Vulcan's Hammer
+1302	Lightning Javelin
+1303	Elder Sign
+1304	Brachio Bubble
+1305	Tail Blade
+1306	Dark Blast
+1307	Static Force
+1308	Wing Blade
+1309	Gaoga Tornade
+1310	V-Wing Blade
+1311	Epeius Gimmick
+1312	Feather Flare
+1313	Animal Nail
+1314	Soul Digitization
+1315	Sefirot Crystals
+1316	Celestial Blade
+1317	Hydro Tornado
+1318	Divine Sword
+1319	Calamity Thunder
+1320	Lava-lanche
+1321	Glorious Burst
+1322	Gale Claw
+1323	Jumbo Crater
+1324	Spiral Raven Claw
+1325	Halving Cleaver
+1326	Swallow Duet Reverse
+1327	Dance of the Sun
+1328	Skull Destroy
+1329	Heat Viper
+1330	Paradise Lost Punch
+1331	Destiny Destroyer
+1332	Phantom Pain
+1333	Corona Destroyer
+1334	Supreme Courage
+1335	Lightning Whip
+1336	Iron-armored Claws
+1337	Mental Illusion
+1338	Unidentified Flying Kiss
+1339	Hyper Flashing
+1340	Purgatory Claws
+1341	Pretty Attack
+1342	Desperado Blaster
+1343	Gate of Destiny
+1344	Lovely Attack
+1345	Celestial Arrow
+1346	Strike of the Seven Stars
+1347	Darkness Zone
+1348	Death Crystal
+1349	Crusher Bone
+1350	Sorrow Blue
+1351	Corona Blaze Sword
+1352	Torrid Weiss
+1353	Meteor Shackle
+1354	Crimson Formation
+1355	Seven's Fantasia
+1356	Crimson Beast King Wave
+1357	Sunball Blast
+1358	Lunatic Dance
+1359	Crescent Harken
+1360	Charite
+1361	Imprisonment
+1362	Distortion Line\t
+1363	Strike Roll
+1364	Extinction Wave
+1365	Justice Beam
+1366	Ban-Tyo Blade
+1367	Calumon's Prayer
+1368	Lightning Paw
+1369	Diamond Storm
+1370	Aerial Attack
+1371	Meteor Shower
+1372	Dragon Wheel
+1373	Lion Claw
+1374	Hand of Fate
+1375	Flame Dive
+1376	Pepper Breath
+1377	Vee Headbutt
+1378	Fireball
+1379	Blaze Blast
+1380	Dragon Slash
+1381	Fatal Tornado
+1382	Vee Laser
+1383	V-Nova Blast
+1384	Nova Blast
+1385	Ice Winder
+1386	Twin Scissors
+1387	Sub-Zero Ice Punch
+1388	Double Dragon Wave
+1389	Spurting Ink
+1390	DJ Shooter
+1391	Harpoon Torpedo
+1392	Sticker Blade
+1393	Variable Darts
+1394	Flower Bomb
+1395	Goblin Strike
+1396	Tiny Twister
+1397	Strong Maul
+1398	Howling Destroyer
+1399	Ambush Crunch
+1400	Spiral Blow
+1401	Mega Burst
+1402	Fighting Spirit
+1403	Gargo Pellets
+1404	Megaton Press
+1405	Sub-Zero Ice Fang
+1406	Beast Sword
+1407	Glare Eye
+1408	Nail Scratch
+1409	Bug Blaster
+1410	Night Of Fire
+1411	Evil Charm
+1412	Demi Darts
+1413	Touch of Evil
+1414	Electro Squall
+1415	Data Crusher
+1416	Shogun Sword
+1417	Fire Breath
+1418	Moon Night Kick
+1419	Super Shocker
+1420	Poison Ivy
+1421	Ice Archery
+1422	Ninja Jujitsu
+1423	Spiking Strike
+1424	Poison Sting
+1425	Branch Bash
+1426	Sunshine Beam
+1427	Needle Spray
+1428	Mega Blaster
+1429	Rock Fist
+1430	Scissor Claw
+1431	Sticky Net
+1432	Mighty Thunder Claw
+1433	Crimson Claw
+1434	Powerful Punch
+1435	Kunai Wing
+1436	Hyper Cannon
+1437	Justice Blaster
+1438	Captain Cannon
+1439	Chrono Breaker
+1440	Power Laser
+1441	Boom Bubble
+1442	Lovely Impact
+1443	Blast Rings
+1444	Beak Buzzsaw
+1445	Meteor Wing
+1446	Dark Blast
+1447	Grave Bone
+1448	Sonic Slash Rain
+1449	Thousand Fists
+1450	Cross Slicer
+1451	Crystal Revolution
+1452	Eye of the Gorgon
+1453	Sacred Sound of Poppy Roots
+1454	Root-Shredding Haphazard Shooting
+1455	Leaf-Shaking Storm
+1456	Leaf-Shaking Hellfire\t
+1457	Trunk-Crushing Fist
+1458	Trunk-Peeling Blizzard
+1459	Tri Blizzard
+1460	Sigma Grapple
+1461	Omega Crusher
+1462	Nume Squall
+1463	Poop Paradise
+1464	Hyper Giga Smell\t
+1465	Heat Erase
+1466	Hypno Wave
+1467	Freeze Erase
+1468	Shock Erase
+1469	01 Erase
+1470	Royal Hazard
+1471	Evol Storm
+1472	Chrono Destruction
+1473	Scan
+1474	HP Disk
+1475	HP Disk
+1476	HP Disk
+1477	MP Disk
+1478	MP Disk
+1479	MP Disk
+1480	Health Disk
+1481	Health Disk
+1482	Health Disk
+1483	Complete Recovery Disk
+1484	Complete Recovery Disk
+1485	Complete Recovery Disk
+1486	Petite Fire
+1487	Fever Spit
+1488	Firm Spit
+1489	Electric Spit
+1490	Bite
+1491	Petite Shine
+1492	Scissor Arms Mini
+1493	Nume-Rain
+1494	Free Throw Bomb
+1495	Dark Eye
+1496	Power Fang
+1497	Supreme Cannon
+1498	Hyper Prominence
+1499	Crimson Light
+1500	Full Scale Attack
+1501	Crimson Mist
+1502	Total Annihilation
+1503	Time Paradox
+1504	Heaven's Thunder
+1505	Purge Shine
+1506	Final Shining Burst
+1507	Final Mirage Burst
+1508	Lightning Thrust
+1509	Fist of the Beast King Burst
+1510	Kiss of Breath
+1511	Dark Prominence
+1512	Sting Strike
+1513	Irritant Buzz
+1514	Hybrid Arms
+1515	Cold and Clammy
+1516	Kachina Bombs
+1517	Booster Claw
+1518	Dimension Destroyer
+1519	Chronos Crop
+1520	Twin Fang
+1521	Finishing Sniper
+1522	Algol's Flame
+1523	Terra Tornado
+1524	Ice Wolf Bite
+1525	Positron Laser
+1526	Lightning Joust
+1527	Smiley Warhead
+1528	Holy Sword
+1529	Behemoth
+1530	Burning Bancho Punch
+1531	Divine Sword Grade Alpha
+1532	Icy Breath
+1533	GeoGrey Sword
+1534	Full Moon Blaster
+1535	Megaton Hydro Laser
+1536	Celestial Blade
+1537	Sunfire Punch
+1538	Goodnight Moon\t
+1539	Black Aura Blast\t
+1540	Gear Stinger
+1541	Spiral Slice
+1542	Avalon's Gate
+1543	Nightmare Syndromer
+1544	Heaven's Charm\t
+1545	Scorpion Storm
+1546	Crimson Lightning
+1547	Flower Wreath
+1548	Soul Vanisher
+1549	Snake Bandage
+1550	Golden Triangle
+1551	Talisman of Light
+1552	Firecracker
+1553	Psychic Wave
+1554	Nuclear Laser
+1555	Dragon Impulse\t
+1556	Wild Nail Claws
+1557	Refreshing Roar\t
+1558	Magna Blaster
+1559	Dimension Hole\t
+1560	Double Stars
+1561	Hyper Bulldozer\t
+1562	Pandora Dialogue
+1563	Dawn Light Brandish
+1564	Heat Viper
+1565	Venom Infusion
+1566	Pending
+1567	Pending\n
+1568	Pending\n
+1569	Mega Sonic Voice
+1570	Metal Arm
+1571	Death Nail
+1572	Buffalo Breathe
+1573	Blue Blaze
+1574	Planet Hammer
+1575	Bloody Whip
+1576	Gale Kick
+1577	Nature Heal
+1578	Poison Mist
+1579	Nume-Sludge
+1580	Nume-Rain
+1581	Pending
+1582	Pending
+1583	Pending\n
+1584	Pending\n
+1585	Pending\n
+1586	Pending\n
+1587	Pending\n
+1588	Pending\n
+1589	Pending\n
+1590	Pending\n
+1591	Pending\n
+1592	Pending\n
+1593	Pending\n
+1594	Pending\n
+1595	Pending\n
+1596	Pending\n
+1597	Pending\n
+1598	Pending\n
+1599	Pending\n
+1600	Pending\n
+1601	Pending\n
+1602	Pending\n
+1603	Pending\n
+1604	Pending\n
+1605	Pending\n
+1606	Pending\n
+1607	Pending\n
+1608	Pending\n
+1609	Pending\n
+1610	Pending\n
+1611	Pending\n
+1612	Pending\n
+1613	Pending\n
+1614	Pending\n
+1615	Pending\n
+1616	Pending\n
+1617	Pending\n
+1618	Pending\n
+1619	Bandage
+1620	Bandage α
+1621	Medicine
+1622	Medicine α
+1623	Medicine Ω
+1624	Ether
+1625	Ether α
+1626	MP-Boost
+1627	MP-Boost α
+1628	MP-Boost Ω
+1629	Full Restore
+1630	Full Restore α
+1631	Confusion Heal
+1632	Paralysis Heal
+1633	Antidote
+1634	Awakening
+1635	Panacea
+1636	Revive
+1637	Gate Disk
+1638	DigiEgg Shell
+1639	Leftover Plate
+1640	EXP500
+1641	EXP2000
+1642	EXP8000
+1643	Novice Dagger
+1644	Veteran Dagger
+1645	Elite Dagger
+1646	Master Dagger
+1647	Peacemaker
+1648	Assassin Knife
+1649	Ninja Sword
+1650	Millionaire Dagger
+1651	Octomon Shooter
+1652	Great Dagger
+1653	Dragon Saber
+1654	Beast Saber
+1655	Machine Sword
+1656	ExVee-Sword
+1657	Garuru-Fang
+1658	Ninja Blade
+1659	Beast Sword
+1660	Sun Blade
+1661	Harmony Swords
+1662	Gradalpha
+1663	Feral Sword
+1664	Dragon Beheader
+1665	Olympia
+1666	Blutgang
+1667	Trancendent Sword
+1668	Omnimon Blade
+1669	Sure-Fire Sword
+1670	Legendary Sword
+1671	Angel's Lance
+1672	Bee Spear
+1673	Finned Spear
+1674	Gawappa-Spear
+1675	Reppa-Lance
+1676	Stinger
+1677	Atlas Spear
+1678	Dinobee-Spear
+1679	Fairytale
+1680	Lightning Javelin
+1681	Witches Broom
+1682	Gram
+1683	Eden's Lance
+1684	King's Bite
+1685	Balmung
+1686	Gungnir
+1687	Dependable Spear
+1688	Gotsu-Hammer
+1689	Bone Club
+1690	Sunflower Axe
+1691	Cactus Hammer
+1692	Will-O-Wisp Axe
+1693	Battle Axe
+1694	Taomon's Wand
+1695	Cherry-Hammer
+1696	Power Loader
+1697	Bullet Hammer
+1698	Shadow Scythe
+1699	Shining Staff
+1700	Thor's Hammer
+1701	Blitz Arm
+1702	Adamantine Staff
+1703	Mjolnir
+1704	Dependable Axe
+1705	Golden Axe
+1706	Matchlock Gun
+1707	Machine Gun
+1708	Devil's Pistol
+1709	Gatling Arm
+1710	CAP Cannon
+1711	Justice Gun
+1712	Ray Gun
+1713	Rapid Fire
+1714	Flower Cannon
+1715	Psycho Blaster
+1716	Obelisk
+1717	Plasma Destroyer
+1718	Machinedra-Cannon
+1719	Berenjena
+1720	Garuru-Cannon
+1721	Positron Laser
+1722	Sniper Gun
+1723	Aruraumon's Rod
+1724	Thorned Whip
+1725	Demidevi-Chain
+1726	Vegiemon's Rod
+1727	Chrysali-Whip
+1728	Ninja Chain
+1729	Mummy-Bandage
+1730	Cherry-Whip
+1731	Argo-Whip
+1732	Puppet-Wire
+1733	Pied-Ribbon
+1734	Balrog Whip
+1735	MaloMyotis-Whip
+1736	Apocaly-Arm
+1737	Chrono Wire
+1738	Thorn Whip
+1739	Queen Whip
+1740	Quavering Arrow
+1741	Feather Bow
+1742	Angel Bow
+1743	Cat Arrow
+1744	Hermit Bow
+1745	Meteor Arrow
+1746	Crow Longbow
+1747	Sonic Bow
+1748	Holy Bow
+1749	Lightning Arrow
+1750	Eden's Bow
+1751	Seven Heaven's Arrow
+1752	Burnshine
+1753	Lightning Bolt
+1754	Susanoo-Bow
+1755	Muspelheimr
+1756	Rapid-Fire Bow
+1757	Homing Bow
+1758	Beast Claws
+1759	Dragon Claws
+1760	Machine Claws
+1761	Thorned Gloves
+1762	Double Claw
+1763	Moon Gloves
+1764	Bomber Fist
+1765	Wolf Claws
+1766	Trident Arm
+1767	Gale Claw
+1768	Leomon Killer
+1769	Dramon Killer
+1770	Aegis Fang
+1771	Lunar Slasher
+1772	Angel Strike
+1773	Machinedra-Claw
+1774	One-Shot Claws
+1775	Novice Guard
+1776	Veteran Guard
+1777	Elite Guard
+1778	Master Guard
+1779	Golden Armor
+1780	Tentacle Guard
+1781	Great Guard
+1782	Goblin-Chainmail
+1783	Ogre-Chainmail
+1784	Fuga-Chainmail
+1785	Ankylo-Chainmail
+1786	Andro-Suit
+1787	Dramon Chainmail
+1788	Load-Chainmail
+1789	GAKU-RAN
+1790	Omni-Chainmail
+1791	IPDP-Chainmail
+1792	Reef Armor
+1793	Kabuteri-Armor
+1794	Gawappa-Armor
+1795	Cactus Armor
+1796	Arukeni-Armor
+1797	Dagon Armor
+1798	Troy-Armor
+1799	Rose Armor
+1800	Ashen Armor
+1801	Herakles-Armor
+1802	Feather Robe
+1803	Angel's Robe
+1804	Demon Cloak
+1805	Sylph Robe
+1806	Saint's Robe
+1807	Devil's Tuxedo
+1808	Valkyrie Gloves
+1809	Aroura Robe
+1810	Demon Tuxedo
+1811	Heavenly Armor
+1812	Novice Shield
+1813	Veteran Shield
+1814	Elite Shield
+1815	Master Shield
+1816	Great Shield
+1817	Toy Shield
+1818	Chrono Shield
+1819	Knight's Shield
+1820	Aegis
+1821	Gorgon
+1822	Kokuwa-Shield
+1823	Shell Shield
+1824	Lotus Shield
+1825	Gamemon Shield
+1826	Vespa-Shield
+1827	Fledgling Shield
+1828	Ring Shield
+1829	Devil Gloves
+1830	Beam Shield
+1831	Phoenix Shield
+1832	Growth Ring
+1833	Affluent Ring
+1834	Unkempt Ring
+1835	Attack Ring
+1836	Holy Ring
+1837	Rice Cake Ring
+1838	Pure Ring
+1839	Master Ring
+1840	Lucky Ring
+1841	Ulforce Ring
+1842	Cranium-Ring
+1843	Exa-Ring
+1844	Aegis Ring
+1845	Scales
+1846	Belt Machine
+1847	Treadmill
+1848	Crystal Ball
+1849	Tarot Cards
+1850	Pyramid
+1851	Sandbag
+1852	Large Tree
+1853	Giant Rock
+1854	Punching Machine
+1855	Cannon
+1856	Iron Ball
+1857	Side Stepping
+1858	Trampoline
+1859	Hamster Wheel
+1860	Keychain
+1861	Mobile Phone
+1862	Digital Camera
+1863	Fiery Road
+1864	Flaming Wheel
+1865	Fireworks
+1866	Balance Ball
+1867	Tightrope
+1868	Circus Tent
+1869	Phonograph
+1870	Holy Bell
+1871	Stonehenge
+1872	Mysterious Jar
+1873	Cursed Box
+1874	Dark Tower
+1875	Computer
+1876	Solar Panel
+1877	Pinball
+1878	Mini-Shower
+1879	Mini-Pond
+1880	Large Waterfall
+1881	Small Birdhouse
+1882	Highjump
+1883	Diving Board
+1884	Tree Climbing
+1885	Stump
+1886	Delicious Sap
+1887	Flower
+1888	Wild Strawberry
+1889	Treehouse
+1890	Weapons Hut
+1891	Weapons House
+1892	Weapons Workshop
+1893	Weapons Factory
+1894	Weapons Sanctuary
+1895	Armor Hut
+1896	Armor House
+1897	Armor Workshop
+1898	Armor Factory
+1899	Armor Sanctuary
+1900	Bonds with Digimon
+1901	Thankful Feelings
+1902	Small Discovery
+1903	Happiness Detection
+1904	Treasure Detection
+1905	Armadillomon
+1906	Kamemon
+1907	Kokuwamon
+1908	Greymon
+1909	Devimon
+1910	Airdramon
+1911	Kabuterimon
+1912	Garurumon
+1913	Angemon
+1914	Ogremon
+1915	Leomon
+1916	Gatomon
+1917	Wizardmon
+1918	Togemon
+1919	Guardromon
+1920	ExVeemon
+1921	Stingmon
+1922	Birdramon
+1923	Ankylomon
+1924	Gargomon
+1925	Kyuubimon
+1926	Aquilamon
+1927	Reppamon
+1928	Sunflowmon
+1929	Sangloupmon
+1930	Coelamon
+1931	Frigimon
+1932	Woodmon
+1933	Ninjamon
+1934	Clockmon
+1935	Tankmon
+1936	Deputymon
+1937	Veedramon
+1938	Firamon
+1939	Lekismon
+1940	Strikedramon
+1941	Buraimon
+1942	MetalGreymon
+1943	Monzaemon
+1944	SkullGreymon
+1945	MetalMamemon
+1946	Andromon
+1947	Piximon
+1948	Digitamamon
+1949	Okuwamon
+1950	Angewomon
+1951	MegaSeadramon
+1952	Dragomon
+1953	WereGarurumon (Black)
+1954	Myotismon
+1955	LadyDevimon
+1956	Garudamon
+1957	Lillymon
+1958	MegaKabuterimon (Red)
+1959	MagnaAngemon
+1960	Paildramon α
+1961	Paildramon β
+1962	Dinobeemon α
+1963	Dinobeemon β
+1964	Antylamon
+1965	Arukenimon
+1966	WarGrowlmon
+1967	Rapidmon
+1968	Infermon
+1969	Dorugreymon
+1970	Kimeramon α
+1971	Kimeramon β
+1972	Silphymon α
+1973	Silphymon β
+1974	SuperStarmon
+1975	Zudomon
+1976	Mamemon
+1977	RizeGreymon
+1978	MachGaogamon
+1979	Lilamon
+1980	Lucemon FM α
+1981	Lucemon FM β
+1982	MetalTyranomon
+1983	ExTyranomon
+1984	AeroVeedramon
+1985	Shawjamon
+1986	Yatagaramon
+1987	Flaremon
+1988	Crescemon
+1989	Argomon Ultimate
+1990	Shakkoumon α
+1991	Shakkoumon β
+1992	WaruSeadramon
+1993	SkullBaluchimon
+1994	Grademon
+1995	MasterTyranomon
+1996	Wisemon
+1997	Mermaidmon
+1998	Butenmon
+1999	HerculesKabuterimon
+2000	SaberLeomon
+2001	GigaSeadramon
+2002	Piedmon
+2003	Phoenixmon
+2004	Puppetmon
+2005	WarGreymon
+2006	MetalGarurumon
+2007	Machinedramon α
+2008	Machinedramon β
+2009	Ghoulmon
+2010	Seraphimon
+2011	Hi-Andromon
+2012	Cherubimon (Good)
+2013	Gallantmon
+2014	MegaGargomon
+2015	Sakuyamon
+2016	Diaboromon
+2017	Neptunemon
+2018	PrinceMamemon
+2019	Ophanimon
+2020	Zanbamon
+2021	Anubismon
+2022	SlashAngemon
+2023	Eaglemon
+2024	Dorugoramon
+2025	Beelzemon
+2026	BanchoLeomon
+2027	Darkdramon
+2028	Goldramon
+2029	MetalSeadramon
+2030	Justimon
+2031	Vikemon
+2032	GranKuwagamon
+2033	Alphamon
+2034	Magnadramon
+2035	Millenniummon α
+2036	Millenniummon β
+2037	Kentaurosmon
+2038	ShineGreymon
+2039	MirageGaogamon
+2040	JumboGamemon
+2041	Chronomon HM α
+2042	Chronomon HM β
+2043	Lilithmon
+2044	Apollomon
+2045	Dianamon
+2046	Lotosmon
+2047	Minervamon
+2048	Leopardmon
+2049	Spinomon
+2050	Merukimon
+2051	Gaiomon
+2052	GranDracmon
+2053	AncientKazemon
+2054	AncientGarurumon
+2055	AncientMegatheriummon
+2056	AncientGreymon
+2057	AncientMermaidmon
+2058	AncientWisemon
+2059	AncientSphinxmon
+2060	AncientTroiamon α
+2061	AncientTroiamon β
+2062	AncientBeetlemon α
+2063	AncientBeetlemon β
+2064	AncientVolcanomon
+2065	UlforceVeedramon α
+2066	UlforceVeedramon β
+2067	Craniamon
+2068	Barbamon
+2069	TigerVespamon
+2070	Dynasmon
+2071	Crusadermon
+2072	Examon
+2073	Omnimon α
+2074	Omnimon β
+2075	Imperialdramon PM α
+2076	Imperialdramon PM β
+2077	Gallantmon CM α
+2078	Gallantmon CM β
+2079	Armageddemon α
+2080	Armageddemon β
+2081	MaloMyotismon α
+2082	MaloMyotismon β
+2083	Apocalymon α
+2084	Apocalymon β
+2085	ＺeedMillenniummon
+2086	Susanoomon α
+2087	Susanoomon β
+2088	Varodurumon
+2089	ShineGreymon BM α
+2090	ShineGreymon BM β
+2091	MirageGaogamon BM α
+2092	MirageGaogamon BM β
+2093	Ravemon BM\u0020
+2094	Beelzemon BM α
+2095	Beelzemon BM β
+2096	Rosemon BM
+2097	Chaosmon α
+2098	Chaosmon β
+2099	Azulongmon α
+2100	Azulongmon β
+2101	Baihumon
+2102	Zhuqiaomon
+2103	Ebonwumon α
+2104	Ebonwumon β
+2105	Aegisdramon
+2106	DigiEgg of Miracles
+2107	DigiEgg of Friendship
+2108	DigiEgg of Courage 1
+2109	DigiEgg of Courage 2
+2110	DigiEgg of Kindness
+2111	DigiEgg of Sincerity
+2112	Wind Spirit
+2113	Light Spirit
+2114	Ice Spirit
+2115	Fire Spirit
+2116	Water Spirit
+2117	Steel Spirit
+2118	Darkness Spirit
+2119	Wood Spirit
+2120	Thunder Spirit
+2121	Earth Spirit
+2122	Shakkoumon Warp 1
+2123	Shakkoumon Warp 2
+2124	Lucemon FM Warp 1
+2125	Lucemon FM Warp 2
+2126	Kimeramon Warp 1
+2127	Kimeramon Warp 2
+2128	Paildramon Warp 1
+2129	Paildramon Warp 2
+2130	Silphymon Warp 1
+2131	Silphymon Warp 2
+2132	Demidevimon Warp 1
+2133	Demidevimon Warp 2
+2134	Patamon Warp 1
+2135	Patamon Warp 2
+2136	Tentomon Warp
+2137	Terriermon Warp
+2138	Veemon Warp
+2139	Wormmon Warp
+2140	Salamon Warp
+2141	Biyomon Warp
+2142	Apocalymon Warp 1
+2143	Apocalymon Warp 2
+2144	Chaosmon Warp 1
+2145	Chaosmon Warp 2
+2146	Omnimon Warp 1
+2147	Omnimon Warp 2
+2148	Susanoomon Warp 1
+2149	Susanoomon Warp 2
+2150	Agumon Warp 1
+2151	Agumon Warp 2
+2152	Gabumon Warp 1
+2153	Gabumon Warp 2
+2154	BlackAgumon Warp 1
+2155	BlackAgumon Warp 2
+2156	Gaomon Warp
+2157	Demidevimon Warp ３
+2158	Armadillomon
+2159	Kamemon
+2160	Kokuwamon
+2161	Greymon
+2162	Devimon
+2163	Airdramon
+2164	Kabuterimon
+2165	Garurumon
+2166	Angemon
+2167	Ogremon
+2168	Leomon
+2169	Gatomon
+2170	Wizardmon
+2171	Togemon
+2172	Guardromon
+2173	ExVeemon
+2174	Stingmon
+2175	Birdramon
+2176	Ankylomon
+2177	Gargomon
+2178	Kyuubimon
+2179	Aquilamon
+2180	Reppamon
+2181	Sunflowmon
+2182	Sangloupmon
+2183	Coelamon
+2184	Frigimon
+2185	Woodmon
+2186	Ninjamon
+2187	Clockmon
+2188	Tankmon
+2189	Deputymon
+2190	Veedramon
+2191	Firamon
+2192	Lekismon
+2193	StrikeDramon
+2194	Buraimon
+2195	MetalGreymon
+2196	Monzaemon
+2197	SkullGreymon
+2198	MetalMamemon
+2199	Andromon
+2200	Piximon
+2201	Digitamamon
+2202	Okuwamon
+2203	Angewomon
+2204	MegaSeadramon
+2205	Dragomon
+2206	WereGarurumon (Black)
+2207	Myotismon
+2208	LadyDevimon
+2209	Garudamon
+2210	Lillymon
+2211	MegaKabuterimon (Red)
+2212	MagnaAngemon
+2213	Paildramon α
+2214	Paildramon β
+2215	Dinobeemon α
+2216	Dinobeemon β
+2217	Antylamon
+2218	Arukenimon
+2219	WarGrowlmon
+2220	Rapidmon
+2221	Infermon
+2222	Dorugreymon
+2223	Kimeramon α
+2224	Kimeramon β
+2225	Silphymon α
+2226	Silphymon β
+2227	SuperStarmon
+2228	Zudomon
+2229	Mamemon
+2230	RizeGreymon
+2231	MachGaogamon
+2232	Lilamon
+2233	Lucemon FM α
+2234	Lucemon FM β
+2235	MetalTyranomon
+2236	ExTyranomon
+2237	AeroVeedramon
+2238	Shawjamon
+2239	Yatagaramon
+2240	Flaremon
+2241	Crescemon
+2242	Argomon Ultimate
+2243	Shakkoumon α
+2244	Shakkoumon β
+2245	WaruSeadramon
+2246	SkullBaluchimon
+2247	Grademon
+2248	MasterTyranomon
+2249	Wisemon
+2250	Mermaidmon
+2251	Butenmon
+2252	HerculesKabuterimon
+2253	SaberLeomon
+2254	GigaSeadramon
+2255	Piedmon
+2256	Phoenixmon
+2257	Puppetmon
+2258	WarGreymon
+2259	MetalGarurumon
+2260	Machinedramon α
+2261	Machinedramon β
+2262	Ghoulmon
+2263	Seraphimon
+2264	Hi-Andromon
+2265	Cherubimon (Good)
+2266	Gallantmon
+2267	MegaGargomon
+2268	Sakuyamon
+2269	Diaboromon
+2270	Neptunemon
+2271	PrinceMamemon
+2272	Ophanimon
+2273	Zanbamon
+2274	Anubismon
+2275	SlashAngemon
+2276	Eaglemon
+2277	Dorugoramon
+2278	Beelzemon
+2279	BanchoLeomon
+2280	Darkdramon
+2281	Goldramon
+2282	MetalSeadramon
+2283	Justimon
+2284	Vikemon
+2285	GranKuwagamon
+2286	Alphamon
+2287	Magnadramon
+2288	Millenniummon α
+2289	Millenniummon β
+2290	Kentaurosmon
+2291	ShineGreymon
+2292	MirageGaogamon
+2293	JumboGamemon
+2294	Chronomon HM α
+2295	Chronomon HM β
+2296	Lilithmon
+2297	Apollomon
+2298	Dianamon
+2299	Lotosmon
+2300	Minervamon
+2301	Leopardmon
+2302	Spinomon
+2303	Merukimon
+2304	Gaiomon
+2305	GranDracmon
+2306	AncientKazemon
+2307	AncientGarurumon
+2308	AncientMegatheriummon
+2309	AncientGreymon
+2310	AncientMermaidmon
+2311	AncientWisemon
+2312	AncientSphinxmon
+2313	AncientTroiamon α
+2314	AncientTroiamon β
+2315	AncientBeatmon α
+2316	AncientBeatmon β
+2317	AncientVolcamon
+2318	UlforceVeedramon α
+2319	UlforceVeedramon β
+2320	Craniamon
+2321	Barbamon
+2322	TigerVespamon
+2323	Dynasmon
+2324	Crusadermon
+2325	Examon
+2326	Omnimon α
+2327	Omnimon β
+2328	Imperialdramon PM α
+2329	Imperialdramon PM β
+2330	Gallantmon CM α
+2331	Gallantmon CM β
+2332	Armageddemon α
+2333	Armageddemon β
+2334	MaloMyotismon α
+2335	MaloMyotismon β
+2336	Apocalymon α
+2337	Apocalymon β
+2338	ＺeedMillenniummon
+2339	Susanoomon α
+2340	Susanoomon β
+2341	Varodurumon
+2342	ShineGreymon BM α
+2343	ShineGreymon BM β
+2344	MirageGaogamon BM α
+2345	MirageGaogamon BM β
+2346	Ravemon Burst Mode
+2347	Beelzemon BM α
+2348	Beelzemon BM β
+2349	Rosemon BM
+2350	Chaosmon α
+2351	Chaosmon β
+2352	Azulongmon α
+2353	Azulongmon β
+2354	Baihumon
+2355	Zhuqiaomon
+2356	Ebonwumon α
+2357	Ebonwumon β
+2358	Aegisdramon
+2359	DigiEgg of Miracles
+2360	DigiEgg of Friendship
+2361	DigiEgg of Courage 1
+2362	DigiEgg of Courage 2
+2363	DigiEgg of Kindness\u0020
+2364	DigiEgg of Sincerity
+2365	Wind Spirit
+2366	Light Spirit
+2367	Ice Spirit
+2368	Fire Spirit
+2369	Water Spirit
+2370	Steel Spirit
+2371	Darkness Spirit
+2372	Wood Spirit
+2373	Thunder Spirit
+2374	Earth Spirit
+2375	Shakkoumon Warp 1
+2376	Shakkoumon Warp 2
+2377	Lucemon FM Warp 1
+2378	Lucemon FM Warp 2
+2379	Kimeramon Warp 1
+2380	Kimeramon Warp 2
+2381	Paildramon Warp 1
+2382	Paildramon Warp 2
+2383	Silphymon Warp 1
+2384	Silphymon Warp 2
+2385	Demidevimon Warp 1
+2386	Demidevimon Warp 2
+2387	Patamon Warp 1
+2388	Patamon Warp 2
+2389	Tentomon Warp
+2390	Terriermon Warp
+2391	Veemon Warp
+2392	Wormmon Warp
+2393	Salamon Warp
+2394	Biyomon Warp
+2395	Apocalymon Warp 1
+2396	Apocalymon Warp 2
+2397	Chaosmon Warp 1
+2398	Chaosmon Warp 2
+2399	Omnimon Warp 1
+2400	Omnimon Warp 2
+2401	Susanoomon Warp 1
+2402	Susanoomon Warp 2
+2403	Agumon Warp 1
+2404	Agumon Warp 2
+2405	Gabumon Warp 1
+2406	Gabumon Warp 2
+2407	BlackAgumon Warp 1
+2408	BlackAgumon Warp 2
+2409	Gaomon Warp
+2410	DemiDevimon Warp ３
+2411	Tanemon's Goods
+2412	Agumon's Lunchbox
+2413	Handmade Cookies
+2414	Business Card A
+2415	Business Card B
+2416	DigiStone
+2417	Sap Branch
+2418	Striking Sap
+2419	Beauty Shampoo
+2420	Victory Medal
+2421	Golden Apple
+2422	Courage Piece B
+2423	Courage Piece C
+2424	Courage Piece D
+2425	Purple Stone
+2426	Special Medicine A
+2427	Special Medicine B
+2428	Special Medicine C
+2429	DigiPower X
+2430	Kyubi Tail A
+2431	Kyubi Tail B
+2432	Caterpiller Track
+2433	Crest Feather
+2434	Silk Cloth
+2435	Lava Juice
+2436	Diet Fruit
+2437	Practice Recipe
+2438	Entrusted Letter A
+2439	Entrusted Letter B
+2440	Entrusted Letter C
+2441	Entrusted Letter D
+2442	Entrusted Letter E
+2443	Reply Letter
+2444	Ice Shavings
+2445	Giant Iceberg
+2446	Ruby Ring
+2447	Onyx Ring
+2448	Diamond Ring
+2449	Spare Gun
+2450	Petition
+2451	Red Soap
+2452	Beauty Soap
+2453	Gem Fragment
+2454	Golden Shard
+2455	Golden Mask
+2456	??? Shard
+2457	Hot Spring Water
+2458	Bath Salt
+2459	Map Frame
+2460	Map Piece A
+2461	Map Piece B
+2462	Map Piece C
+2463	Map Piece D
+2464	D World Map
+2465	Leafy Branch
+2466	Blue Patch
+2467	Black Patch
+2468	Red Patch
+2469	Yellow Patch
+2470	ｄａｉｊｉ＿０５９
+2471	ｄａｉｊｉ＿０６０
+2472	ｄａｉｊｉ＿０６1
+2473	ｄａｉｊｉ＿０６2
+2474	ｄａｉｊｉ＿０６３
+2475	ｄａｉｊｉ＿０６４
+2476	ｄａｉｊｉ＿０６５
+2477	ｄａｉｊｉ＿０６６
+2478	ｄａｉｊｉ＿０６７
+2479	ｄａｉｊｉ＿０６８
+2480	ｄａｉｊｉ＿０６９
+2481	ｄａｉｊｉ＿０７０
+2482	Digivice
+2483	Crash Site Address
+2484	Black Box
+2485	Ebe-Soda
+2486	Ginseng
+2487	ＤigiBase Address
+2488	ｄａｉｊｉ＿３０６
+2489	ｄａｉｊｉ＿３０７
+2490	ｄａｉｊｉ＿３０８
+2491	ｄａｉｊｉ＿３０９
+2492	ｄａｉｊｉ＿３1０
+2493	ｄａｉｊｉ＿３11
+2494	ｄａｉｊｉ＿３12
+2495	ｄａｉｊｉ＿３1３
+2496	ｄａｉｊｉ＿３1４
+2497	ｄａｉｊｉ＿３1５
+2498	ｄａｉｊｉ＿３1６
+2499	ｄａｉｊｉ＿３1７
+2500	ｄａｉｊｉ＿３1８
+2501	ｄａｉｊｉ＿３1９
+2502	ｄａｉｊｉ＿３2０
+2503	Mega Laser
+2504	Giga Pick
+2505	Tera Hammer
+2506	Putty
+2507	Polymer Clay
+2508	File
+2509	Cleaner
+2510	Double Cleaner
+2511	Login Mountain Key
+2512	Loop Swamp Key
+2513	Magnet Mine Key
+2514	Palette Amazon Key
+2515	Tamer Town Key
+2516	Register Jungle Key
+2517	Limit Valley Key
+2518	Pixel Desert Key
+2519	Shadow Hell Key
+2520	Access South Key
+2521	Thriller East Key
+2522	Thriller West Key
+2523	Access South Key
+2524	Access North Key
+2525	Proxy East Key
+2526	Proxy West Key
+2527	Angler Tunnel Key
+2528	Wizard Temple Key
+2529	Chrome Mine Key
+2530	Class Desert Key
+2531	ｄａｉｊｉ＿５2０
+2532	ｄａｉｊｉ＿５21
+2533	ｄａｉｊｉ＿５22
+2534	ｄａｉｊｉ＿５2３
+2535	ｄａｉｊｉ＿５2４
+2536	ｄａｉｊｉ＿５2５
+2537	Login Mountain Card
+2538	Register Jungle Card
+2539	Limit Valley Card
+2540	Task Canyon Card
+2541	Thriller Ruins Card
+2542	Angler Tunnel Card
+2543	Risk Factory Card
+2544	Chrome Mine Address
+2545	East City Address
+2546	South City Address
+2547	West City Address
+2548	North City Address
+2549	Chip Forest Address
+2550	Label Forest Address
+2551	Task Canyon North Address
+2552	Graphics Board Central Address
+2553	Risk Factory Address
+2554	Tamer Town Address
+2555	ｄａｉｊｉ＿５４４
+2556	ｄａｉｊｉ＿５４５
+2557	ｄａｉｊｉ＿５４６
+2558	ｄａｉｊｉ＿５４７
+2559	ｄａｉｊｉ＿５４８
+2560	ｄａｉｊｉ＿５４９
+2561	Blue USB
+2562	Black USB
+2563	Red USB
+2564	Yellow USB
+2565	ｄａｉｊｉ＿５５４
+2566	ｄａｉｊｉ＿５５５
+2567	increase
+2568	disable
+2569	reset
+2570	ｄａｉｊｉ＿５５９
+2571	ｄａｉｊｉ＿５６０
+2572	Balanced
+2573	HP
+2574	MP
+2575	Attack
+2576	Defense
+2577	Speed
+2578	DigiEgg
+2579	 In-Training\u0020
+2580	 Rookie\u0020
+2581	 Champion\u0020
+2582	 Ultimate\u0020
+2583	 Mega\u0020
+2584	 Ultra
+2585	 None
+2586	Bulldoze
+2587	Cut
+2588	Melt
+2589	Dig
+2590	Dive
+2591	 Light
+2592	 Dark
+2593	 Grappler
+2594	 Flame
+2595	 Water
+2596	 Electric
+2597	 Cryptid
+2598	 Beast
+2599	 Seraph
+2600	 Demon
+2601	 Aquatic
+2602	 Machine
+2603	 Bird
+2604	 Bug
+2605	 Plant
+2606	 Dragon
+2607	 Animal
+2608	 Angel
+2609	 Devil
+2610	 Aqua
+2611	 Machine
+2612	 Wing
+2613	 Insect
+2614	 Plant
+2615	 Sky Dragon
+2616	 Sea Dragon
+2617	 Dark Dragon
+2618	 Beastly Dragon
+2619	 Dragon Warrior
+2620	 Godly Dragon
+2621	 Icy Water
+2622	 Metal Beast
+2623	 Sacred Beast
+2624	 Ancient
+2625	 Mythical Beast
+2626	 Darkness
+2627	 Mechanical
+2628	 Aurora Bird
+2629	 Dark Bird
+2630	 Godly Bird
+2631	 Fire Bug
+2632	 Tree
+2633	 Radiant
+2634	 Fire
+2635	 Metal
+2636	Shady
+2637	Slime
+2638	Egg
+2639	Carefree
+2640	Cowardly
+2641	Wild
+2642	Cool
+2643	Selfish
+2644	Modest
+2645	Novice Tamer
+2646	Bronze Tamer
+2647	Silver Tamer
+2648	Gold Tamer
+2649	Platinum Tamer
+2650	Legend Tamer
+2651	Attack
+2652	Defend
+2653	Heal
+2654	Mythical Song
+2655	Beast's Song
+2656	Angel's Song
+2657	Devil's Song
+2658	Ocean's Song
+2659	Machine Song
+2660	Bird Song
+2661	Bug Song
+2662	Grass Song
+2663	Volcano Board
+2664	Desert Board
+2665	Marble Board
+2666	Dark Board
+2667	Coral Board
+2668	Machine Board
+2669	Prairie Board
+2670	Forest Board
+2671	Tropics Board

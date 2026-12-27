@@ -1,19 +1,37 @@
 # Text / message system
 
-Findings from Ghidra analysis of `arm9_02000000.bin` (names are Ghidra labels, addresses are RAM).
-
 ## Files
-`data/MSG/MESPAK00-05.PAK` hold the game text as NUL-terminated, 4-byte aligned ASCII
+`data/MSG/MESPAK00-05.PAK` hold the game text as NUL-terminated, 4-byte aligned Shift-JIS
 (English patch). A pointer table at the start of each pack points to the strings.
-`tools/extract_strings.py` dumps them to `text/*.tsv`.
+`text/MESPAK0N.tsv` holds them as editable source.
 
-| Pack | Content (observed) |
-|---|---|
-| 00 | names: places, items, boards, Digimon trees |
-| 01 | hints / directions |
-| 02 | Digimon descriptions |
-| 03 | story dialogue (largest) |
-| 04, 05 | more dialogue and UI text |
+## Editing text
+Edit `text/MESPAK0N.tsv` and run `make`. Each line is `<message id> TAB <text>`:
+
+| Pack | Ids | Used by |
+|---|---|---|
+| 00 | decimal | name ids in `data/items.txt`, `data/skills.txt`, ... |
+| 01 | `<page>:<index>` | menus; each screen loads its own page |
+| 02 | decimal, 100 per page | Digimon descriptions |
+| 03 | hex, 200 per page | `say` and `choice` in `data/scripts` (`say_93 9, 0x19A, 0xF2` shows message `0xF2`) |
+| 04 | decimal, 50 per page | description ids; Digivolution conditions (id = species id) |
+| 05 | hex, 100 per page | lines spoken by your Digimon: 6 personalities x 151 messages (`digimon_say_159` in `data/scripts`) |
+
+- `\n` is a line break. A space at the end of a string is written `\u0020`, because many editors strip it.
+- To find where a line is used, search `data/scripts/` for it. `make comments` refreshes that text after your edits.
+- Do not delete or renumber lines; leave the text empty instead.
+- New messages take the next free ids at the end of a file (pack 03: `0x12D1` to `0x1387`), or of a page in pack 01.
+  The game keeps the number of messages in its code (`COUNTS` in `tools/text_data.py`) and shows "ERROR" for higher ids;
+  the build raises that number. Boot-tested with a new message in pack 03.
+- `data/evolution_requirements.txt` regenerates the description of each species you edit there. A description also
+  edited in `MESPAK04.tsv` keeps your own text.
+
+The build stops at the limits known from the code: 65535 bytes per page (`msg_load_pack` buffer sizes at `0x02121F30`) and
+2047 bytes per dialogue message with names filled in (`msg_box_task`, buffer of 0x800). Many menus copy text into smaller
+buffers that are not mapped, so for other strings it only warns when one is longer than the originals. It also warns
+about over-long lines and characters the original text never uses. Check those strings in the game.
+
+Boot-tested: a longer item name (message 1619, "Test Bandage") and a longer opening line (pack 03, message 0) both display.
 
 ## Code
 | Address | Name | Role |
@@ -64,8 +82,4 @@ keyed on `task+0x20/0x24`:
 | 0xCA, 0x190, 0x1A4 | "next page" arrow and wait for a button |
 
 The reveal count (`0x020A4DA8`) is `-1` (a limit of `<= 0` means "no limit" in the text renderer `Sub_02088814`)
-when the window flag `0x8` is set, otherwise `1`, so normal dialogue types one character per 4 frames. Forcing
-`-1` does **not** work for multi-page messages: the task adds the reveal count to its position (`task+0x38`) and only
-leaves state 0xC9 once the position reaches the page count (`task+0x58`), so a count of `-1` redraws forever and the
-later boxes of a speaker get skipped. `patches/30_instant_text.py` therefore uses `task+0x58` itself (`ldreq r0, [r5, #0x58]`),
-which draws the whole page in one step and advances normally.
+when the window flag `0x8` is set, otherwise `1`, so normal dialogue types one character per 4 frames.

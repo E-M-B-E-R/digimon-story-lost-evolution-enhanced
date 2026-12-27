@@ -2,86 +2,86 @@
 ; header
     .word 0x68656164, 0x20, 0x4950, 0x49C4, 0x2710, 0x3E9, 0x6, 0x7
 L0020:
-    op88                   0, 0
-    op50                   0, 0xD2, 0, 0
-    op41                   0x1F
-    op69                   L18A8
+    layers_show_88         0, 0
+    map_load_50            0, 0xD2, 0, 0
+    music_play_41          0x1F    ;= "bm211: ruins and temple"
+    menu_script_69         L18A8
     stage_trigger_99       -1, L1A80
     call_6                 L02C0
     call_6                 L008C
-    op54                   4, 0, 0
+    player_place_54        4, 0, 0
     call_6                 L1A4C
     goto_10                L17E0
 L008C:
-    flag_goto_47           L00DC, 0x6E3, 1
-    flag_goto_47           L00DC, 0x6E4, 0
+    if_flag_47             L00DC, 0x6E3, 1    ;= "quest 26 started: LadyDevimon's Maiden Heart?!"
+    if_flag_47             L00DC, 0x6E4, 0    ;= "quest 26 step 2 done: LadyDevimon's Maiden Heart?!"
     actor_spawn_53         0x190, L1240, 0x12, 0x1E7, 5, 1, 7, 2, 0, 0, 0
 L00DC:
-    flag_goto_47           L012C, 0x6E6, 1
-    flag_goto_47           L012C, 0x6E7, 0
+    if_flag_47             L012C, 0x6E6, 1    ;= "quest 26 step 4 done: LadyDevimon's Maiden Heart?!"
+    if_flag_47             L012C, 0x6E7, 0    ;= "quest 26 finished: LadyDevimon's Maiden Heart?!"
     actor_spawn_53         0x190, L1240, 0x12, 0x1E7, 5, 1, 7, 2, 0, 0, 0
 L012C:
-    flag_goto_47           L01DC, 0x6E5, 1
-    flag_goto_47           L01DC, 0x6E6, 0
+    if_flag_47             L01DC, 0x6E5, 1    ;= "quest 26 step 3 done: LadyDevimon's Maiden Heart?!"
+    if_flag_47             L01DC, 0x6E6, 0    ;= "quest 26 step 4 done: LadyDevimon's Maiden Heart?!"
     actor_spawn_53         0x191, L494C, 0x12, 0x1E7, 7, 0, 7, 2, 0, 0, 0
     actor_spawn_53         0x192, L494C, 0x13, 0x1E6, 3, 0, 7, 2, 0, 0, 0
     actor_spawn_53         0x193, L494C, 0x14, 0x1F1, 3, 0, 7, 2, 0, 0, 0
 L01DC:
-    flag_goto_47           L024C, 0x9CF, 0
+    if_flag_47             L024C, 0x9CF, 0    ;= "opened with: Wizard Temple Key"
     actor_spawn_53         0x1F5, L494C, 0x15, 0x26E, 0, 3, 7, 2, 0, 0, 0
     actor_spawn_53         0x1F4, L494C, 0x16, 0x271, 4, 3, 7, 2, 0, 0, 0
 L024C:
-    flag_goto_47           L02BC, 0x9CF, 1
+    if_flag_47             L02BC, 0x9CF, 1    ;= "opened with: Wizard Temple Key"
     actor_spawn_53         0x1F5, L494C, 0x15, 0x270, 0, 2, 0xC, 2, 0, 0, 0
     actor_spawn_53         0x1F4, L494C, 0x16, 0x271, 5, 3, 7, 2, 0, 0, 0
 L02BC:
     ret_7
 L02C0:
-    op52                   0, L1788, 1, 0
-    op52                   1, L17B4, 1, 0
-    op52                   2, L13E0, 3, 0
-    op52                   3, L0328, 1, 0
-    op52                   4, L0CA0, 1, 0
+    area_trigger_52        0, L1788, 1, 0
+    area_trigger_52        1, L17B4, 1, 0
+    area_trigger_52        2, L13E0, 3, 0
+    area_trigger_52        3, L0328, 1, 0
+    area_trigger_52        4, L0CA0, 1, 0
     ret_7
 L0328:
-    flag_goto_47           L0354, 0x6E5, 1
-    flag_goto_47           L0354, 0x6E6, 0
+    if_flag_47             L0354, 0x6E5, 1    ;= "quest 26 step 3 done: LadyDevimon's Maiden Heart?!"
+    if_flag_47             L0354, 0x6E6, 0    ;= "quest 26 step 4 done: LadyDevimon's Maiden Heart?!"
     set_handler_55         L0358
     run_handler_56
 L0354:
     exit_0
 L0358:
     flag_set_45            0x994
-    op58
-    op153                  3, 0
-    op88                   1, 0x1F
-    flag_clear_46          0x74
-    draw_68                1, 0, 0x10, 0
+    control_off_58
+    field_screen_153       3, 0
+    layers_show_88         1, 0x1F
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
+    image_show_68          1, 0, 0x10, 0
     actor_set_pose_114     0x12, 3, 7, 0
     actor_set_pose_114     0x13, 3, 3, 0
     actor_set_pose_114     0x14, 3, 3, 0
     screen_fade_86         0, 1, 0x10
     wait_fade_87           1
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_place_77         0, -1, 0x64, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 1, 0
     actor_spawn_53         0x64, 0, 8, 0x17B, 1, 0, 7, 2, 0, 0, 0
     wait_frames_11         0xA
-    op84
+    player_remove_84
     camera_look_at_74      8, 0, 0, 0x2000, 0
     wait_camera_73         0
-    op71                   8, 0
-    op81                   8, 4, 0
-    sound_play_43          0x6A
-    op82                   8, 0
+    camera_follow_71       8, 0
+    actor_emote_81         8, 4, 0
+    sound_play_43          0x6A    ;= "se338: emote"
+    actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     actor_place_77         8, -1, 0x65, 0x1000, 0
     wait_actor_idle_78     8, 0
@@ -89,22 +89,22 @@ L0358:
     camera_set_72          0x62, 0x10, 0x2000, 0
     wait_camera_73         0
     wait_frames_11         0xF
-    op81                   0x13, 3, 0
-    sound_play_43          0x6A
-    op82                   0x13, 0
+    actor_emote_81         0x13, 3, 0
+    sound_play_43          0x6A    ;= "se338: emote"
+    actor_wait_emote_82    0x13, 0
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x1E6, 0xB4C
+    say_93                 0x13, 0x1E6, 0xB4C    ;= "What do you mean?! There must be some mistake! Maybe I may have done something a little unappealing, but... Surely you must like me! After all, I'm such a stunning woman!"
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
-    op81                   0x12, 2, 0
-    sound_play_43          0x6A
-    op82                   0x12, 0
+    actor_emote_81         0x12, 2, 0
+    sound_play_43          0x6A    ;= "se338: emote"
+    actor_wait_emote_82    0x12, 0
     wait_frames_11         0xF
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1E7, 0xB4D
+    say_93                 0x12, 0x1E7, 0xB4D    ;= "But you see... When you say that... Ummm..."
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
     actor_place_77         0x12, -1, 0x66, 0x1000, 0
@@ -116,12 +116,12 @@ L0358:
     actor_set_pose_114     0x13, 3, 3, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x1E6, 0xB4E
+    say_93                 0x13, 0x1E6, 0xB4E    ;= "If you have something to say, then hurry up and say it!"
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
-    op81                   0x13, 3, 0
-    sound_play_43          0x6A
-    op82                   0x13, 0
+    actor_emote_81         0x13, 3, 0
+    sound_play_43          0x6A    ;= "se338: emote"
+    actor_wait_emote_82    0x13, 0
     wait_frames_11         0xF
     actor_set_pose_114     0x13, 3, 5, 0
     actor_place_77         0x13, -1, 0x67, 0x2000, 0
@@ -130,42 +130,42 @@ L0358:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x1E6, 0xB4F
+    say_93                 0x13, 0x1E6, 0xB4F    ;= "And what're YOU looking at?! You're getting on my nerves! I'm gonna give each and every one of you the beating you deserve!"
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
-    op81                   8, 0, 0
-    sound_play_43          0x6A
-    op82                   8, 0
+    actor_emote_81         8, 0, 0
+    sound_play_43          0x6A    ;= "se338: emote"
+    actor_wait_emote_82    8, 0
     wait_frames_11         0xF
-    sound_play_43          0xA
-    op97
-    op105
-    op101                  -1, -1, 0x4A, -1, -1
-    op103                  0x27
-    op104                  0xF
-    op102                  0x10
-    op102                  0x40
-    op153                  3, 0
+    sound_play_43          0xA    ;= "se011: battle begins"
+    music_save_97
+    battle_init_105
+    battle_enemies_101     -1, -1, 0x4A, -1, -1    ;= "-" | "-" | "LadyDevimon" | "-" | "-"
+    battle_music_103       0x27    ;= "bm304: story battle (inferred)"
+    battle_background_104  0xF
+    battle_option_102      0x10
+    battle_option_102      0x40
+    field_screen_153       3, 0
     encounter_start_96
-    flag_goto_47           L0908, 0x65, 1
-    flag_set_45            0x68
+    if_flag_47             L0908, 0x65, 1    ;= "battle lost"
+    flag_set_45            0x68    ;= "back after a lost battle"
     flag_clear_46          0x994
-    flag_goto_47           L08E0, 0x453, 0
-    obj_destroy_51         0
-    warp_70                0xA, 0x64, 0
+    if_flag_47             L08E0, 0x453, 0    ;= "story finished"
+    map_unload_51          0
+    warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L08E0:
-    flag_goto_47           L0908, 0x453, 1
-    obj_destroy_51         0
-    warp_70                7, 0x64, 0
+    if_flag_47             L0908, 0x453, 1    ;= "story finished"
+    map_unload_51          0
+    warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L0908:
-    draw_68                1, 0, 0x10, 0
-    op98
+    image_show_68          1, 0, 0x10, 0
+    music_restore_98
     screen_fade_86         0, 3, 0x10
     wait_fade_87           3
-    flag_set_45            0x6E6
+    flag_set_45            0x6E6    ;= "quest 26 step 4 done: LadyDevimon's Maiden Heart?!"
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x1E6, 0xB50
+    say_93                 0x13, 0x1E6, 0xB50    ;= "What was I doing, again... Was I angry for some reason...?"
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
     actor_place_77         0x12, -1, 0x68, 0x1000, 0
@@ -173,98 +173,98 @@ L0908:
     actor_set_pose_114     0x12, 3, 7, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1E7, 0xB51
+    say_93                 0x12, 0x1E7, 0xB51    ;= "U-ummm...?"
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
-    op81                   0x13, 4, 0
-    sound_play_43          0x6A
-    op82                   0x13, 0
+    actor_emote_81         0x13, 4, 0
+    sound_play_43          0x6A    ;= "se338: emote"
+    actor_wait_emote_82    0x13, 0
     wait_frames_11         0xF
     actor_set_pose_114     0x13, 3, 3, 0
     textbox_open_90        0, 0, 0
     actor_set_pose_114     0x12, 4, -1, 0
-    say_93                 0x12, 0x1E7, 0xB52
+    say_93                 0x12, 0x1E7, 0xB52    ;= "I-I'm awfully sorry, but you and I... We can't be together... You're just... Too scary..."
     textbox_close_92
     actor_set_pose_114     0x12, 3, -1, 0
-    op81                   0x13, 1, 0
-    sound_play_43          0x6A
-    op82                   0x13, 0
+    actor_emote_81         0x13, 1, 0
+    sound_play_43          0x6A    ;= "se338: emote"
+    actor_wait_emote_82    0x13, 0
     wait_frames_11         0xF
     actor_set_pose_114     0x13, 3, 5, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x13, 4, -1, 0
-    say_93                 0x13, 0x1E6, 0xB53
+    say_93                 0x13, 0x1E6, 0xB53    ;= "Looks like I've finally awoken. How strange... I was looking at such a wonderful man, earlier. As I thought, my partner must be someone strong! Alright, ^P, I'll be going back now."
     textbox_close_92
     actor_set_pose_114     0x13, 3, -1, 0
-    op81                   0x13, 5, 0
-    sound_play_43          0x6A
-    op82                   0x13, 0
+    actor_emote_81         0x13, 5, 0
+    sound_play_43          0x6A    ;= "se338: emote"
+    actor_wait_emote_82    0x13, 0
     wait_frames_11         0xF
     spawn_slot_22          0, L0C68
-    sound_play_43          0x65
+    sound_play_43          0x65    ;= "se333"
     actor_place_77         0x13, -1, 0, 0, 0
     wait_actor_idle_78     0x13, 0
-    sound_wait_44          0x65
+    sound_wait_44          0x65    ;= "se333"
     wait_frames_11         0xF
-    op81                   8, 2, 0
-    op81                   0x12, 2, 0
-    sound_play_43          0x6A
-    op82                   8, 0
-    op82                   0x12, 0
+    actor_emote_81         8, 2, 0
+    actor_emote_81         0x12, 2, 0
+    sound_play_43          0x6A    ;= "se338: emote"
+    actor_wait_emote_82    8, 0
+    actor_wait_emote_82    0x12, 0
     wait_frames_11         0xF
     screen_fade_86         1, 3, 0x10
     wait_fade_87           3
-    op83                   8, 0
-    op83                   0x12, 0
-    op83                   0x13, 0
-    op83                   0x14, 0
-    draw_68                1, 0, -1, 0
-    op153                  0, 0
-    obj_destroy_51         0
-    warp_70                0xCE, 0x65, 0
+    actor_remove_83        8, 0
+    actor_remove_83        0x12, 0
+    actor_remove_83        0x13, 0
+    actor_remove_83        0x14, 0
+    image_show_68          1, 0, -1, 0
+    field_screen_153       0, 0
+    map_unload_51          0
+    warp_70                0xCE, 0x65, 0    ;= "Wizard Temple, map 2445"
     ret_7
 L0C68:
     obj_create_59          0, 0x9E1, 0, 0xD0, 0x90, 0xF, 0, 0x78, 3, 0
     wait_frames_11         0x5A
     exit_0
 L0CA0:
-    flag_goto_47           L0CCC, 0x6E5, 1
-    flag_goto_47           L0CCC, 0x6E6, 0
+    if_flag_47             L0CCC, 0x6E5, 1    ;= "quest 26 step 3 done: LadyDevimon's Maiden Heart?!"
+    if_flag_47             L0CCC, 0x6E6, 0    ;= "quest 26 step 4 done: LadyDevimon's Maiden Heart?!"
     set_handler_55         L0CD0
     run_handler_56
 L0CCC:
     exit_0
 L0CD0:
-    op58
-    op153                  3, 0
-    op88                   1, 0x1F
-    flag_clear_46          0x74
-    draw_68                1, 0, 0x10, 0
+    control_off_58
+    field_screen_153       3, 0
+    layers_show_88         1, 0x1F
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
+    image_show_68          1, 0, 0x10, 0
     actor_set_pose_114     0x12, 3, 7, 0
     actor_set_pose_114     0x13, 3, 3, 0
     actor_set_pose_114     0x14, 3, 3, 0
     screen_fade_86         0, 1, 0x10
     wait_fade_87           1
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_place_77         0, -1, 0x69, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 7, 0
     actor_spawn_53         0x69, 0, 8, 0x17B, 7, 0, 7, 2, 0, 0, 0
     wait_frames_11         0xA
-    op84
+    player_remove_84
     camera_look_at_74      0x14, 0, 0, 0x2000, 0
     wait_camera_73         0
-    op71                   0x14, 0
-    op81                   0x14, 0, 0
-    sound_play_43          0x6A
-    op82                   0x14, 0
+    camera_follow_71       0x14, 0
+    actor_emote_81         0x14, 0, 0
+    sound_play_43          0x6A    ;= "se338: emote"
+    actor_wait_emote_82    0x14, 0
     wait_frames_11         0xF
     actor_place_77         0x14, -1, 0x6C, 0x2000, 0
     wait_actor_idle_78     0x14, 0
@@ -274,42 +274,42 @@ L0CD0:
     wait_frames_11         0xF
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x1F1, 0xB54
+    say_93                 0x14, 0x1F1, 0xB54    ;= "If you want to pass, you'll need to answer my quiz! Here comes the question! How many eyes do I have?"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
     wait_frames_11         0x3C
-    msg_setup_110          3, 0, 8, 0xB55, 0xB56, 0xB57, 0xB58
-    if_var_goto_21         L0FD0, 0, 0
+    choice_110             3, 0, 8, 0xB55, 0xB56, 0xB57, 0xB58    ;= "1!" | "2...?" | "3!" | "You've got 10, right?"
+    if_var_21              L0FD0, 0, 0
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x1F1, 0xB59
+    say_93                 0x14, 0x1F1, 0xB59    ;= "Wrong! Too bad! The answer isn't one! Try again next time!"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
 L0FD0:
-    if_var_goto_21         L102C, 0, 1
+    if_var_21              L102C, 0, 1
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x1F1, 0xB5A
+    say_93                 0x14, 0x1F1, 0xB5A    ;= "Wrong! What made you think that?? Two isn't correct! Try again next time!"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
 L102C:
-    if_var_goto_21         L1088, 0, 2
+    if_var_21              L1088, 0, 2
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x1F1, 0xB5B
+    say_93                 0x14, 0x1F1, 0xB5B    ;= "Correct! Is what I'd like to say... But you're wrong! I have another eye deep within my soul, you know! Too bad for you!"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
 L1088:
-    if_var_goto_21         L10E4, 0, 3
+    if_var_21              L10E4, 0, 3
     textbox_open_90        0, 2, 0
     actor_set_pose_114     0x14, 4, -1, 0
-    say_93                 0x14, 0x1F1, 0xB5C
+    say_93                 0x14, 0x1F1, 0xB5C    ;= "Whaaat?! I can't imagine having so many eyes! That's certainly something I need to consider more! In any case, I'm not letting you pass!"
     textbox_close_92
     actor_set_pose_114     0x14, 3, -1, 0
 L10E4:
-    op81                   8, 2, 0
-    sound_play_43          0x6A
-    op82                   8, 0
+    actor_emote_81         8, 2, 0
+    sound_play_43          0x6A    ;= "se338: emote"
+    actor_wait_emote_82    8, 0
     wait_frames_11         0xF
     actor_place_77         0x14, -1, 0x6C, 0x2000, 0
     wait_actor_idle_78     0x14, 0
@@ -318,141 +318,141 @@ L10E4:
     actor_set_pose_114     0x14, 3, 3, 0
     camera_look_at_74      8, 0, 0, 0x2000, 0
     wait_camera_73         0
-    op71                   8, 0
+    camera_follow_71       8, 0
     actor_place_77         8, -1, 0x6B, 0x1000, 0
     wait_actor_idle_78     8, 0
     screen_fade_86         1, 3, 0x10
     wait_fade_87           3
-    op83                   8, 0
-    op83                   0x12, 0
-    op83                   0x13, 0
-    op83                   0x14, 0
-    draw_68                1, 0, -1, 0
-    op153                  0, 0
-    obj_destroy_51         0
-    warp_70                0xCE, 0x6B, 0
+    actor_remove_83        8, 0
+    actor_remove_83        0x12, 0
+    actor_remove_83        0x13, 0
+    actor_remove_83        0x14, 0
+    image_show_68          1, 0, -1, 0
+    field_screen_153       0, 0
+    map_unload_51          0
+    warp_70                0xCE, 0x6B, 0    ;= "Wizard Temple, map 2445"
     ret_7
 L1240:
-    flag_goto_47           L126C, 0x6E3, 1
-    flag_goto_47           L126C, 0x6E4, 0
+    if_flag_47             L126C, 0x6E3, 1    ;= "quest 26 started: LadyDevimon's Maiden Heart?!"
+    if_flag_47             L126C, 0x6E4, 0    ;= "quest 26 step 2 done: LadyDevimon's Maiden Heart?!"
     set_handler_55         L12B8
     run_handler_56
 L126C:
-    flag_goto_47           L1288, 0x6E4, 1
+    if_flag_47             L1288, 0x6E4, 1    ;= "quest 26 step 2 done: LadyDevimon's Maiden Heart?!"
     set_handler_55         L1320
     run_handler_56
 L1288:
-    flag_goto_47           L12B4, 0x6E6, 1
-    flag_goto_47           L12B4, 0x6E7, 0
+    if_flag_47             L12B4, 0x6E6, 1    ;= "quest 26 step 4 done: LadyDevimon's Maiden Heart?!"
+    if_flag_47             L12B4, 0x6E7, 0    ;= "quest 26 finished: LadyDevimon's Maiden Heart?!"
     set_handler_55         L1380
     run_handler_56
 L12B4:
     exit_0
 L12B8:
-    op58
-    op106                  0x12, 0, 4, 0
+    control_off_58
+    actor_face_actor_106   0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1E7, 0xA17
+    say_93                 0x12, 0x1E7, 0xA17    ;= "What? A lady wants to go on a date with me? ...Is it LadyDevimon...? Hm... Well you see, lately strange things have been happening... My stuff has gone missing... I've received blank letters... So, because of that, I'd like to hold off on any dating. Please tell her that my reply is 'No'."
     textbox_close_92
-    flag_set_45            0x6E4
+    flag_set_45            0x6E4    ;= "quest 26 step 2 done: LadyDevimon's Maiden Heart?!"
     actor_set_pose_114     0x12, 1, 5, 0
-    op57
+    control_on_57
     set_handler_55         0
     ret_7
 L1320:
-    op58
-    op106                  0x12, 0, 4, 0
+    control_off_58
+    actor_face_actor_106   0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1E7, 0xA18
+    say_93                 0x12, 0x1E7, 0xA18    ;= "Is it you...? I've felt your gaze for quite a while. Such an intense gaze... Ugh... It gives me the chills..."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
-    op57
+    control_on_57
     set_handler_55         0
     ret_7
 L1380:
-    op58
-    op106                  0x12, 0, 4, 0
+    control_off_58
+    actor_face_actor_106   0x12, 0, 4, 0
     textbox_open_90        0, 7, 0
-    say_93                 0x12, 0x1E7, 0xA19
+    say_93                 0x12, 0x1E7, 0xA19    ;= "T-that was a scary event... My sympathies to you, too... LadyDevimon went on ahead back to the DigiBase..."
     textbox_close_92
     actor_set_pose_114     0x12, 1, 5, 0
-    op57
+    control_on_57
     set_handler_55         0
     ret_7
 L13E0:
-    flag_goto_47           L13FC, 0x9CF, 0
+    if_flag_47             L13FC, 0x9CF, 0    ;= "opened with: Wizard Temple Key"
     set_handler_55         L1400
     run_handler_56
 L13FC:
     exit_0
 L1400:
-    op58
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    control_off_58
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
-    op132                  0, 0, 0x17E, 4, 0, 7, 2
+    party_actors_remove_126
+    actor_change_sprite_132 0, 0, 0x17E, 4, 0, 7, 2
     wait_frames_11         0x1E
     camera_look_at_74      0, 0, 0, 0x1000, 0
     wait_camera_73         0
-    op71                   0, 0
+    camera_follow_71       0, 0
     actor_place_77         0, -1, 0x1FE, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 7, 0
-    op141                  L16E0, 0x38D, 1
-    flag_set_45            0x9CF
-    op118                  0x15
+    if_item_141            L16E0, 0x38D, 1    ;= "Wizard Temple Key"
+    flag_set_45            0x9CF    ;= "opened with: Wizard Temple Key"
+    area_unlock_118        0x15
     actor_set_frame_79     0x16, 6, -1, 0
-    sound_play_43          0x6C
-    op80                   0x16, 0
-    sound_wait_44          0x6C
+    sound_play_43          0x6C    ;= "se340"
+    actor_wait_anim_80     0x16, 0
+    sound_wait_44          0x6C    ;= "se340"
     actor_set_frame_79     0x16, 5, -1, 0
     wait_frames_11         0xF
     camera_look_at_74      0x15, 0, 0, 0x2000, 0
     wait_camera_73         0
     actor_set_frame_79     0x15, 2, -1, 0
-    sound_play_43          0x61
-    op80                   0x15, 0
-    sound_wait_44          0x61
+    sound_play_43          0x61    ;= "se329"
+    actor_wait_anim_80     0x15, 0
+    sound_wait_44          0x61    ;= "se329"
     actor_set_frame_79     0x15, 1, -1, 0
     wait_frames_11         0x1E
     camera_look_at_74      0, 0, 0, 0x2000, 0
     wait_camera_73         0
     wait_frames_11         0xF
-    op95                   0x20
+    music_volume_95        0x20
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    sound_play_43          0x7F
-    say_93                 0, 0, 0x759
-    sound_wait_44          0x7F
+    sound_play_43          0x7F    ;= "se359: got an item"
+    say_93                 0, 0, 0x759    ;= "The DigiPort Gate opened!"
+    sound_wait_44          0x7F    ;= "se359: got an item"
     textbox_close_92
-    op95                   -1
+    music_volume_95        -1
     wait_frames_11         0xF
     actor_place_77         0, -1, 0x1FF, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 3, 0
-    op132                  0, 0, -1, 3, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 3, 0, 7, 2
     wait_frames_11         0xF
     call_6                 L1A30
-    obj_destroy_51         0
-    warp_70                0xCE, 0x1FF, 0
-    branch5_5              L1784
+    map_unload_51          0
+    warp_70                0xCE, 0x1FF, 0    ;= "Wizard Temple, map 2445"
+    jump_5                 L1784
 L16E0:
     wait_frames_11         0x1E
     textbox_open_90        0, 0xC, 1, 0, 0x12
-    say_93                 0, 0, 0x758
+    say_93                 0, 0, 0x758    ;= "You do not have the key to open this gate!"
     textbox_close_92
     wait_frames_11         0xF
     actor_place_77         0, -1, 0x1FF, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 5, 0
-    op132                  0, 0, -1, 3, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 3, 0, 7, 2
     wait_frames_11         0xF
     party_actors_place_125
-    op57
+    control_on_57
 L1784:
     ret_7
 L1788:
@@ -460,38 +460,38 @@ L1788:
     exit_0
 L1794:
     call_6                 L1A30
-    obj_destroy_51         0
-    warp_70                0xCF, 0, 0
+    map_unload_51          0
+    warp_70                0xCF, 0, 0    ;= "Wizard Temple Port, map 2446"
 L17B4:
     set_handler_55         L17C0
     exit_0
 L17C0:
     call_6                 L1A30
-    obj_destroy_51         0
-    warp_70                0xCD, 0, 0
+    map_unload_51          0
+    warp_70                0xCD, 0, 0    ;= "Wizard Temple, map 2444"
 L17E0:
-    op158
-    op153                  0, 0
-    op176
-    op57
+    resume_done_158
+    field_screen_153       0, 0
+    place_name_show_176
+    control_on_57
 L17F8:
     run_handler_56
-    flag_test_192          0x6A, 0
-    flag_goto_47           L1898, 0xBE, 1
-    op58
-    sound_play_43          0x1B
-    sound_wait_44          0x1B
-    msg_setup_110          0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5
-    op153                  3, 0
-    if_var_goto_21         L1878, 0, 0
-    op175                  1
-    branch5_5              L1880
+    wait_flag_192          0x6A, 0    ;= "the player is moving the map picture with the stylus (inferred)"
+    if_flag_47             L1898, 0xBE, 1    ;= "a DigiReport has arrived"
+    control_off_58
+    sound_play_43          0x1B    ;= "se104: DigiReport arrives"
+    sound_wait_44          0x1B    ;= "se104: DigiReport arrives"
+    choice_110             0, 0, 1, 0x8F6, 0x8F7, 0x8F6, 0x8F5    ;= "Yes" | "No" | "Yes" | "Your DigiReport has arrived! Would you like to see it?"
+    field_screen_153       3, 0
+    if_var_21              L1878, 0, 0
+    digireport_175         1
+    jump_5                 L1880
 L1878:
-    op175                  0
+    digireport_175         0
 L1880:
-    flag_clear_46          0xBE
-    op153                  0, 0
-    op57
+    flag_clear_46          0xBE    ;= "a DigiReport has arrived"
+    field_screen_153       0, 0
+    control_on_57
 L1898:
     wait_frames_11         0
     jump_1                 L17F8
@@ -500,47 +500,47 @@ L18A8:
     exit_0
 L18B4:
     wait_frames_11         1
-    sound_play_43          5
-    op153                  3, 0
-    op146
-    op153                  0, 0
-    flag_goto_47           L18F8, 0x77, 1
+    sound_play_43          5    ;= "se006: menu opens"
+    field_screen_153       3, 0
+    menu_open_146
+    field_screen_153       0, 0
+    if_flag_47             L18F8, 0x77, 1    ;= "an item was used in the menu (Gate Disk)"
     goto_10                L1908
 L18F8:
-    op57
+    control_on_57
     set_handler_55         0
     ret_7
 L1908:
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_set_pose_114     0, 1, 4, 0
     camera_look_at_74      0, 0, 0, 0x1000, 0
     wait_camera_73         0
-    op71                   0, 0
+    camera_follow_71       0, 0
     spawn_slot_22          0, L48FC
     wait_frames_11         0x5A
-    op26                   0
+    slot_stop_26           0
     call_6                 L1A30
-    flag_goto_47           L1A08, 0x453, 0
-    obj_destroy_51         0
-    warp_70                0xA, 0x68, 0
+    if_flag_47             L1A08, 0x453, 0    ;= "story finished"
+    map_unload_51          0
+    warp_70                0xA, 0x68, 0    ;= "Private Room, map 1007"
 L1A08:
-    flag_goto_47           L1A30, 0x453, 1
-    obj_destroy_51         0
-    warp_70                7, 0x68, 0
+    if_flag_47             L1A30, 0x453, 1    ;= "story finished"
+    map_unload_51          0
+    warp_70                7, 0x68, 0    ;= "Private Room, map 1001"
 L1A30:
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
     ret_7
 L1A4C:
-    op153                  0, 0
-    op88                   0, 0x1F
+    field_screen_153       0, 0
+    layers_show_88         0, 0x1F
     screen_fade_86         0, 0, 0x10
     wait_fade_87           0
     ret_7
@@ -548,706 +548,706 @@ L1A80:
     set_handler_55         L1A8C
     exit_0
 L1A8C:
-    sound_play_43          0xA
-    op97
-    op153                  3, 2
-    flag_clear_46          0x74
+    sound_play_43          0xA    ;= "se011: battle begins"
+    music_save_97
+    field_screen_153       3, 2
+    flag_clear_46          0x74    ;= "cleared by every map script, never set"
     encounter_start_96
-    flag_goto_47           L201C, 0x65, 1
-    draw_68                1, 0, 0x10, 0
-    op126
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 0x18, 0, 0
-    op132                  0, 0, 0x17B, 1, 0, 7, 2
+    if_flag_47             L201C, 0x65, 1    ;= "battle lost"
+    image_show_68          1, 0, 0x10, 0
+    party_actors_remove_126
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 0x18, 0, 0
+    actor_change_sprite_132 0, 0, 0x17B, 1, 0, 7, 2
     actor_set_frame_79     0, 0x35, -1, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     screen_fade_86         0, 1, 0x10
-    spawn_task_109
+    fade_on_player_109
     wait_frames_11         0x1E
-    sound_play_43          0x8A
-    sound_wait_44          0x8A
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 0x16, 0, 1
+    sound_play_43          0x8A    ;= "se370"
+    sound_wait_44          0x8A    ;= "se370"
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 0x16, 0, 1
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 0x14, 0, 2
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 0x14, 0, 2
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 0x12, 0, 3
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 0x12, 0, 3
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 0x10, 0, 4
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 0x10, 0, 4
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 0xE, 0, 5
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 0xE, 0, 5
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 0xC, 0, 6
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 0xC, 0, 6
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 0xA, 0, 7
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 0xA, 0, 7
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 8, 0, 8
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 8, 0, 8
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 6, 0, 9
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 6, 0, 9
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 4, 0, 0xA
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 4, 0, 0xA
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
-    draw_89                0, 0, -1, 0, 0, 0, 0x20, 2, 0, 0xB
+    image_show_68          0, 0, 0x12, 0xF
+    image_show_part_89     0, 0, -1, 0, 0, 0, 0x20, 2, 0, 0xB
     wait_frames_11         4
-    draw_68                0, 0, 0x12, 0xF
+    image_show_68          0, 0, 0x12, 0xF
     screen_fade_86         1, 3, 0x10
     wait_fade_87           3
-    draw_68                0, 0, -1, 0
-    op132                  0, 0, -1, 1, 0, 7, 2
-    draw_68                1, 0, -1, 0
-    flag_set_45            0x68
-    flag_goto_47           L1F54, 0x577, 1
-    flag_goto_47           L1F54, 0x580, 0
-    obj_destroy_51         0
-    warp_70                0x15A, 0x64, 0
+    image_show_68          0, 0, -1, 0
+    actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
+    image_show_68          1, 0, -1, 0
+    flag_set_45            0x68    ;= "back after a lost battle"
+    if_flag_47             L1F54, 0x577, 1
+    if_flag_47             L1F54, 0x580, 0
+    map_unload_51          0
+    warp_70                0x15A, 0x64, 0    ;= "Pallet Amazon, map 6181"
 L1F54:
-    flag_goto_47           L1FF4, 0x453, 0
-    flag_goto_47           L1F8C, 0x492, 0
-    obj_destroy_51         0
-    warp_70                0x16, 0x64, 0
+    if_flag_47             L1FF4, 0x453, 0    ;= "story finished"
+    if_flag_47             L1F8C, 0x492, 0
+    map_unload_51          0
+    warp_70                0x16, 0x64, 0    ;= "Heritage Cape, map 1102"
 L1F8C:
-    flag_goto_47           L1FB4, 0x495, 0
-    obj_destroy_51         0
-    warp_70                7, 0x64, 0
+    if_flag_47             L1FB4, 0x495, 0
+    map_unload_51          0
+    warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L1FB4:
-    flag_goto_47           L1FDC, 0x4B8, 0
-    obj_destroy_51         0
-    warp_70                0x1D, 0x64, 0
+    if_flag_47             L1FDC, 0x4B8, 0
+    map_unload_51          0
+    warp_70                0x1D, 0x64, 0    ;= "Patch Prairie, map 2002"
 L1FDC:
-    obj_destroy_51         0
-    warp_70                0xA, 0x64, 0
+    map_unload_51          0
+    warp_70                0xA, 0x64, 0    ;= "Private Room, map 1007"
 L1FF4:
-    flag_goto_47           L201C, 0x453, 1
-    obj_destroy_51         0
-    warp_70                7, 0x64, 0
+    if_flag_47             L201C, 0x453, 1    ;= "story finished"
+    map_unload_51          0
+    warp_70                7, 0x64, 0    ;= "Private Room, map 1001"
 L201C:
-    op153                  0, 0
-    spawn_task_109
-    op98
-    op57
+    field_screen_153       0, 0
+    fade_on_player_109
+    music_restore_98
+    control_on_57
     set_handler_55         0
     ret_7
 L2040:
-    op58
-    op19                   0, 0
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    control_off_58
+    var_set_19             0, 0
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_place_77         0, -1, 0xC8, 0x1000, 0
     wait_actor_idle_78     0, 0
-    spawn_task_119         0
-    if_var_goto_21         L212C, 0, -1
+    world_menu_119         0
+    if_var_21              L212C, 0, -1
     actor_place_77         0, -1, 0xCA, 0x1000, 0
     wait_actor_idle_78     0, 0
     party_actors_place_125
-    op57
+    control_on_57
 L212C:
-    if_var_goto_21         L2168, 0, 0
+    if_var_21              L2168, 0, 0
     actor_place_77         0, -1, 0xCA, 0x1000, 0
     wait_actor_idle_78     0, 0
     party_actors_place_125
-    op57
+    control_on_57
 L2168:
-    if_var_goto_21         L2260, 0x2000, 0
+    if_var_21              L2260, 0x2000, 0
     actor_spawn_53         0xC8, 0, 8, 0x17B, 5, 0, 7, 2, 0, 0, 0
     wait_frames_11         0xA
-    op84
+    player_remove_84
     actor_place_77         8, -1, 0xC9, 0x1000, 0
     wait_actor_idle_78     8, 0
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0xF
-    op19                   2, 0xB2
-    op19                   3, 0x12A
+    var_set_19             2, 0xB2
+    var_set_19             3, 0x12A
     spawn_slot_22          0, L3284
-    op83                   8, 0
+    actor_remove_83        8, 0
     wait_frames_11         0x3C
-    op26                   0
+    slot_stop_26           0
     screen_fade_86         1, 0, 0x10
-    op153                  3, 0
+    field_screen_153       3, 0
     wait_fade_87           0
     call_6                 L2D8C
 L2260:
     set_handler_55         0
     ret_7
 L226C:
-    op58
-    op19                   0, 0
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    control_off_58
+    var_set_19             0, 0
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_place_77         0, -1, 0xC8, 0x1000, 0
     wait_actor_idle_78     0, 0
-    spawn_task_119         0
-    if_var_goto_21         L2358, 0, -1
+    world_menu_119         0
+    if_var_21              L2358, 0, -1
     actor_place_77         0, -1, 0xCA, 0x1000, 0
     wait_actor_idle_78     0, 0
     party_actors_place_125
-    op57
+    control_on_57
 L2358:
-    if_var_goto_21         L2528, 0x5000, -1
+    if_var_21              L2528, 0x5000, -1
     actor_spawn_53         0xC8, 0, 8, 0x17B, 1, 0, 7, 2, 0, 0, 0
     wait_frames_11         0xA
-    op84
+    player_remove_84
     obj_create_59          0, 0x9D9, 0, 0x1F2, 0x28, 0xE, 0, 0x48, 2, 0
-    sound_play_43          0x6F
-    op63                   0x170, 0x6A, 0x2000
-    op60                   1, 1
-    op65
-    op60                   0, 0
-    sound_play_43          0x277F
+    sound_play_43          0x6F    ;= "se343"
+    obj_move_63            0x170, 0x6A, 0x2000
+    obj_set_anim_60        1, 1
+    obj_wait_move_65
+    obj_set_anim_60        0, 0
+    sound_play_43          0x277F    ;= "stop se343"
     wait_frames_11         0xF
     actor_place_77         8, -1, 0xC9, 0x1000, 0
     wait_actor_idle_78     8, 0
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0xF
     spawn_slot_22          0, L32C4
-    op83                   8, 0
+    actor_remove_83        8, 0
     wait_frames_11         0x3C
-    op26                   0
-    if_var_goto_21         L24F8, 0, 0
+    slot_stop_26           0
+    if_var_21              L24F8, 0, 0
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
-    op100
-    flag_goto_47           L24D0, 0x453, 0
-    obj_destroy_51         0
-    warp_70                0xD, 0xCA, 0
+    obj_remove_100
+    if_flag_47             L24D0, 0x453, 0    ;= "story finished"
+    map_unload_51          0
+    warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L24D0:
-    flag_goto_47           L24F8, 0x453, 1
-    obj_destroy_51         0
-    warp_70                0xC, 0xCA, 0
+    if_flag_47             L24F8, 0x453, 1    ;= "story finished"
+    map_unload_51          0
+    warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L24F8:
     screen_fade_86         1, 0, 0x10
-    op153                  3, 0
+    field_screen_153       3, 0
     wait_fade_87           0
-    op100
+    obj_remove_100
     call_6                 L2D8C
 L2528:
     set_handler_55         0
     ret_7
 L2534:
-    op58
-    op19                   0, 0
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    control_off_58
+    var_set_19             0, 0
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_place_77         0, -1, 0xC8, 0x1000, 0
     wait_actor_idle_78     0, 0
-    spawn_task_119         0
-    if_var_goto_21         L2620, 0, -1
+    world_menu_119         0
+    if_var_21              L2620, 0, -1
     actor_place_77         0, -1, 0xCA, 0x1000, 0
     wait_actor_idle_78     0, 0
     party_actors_place_125
-    op57
+    control_on_57
 L2620:
-    if_var_goto_21         L27F0, 0x5000, -1
+    if_var_21              L27F0, 0x5000, -1
     actor_spawn_53         0xC8, 0, 8, 0x17B, 7, 0, 7, 2, 0, 0, 0
     wait_frames_11         0xA
-    op84
+    player_remove_84
     obj_create_59          0, 0x9D9, 0, 0x140, 0x10, 0xE, 0, 0x48, 2, 0
-    sound_play_43          0x6F
-    op63                   0x92, 0x6A, 0x2000
-    op60                   1, 1
-    op65
-    op60                   0, 0
-    sound_play_43          0x277F
+    sound_play_43          0x6F    ;= "se343"
+    obj_move_63            0x92, 0x6A, 0x2000
+    obj_set_anim_60        1, 1
+    obj_wait_move_65
+    obj_set_anim_60        0, 0
+    sound_play_43          0x277F    ;= "stop se343"
     wait_frames_11         0xF
     actor_place_77         8, -1, 0xC9, 0x1000, 0
     wait_actor_idle_78     8, 0
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0xF
     spawn_slot_22          0, L3304
-    op83                   8, 0
+    actor_remove_83        8, 0
     wait_frames_11         0x3C
-    op26                   0
-    if_var_goto_21         L27C0, 0, 0
+    slot_stop_26           0
+    if_var_21              L27C0, 0, 0
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
-    op100
-    flag_goto_47           L2798, 0x453, 0
-    obj_destroy_51         0
-    warp_70                0xD, 0xCA, 0
+    obj_remove_100
+    if_flag_47             L2798, 0x453, 0    ;= "story finished"
+    map_unload_51          0
+    warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L2798:
-    flag_goto_47           L27C0, 0x453, 1
-    obj_destroy_51         0
-    warp_70                0xC, 0xCA, 0
+    if_flag_47             L27C0, 0x453, 1    ;= "story finished"
+    map_unload_51          0
+    warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L27C0:
     screen_fade_86         1, 0, 0x10
-    op153                  3, 0
+    field_screen_153       3, 0
     wait_fade_87           0
-    op100
+    obj_remove_100
     call_6                 L2D8C
 L27F0:
     set_handler_55         0
     ret_7
 L27FC:
-    op58
-    op19                   0, 0
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    control_off_58
+    var_set_19             0, 0
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_place_77         0, -1, 0xC8, 0x1000, 0
     wait_actor_idle_78     0, 0
-    spawn_task_119         0
-    if_var_goto_21         L28E8, 0, -1
+    world_menu_119         0
+    if_var_21              L28E8, 0, -1
     actor_place_77         0, -1, 0xCA, 0x1000, 0
     wait_actor_idle_78     0, 0
     party_actors_place_125
-    op57
+    control_on_57
 L28E8:
-    if_var_goto_21         L2AB8, 0x5000, -1
+    if_var_21              L2AB8, 0x5000, -1
     actor_spawn_53         0xC8, 0, 8, 0x17B, 1, 0, 7, 2, 0, 0, 0
     wait_frames_11         0xA
-    op84
+    player_remove_84
     obj_create_59          0, 0x9D9, 0, 0x1E6, 0x18, 0xE, 0, 0x48, 2, 0
-    sound_play_43          0x6F
-    op63                   0x150, 0x6A, 0x2000
-    op60                   1, 1
-    op65
-    op60                   0, 0
-    sound_play_43          0x277F
+    sound_play_43          0x6F    ;= "se343"
+    obj_move_63            0x150, 0x6A, 0x2000
+    obj_set_anim_60        1, 1
+    obj_wait_move_65
+    obj_set_anim_60        0, 0
+    sound_play_43          0x277F    ;= "stop se343"
     wait_frames_11         0xF
     actor_place_77         8, -1, 0xC9, 0x1000, 0
     wait_actor_idle_78     8, 0
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0xF
     spawn_slot_22          0, L3344
-    op83                   8, 0
+    actor_remove_83        8, 0
     wait_frames_11         0x3C
-    op26                   0
-    if_var_goto_21         L2A88, 0, 0
+    slot_stop_26           0
+    if_var_21              L2A88, 0, 0
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
-    op100
-    flag_goto_47           L2A60, 0x453, 0
-    obj_destroy_51         0
-    warp_70                0xD, 0xCA, 0
+    obj_remove_100
+    if_flag_47             L2A60, 0x453, 0    ;= "story finished"
+    map_unload_51          0
+    warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L2A60:
-    flag_goto_47           L2A88, 0x453, 1
-    obj_destroy_51         0
-    warp_70                0xC, 0xCA, 0
+    if_flag_47             L2A88, 0x453, 1    ;= "story finished"
+    map_unload_51          0
+    warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L2A88:
     screen_fade_86         1, 0, 0x10
-    op153                  3, 0
+    field_screen_153       3, 0
     wait_fade_87           0
-    op100
+    obj_remove_100
     call_6                 L2D8C
 L2AB8:
     set_handler_55         0
     ret_7
 L2AC4:
-    op58
-    op19                   0, 0
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    control_off_58
+    var_set_19             0, 0
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_place_77         0, -1, 0xC8, 0x1000, 0
     wait_actor_idle_78     0, 0
-    spawn_task_119         0
-    if_var_goto_21         L2BB0, 0, -1
+    world_menu_119         0
+    if_var_21              L2BB0, 0, -1
     actor_place_77         0, -1, 0xCA, 0x1000, 0
     wait_actor_idle_78     0, 0
     party_actors_place_125
-    op57
+    control_on_57
 L2BB0:
-    if_var_goto_21         L2D80, 0x5000, -1
+    if_var_21              L2D80, 0x5000, -1
     actor_spawn_53         0xC8, 0, 8, 0x17B, 1, 0, 7, 2, 0, 0, 0
     wait_frames_11         0xA
-    op84
+    player_remove_84
     obj_create_59          0, 0x9D9, 0, 0x1C0, 0x30, 0xE, 0, 0x48, 2, 0
-    sound_play_43          0x6F
-    op63                   0x150, 0x6A, 0x2000
-    op60                   1, 1
-    op65
-    op60                   0, 0
-    sound_play_43          0x277F
+    sound_play_43          0x6F    ;= "se343"
+    obj_move_63            0x150, 0x6A, 0x2000
+    obj_set_anim_60        1, 1
+    obj_wait_move_65
+    obj_set_anim_60        0, 0
+    sound_play_43          0x277F    ;= "stop se343"
     wait_frames_11         0xF
     actor_place_77         8, -1, 0xC9, 0x1000, 0
     wait_actor_idle_78     8, 0
     actor_set_pose_114     8, 1, 4, 0
     wait_frames_11         0xF
     spawn_slot_22          0, L3344
-    op83                   8, 0
+    actor_remove_83        8, 0
     wait_frames_11         0x3C
-    op26                   0
-    if_var_goto_21         L2D50, 0, 0
+    slot_stop_26           0
+    if_var_21              L2D50, 0, 0
     screen_fade_86         1, 0, 0x10
     wait_fade_87           0
-    op100
-    flag_goto_47           L2D28, 0x453, 0
-    obj_destroy_51         0
-    warp_70                0xD, 0xCA, 0
+    obj_remove_100
+    if_flag_47             L2D28, 0x453, 0    ;= "story finished"
+    map_unload_51          0
+    warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L2D28:
-    flag_goto_47           L2D50, 0x453, 1
-    obj_destroy_51         0
-    warp_70                0xC, 0xCA, 0
+    if_flag_47             L2D50, 0x453, 1    ;= "story finished"
+    map_unload_51          0
+    warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L2D50:
     screen_fade_86         1, 0, 0x10
-    op153                  3, 0
+    field_screen_153       3, 0
     wait_fade_87           0
-    op100
+    obj_remove_100
     call_6                 L2D8C
 L2D80:
     set_handler_55         0
     ret_7
 L2D8C:
-    op19                   1, 0
-    op97
-    if_var_goto_21         L2DC4, 0, 1
-    op153                  3, 0
-    spawn_task_116         1, 0
+    var_set_19             1, 0
+    music_save_97
+    if_var_21              L2DC4, 0, 1
+    field_screen_153       3, 0
+    area_map_116           1, 0
 L2DC4:
-    if_var_goto_21         L2DEC, 0, 2
-    op153                  3, 0
-    spawn_task_116         1, 1
+    if_var_21              L2DEC, 0, 2
+    field_screen_153       3, 0
+    area_map_116           1, 1
 L2DEC:
-    op153                  0, 0
-    if_var_goto_21         L2E38, 1, -1
-    op54                   4, 0xCA, 0
+    field_screen_153       0, 0
+    if_var_21              L2E38, 1, -1
+    player_place_54        4, 0xCA, 0
     screen_fade_86         0, 0, 0x10
-    op98
+    music_restore_98
     wait_fade_87           0
-    op57
+    control_on_57
 L2E38:
-    if_var_goto_21         L2E98, 1, 0
-    flag_goto_47           L2E70, 0x453, 0
-    obj_destroy_51         0
-    warp_70                0xD, 0xCA, 0
+    if_var_21              L2E98, 1, 0
+    if_flag_47             L2E70, 0x453, 0    ;= "story finished"
+    map_unload_51          0
+    warp_70                0xD, 0xCA, 0    ;= "Digibase Port, map 1013"
 L2E70:
-    flag_goto_47           L2E98, 0x453, 1
-    obj_destroy_51         0
-    warp_70                0xC, 0xCA, 0
+    if_flag_47             L2E98, 0x453, 1    ;= "story finished"
+    map_unload_51          0
+    warp_70                0xC, 0xCA, 0    ;= "Digibase Port, map 1012"
 L2E98:
-    if_var_goto_21         L2EC0, 1, 1
-    obj_destroy_51         0
-    warp_70                0x23, 0xCA, 0
+    if_var_21              L2EC0, 1, 1
+    map_unload_51          0
+    warp_70                0x23, 0xCA, 0    ;= "Login Mountain Port, map 2024"
 L2EC0:
-    if_var_goto_21         L2EE8, 1, 2
-    obj_destroy_51         0
-    warp_70                0x29, 0xCA, 0
+    if_var_21              L2EE8, 1, 2
+    map_unload_51          0
+    warp_70                0x29, 0xCA, 0    ;= "Chip Forest Port, map 2060"
 L2EE8:
-    if_var_goto_21         L2F10, 1, 3
-    obj_destroy_51         0
-    warp_70                0x2E, 0xCA, 0
+    if_var_21              L2F10, 1, 3
+    map_unload_51          0
+    warp_70                0x2E, 0xCA, 0    ;= "Label Forest Port, map 2080"
 L2F10:
-    if_var_goto_21         L2F38, 1, 4
-    obj_destroy_51         0
-    warp_70                0x34, 0xCA, 0
+    if_var_21              L2F38, 1, 4
+    map_unload_51          0
+    warp_70                0x34, 0xCA, 0    ;= "Loop Swamp Port, map 2120"
 L2F38:
-    if_var_goto_21         L2F60, 1, 5
-    obj_destroy_51         0
-    warp_70                0x41, 0xCA, 0
+    if_var_21              L2F60, 1, 5
+    map_unload_51          0
+    warp_70                0x41, 0xCA, 0    ;= "Magnet Mine Port, map 2160"
 L2F60:
-    if_var_goto_21         L2F88, 1, 6
-    obj_destroy_51         0
-    warp_70                0x47, 0xCA, 0
+    if_var_21              L2F88, 1, 6
+    map_unload_51          0
+    warp_70                0x47, 0xCA, 0    ;= "Pallet Amazon Port, map 2180"
 L2F88:
-    if_var_goto_21         L2FB0, 1, 7
-    obj_destroy_51         0
-    warp_70                0x18, 0xCA, 0
+    if_var_21              L2FB0, 1, 7
+    map_unload_51          0
+    warp_70                0x18, 0xCA, 0    ;= "Tamer Town Port, map 1200"
 L2FB0:
-    if_var_goto_21         L2FD8, 1, 8
-    obj_destroy_51         0
-    warp_70                0x55, 0xCA, 0
+    if_var_21              L2FD8, 1, 8
+    map_unload_51          0
+    warp_70                0x55, 0xCA, 0    ;= "Register Jungle Port, map 2206"
 L2FD8:
-    if_var_goto_21         L3000, 1, 9
-    obj_destroy_51         0
-    warp_70                0x5C, 0xCA, 0
+    if_var_21              L3000, 1, 9
+    map_unload_51          0
+    warp_70                0x5C, 0xCA, 0    ;= "Limit Valley Port, map 2226"
 L3000:
-    if_var_goto_21         L3028, 1, 0xA
-    obj_destroy_51         0
-    warp_70                0x6A, 0xCA, 0
+    if_var_21              L3028, 1, 0xA
+    map_unload_51          0
+    warp_70                0x6A, 0xCA, 0    ;= "Pixel Desert Port, map 2280"
 L3028:
-    if_var_goto_21         L3050, 1, 0xB
-    obj_destroy_51         0
-    warp_70                0x70, 0xCA, 0
+    if_var_21              L3050, 1, 0xB
+    map_unload_51          0
+    warp_70                0x70, 0xCA, 0    ;= "Shadow Hell Port, map 2320"
 L3050:
-    if_var_goto_21         L3078, 1, 0xC
-    obj_destroy_51         0
-    warp_70                0x76, 0xCA, 0
+    if_var_21              L3078, 1, 0xC
+    map_unload_51          0
+    warp_70                0x76, 0xCA, 0    ;= "Task Canyon North Port, map 2340"
 L3078:
-    if_var_goto_21         L30A0, 1, 0xD
-    obj_destroy_51         0
-    warp_70                0x86, 0xCA, 0
+    if_var_21              L30A0, 1, 0xD
+    map_unload_51          0
+    warp_70                0x86, 0xCA, 0    ;= "Task Canyon South Port, map 2356"
 L30A0:
-    if_var_goto_21         L30C8, 1, 0xE
-    obj_destroy_51         0
-    warp_70                0x89, 0xCA, 0
+    if_var_21              L30C8, 1, 0xE
+    map_unload_51          0
+    warp_70                0x89, 0xCA, 0    ;= "Thriller Ruins East Port, map 2360"
 L30C8:
-    if_var_goto_21         L30F0, 1, 0xF
-    obj_destroy_51         0
-    warp_70                0x99, 0xCA, 0
+    if_var_21              L30F0, 1, 0xF
+    map_unload_51          0
+    warp_70                0x99, 0xCA, 0    ;= "Thriller Ruins West Port, map 2376"
 L30F0:
-    if_var_goto_21         L3118, 1, 0x10
-    obj_destroy_51         0
-    warp_70                0x9B, 0xCA, 0
+    if_var_21              L3118, 1, 0x10
+    map_unload_51          0
+    warp_70                0x9B, 0xCA, 0    ;= "Access Glacier South Port, map 2380"
 L3118:
-    if_var_goto_21         L3140, 1, 0x11
-    obj_destroy_51         0
-    warp_70                0xAB, 0xCA, 0
+    if_var_21              L3140, 1, 0x11
+    map_unload_51          0
+    warp_70                0xAB, 0xCA, 0    ;= "Access Glacier North Port, map 2396"
 L3140:
-    if_var_goto_21         L3168, 1, 0x12
-    obj_destroy_51         0
-    warp_70                0xBE, 0xCA, 0
+    if_var_21              L3168, 1, 0x12
+    map_unload_51          0
+    warp_70                0xBE, 0xCA, 0    ;= "Proxy Island West Port, map 2416"
 L3168:
-    if_var_goto_21         L3190, 1, 0x13
-    obj_destroy_51         0
-    warp_70                0xAE, 0xCA, 0
+    if_var_21              L3190, 1, 0x13
+    map_unload_51          0
+    warp_70                0xAE, 0xCA, 0    ;= "Proxy Island East Port, map 2400"
 L3190:
-    if_var_goto_21         L31B8, 1, 0x14
-    obj_destroy_51         0
-    warp_70                0xD7, 0xCA, 0
+    if_var_21              L31B8, 1, 0x14
+    map_unload_51          0
+    warp_70                0xD7, 0xCA, 0    ;= "Angler Tunnel Port, map 2467"
 L31B8:
-    if_var_goto_21         L31E0, 1, 0x15
-    obj_destroy_51         0
-    warp_70                0xCF, 0xCA, 0
+    if_var_21              L31E0, 1, 0x15
+    map_unload_51          0
+    warp_70                0xCF, 0xCA, 0    ;= "Wizard Temple Port, map 2446"
 L31E0:
-    if_var_goto_21         L3208, 1, 0x16
-    obj_destroy_51         0
-    warp_70                0xC0, 0xCA, 0
+    if_var_21              L3208, 1, 0x16
+    map_unload_51          0
+    warp_70                0xC0, 0xCA, 0    ;= "Graphics Board Central Port, map 2420"
 L3208:
-    if_var_goto_21         L3230, 1, 0x17
-    obj_destroy_51         0
-    warp_70                0xE2, 0xCA, 0
+    if_var_21              L3230, 1, 0x17
+    map_unload_51          0
+    warp_70                0xE2, 0xCA, 0    ;= "Risk Factory Port, map 2520"
 L3230:
-    if_var_goto_21         L3258, 1, 0x18
-    obj_destroy_51         0
-    warp_70                0xEB, 0xCA, 0
+    if_var_21              L3258, 1, 0x18
+    map_unload_51          0
+    warp_70                0xEB, 0xCA, 0    ;= "Chrome Mine Port, map 2560"
 L3258:
-    if_var_goto_21         L3280, 1, 0x19
-    obj_destroy_51         0
-    warp_70                0xF1, 0xCA, 0
+    if_var_21              L3280, 1, 0x19
+    map_unload_51          0
+    warp_70                0xF1, 0xCA, 0    ;= "Class Desert Port, map 2580"
 L3280:
     ret_7
 L3284:
     obj_create_59          0, 0x9D5, 0, 0xB2, 0x12A, 0xF, 0, 0xF, 0, 0
-    sound_play_43          0x65
-    sound_wait_44          0x65
+    sound_play_43          0x65    ;= "se333"
+    sound_wait_44          0x65    ;= "se333"
     exit_0
 L32C4:
     obj_create_59          0, 0x9D5, 0, 0x170, 0x6A, 0xF, 0, 0xF, 0, 0
-    sound_play_43          0x65
-    sound_wait_44          0x65
+    sound_play_43          0x65    ;= "se333"
+    sound_wait_44          0x65    ;= "se333"
     exit_0
 L3304:
     obj_create_59          0, 0x9D5, 0, 0x92, 0x6A, 0xF, 0, 0xF, 0, 0
-    sound_play_43          0x65
-    sound_wait_44          0x65
+    sound_play_43          0x65    ;= "se333"
+    sound_wait_44          0x65    ;= "se333"
     exit_0
 L3344:
     obj_create_59          0, 0x9D5, 0, 0x150, 0x6A, 0xF, 0, 0xF, 0, 0
-    sound_play_43          0x65
-    sound_wait_44          0x65
+    sound_play_43          0x65    ;= "se333"
+    sound_wait_44          0x65    ;= "se333"
     exit_0
 L3384:
     actor_move_rel_76      0, -1, 8, -4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, -48, 0x800, 0
     actor_set_frame_79     0, 0x28, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, 0x18, -12, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 1, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L345C:
     actor_move_rel_76      0, -1, 8, 4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, 0x30, 0x800, 0
     actor_set_frame_79     0, 0x29, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, 0x18, 0xC, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 3, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 3, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L3534:
     actor_move_rel_76      0, -1, -8, -4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, -48, 0x800, 0
     actor_set_frame_79     0, 0x29, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, -24, -12, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 7, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 7, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L360C:
     actor_move_rel_76      0, -1, -8, 4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, 0x30, 0x800, 0
     actor_set_frame_79     0, 0x28, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, -24, 0xC, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 5, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 5, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L36E4:
     actor_move_rel_76      0, -1, 8, -4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, -32, 0x800, 0
     actor_set_frame_79     0, 0x28, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, 0x18, -12, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 1, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L37BC:
     actor_move_rel_76      0, -1, -8, 4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, 0x20, 0x800, 0
     actor_set_frame_79     0, 0x28, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, -24, 0xC, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 5, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 5, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L3894:
     actor_move_rel_76      0, -1, -8, -4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, -64, 0x800, 0
     actor_set_frame_79     0, 0x29, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, -24, -12, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 7, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 7, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L396C:
     actor_move_rel_76      0, -1, 8, 4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, 0x40, 0x800, 0
     actor_set_frame_79     0, 0x29, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, 0x18, 0xC, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 3, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 3, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L3A44:
     actor_move_rel_76      0, -1, 8, -4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, -48, 0x800, 0
     actor_set_frame_79     0, 0x2A, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, 0x18, -12, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 1, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 1, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L3B1C:
     actor_move_rel_76      0, -1, 8, 4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, 0x30, 0x800, 0
     actor_set_frame_79     0, 0x2B, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, 0x18, 0xC, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 3, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 3, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L3BF4:
     actor_move_rel_76      0, -1, -8, -4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, -48, 0x800, 0
     actor_set_frame_79     0, 0x2B, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, -24, -12, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 7, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 7, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L3CCC:
     actor_move_rel_76      0, -1, -8, 4, 0x1000, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 0
+    actor_shadow_134       0, 0, 0
     actor_move_rel_76      0, -1, 0, 0x30, 0x800, 0
     actor_set_frame_79     0, 0x2A, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
+    actor_shadow_134       0, 0, 1
     actor_move_rel_76      0, -1, -24, 0xC, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 5, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 5, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L3DA4:
     actor_set_pose_114     0, 1, 3, 0
     wait_frames_11         0x1E
     actor_set_frame_79     0, 0x2C, -1, 0
-    op80                   0, 0
-    actor_show_134         0, 0, 0
-    sound_play_43          0x1C
+    actor_wait_anim_80     0, 0
+    actor_shadow_134       0, 0, 0
+    sound_play_43          0x1C    ;= "se105: jump (inferred)"
     actor_move_rel_76      0, -1, 8, -4, 0x2000, 0
     actor_set_frame_79     0, 0x31, -1, 0
     wait_actor_idle_78     0, 0
@@ -1257,23 +1257,23 @@ L3DA4:
     actor_move_rel_76      0, -1, 0, 0x38, 0x3000, 0
     actor_set_frame_79     0, 0x31, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
-    sound_play_43          0x72
+    actor_shadow_134       0, 0, 1
+    sound_play_43          0x72    ;= "se346: landing after a jump (inferred)"
     actor_set_frame_79     0, 0x2F, 1, 0
-    op80                   0, 0
+    actor_wait_anim_80     0, 0
     actor_move_rel_76      0, -1, 0x10, 8, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 3, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 3, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L3F38:
     actor_set_pose_114     0, 1, 5, 0
     wait_frames_11         0x1E
     actor_set_frame_79     0, 0x2D, -1, 0
-    op80                   0, 0
-    actor_show_134         0, 0, 0
-    sound_play_43          0x1C
+    actor_wait_anim_80     0, 0
+    actor_shadow_134       0, 0, 0
+    sound_play_43          0x1C    ;= "se105: jump (inferred)"
     actor_move_rel_76      0, -1, -8, -4, 0x2000, 0
     actor_set_frame_79     0, 0x32, -1, 0
     wait_actor_idle_78     0, 0
@@ -1283,76 +1283,76 @@ L3F38:
     actor_move_rel_76      0, -1, 0, 0x38, 0x3000, 0
     actor_set_frame_79     0, 0x32, -1, 0
     wait_actor_idle_78     0, 0
-    actor_show_134         0, 0, 1
-    sound_play_43          0x72
+    actor_shadow_134       0, 0, 1
+    sound_play_43          0x72    ;= "se346: landing after a jump (inferred)"
     actor_set_frame_79     0, 0x30, 1, 0
-    op80                   0, 0
+    actor_wait_anim_80     0, 0
     actor_move_rel_76      0, -1, -16, 8, 0x1000, 0
     wait_actor_idle_78     0, 0
-    op132                  0, 0, -1, 3, 0, 7, 2
+    actor_change_sprite_132 0, 0, -1, 3, 0, 7, 2
     party_actors_place_125
-    op57
+    control_on_57
     ret_7
 L40CC:
-    op58
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    control_off_58
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_place_77         0, -1, 0x384, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 4, 0
     camera_look_at_74      0, 0, 0, 0x1000, 0
     wait_camera_73         0
     spawn_slot_22          0, L41C8
-    op83                   0, 0
+    actor_remove_83        0, 0
     wait_frames_11         0x3C
-    op26                   0
+    slot_stop_26           0
     ret_7
 L41C8:
-    obj_create_128         0, 0x9D5, 0, 0x384, 0xF, 0, 0, 0, 0
-    sound_play_43          0x65
-    sound_wait_44          0x65
+    obj_create_at_point_128 0, 0x9D5, 0, 0x384, 0xF, 0, 0, 0, 0
+    sound_play_43          0x65    ;= "se333"
+    sound_wait_44          0x65    ;= "se333"
     exit_0
 L4204:
-    op58
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    control_off_58
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_place_77         0, -1, 0x385, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 4, 0
     camera_look_at_74      0, 0, 0, 0x1000, 0
     wait_camera_73         0
     spawn_slot_22          0, L4300
-    op83                   0, 0
+    actor_remove_83        0, 0
     wait_frames_11         0x3C
-    op26                   0
+    slot_stop_26           0
     ret_7
 L4300:
-    obj_create_128         0, 0x9D5, 0, 0x385, 0xF, 0, 0, 0, 0
-    sound_play_43          0x65
-    sound_wait_44          0x65
+    obj_create_at_point_128 0, 0x9D5, 0, 0x385, 0xF, 0, 0, 0, 0
+    sound_play_43          0x65    ;= "se333"
+    sound_wait_44          0x65    ;= "se333"
     exit_0
 L433C:
-    op58
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    control_off_58
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_place_77         0, -1, 0x384, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 4, 0
@@ -1385,25 +1385,25 @@ L433C:
     actor_set_pose_114     0, 1, 4, 0
     wait_frames_11         5
     spawn_slot_22          0, L45A4
-    op83                   0, 0
+    actor_remove_83        0, 0
     wait_frames_11         0x5A
-    op26                   0
+    slot_stop_26           0
     ret_7
 L45A4:
-    obj_create_128         0, 0x9EA, 0, 0x384, 0xE, 0, 0, 0, 0
-    sound_play_43          0x81
-    sound_wait_44          0x81
+    obj_create_at_point_128 0, 0x9EA, 0, 0x384, 0xE, 0, 0, 0, 0
+    sound_play_43          0x81    ;= "se361"
+    sound_wait_44          0x81    ;= "se361"
     exit_0
 L45E0:
-    op58
-    op129
-    actor_move_to_part_127 1, -1, 0, 0x1333, 0
-    actor_move_to_part_127 2, -1, 0, 0x1333, 0
-    actor_move_to_part_127 3, -1, 0, 0x1333, 0
+    control_off_58
+    party_trail_reset_129
+    actor_move_to_actor_127 1, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 2, -1, 0, 0x1333, 0
+    actor_move_to_actor_127 3, -1, 0, 0x1333, 0
     wait_actor_idle_78     1, 0
     wait_actor_idle_78     2, 0
     wait_actor_idle_78     3, 0
-    op126
+    party_actors_remove_126
     actor_place_77         0, -1, 0x385, 0x1000, 0
     wait_actor_idle_78     0, 0
     actor_set_pose_114     0, 1, 4, 0
@@ -1436,40 +1436,58 @@ L45E0:
     actor_set_pose_114     0, 1, 4, 0
     wait_frames_11         5
     spawn_slot_22          0, L4848
-    op83                   0, 0
+    actor_remove_83        0, 0
     wait_frames_11         0x5A
-    op26                   0
+    slot_stop_26           0
     ret_7
 L4848:
-    obj_create_128         0, 0x9EA, 0, 0x385, 0xE, 0, 0, 0, 0
-    sound_play_43          0x81
+    obj_create_at_point_128 0, 0x9EA, 0, 0x385, 0xE, 0, 0, 0, 0
+    sound_play_43          0x81    ;= "se361"
     wait_frames_11         0x5A
     exit_0
 L4884:
-    obj_create_128         0, 0x9E8, 0, 0x321, 0xD, 0, 0, 0, 0
-    sound_play_43          0x7A
+    obj_create_at_point_128 0, 0x9E8, 0, 0x321, 0xD, 0, 0, 0, 0
+    sound_play_43          0x7A    ;= "se354"
     wait_frames_11         0x5A
     exit_0
 L48C0:
-    obj_create_128         0, 0x9E9, 0, 0x321, 0xD, 0, 0, 0, 0
-    sound_play_43          0x7B
+    obj_create_at_point_128 0, 0x9E9, 0, 0x321, 0xD, 0, 0, 0, 0
+    sound_play_43          0x7B    ;= "se355"
     wait_frames_11         0x5A
     exit_0
 L48FC:
-    op182                  0, 1
-    op84
+    player_get_position_182 0, 1
+    player_remove_84
     obj_create_59          0, 0x9E1, 0, v0, v1, 0xE, 0, 0, 0, 0
-    sound_play_43          0x65
-    sound_wait_44          0x65
+    sound_play_43          0x65    ;= "se333"
+    sound_wait_44          0x65    ;= "se333"
     exit_0
 L494C:
     exit_0
 .data
-; data tables
-    .word 0x22801FF, 0x1FE00FC, 0xF00210, 0x27001F5, 0x1F400C0, 0xE80200, 0x1800193, 0x19200D8
-    .word 0x7800C0, 0xF00191, 0x1900090, 0x8800E0, 0x190006C, 0x6B00E0, 0x11801E0, 0x1A4006A
-    .word 0x6900F4, 0x10801C0, 0xF00068, 0x6700A0, 0x9000D0, 0x1000066, 0x650098, 0xA000B0
-    .word 0x900064, 0xB0, 0xB80280, 0x1000001, 0xFFFF0138, 0x2B00000, 0x29000B0, 0x2A000A0
-    .word 0x2C00098, 0x100A8, 0x1580120, 0x1500110, 0x1400130, 0x1480140, 0x2100002, 0x2000100
-    .word 0x22000F8, 0x23000E8, 0x300F0, 0xC00090, 0xB00070, 0xA80080, 0xB800A0, 0x1C00004
-    .word 0x1B00118, 0x1D00110, 0x1E00100, 0xFFFF0108
+.points  ; id, x, y
+    .point 511, 552, 252
+    .point 510, 528, 240
+    .point 501, 624, 192
+    .point 500, 512, 232
+    .point 403, 384, 216
+    .point 402, 192, 120
+    .point 401, 240, 144
+    .point 400, 224, 136
+    .point 108, 400, 224
+    .point 107, 480, 280
+    .point 106, 420, 244
+    .point 105, 448, 264
+    .point 104, 240, 160
+    .point 103, 208, 144
+    .point 102, 256, 152
+    .point 101, 176, 160
+    .point 100, 144, 176
+    .point 0, 640, 184
+    .point 1, 256, 312
+.areas  ; id, then the x, y of 4 corners, clockwise
+    .area 0,  688, 176,  656, 160,  672, 152,  704, 168
+    .area 1,  288, 344,  272, 336,  304, 320,  320, 328
+    .area 2,  528, 256,  512, 248,  544, 232,  560, 240
+    .area 3,  144, 192,  112, 176,  128, 168,  160, 184
+    .area 4,  448, 280,  432, 272,  464, 256,  480, 264

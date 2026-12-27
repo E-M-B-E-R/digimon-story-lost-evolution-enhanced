@@ -6,8 +6,9 @@
 
 Arm7Entry::
 ; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); IME/IE/IF interrupt regs
-; Leaf function (calls nothing)
-; arm at 0x02380000, 0x20 bytes, class: display
+; Contains a loop
+; arm at 0x02380000, 0x100 bytes, class: display
+; calls: Memcpy_02380100, OsDetectMemoryConfig
 ; called from 0 known site(s)
 	.arm
 	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
@@ -21,17 +22,10 @@ Arm7Entry::
 	movpl    r1, r0                   ; 02380014 0010a051
 	ldr      r2, [pc, #0xb0]          ; 02380018 b0209fe5
 	mov      r0, #0                   ; 0238001C 0000a0e3
-
-
-Sub_02380020::
-; Contains a loop
-; arm at 0x02380020, 0x84 bytes
-; calls: Sub_02380020, Memcpy_02380100
-; called from 1 known site(s)
-	.arm
+.loc_02380020:
 	cmp      r1, r2                   ; 02380020 020051e1
 	stmlt    r1!, {r0}                ; 02380024 0100a1b8
-	blt      Sub_02380020             ; 02380028 fcffffba
+	blt      .loc_02380020            ; 02380028 fcffffba
 	mov      r0, #0x13                ; 0238002C 1300a0e3
 	msr      cpsr_c, r0               ; 02380030 00f021e1
 	ldr      sp, [pc, #0x98]          ; 02380034 98d09fe5
@@ -65,17 +59,10 @@ Sub_02380020::
 	ldr      r1, [r0, #0xc]           ; 02380098 0c1090e5
 	ldr      r2, [r0, #0x10]          ; 0238009C 102090e5
 	mov      r0, #0                   ; 023800A0 0000a0e3
-
-
-Sub_023800A4::
-; General logic (not yet identified)
-; arm at 0x023800A4, 0x5C bytes
-; calls: Sub_023800A4, OsDetectMemoryConfig
-; called from 1 known site(s)
-	.arm
+.loc_023800A4:
 	cmp      r1, r2                   ; 023800A4 020051e1
 	strlo    r0, [r1], #4             ; 023800A8 04008134
-	blo      Sub_023800A4             ; 023800AC fcffff3a
+	blo      .loc_023800A4            ; 023800AC fcffff3a
 	bl       OsDetectMemoryConfig     ; 023800B0 290000eb
 	ldr      r1, [pc, #0x34]          ; 023800B4 34109fe5
 	ldr      r0, [pc, #0x34]          ; 023800B8 34009fe5
@@ -103,7 +90,7 @@ Memcpy_02380100::
 ; Small leaf loop that loads and stores memory (memcpy/copy-style)
 ; Leaf function (calls nothing)
 ; Contains a loop
-; arm at 0x02380100, 0x40 bytes, class: memcpy
+; arm at 0x02380100, 0x5C bytes, class: memcpy
 ; called from 1 known site(s)
 	.arm
 	; ptr 0x023802AC
@@ -125,17 +112,10 @@ Memcpy_02380100::
 	ldr      r5, [r1], #4             ; 02380134 045091e4
 	add      r6, r4, r5               ; 02380138 056084e0
 	mov      r7, #0                   ; 0238013C 0070a0e3
-
-
-Sub_02380140::
-; General logic (not yet identified)
-; arm at 0x02380140, 0x1C bytes
-; calls: Sub_02380140
-; called from 1 known site(s)
-	.arm
+.loc_02380140:
 	cmp      r4, r6                   ; 02380140 060054e1
 	strlo    r7, [r4], #4             ; 02380144 04708434
-	blo      Sub_02380140             ; 02380148 fcffff3a
+	blo      .loc_02380140            ; 02380148 fcffff3a
 	beq      .loc_02380110            ; 0238014C efffff0a
 .loc_02380150:
 	b        .loc_02380158            ; 02380150 000000ea
@@ -147,7 +127,7 @@ Sub_02380140::
 OsDetectMemoryConfig::
 ; Leaf function (calls nothing)
 ; Contains a loop
-; arm at 0x0238015C, 0x188 bytes
+; arm at 0x0238015C, 0x14C bytes
 ; called from 1 known site(s)
 	.arm
 	stmdb    sp!, {lr}                ; 0238015C 00402de9
@@ -241,7 +221,14 @@ OsDetectMemoryConfig::
 	.word    0x02FFFFFA          ; 0238029C
 	.word    0x00000D18          ; 023802A0
 	.word    0x04004700          ; 023802A4
-	.word    0xE12FFF1E          ; 023802A8
+
+
+Thunk_023802A8::
+; Thunk/veneer: forwards control to another routine
+; arm at 0x023802A8, 0x3C bytes
+; called from 0 known site(s)
+	.arm
+	bx       lr                       ; 023802A8 1eff2fe1
 	.word    0x023A6358          ; 023802AC
 	.word    0x023A6370          ; 023802B0
 	; func pointer -> Arm7Main
@@ -262,9 +249,10 @@ OsDetectMemoryConfig::
 
 
 Arm7Main::
-; General logic (not yet identified)
-; arm at 0x023802E4, 0xBC bytes, class: spi
-; calls: Arm7Sub_02385344, Sub_02384778, FirmwareRead
+; Accesses hardware: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend); IME/IE/IF interrupt regs
+; Contains a loop
+; arm at 0x023802E4, 0x374 bytes, class: display
+; calls: Arm7Sub_02385344, Sub_02384778, FirmwareRead, Arm7Sub_02380658, Memcpy_02386A64, Memset_02386A50, Arm7Sub_02386B5C, Arm7Sub_0238FCBC ...
 ; called from 0 known site(s)
 	.arm
 	push     {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr} ; 023802E4 f84f2de9
@@ -316,19 +304,12 @@ Arm7Main::
 	orreq    sb, sb, #0x80            ; 02380398 80908903
 .loc_0238039C:
 	mov      r7, #0                   ; 0238039C 0070a0e3
-
-
-Sub_023803A0::
-; General logic (not yet identified)
-; arm at 0x023803A0, 0x9C bytes
-; calls: Thunk_02380658, Sub_023803A0
-; called from 1 known site(s)
-	.arm
+.loc_023803A0:
 	ldr      r0, [pc, #0x2a4]         ; 023803A0 a4029fe5
 	add      sl, r6, r7, lsl #8       ; 023803A4 07a486e0
 	mov      r1, sl                   ; 023803A8 0a10a0e1
 	mov      r2, #0x70                ; 023803AC 7020a0e3
-	bl       Thunk_02380658           ; 023803B0 a80000eb
+	bl       Arm7Sub_02380658         ; 023803B0 a80000eb
 	mov      r2, sl                   ; 023803B4 0a20a0e1
 	ldrh     r1, [r2, #0x72]          ; 023803B8 b217d2e1
 	cmp      r0, r1                   ; 023803BC 010050e1
@@ -339,7 +320,7 @@ Sub_023803A0::
 	ldr      r0, [pc, #0x274]         ; 023803D0 74029fe5
 	add      r1, sl, #0x74            ; 023803D4 74108ae2
 	mov      r2, #0x8a                ; 023803D8 8a20a0e3
-	bl       Thunk_02380658           ; 023803DC 9d0000eb
+	bl       Arm7Sub_02380658         ; 023803DC 9d0000eb
 	mov      r2, sl                   ; 023803E0 0a20a0e1
 	ldrh     r1, [r2, #0xfe]          ; 023803E4 be1fd2e1
 	cmp      r0, r1                   ; 023803E8 010050e1
@@ -360,24 +341,16 @@ Sub_023803A0::
 	lsl      r0, r0, #0x10            ; 02380420 0008a0e1
 	lsr      r7, r0, #0x10            ; 02380424 2078a0e1
 	cmp      r7, #2                   ; 02380428 020057e3
-	blo      Sub_023803A0             ; 0238042C dbffff3a
+	blo      .loc_023803A0            ; 0238042C dbffff3a
 	b        .loc_0238047C            ; 02380430 110000ea
 .loc_02380434:
 	ldr      r7, [pc, #0x210]         ; 02380434 10729fe5
 	mov      sl, #0x70                ; 02380438 70a0a0e3
-
-
-Irq_0238043C::
-; Accesses hardware: IME/IE/IF interrupt regs
-; Contains a loop
-; arm at 0x0238043C, 0x21C bytes, class: irq
-; calls: Thunk_02380658, Irq_0238043C, Sub_02386A64, Sub_02386A50, FirmwareRead, Sub_02386B5C, Sub_0238FCBC, Thunk_02386D70 ...
-; called from 1 known site(s)
-	.arm
+.loc_0238043C:
 	mov      r0, r7                   ; 0238043C 0700a0e1
 	mov      r2, sl                   ; 02380440 0a20a0e1
 	add      r1, r6, sb, lsl #8       ; 02380444 091486e0
-	bl       Thunk_02380658           ; 02380448 820000eb
+	bl       Arm7Sub_02380658         ; 02380448 820000eb
 	add      r2, r6, sb, lsl #8       ; 0238044C 092486e0
 	ldrh     r1, [r2, #0x72]          ; 02380450 b217d2e1
 	cmp      r0, r1                   ; 02380454 010050e1
@@ -390,7 +363,7 @@ Irq_0238043C::
 	lsl      r0, r0, #0x10            ; 0238046C 0008a0e1
 	lsr      sb, r0, #0x10            ; 02380470 2098a0e1
 	cmp      sb, #2                   ; 02380474 020059e3
-	blo      Irq_0238043C             ; 02380478 efffff3a
+	blo      .loc_0238043C            ; 02380478 efffff3a
 .loc_0238047C:
 	cmp      r8, #1                   ; 0238047C 010058e3
 	cmpne    r8, #2                   ; 02380480 02005813
@@ -449,13 +422,13 @@ Irq_0238043C::
 	sub      r0, r8, #1               ; 02380534 010048e2
 	add      r0, r6, r0, lsl #8       ; 02380538 000486e0
 	mov      r2, #0x74                ; 0238053C 7420a0e3
-	bl       Sub_02386A64             ; 02380540 471900eb
+	bl       Memcpy_02386A64          ; 02380540 471900eb
 	b        .loc_02380558            ; 02380544 030000ea
 .loc_02380548:
 	ldr      r1, [pc, #0xf4]          ; 02380548 f4109fe5
 	mov      r0, #0                   ; 0238054C 0000a0e3
 	mov      r2, #0x74                ; 02380550 7420a0e3
-	bl       Sub_02386A50             ; 02380554 3d1900eb
+	bl       Memset_02386A50          ; 02380554 3d1900eb
 .loc_02380558:
 	add      r6, sp, #8               ; 02380558 08608de2
 	mov      r7, #6                   ; 0238055C 0670a0e3
@@ -466,7 +439,7 @@ Irq_0238043C::
 	mov      r0, r6                   ; 02380570 0600a0e1
 	mov      r2, r7                   ; 02380574 0720a0e1
 	add      r1, fp, #0x74            ; 02380578 74108be2
-	bl       Sub_02386B5C             ; 0238057C 761900eb
+	bl       Arm7Sub_02386B5C         ; 0238057C 761900eb
 	add      r2, sp, #2               ; 02380580 02208de2
 	mov      r1, #2                   ; 02380584 0210a0e3
 	mov      r0, #0x3c                ; 02380588 3c00a0e3
@@ -474,25 +447,29 @@ Irq_0238043C::
 	ldrh     r0, [sp, #2]             ; 02380590 b200dde1
 	lsl      r0, r0, #0xf             ; 02380594 8007a0e1
 	lsr      r0, r0, #0x10            ; 02380598 2008a0e1
-	bl       Sub_0238FCBC             ; 0238059C c63d00eb
+	bl       Arm7Sub_0238FCBC         ; 0238059C c63d00eb
 	strh     r0, [fp, #0x7a]          ; 023805A0 ba07cbe1
 	bl       Thunk_02386D70           ; 023805A4 f11900eb
-	bl       Sub_02380670             ; 023805A8 300000eb
+	bl       Arm7Sub_02380670         ; 023805A8 300000eb
 	mov      r6, r0                   ; 023805AC 0060a0e1
 	mov      r0, r7                   ; 023805B0 0700a0e1
-	bl       Sub_023878EC             ; 023805B4 cc1c00eb
-	bl       Sub_02386C94             ; 023805B8 b51900eb
+	bl       Arm7Sub_023878EC         ; 023805B4 cc1c00eb
+	bl       Arm7Sub_02386C94         ; 023805B8 b51900eb
 	ldr      r1, [pc, #0x8c]          ; 023805BC 8c109fe5
 	mov      r0, r5                   ; 023805C0 0500a0e1
-	bl       Sub_02383F30             ; 023805C4 590e00eb
+	bl       Memcpy_02383F30          ; 023805C4 590e00eb
 	mov      r0, r5                   ; 023805C8 0500a0e1
 	bl       IrqEnableMask            ; 023805CC a30e00eb
+	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
 	add      r2, r5, #0x4000003       ; 023805D0 c12385e2
+	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
 	ldrh     r0, [r2]                 ; 023805D4 b000d2e1
 	; HW: IME/IE/IF interrupt regs
 	ldr      r1, [pc, #0x74]          ; 023805D8 74109fe5
+	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
 	ldrh     r0, [r2]                 ; 023805DC b000d2e1
 	orr      r0, r0, #8               ; 023805E0 080080e3
+	; HW: Engine A display regs (DISPCNT/BGxCNT/scroll/window/blend)
 	strh     r0, [r2]                 ; 023805E4 b000c2e1
 	; HW: IME/IE/IF interrupt regs
 	ldrh     r0, [r1]                 ; 023805E8 b000d1e1
@@ -500,26 +477,26 @@ Irq_0238043C::
 	strh     r5, [r1]                 ; 023805EC b050c1e1
 	bl       Sub_023867CC             ; 023805F0 751800eb
 	sub      r0, r5, #2               ; 023805F4 020045e2
-	bl       Thunk_0238DEA4           ; 023805F8 293600eb
+	bl       Arm7Sub_0238DEA4         ; 023805F8 293600eb
 	mov      r0, #0xf                 ; 023805FC 0f00a0e3
-	bl       Sub_0238DF58             ; 02380600 543600eb
+	bl       Arm7Sub_0238DF58         ; 02380600 543600eb
 	mov      r0, #0xc                 ; 02380604 0c00a0e3
 	bl       #0x13682e4               ; 02380608 359fbfeb
 	mov      r0, r6                   ; 0238060C 0600a0e1
 	bl       #0x13695a4               ; 02380610 e3a3bfeb
 	mov      r0, #2                   ; 02380614 0200a0e3
-	bl       Sub_0238AE28             ; 02380618 022a00eb
+	bl       Arm7Sub_0238AE28         ; 02380618 022a00eb
 .loc_0238061C:
 	bl       Thunk_02380664           ; 0238061C 100000eb
-	bl       Thunk_02384108           ; 02380620 b80e00eb
+	bl       Arm7Sub_02384108         ; 02380620 b80e00eb
 	cmp      r0, #0                   ; 02380624 000050e3
 	beq      .loc_02380638            ; 02380628 0200000a
 	mov      r0, r4                   ; 0238062C 0400a0e1
 	bl       Sub_0238F66C             ; 02380630 0d3c00eb
-	bl       Irq_023868A4             ; 02380634 9a1800eb
+	bl       Arm7Sub_023868A4         ; 02380634 9a1800eb
 .loc_02380638:
-	bl       Ipc_0238F860             ; 02380638 883c00eb
-	bl       Sub_0238F034             ; 0238063C 7c3a00eb
+	bl       Arm7Sub_0238F860         ; 02380638 883c00eb
+	bl       Arm7Sub_0238F034         ; 0238063C 7c3a00eb
 	b        .loc_0238061C            ; 02380640 f5ffffea
 	.word    0x02FFFC80          ; 02380644
 	.word    0x02FFFE1D          ; 02380648

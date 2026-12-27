@@ -1,110 +1,66 @@
 #!/usr/bin/env python3
 """Editable item effect records (the seven per-category tables in ARM9).
 
-Item word 6 (data/items.txt) is an index into the table of the item's category; 0x020ACC0C turns it into a
-pointer at boot.  Table layout (verified against the boot code and the record counts):
-
-  cat 0 consumables  0x02124478  10 bytes x 24
-  cat 1 weapons      0x02126BE8  34 bytes x 132
-  cat 2 armor        0x02125928  34 bytes x 70
-  cat 3 farm goods   0x02125400  22 bytes x 60
-  cat 4 digimon      0x0212500C   4 bytes x 253
-  cat 5 digimon link 0x02124C18   4 bytes x 253
-  cat 6 key items    0x021246C4   4 bytes x 161
+The `effect` field of an item (data/items.txt) is an index into the table of the item's category; 0x020ACC0C turns
+it into a pointer at boot.  The table addresses were checked against the boot code and the record counts.
+Field meanings: docs/items.md.  File format: tools/records.py.
 
   item_effect_data.py export [extracted_dir] [out.txt]    -> data/item_effects.txt
   item_effect_data.py apply  <rom.nds> <out.nds> [txt]
-
-One line per record:  <cat> <index> <u16 words>   # item id, name
-Fields: see docs/items.md.
 """
 import os
-import struct
 import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
-import species_table  # noqa: E402
-import tables  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import item_data  # noqa: E402
+import records  # noqa: E402
+from species_data import FAMILIES  # noqa: E402
 
-DEFAULT_TXT = os.path.join(ROOT, "data", "item_effects.txt")
-ITEMS_TXT = os.path.join(ROOT, "data", "items.txt")
-BASE = species_table.BASE
-# category -> (table address, record size, record count)
-TABLES = {
-    0: (0x02124478, 10, 24),
-    1: (0x02126BE8, 34, 132),
-    2: (0x02125928, 34, 70),
-    3: (0x02125400, 22, 60),
-    4: (0x0212500C, 4, 253),
-    5: (0x02124C18, 4, 253),
-    6: (0x021246C4, 4, 161),
-}
+KINDS = ("none", "restore_hp", "restore_mp", "cure_confusion", "cure_paralysis", "cure_poison", "cure_sleep",
+         "cure_all", "full_restore", "revive", "gate_disk", "exp")
+EQUIPMENT = ("dagger", "sword", "hammer", "spear", "gun", "whip", "bow", "claws", "armor", "shield", "ring")
+FARM_EFFECTS = ("none", "max_hp", "max_mp", "attack", "defense", "speed") + tuple("exp_" + f for f in FAMILIES) \
+    + ("friendship",)
+BONUSES = ("attack", "defense", "speed", "accuracy", "evasion", "critical", "escape_chance", "damage_bonus",
+           "bits_bonus", "exp_bonus", "poison_resist", "confusion_resist", "death_resist", "paralysis_resist",
+           "sleep_resist")
+
+EQUIP_FIELDS = [("type", "u16", EQUIPMENT), ("families", "u16", list(FAMILIES))] + [(b, "s16") for b in BONUSES]
 
 
-def item_names(ex):
-    names = tables._names(ex)
-    by = {}
-    for line in open(ITEMS_TXT):
-        s = line.split("#")[0].split()
-        if not s:
-            continue
-        by[(int(s[1], 0) & 255, int(s[7], 0))] = (int(s[0]), names[int(s[3])] if int(s[3]) < len(names) else "?")
-    return by
+def item_of(names, category, effect):
+    """The original item that uses an effect record: "24 Novice Dagger"."""
+    if not hasattr(names, "effect_items"):
+        t = item_data.LAYOUT
+        names.effect_items = {}
+        for i in range(t.count):
+            v = t.original(names, i)
+            names.effect_items[v["category"], v["effect"]] = "%d %s" % (i, names.message(v["name_msg"]))
+    return names.effect_items.get((category, effect), "unused")
 
 
-def export(ex, out):
-    arm9 = open(os.path.join(ex, "ghidra/arm9_02000000.bin"), "rb").read()
-    by = item_names(ex)
-    L = ["# Item effect records, per category.  <cat> <index> <u16 words>  # item id, name",
-         "# Edit, then `make build`.  See tools/item_effect_data.py and docs/items.md."]
-    n = 0
-    for cat, (addr, size, count) in TABLES.items():
-        for i in range(count):
-            w = struct.unpack_from("<%dH" % (size // 2), arm9, addr + i * size - BASE)
-            item = by.get((cat, i), ("-", "?"))
-            L.append("%d %d %s  # %s %s" % (cat, i, " ".join("0x%04X" % v for v in w), item[0], item[1]))
-            n += 1
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, "w").write("\n".join(L) + "\n")
-    print("wrote %s (%d records)" % (out, n))
+def layout(category, addr, size, count, fields):
+    return records.Layout(item_data.CATEGORIES[category], addr, size, count, fields,
+                          lambda names, rec, v: item_of(names, category, rec))
 
 
-def apply(rom, txt=DEFAULT_TXT):
-    if not os.path.exists(txt):
-        return False
-    blob = rom.arm9
-    before = bytes(blob.data)
-    seen = set()
-    for n, line in enumerate(open(txt), 1):
-        s = line.split("#")[0].split()
-        if not s:
-            continue
-        try:
-            cat, idx, w = int(s[0]), int(s[1]), [int(x, 0) for x in s[2:]]
-            addr, size, count = TABLES[cat]
-            if not 0 <= idx < count or (cat, idx) in seen or len(w) != size // 2:
-                raise ValueError
-            seen.add((cat, idx))
-            blob.write(addr + idx * size, struct.pack("<%dH" % len(w), *w))
-        except (ValueError, KeyError, struct.error):
-            sys.exit("%s:%d: bad line: %s" % (txt, n, line.strip()))
-    return bytes(blob.data) != before
-
-
-def main(argv):
-    if len(argv) >= 2 and argv[1] == "export":
-        export(argv[2] if len(argv) > 2 else os.path.join(ROOT, "extracted"),
-               argv[3] if len(argv) > 3 else DEFAULT_TXT)
-    elif len(argv) >= 4 and argv[1] == "apply":
-        from rompatch import Rom
-        rom = Rom(argv[2])
-        apply(rom, argv[4] if len(argv) > 4 else DEFAULT_TXT)
-        print("changed:", rom.finish(argv[3]) or "none")
-    else:
-        sys.exit(__doc__)
-
+TABLE = records.File("item_effects", [
+    layout(0, 0x02124478, 10, 24, [
+        ("unk_00", "u8"), ("unk_01", "u8"), ("use_skill", "u16", "skill"), ("kind", "u16", KINDS),
+        ("amount", "u16", "amount"), ("target_flags", "u16", "hex")]),
+    layout(1, 0x02126BE8, 34, 132, EQUIP_FIELDS),
+    layout(2, 0x02125928, 34, 70, EQUIP_FIELDS),
+    layout(3, 0x02125400, 22, 60, [
+        ("unk_00", "s16"), ("unk_02", "s16"), ("unk_04", "u16", "hex"), ("unk_06", "u16", "hex"),
+        ("effect", "u16", FARM_EFFECTS), ("amount", "u16"), ("family_amount", "u16"), ("limit", "s16"),
+        ("unk_10", "s16"), ("unk_12", "u16", "hex"), ("unk_14", "u16", "hex")]),
+    layout(4, 0x0212500C, 4, 253, [("unk_00", "u16"), ("unk_02", "u16", "hex")]),
+    layout(5, 0x02124C18, 4, 253, [("plate_item", "u16"), ("unk_02", "u16", "hex")]),
+    layout(6, 0x021246C4, 4, 161, [("event_flag", "u16"), ("unk_02", "u16", "hex")]),
+], ["Item effect records, one list per item category.  Fields: docs/items.md.",
+    "The number after the category is the item's `effect` in data/items.txt; the comment shows the item.",
+    "families: who can equip it (words of docs/data_tables.md, or `all`).  Resists: 10 = 1%."])
+export, apply = TABLE.export, TABLE.apply
 
 if __name__ == "__main__":
-    main(sys.argv)
+    TABLE.main(sys.argv, __doc__)

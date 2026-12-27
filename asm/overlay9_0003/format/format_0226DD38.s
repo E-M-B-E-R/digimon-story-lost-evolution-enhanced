@@ -1,4 +1,4 @@
-; format/format_0226DD38.s  0x0226DD38-0x0226E84E  (format)
+; format/format_0226DD38.s  0x0226DD38-0x0226E780  (format)
 ; Text formatting (printf-style) helpers. Categories are heuristic.
 
 	.text
@@ -51,7 +51,7 @@ Format_0226DD48::
 
 NetStepWlB::
 ; References strings: "wlStep=%d"
-; arm at 0x0226DDA8, 0x4DC bytes, class: format
+; arm at 0x0226DDA8, 0x578 bytes, class: format
 ; calls: Sub_0226AFE8, Sub_02269FF0, Sub_0226A11C, NetSub_02270A84, Sub_02266FA8, Sub_02266F0C, Sub_02266FFC, Sub_02267038 ...
 ; called from 1 known site(s)
 	.arm
@@ -180,7 +180,7 @@ NetStepWlB::
 	mov      r1, r8                   ; 0226DF58 0810a0e1
 	bpl      .loc_0226DF6C            ; 0226DF5C 0200005a
 	mov      r2, fp                   ; 0226DF60 0b20a0e1
-	bl       #0x20e01e0               ; 0226DF64 9dc8f9eb
+	bl       Sub_020E01E0             ; 0226DF64 9dc8f9eb
 	b        .loc_0226DF74            ; 0226DF68 010000ea
 .loc_0226DF6C:
 	mov      r3, r4                   ; 0226DF6C 0430a0e1
@@ -194,7 +194,7 @@ NetStepWlB::
 	ldr      r0, [sl, #0x44]          ; 0226DF88 44009ae5
 	bpl      .loc_0226DF9C            ; 0226DF8C 0200005a
 	mov      r2, #0                   ; 0226DF90 0020a0e3
-	bl       #0x20e01e0               ; 0226DF94 91c8f9eb
+	bl       Sub_020E01E0             ; 0226DF94 91c8f9eb
 	b        .loc_0226DFA4            ; 0226DF98 010000ea
 .loc_0226DF9C:
 	sub      r3, r1, #3               ; 0226DF9C 033041e2
@@ -270,12 +270,12 @@ NetStepWlB::
 	b        .loc_0226E2E0            ; 0226E0A4 8d0000ea
 .loc_0226E0A8:
 	mov      r0, r8                   ; 0226E0A8 0800a0e1
-	bl       Sub_02266DAC             ; 0226E0AC 3ee3ffeb
+	bl       NetSub_02266DAC          ; 0226E0AC 3ee3ffeb
 	cmp      r0, #1                   ; 0226E0B0 010050e3
 	bne      .loc_0226E0CC            ; 0226E0B4 0400001a
 	mov      r1, fp                   ; 0226E0B8 0b10a0e1
 	mov      r0, r4                   ; 0226E0BC 0400a0e1
-	bl       Sub_02266C1C             ; 0226E0C0 d5e2ffeb
+	bl       NetSub_02266C1C          ; 0226E0C0 d5e2ffeb
 	str      r6, [sl, #0x1c]          ; 0226E0C4 1c608ae5
 	b        .loc_0226E2E4            ; 0226E0C8 850000ea
 .loc_0226E0CC:
@@ -284,7 +284,7 @@ NetStepWlB::
 	ldr      r0, [pc, #0x23c]         ; 0226E0D0 3c029fe5
 	bl       Sub_02111140             ; 0226E0D4 198cfaeb
 	mov      r0, #0x3c                ; 0226E0D8 3c00a0e3
-	bl       #0x2111190               ; 0226E0DC 2b8cfaeb
+	bl       Thunk_02111190           ; 0226E0DC 2b8cfaeb
 	mov      r0, #0x1e                ; 0226E0E0 1e00a0e3
 	bl       Sub_0226AE7C             ; 0226E0E4 64f3ffeb
 	str      r0, [sp]                 ; 0226E0E8 00008de5
@@ -321,7 +321,7 @@ NetStepWlB::
 	add      r0, r6, #0xa             ; 0226E154 0a0086e2
 	b        .loc_0226E2E0            ; 0226E158 600000ea
 .loc_0226E15C:
-	bl       Sub_02266C5C             ; 0226E15C bee2ffeb
+	bl       NetSub_02266C5C          ; 0226E15C bee2ffeb
 	cmp      r0, #0                   ; 0226E160 000050e3
 	bne      .loc_0226E2E4            ; 0226E164 5e00001a
 	bl       Sub_0226A0C4             ; 0226E168 d5efffeb
@@ -333,7 +333,7 @@ NetStepWlB::
 	ldr      r0, [pc, #0x194]         ; 0226E178 94019fe5
 	bl       Sub_02111140             ; 0226E17C ef8bfaeb
 	mov      r0, #0x3c                ; 0226E180 3c00a0e3
-	bl       #0x2111190               ; 0226E184 018cfaeb
+	bl       Thunk_02111190           ; 0226E184 018cfaeb
 	mov      r0, #0x1d                ; 0226E188 1d00a0e3
 	bl       Sub_0226AE7C             ; 0226E18C 3af3ffeb
 	str      r0, [sp]                 ; 0226E190 00008de5
@@ -345,24 +345,24 @@ NetStepWlB::
 	str      r4, [sl, #0x1c]          ; 0226E1A8 1c408ae5
 	b        .loc_0226E2E4            ; 0226E1AC 4c0000ea
 .loc_0226E1B0:
-	bl       #0x2111348               ; 0226E1B0 648cfaeb
+	bl       Sub_02111348             ; 0226E1B0 648cfaeb
 	cmp      r0, #0                   ; 0226E1B4 000050e3
 	bne      .loc_0226E2E4            ; 0226E1B8 4900001a
 	mov      r1, fp                   ; 0226E1BC 0b10a0e1
 	mov      r0, #2                   ; 0226E1C0 0200a0e3
-	bl       Sub_02266C1C             ; 0226E1C4 94e2ffeb
+	bl       NetSub_02266C1C          ; 0226E1C4 94e2ffeb
 	add      r0, r4, #0xa             ; 0226E1C8 0a0084e2
 	b        .loc_0226E2E0            ; 0226E1CC 430000ea
 .loc_0226E1D0:
-	bl       Sub_02266C5C             ; 0226E1D0 a1e2ffeb
+	bl       NetSub_02266C5C          ; 0226E1D0 a1e2ffeb
 	cmp      r0, #0xe                 ; 0226E1D4 0e0050e3
 	bne      .loc_0226E1EC            ; 0226E1D8 0300001a
 	mov      r1, fp                   ; 0226E1DC 0b10a0e1
 	mov      r0, #2                   ; 0226E1E0 0200a0e3
-	bl       Sub_02266C1C             ; 0226E1E4 8ce2ffeb
+	bl       NetSub_02266C1C          ; 0226E1E4 8ce2ffeb
 	b        .loc_0226E2E4            ; 0226E1E8 3d0000ea
 .loc_0226E1EC:
-	bl       Sub_02266C5C             ; 0226E1EC 9ae2ffeb
+	bl       NetSub_02266C5C          ; 0226E1EC 9ae2ffeb
 	cmp      r0, #0                   ; 0226E1F0 000050e3
 	bne      .loc_0226E2E4            ; 0226E1F4 3a00001a
 	bl       Sub_0226A0C4             ; 0226E1F8 b1efffeb
@@ -400,17 +400,11 @@ NetStepWlB::
 	beq      .loc_0226E2E4            ; 0226E268 1d00000a
 	ldr      r0, [sl, #0x44]          ; 0226E26C 44009ae5
 	cmp      r0, #0                   ; 0226E270 000050e3
-	blt      NetSub_0226E284          ; 0226E274 020000ba
+	blt      .loc_0226E284            ; 0226E274 020000ba
 	bl       Sub_020DFFD8             ; 0226E278 56c7f9eb
 	sub      r0, r7, #4               ; 0226E27C 040047e2
 	str      r0, [sl, #0x44]          ; 0226E280 44008ae5
-
-
-NetSub_0226E284::
-; Leaf function (calls nothing)
-; arm at 0x0226E284, 0x9C bytes
-; called from 1 known site(s)
-	.arm
+.loc_0226E284:
 	ldr      r0, [sl, #0x64]          ; 0226E284 64009ae5
 	str      r8, [sl, #0x34]          ; 0226E288 34808ae5
 	cmp      r0, #0                   ; 0226E28C 000050e3
@@ -418,7 +412,7 @@ NetSub_0226E284::
 	strne    r4, [sl, #0x34]          ; 0226E294 34408a15
 	bl       Sub_02106358             ; 0226E298 2e60faeb
 	mov      r0, sl                   ; 0226E29C 0a00a0e1
-	bl       Sub_02079118             ; 0226E2A0 9c2bf8eb
+	bl       TaskDelete               ; 0226E2A0 9c2bf8eb
 	b        .loc_0226E2E4            ; 0226E2A4 0e0000ea
 .loc_0226E2A8:
 	bl       Sub_02111110             ; 0226E2A8 988bfaeb
@@ -426,7 +420,7 @@ NetSub_0226E284::
 	ldr      r0, [pc, #0x60]          ; 0226E2AC 60009fe5
 	bl       Sub_02111140             ; 0226E2B0 a28bfaeb
 	mov      r0, fp                   ; 0226E2B4 0b00a0e1
-	bl       Thunk_021111A0           ; 0226E2B8 b88bfaeb
+	bl       SaveSub_021111A0         ; 0226E2B8 b88bfaeb
 	mov      r0, #0x2a                ; 0226E2BC 2a00a0e3
 	bl       MsgGetStringBank7        ; 0226E2C0 6b60faeb
 	str      r0, [sp]                 ; 0226E2C4 00008de5
@@ -608,7 +602,7 @@ Sub_0226E480::
 	.word    0x02278368          ; 0226E4DC
 
 
-Sub_0226E4E0::
+NetSub_0226E4E0::
 ; Leaf function (calls nothing)
 ; arm at 0x0226E4E0, 0x3C bytes
 ; called from 3 known site(s)
@@ -631,7 +625,7 @@ Sub_0226E4E0::
 	.word    0x02274950          ; 0226E518
 
 
-Sub_0226E51C::
+NetSub_0226E51C::
 ; Leaf function (calls nothing)
 ; arm at 0x0226E51C, 0x40 bytes
 ; called from 2 known site(s)
@@ -693,7 +687,7 @@ NetSub_0226E59C::
 	ldr      r0, [pc, #0x24]          ; 0226E5B0 24009fe5
 	bl       Sub_02111140             ; 0226E5B4 e18afaeb
 	mov      r0, #0x3c                ; 0226E5B8 3c00a0e3
-	bl       #0x2111190               ; 0226E5BC f38afaeb
+	bl       Thunk_02111190           ; 0226E5BC f38afaeb
 	str      r4, [sp]                 ; 0226E5C0 00408de5
 	mov      r2, r5                   ; 0226E5C4 0520a0e1
 	mov      r0, #0                   ; 0226E5C8 0000a0e3
@@ -824,91 +818,4 @@ NetSub_0226E6D0::
 	orr      r0, r0, #0x8000000       ; 0226E774 020380e3
 	str      r0, [r7, #0x28]          ; 0226E778 280087e5
 	pop      {r3, r4, r5, r6, r7, pc} ; 0226E77C f880bde8
-
-
-NetStepWf::
-; References strings: "wfStep=%d"
-; Uses multiply instructions
-; arm at 0x0226E780, 0xC8 bytes, class: format
-; calls: NetSub_0226E84C, NetSub_0226EA74, NetSub_0226EBAC, NetSub_0226F24C, NetSub_0226F3A0, NetSub_0226F608, NetSub_0226F634, NetFormatFriendCode ...
-; called from 1 known site(s)
-	.arm
-	push     {r3, r4, r5, lr}         ; 0226E780 38402de9
-	mov      r5, r0                   ; 0226E784 0050a0e1
-	ldr      r3, [r5, #0x1c]          ; 0226E788 1c3095e5
-	; string "wfStep=%d"
-	ldr      r2, [pc, #0xb0]          ; 0226E78C b0209fe5
-	mov      r0, #0                   ; 0226E790 0000a0e3
-	mov      r1, #0x14                ; 0226E794 1410a0e3
-	bl       Thunk_0207B40C           ; 0226E798 1b33f8eb
-	ldr      r1, [r5, #0x1c]          ; 0226E79C 1c1095e5
-	ldr      r2, [pc, #0xa0]          ; 0226E7A0 a0209fe5
-	lsr      r0, r1, #0x1f            ; 0226E7A4 a10fa0e1
-	smull    r1, r4, r2, r1           ; 0226E7A8 9211c4e0
-	adds     r4, r0, r4, asr #13      ; 0226E7AC c44690e0
-	bne      .loc_0226E7BC            ; 0226E7B0 0100001a
-	mov      r0, r5                   ; 0226E7B4 0500a0e1
-	bl       NetSub_0226E84C          ; 0226E7B8 230000eb
-.loc_0226E7BC:
-	cmp      r4, #1                   ; 0226E7BC 010054e3
-	bne      .loc_0226E7CC            ; 0226E7C0 0100001a
-	mov      r0, r5                   ; 0226E7C4 0500a0e1
-	bl       NetSub_0226EA74          ; 0226E7C8 a90000eb
-.loc_0226E7CC:
-	cmp      r4, #2                   ; 0226E7CC 020054e3
-	bne      .loc_0226E7DC            ; 0226E7D0 0100001a
-	mov      r0, r5                   ; 0226E7D4 0500a0e1
-	bl       NetSub_0226EBAC          ; 0226E7D8 f30000eb
-.loc_0226E7DC:
-	cmp      r4, #3                   ; 0226E7DC 030054e3
-	bne      .loc_0226E7EC            ; 0226E7E0 0100001a
-	mov      r0, r5                   ; 0226E7E4 0500a0e1
-	bl       NetSub_0226F24C          ; 0226E7E8 970200eb
-.loc_0226E7EC:
-	cmp      r4, #4                   ; 0226E7EC 040054e3
-	bne      .loc_0226E7FC            ; 0226E7F0 0100001a
-	mov      r0, r5                   ; 0226E7F4 0500a0e1
-	bl       NetSub_0226F3A0          ; 0226E7F8 e80200eb
-.loc_0226E7FC:
-	cmp      r4, #6                   ; 0226E7FC 060054e3
-	bne      .loc_0226E80C            ; 0226E800 0100001a
-	mov      r0, r5                   ; 0226E804 0500a0e1
-	bl       NetSub_0226F608          ; 0226E808 7e0300eb
-.loc_0226E80C:
-	cmp      r4, #7                   ; 0226E80C 070054e3
-	bne      .loc_0226E81C            ; 0226E810 0100001a
-	mov      r0, r5                   ; 0226E814 0500a0e1
-	bl       NetSub_0226F634          ; 0226E818 850300eb
-.loc_0226E81C:
-	cmp      r4, #8                   ; 0226E81C 080054e3
-	bne      .loc_0226E82C            ; 0226E820 0100001a
-	mov      r0, r5                   ; 0226E824 0500a0e1
-	bl       NetFormatFriendCode      ; 0226E828 eb0300eb
-.loc_0226E82C:
-	cmp      r4, #9                   ; 0226E82C 090054e3
-	bne      .loc_0226E83C            ; 0226E830 0100001a
-	mov      r0, r5                   ; 0226E834 0500a0e1
-	bl       NetSub_0226FBFC          ; 0226E838 ef0400eb
-.loc_0226E83C:
-	mov      r0, #1                   ; 0226E83C 0100a0e3
-	pop      {r3, r4, r5, pc}         ; 0226E840 3880bde8
-	; ptr to string "wfStep=%d"
-	.word    0x02275940          ; 0226E844
-
-
-Sub_0226E848::
-; General logic (not yet identified)
-; thumb at 0x0226E848, 0x4 bytes
-; called from 0 known site(s)
-	.thumb
-	push     {r0, r3, r7, lr}         ; 0226E848 89b5
-	asrs     r0, r7, #0x13            ; 0226E84A f814
-
-
-NetSub_0226E84C::
-; General logic (not yet identified)
-; thumb at 0x0226E84C, 0x2 bytes
-; called from 1 known site(s)
-	.thumb
-	rors     r0, r7                   ; 0226E84C f841
 

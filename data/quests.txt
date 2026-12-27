@@ -1,54 +1,54 @@
 # Sub-quest rewards.  See tools/quest_data.py.  Edit, then `make build`.
 # <quest> <item0> <item1> <item2> <count0> <count1> <count2> <bits> <reward2>
-0 0 226 -1 2 1 -1 2000 1500  # Bandage, Scales
-1 5 -1 -1 2 -1 -1 2200 1500  # Ether
-2 1 5 -1 2 1 -1 2500 1500  # Bandage ¿, Ether
-3 0 25 -1 2 1 -1 2500 1500  # Bandage, Veteran Dagger
-4 21 -1 -1 1 -1 -1 2500 1800  # EXP500
-5 5 13 -1 2 1 -1 2000 1800  # Ether, Paralysis Heal
-6 1 5 -1 1 1 -1 2200 1800  # Bandage ¿, Ether
-7 0 13 -1 2 1 -1 2500 1800  # Bandage, Paralysis Heal
-8 2 -1 -1 1 -1 -1 2700 1900  # Medicine
-9 0 21 -1 3 1 -1 2500 1900  # Bandage, EXP500
-10 5 638 -1 2 1 -1 2500 1900  # Ether, Puppetmon
-11 1 256 -1 1 1 -1 1800 1900  # Bandage ¿, Computer
-12 5 157 -1 2 1 -1 2200 1900  # Ether, Veteran Guard
-13 2 6 -1 2 2 -1 4000 1700  # Medicine, Ether ¿
-14 25 157 -1 1 1 -1 4000 1700  # Veteran Dagger, Veteran Guard
-15 10 -1 -1 1 -1 -1 5000 1700  # Full Restore
-16 21 550 734 1 1 1 11000 1700  # EXP500, Gatomon, Azulongmon À
-17 21 -1 -1 1 -1 -1 4000 1900  # EXP500
-18 2 17 -1 3 2 -1 6000 1900  # Medicine, Revive
-19 6 233 -1 1 1 -1 5500 1900  # Ether ¿, Large Tree
-20 141 559 -1 1 1 -1 5000 1900  # Machine Claws, Kyuubimon
-21 6 239 -1 1 1 -1 4500 1900  # Ether ¿, Trampoline
-22 165 21 -1 1 1 -1 4000 1900  # Fuga-Chainmail, EXP500
-23 17 564 732 1 1 1 5000 1900  # Revive, Coelamon, Chaosmon À
-24 2 599 718 2 1 1 8000 1900  # Medicine, Arukenimon, Apocalymon À
-25 257 570 738 1 1 1 5500 1900  # Solar Panel, Deputymon, Ebonwumon À
-26 10 8 -1 2 2 -1 10000 2100  # Full Restore, MP-Boost ¿
-27 8 263 -1 1 1 -1 10000 2100  # MP-Boost ¿, Highjump
-28 17 230 -1 5 1 -1 10000 2100  # Revive, Tarot Cards
-29 3 642 -1 3 1 -1 30000 2100  # Medicine ¿, Machinedramon À
-30 22 -1 -1 1 -1 -1 10000 2100  # EXP2000
-31 16 22 -1 2 1 -1 10000 2100  # Panacea, EXP2000
-32 10 22 -1 1 1 -1 10000 2000  # Full Restore, EXP2000
-33 168 17 -1 1 3 -1 9500 2000  # Dramon Chainmail, Revive
-34 3 728 -1 3 1 -1 10000 2000  # Medicine ¿, Beelzemon BM ¿
-35 16 267 -1 3 1 -1 10000 2000  # Panacea, Delicious Sap
-36 16 11 -1 2 1 -1 10500 2000  # Panacea, Full Restore ¿
-37 2 61 -1 6 1 -1 60000 2000  # Medicine, Lightning Javelin
-38 22 676 -1 2 1 -1 11000 2000  # EXP2000, Chronomon HM À
-39 23 -1 -1 1 -1 -1 10000 2500  # EXP8000
-40 23 118 731 1 1 1 30000 2500  # EXP8000, Chrono Wire, Chaosmon ¿
-41 23 170 -1 1 1 -1 30000 2500  # EXP8000, GAKU-RAN
-42 733 737 -1 1 1 -1 30000 2500  # Azulongmon ¿, Ebonwumon ¿
-43 23 202 -1 2 1 -1 20000 2500  # EXP8000, Gorgon
-44 23 135 -1 2 1 -1 20000 2500  # EXP8000, Susanoo-Bow
-45 86 160 -1 1 1 -1 40000 2500  # Golden Axe, Golden Armor
-46 23 231 717 2 1 1 30000 2500  # EXP8000, Pyramid, Apocalymon ¿
-47 22 23 -1 4 9 -1 50000 2500  # EXP2000, EXP8000
-48 222 699 700 1 1 1 5000 10  # Ulforce Ring, UlforceVeedramon ¿, UlforceVeedramon À
-49 223 701 -1 1 1 -1 5000 10  # Cranium-Ring, Craniamon
-50 224 706 -1 1 1 -1 5000 10  # Exa-Ring, Examon
-51 225 739 -1 1 1 -1 5000 10  # Aegis Ring, Aegisdramon
+0 0 226 -1 2 1 -1 4000 1500  # Bandage, Scales
+1 5 -1 -1 2 -1 -1 4400 1500  # Ether
+2 1 5 -1 2 1 -1 5000 1500  # Bandage α, Ether
+3 0 25 -1 2 1 -1 5000 1500  # Bandage, Veteran Dagger
+4 21 -1 -1 1 -1 -1 5000 1800  # EXP500
+5 5 13 -1 2 1 -1 4000 1800  # Ether, Paralysis Heal
+6 1 5 -1 1 1 -1 4400 1800  # Bandage α, Ether
+7 0 13 -1 2 1 -1 5000 1800  # Bandage, Paralysis Heal
+8 2 -1 -1 1 -1 -1 5400 1900  # Medicine
+9 0 21 -1 3 1 -1 5000 1900  # Bandage, EXP500
+10 5 638 -1 2 1 -1 5000 1900  # Ether, Puppetmon
+11 1 256 -1 1 1 -1 3600 1900  # Bandage α, Computer
+12 5 157 -1 2 1 -1 4400 1900  # Ether, Veteran Guard
+13 2 6 -1 2 2 -1 8000 1700  # Medicine, Ether α
+14 25 157 -1 1 1 -1 8000 1700  # Veteran Dagger, Veteran Guard
+15 10 -1 -1 1 -1 -1 10000 1700  # Full Restore
+16 21 550 734 1 1 1 22000 1700  # EXP500, Gatomon, Azulongmon β
+17 21 -1 -1 1 -1 -1 8000 1900  # EXP500
+18 2 17 -1 3 2 -1 12000 1900  # Medicine, Revive
+19 6 233 -1 1 1 -1 11000 1900  # Ether α, Large Tree
+20 141 559 -1 1 1 -1 10000 1900  # Machine Claws, Kyuubimon
+21 6 239 -1 1 1 -1 9000 1900  # Ether α, Trampoline
+22 165 21 -1 1 1 -1 8000 1900  # Fuga-Chainmail, EXP500
+23 17 564 732 1 1 1 10000 1900  # Revive, Coelamon, Chaosmon β
+24 2 599 718 2 1 1 16000 1900  # Medicine, Arukenimon, Apocalymon β
+25 257 570 738 1 1 1 11000 1900  # Solar Panel, Deputymon, Ebonwumon β
+26 10 8 -1 2 2 -1 20000 2100  # Full Restore, MP-Boost α
+27 8 263 -1 1 1 -1 20000 2100  # MP-Boost α, Highjump
+28 17 230 -1 5 1 -1 20000 2100  # Revive, Tarot Cards
+29 3 642 -1 3 1 -1 60000 2100  # Medicine α, Machinedramon β
+30 22 -1 -1 1 -1 -1 20000 2100  # EXP2000
+31 16 22 -1 2 1 -1 20000 2100  # Panacea, EXP2000
+32 10 22 -1 1 1 -1 20000 2000  # Full Restore, EXP2000
+33 168 17 -1 1 3 -1 19000 2000  # Dramon Chainmail, Revive
+34 3 728 -1 3 1 -1 20000 2000  # Medicine α, Beelzemon BM α
+35 16 267 -1 3 1 -1 20000 2000  # Panacea, Delicious Sap
+36 16 11 -1 2 1 -1 21000 2000  # Panacea, Full Restore α
+37 2 61 -1 6 1 -1 120000 2000  # Medicine, Lightning Javelin
+38 22 676 -1 2 1 -1 22000 2000  # EXP2000, Chronomon HM β
+39 23 -1 -1 1 -1 -1 20000 2500  # EXP8000
+40 23 118 731 1 1 1 60000 2500  # EXP8000, Chrono Wire, Chaosmon α
+41 23 170 -1 1 1 -1 60000 2500  # EXP8000, GAKU-RAN
+42 733 737 -1 1 1 -1 60000 2500  # Azulongmon α, Ebonwumon α
+43 23 202 -1 2 1 -1 40000 2500  # EXP8000, Gorgon
+44 23 135 -1 2 1 -1 40000 2500  # EXP8000, Susanoo-Bow
+45 86 160 -1 1 1 -1 80000 2500  # Golden Axe, Golden Armor
+46 23 231 717 2 1 1 60000 2500  # EXP8000, Pyramid, Apocalymon α
+47 22 23 -1 4 9 -1 100000 2500  # EXP2000, EXP8000
+48 222 699 700 1 1 1 10000 10  # Ulforce Ring, UlforceVeedramon α, UlforceVeedramon β
+49 223 701 -1 1 1 -1 10000 10  # Cranium-Ring, Craniamon
+50 224 706 -1 1 1 -1 10000 10  # Exa-Ring, Examon
+51 225 739 -1 1 1 -1 10000 10  # Aegis Ring, Aegisdramon

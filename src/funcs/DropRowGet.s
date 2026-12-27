@@ -1,5 +1,5 @@
 @module arm9
-@replace DropRowGet 0x020B3838 0x2C arm
+@replace DropRowGet 0x020B3838 0x2C arm ; unedited 6A7DFEB4
 	ldr r1, Pool_020B3860
 	ldr r2, [r1, #4]
 	cmp r2, #0
